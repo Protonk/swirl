@@ -1,0 +1,105 @@
+"""Run the finite experiments from the root with python3 experiments.py."""
+
+from collections import Counter
+from fractions import Fraction
+from math import floor, log2
+from random import Random
+
+from cards import changes, count_laws, fair_windows, first_total_collision, paired_windows
+from clocks import bent, dial_lap, disk_ratio, independent_counts, payment, rounded_span_law
+from clocks import shared_counts, walk
+from dido import estimate_stride, sliding_count_variance, squared_errors_from_total, squared_red_error
+
+
+def variance(law):
+    mean = sum(value * mass for value, mass in law.items())
+    return sum((value - mean)**2 * mass for value, mass in law.items())
+
+
+def convolve(left, right):
+    result = Counter()
+    for a, p in left.items():
+        for b, q in right.items():
+            result[a + b] += p * q
+    return result
+
+
+def show_dial():
+    first = (6, 4, 2)
+    record = ((0, False), (1, False), (0, False))
+    starts = [s for s in range(12) if dial_lap(s, first) == record]
+    print("Covered dial   starts after leg 2 ticks away:", starts)
+    for s in starts:
+        reply = dial_lap(s, (8, 2, 2))
+        leg, home = next((i, home) for i, (tick, home) in enumerate(reply, 1) if tick)
+        print(f"  second lap: leg {leg}, {'home' if home else 'away'} -> start {s}")
+
+
+def show_cards():
+    print("\nA. Exact window variances (L cards and L comparisons)")
+    print(" L   paired reds  paired flashes   iid reds   iid flashes")
+    for length in range(1, 9):
+        paired = count_laws(paired_windows(length))
+        iid = count_laws(fair_windows(length))
+        red, flash, iid_red, iid_flash = map(variance, (*paired, *iid))
+        print(f"{length:2} {str(red):>12} {str(flash):>15} {str(iid_red):>10} {str(iid_flash):>13}")
+
+    length, total, reveal = first_total_collision(8)
+    print(f"First ambiguous total: L={length}, flashes={total}")
+    possible = squared_errors_from_total(length, total)
+    print("  Dido with total alone:", " or ".join(map(str, sorted(possible))))
+    for offset, cards, _ in reveal:
+        report = changes(cards)
+        known, = squared_errors_from_total(length, total, offset)
+        print(f"  {cards[0]} | {cards[1:]}  offset={offset}  bits={report}  "
+              f"squared discrepancy from ordered bits={squared_red_error(report)}, "
+              f"from total and offset={known}")
+
+
+def show_rulers():
+    print("\nB. Two payments on the multiplication clock")
+    arrivals = list(walk(4))
+    for (left, _), (right, turn) in zip(arrivals[1:], arrivals[2:]):
+        t, u = log2(left), log2(right)
+        print(f"  {left} -> {right}  halved={turn}  ordinary={payment(t, u, turn):.9f}"
+              f"  bent={payment(bent(t), bent(u), turn):.9f}")
+
+
+def show_echoes():
+    rho = log2(5 / 2)
+    print("\nC. One clock, boundaries at returns of train 2")
+    print("Ideal cumulative tape at x=1/4:", [floor(0.25 + j*rho) for j in range(4)])
+
+    # Integrate at the binary approximation to rho, using rational arithmetic
+    # throughout the distribution calculations. The notebook treats real rho.
+    span = Fraction(rho)
+    one = rounded_span_law(span)
+    independent = {0: 1}
+    shared_tape = list(shared_counts(20000, rho, Random(23)))
+    control_tape = list(independent_counts(20000, rho, Random(24)))
+    print("First 8 noisy interval reports:", shared_tape[:8],
+          "  Dido's rate:", estimate_stride(shared_tape[:8]))
+    print(" m    shared Var   independent Var    one tape each (shared, independent)")
+    for m in range(1, 9):
+        independent = convolve(independent, one)
+        if m in (1, 2, 4, 8):
+            shared = rounded_span_law(m * span)
+            print(f"{m:2} {str(variance(shared)):>13} {str(variance(independent)):>17}"
+                  f" {sliding_count_variance(shared_tape, m):>16.4f}"
+                  f" {sliding_count_variance(control_tape, m):>12.4f}")
+
+
+def show_disks():
+    print("\nDisks at curvature -1   V(R - k log 2) / V(R)")
+    print(" R          k=1         k=2         k=3")
+    for radius in (3, 6, 12, 30):
+        values = [disk_ratio(radius, k) for k in (1, 2, 3)]
+        print(f"{radius:2} " + " ".join(f"{ratio:11.8f}" for ratio in values))
+
+
+if __name__ == "__main__":
+    show_dial()
+    show_cards()
+    show_rulers()
+    show_echoes()
+    show_disks()

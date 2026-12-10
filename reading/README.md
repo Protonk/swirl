@@ -1,0 +1,70 @@
+# Reading room
+
+| Reading | Local PDF edition | Start here |
+| --- | --- | --- |
+| 1. Back Where? | [Supplied paper, 12 pages](cache/back-where.pdf) | Sheets 6a–9, the tick and the subsequent acknowledgement |
+| 2. It hath no bottom | [Supplied dialogue with coda, 5 pages](cache/it-hath-no-bottom-coda.pdf) | pp. 1–5, especially the two heads in the coda |
+| 3. Landfall | [Committed book, 99 pages](cache/landfall.pdf) | Introduction p. 3, papers beginning pp. 6, 51 and 62 |
+| 4. Tilings of space and superhomogeneous point processes | [arXiv:0711.3963v1](cache/tilings.pdf) | §§I–III, especially the tile expansion |
+| 5. The Disordered Heterogeneous Universe | [arXiv:2207.00519v4](cache/galaxies.pdf) | §§III, IV.A–D, Figs. 3–4 |
+| 6. Hyperuniformity of random measures on Euclidean and hyperbolic spaces | [Published version, 2026](cache/hyperbolic.pdf) | §§1.3–1.5, Theorem 1.4 and Definition 1.6 |
+
+All six editions are present locally as PDFs. Git tracks their [SHA-256 manifest](SHA256SUMS). From the project root, verify the copies offline with
+
+~~~sh
+python3 reading/fetch.py --check
+~~~
+
+To populate an empty cache, supply the directory holding the original coda PDF under the name in the manifest. The command also accepts local copies of any of the other five files and fetches missing ones from the pinned URLs. The coda is the one edition for which this index has only a supplied copy. A second machine can use the existing six-PDF directory as its input and populate the entire cache offline.
+
+~~~sh
+python3 reading/fetch.py --from-dir /path/to/source-pdfs
+~~~
+
+## 1. Back Where?
+
+Adam Hyland. The handoff copy agrees byte for byte with the Widdershins PDF at revision a9358cefa6528a16d57ace0c478036afd3bcfde8. Sheets 1–5 successively distinguish hearing a return, bringing home a latch, finishing a payment, and choosing a reference for a glued dial. A payment can cross home before its acknowledgement. At the tick on the four in sheets 6a–6b the hand is at zero, but there are four possible places where the traveller has reached on the rim. The following away report excludes an exact landing. The surviving centre readings $h=7,8,9$ give starting marks $-h\bmod12=5,4,3$. Sheet 8a changes the choice of free label around the same triangle. Sheet 9 changes the circuits a player can actually perform. [Pinned source PDF](https://github.com/Protonk/widdershins/blob/a9358cefa6528a16d57ace0c478036afd3bcfde8/papers/back-where/back-where.pdf)
+
+**Swirl check.** Enumerate the 12 marks, keep first-lap reports, and use 8, 2, 2 after a second-leg tick or 2, 2, 8 otherwise. All twelve two-lap records differ. Knowing the mark still leaves the two penny rules tied on fixed-row circuits. Which changes in an apparatus grant Dido a genuinely new question?
+
+## 2. It hath no bottom
+
+The supplied edition includes the fifth-page coda. The opening credits Adam Hyland's *Why i Is in Euler's Identity*. In the dialogue, composition of two equal half-journeys to $-1$ forces the halfway multiplier to square to $-1$. The penny supplies a lift of a phase $a$ to $Z=\sigma e^{i\pi a}$, with face $\sigma=\pm1$. A seam crossing changes the face and joins the two ends of the lift. Half a turn multiplies $Z$ by $i$. For harmonic payments, let $m,n$ be the payment indices at tick $j$ and tick $j+2$. The overshoot at a crossing payment $j$ is less than $1/j$. Thus $H_n-H_m\to2$ and integral comparison gives $\log(n/m)\to2$. The limiting ratio $e^2$ describes the payment clock of the returning face. [Supplied edition, pp. 1–3](cache/it-hath-no-bottom-coda.pdf)
+
+On p. 4, reversing the first packet before interleaving makes each exposed prefix an interval of the original periodic deck. Every even prefix balances the colours, so each aligned pair balances. Every prefix of length $4j$ balances the suits, so every aligned four contains all four suits. The pair products $A,B$ are each $\pm i$ and $AB=-1$, whence $A=B$. Two legal openings, hearts–spades–clubs–diamonds and hearts–clubs–spades–diamonds, have identical colour reports and opposite values of $A$. The independent fair orientations need the particular bottom-up procedure. At even remaining length its ends differ, a fresh fair choice decides the first removal, and the next colour is forced. Reading the deal in reverse preserves the independence of pair orientations. [Gilbreath example and attribution, p. 4](cache/it-hath-no-bottom-coda.pdf#page=4)
+
+**Swirl question.** In the coda, one halfway heads comes with hand 8 and the other with hand 2. Exchanging halves and flipping on departure from the second half is enough memory to complete the next step. Redrawing a phase can preserve the halfway odds while destroying certainty about the two-step outcome. How much of a hidden relation survives when a player keeps only the changes? [Coda](cache/it-hath-no-bottom-coda.pdf#page=5)
+
+## 3. Landfall
+
+Adam Hyland. The local book is the existing PDF object at commit 0ae637a90ae33828bc557e74b4085e2343cd1427, path *papers/book/LANDFALL.pdf*. Its introduction gives the two-step, 24-mark pencil game in Swirl's README. [Pinned book](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/book/LANDFALL.pdf)
+
+- **There and Back Again.** With irrational logarithmic stride, a fixed rooted nondecreasing scale is forced to be logarithmic precisely when the checked departures are dense and every checked lifted move pays the saved first piece. A wrong scale can still be exact at all halving endpoints. The paper bends its scale downward in §10.3. Swirl computes the upward piecewise linear example in notebook B. [Pinned paper, §§3 and 10](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/there-and-back-again/THERE-AND-BACK-AGAIN.md)
+- **What a Return Remembers.** Join the $3/2$ walk just after a halving. From $x\ge4/3$ the next halving takes one move and lands at $3x/4$. From below $4/3$ it takes two and lands at $9x/8$. On the rescaled post-halving circle $u=\log_2(x)/\theta$ both branches advance by $2-1/\theta$ modulo one. A single tick of this new clock can hide an interior payment. [Pinned paper, §1](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/return-remembers/WHAT-A-RETURN-REMEMBERS.md)
+- **Which Number Should Dido Send?** The twelve carry bits 0101 0110 1011 constrain the stride to $[7/12,3/5)$. The midpoint $71/120$ guarantees worst absolute error $1/120$ over that entire record. The mediant $10/17$ answers a different question about surviving either next splitting count. Swirl likewise specifies the loss before asking what to transmit. [Pinned paper, opening example](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/optimal-recovery/WHICH-NUMBER-SHOULD-DIDO-SEND.md)
+
+## 4. Tilings and conserved moments
+
+Andrea Gabrielli, Michael Joyce and Salvatore Torquato. *Tilings of space and superhomogeneous point processes*, arXiv:0711.3963v1 (2007). Partition Euclidean space into equal-volume tiles and replace the continuous mass of each tile by points with the same total mass. The constant term of the Fourier difference cancels tile by tile. Placing a point at the tile's centroid preserves the first moment as well, cancelling the linear term. With regular, short-range correlated moment fluctuations, a leading quadratic amplitude gives quartic small-$k$ power. Matching higher moments can raise the power further. Long-range correlations of the tile shapes or orientations can change the exponent. [Version 1, §§II–III](https://arxiv.org/abs/0711.3963v1)
+
+**Swirl derivation.** A two-card tile always has one red, but moving it from left to right changes its first moment. The random orientation survives in the dipole. The sign spectrum in A begins at order $k^2$. The order follows from the actual constrained quantity and the orientation law.
+
+## 5. A catalogue of galaxies
+
+Oliver H. E. Philcox and Salvatore Torquato. *The Disordered Heterogeneous Universe: Galaxy Distribution and Clustering Across Length Scales*, arXiv:2207.00519v4 (2023). The principal catalogue uses halo centres as galaxy proxies at redshift zero, selected with at least 64 simulation particles per halo. Their comparison uses 1,000 high-resolution Quijote realizations with varying initial conditions, periodic boxes of side $1000\,h^{-1}\mathrm{Mpc}$, roughly $10^5$ tracers per box, and matched-density Poisson catalogues. They estimate pair correlations and the structure factor. Figure 4 obtains sphere-count variance from the pair correlation. Its dashed curves extend the measurement using an assumed large-scale spectrum. The reported correlation tail appears at separations of order $200\,h^{-1}\mathrm{Mpc}$ and above. The asymptotic $k^{0.96}$ law comes from the cosmological model. A finite box has fundamental wavenumber $2\pi/L_{\rm box}$. [Version 4, §§III–IV and Figs. 3–4](https://arxiv.org/html/2207.00519v4)
+
+**Swirl control.** Suppose a catalogue independently keeps each of $N$ objects with probability $q$. Conditioning on $N$ gives $\operatorname{Var}N_{\rm kept}=q^2\operatorname{Var}N+q(1-q)\mathbb EN$. Even when mass fluctuations are suppressed, sampling can add a term proportional to volume. The formula is a thinning example. Actual halo selection depends on mass and environment. Which field, catalogue and sampling rule would the inhabitants have access to?
+
+## 6. Hyperbolic random measures
+
+Michael Björklund and Mattias Byléhn. *Hyperuniformity of random measures on Euclidean and hyperbolic spaces*, **Mathematische Annalen** 394, article 46 (2026). We use the published numbering. In §1.3 the Euclidean ball-variance test has an equivalent small-frequency diffraction test. In real hyperbolic space, large balls have boundary area comparable with their volume. [Published paper, §§1.3–1.5](https://doi.org/10.1007/s00208-026-03349-0) · [2024 preprint](https://arxiv.org/abs/2405.12737v1)
+
+**Theorem 1.4 as stated.** Let $\mu$ be the law of an orientation-preserving-isometry-invariant, locally square-integrable random measure on $\mathbb H^n$ ($n\ge2$). Local square integrability means finite second mass moments on bounded sets. Section 2.2 adopts ergodicity as a standing convention. Write $V_R$ for metric-ball volume, $NV(R)$ for its mass variance, $b=(n-1)/2$, and $\eta_c$ for centred complementary diffraction in the real parameter $u$ corresponding to $iu$. The conclusions are
+
+$$
+\limsup_{R\to\infty}NV(R)/V_R>0.
+$$
+
+If $\eta_c(\{0\})>0$, then $\liminf NV(R)/(R^2V_R)>0$. If $\eta_c([\delta b,b])>0$ for some $0<\delta<1$, then $\liminf NV(R)/V_R^{1+\delta}>0$. Both lower limits are as $R\to\infty$. The first conclusion gives a subsequence of radii. Definition 1.6 instead requires $\eta_c=0$ and principal diffraction $\eta_p((0,\varepsilon])=o(\varepsilon^3)$. The power three is the local Poisson spectral scale. This criterion can distinguish processes even when ball counts retain volume-order fluctuations. [Published theorem, p. 7, and definition, p. 8](cache/hyperbolic.pdf#page=7)
+
+**Swirl scope check.** The strict lower bound concerns genuine fluctuations. A deterministic multiple of hyperbolic volume has identically zero centred diffraction and zero variance on every disk, even with positive intensity. The printed statement uses the general term “random measure”. The strict positivity step in §8 needs spectral mass. Our disk-count control uses a positive-intensity Poisson process, for which the variance can be computed directly. What additional observations would measure a spectrum, given only two echoes and a set of nested rings?

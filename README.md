@@ -1,0 +1,39 @@
+> Which quantities can two inhabitants of a disordered system measure with an uncertainty that depends only on where they began and where they stopped?
+
+# Swirl
+
+Alice lays three cards under a cover, in order red, red, black. She uses the first card as a reference and turns on a lamp whenever the next card differs from the previous one. Dido, who sees only the lamp, writes `01`. She knows the last two cards have different colours. Exactly one is red. Exchange every red for black and she sees the same thing. She can settle a counting question without being able to name either card.
+
+Alice and Dido live inside the experiment. A clock can tell them when to look. A lamp can give them a relation between things they cannot see. Their evidence is the sequence of replies they can take home. The investigator keeps the hidden cards to score the answer.
+
+## Three things to try with a pencil
+
+**Back Where?** Set a covered hand to one of twelve marks and advance it by 6, 4 and 2. Dido records each tick by leg and hears whether each leg ends home or away. The hand crosses zero on the four and finishes that leg away from zero. Try starting at 3, 4 and 5. After the four, the hand reads 1, 2 and 3 respectively. All three walks finish where they began. Leave the hand in place and change the next lap to 8, 2, 2. Start 3 now ticks on the second leg and ends it away. Start 4 ticks on the first and lands home. Start 5 ticks on the first and ends it away. The cost of naming this mark was one choice of departure and one more lap. Even a known mark leaves a question about the penny on sheet 9. Flipping at the rim seam or at the hand seam gives the same final face on every fixed-row circuit. Hold the rim still and climb twelve rows. Only the hand goes round. Which question requires giving the player a new move? [Sheets 6a–9](reading/cache/back-where.pdf#page=7)
+
+**It hath no bottom.** Pay the dial 1, 1/2, 1/3 and 1/4 of a turn from zero. The fourth payment carries it from 11/6 to 25/12 turns. A penny flipped at every crossing has come back heads, with 1/12 of a turn already spent toward its next flip. The coda gives Alice a simpler schedule, six marks twice. Starting at heads on 2 or tails on 8 produces the same halfway report, heads. The next faces are tails and heads. One extra bit, which half the hand now occupies, settles what to do next. Page 4 builds memory into a deck. Reverse an initial packet of an alternating deck and interleave it with the rest in packet order. Every aligned pair contains one of each colour. Choosing ends by fresh fair tosses in the specified bottom-up deal makes the orientations independent and fair, so two players dealt alternate cards can each see fair tosses while their paired outcomes determine one another. Which of those relations can Dido still read if Alice sends only changes? [Half-turn, payments, deal and coda](reading/cache/it-hath-no-bottom-coda.pdf)
+
+**Landfall.** Mark 24 places on a circle. Walk from 4 to 8 in two forward moves, crossing zero once. The total is 28. A middle mark at 18 makes the payments 14 and 14. Moving it to 17 gives 13 and 15. In the book's multiplication walk, a single fixed ruler can make that exchange on successive moves and pass every comparison between halving arrivals forever. Our ruler bends upward at the middle of $9/8 \to 27/16 \to 81/64$. Count the wrap on the second move. The bent ruler pays $2/3$ then about $0.503258$ turns. Each ordinary payment is about $0.584963$. Which additional reading can a listener take before the two errors cancel? [Book at the pinned commit, introduction and first three papers](reading/cache/landfall.pdf#page=3)
+
+## Reproduce the first pass
+
+From this directory, with Python 3.8 or later, run the experiments and the tests with these two commands.
+
+~~~sh
+python3 experiments.py
+python3 -m unittest -v
+~~~
+
+| Experiment | What the checks find |
+| --- | --- |
+| Cards, even window length $L>0$ | Paired red-count variance $1/4$, flash-count variance $L/8$. Independent fair cards give $L/4$ for each. |
+| Ruler, any two stops | The payment error is the change in a fixed scale correction between the two stops. Its magnitude is at most $1/12$ turn. |
+| Echoes, $m\ge1$ return intervals | Sharing one noisy reading at each join gives count variance $1/3$. Independent intervals with the same one-interval law give $m/3$. |
+| Hyperbolic disks | Removing $k$ layers of width $\log 2$ leaves limiting area fraction $2^{-k}$. Homogeneous Poisson counts give the same mean fraction and variance proportional to area. |
+
+The strongest recovery here is exact on **each** flash tape. Dido can report $(N_{\rm red}-L/2)^2$ for any window. Now let the lamp report only the **total** flashes. Both `R | RB` and `R | BB` are legal with a suitable pairing offset. Each gives one flash. Their squared discrepancies are 0 and 1. Telling Dido where the pairs start resolves the ambiguity.
+
+The notebook gives the derivations, records for a second player, and the assumptions for estimating variance from one history. The reading room indexes the six PDF editions and gives the cache commands. [Mathematical notebook](NOTEBOOK.md) · [Reading room](reading/README.md)
+
+## One next experiment
+
+At a randomly chosen fraction of the echo joins, let the outgoing interval ask the clock for a fresh reading. Give Dido only the interval counts. She can compare two blocks of equal length without knowing the echo rate. With a shared reading at every join their totals must differ by less than four. Can she produce a pair differing by four once Alice allows a reread?

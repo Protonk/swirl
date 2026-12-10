@@ -1,0 +1,64 @@
+"""Populate the six-PDF reading cache, or verify it offline."""
+
+import argparse
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from urllib.request import urlopen
+
+
+ROOM = Path(__file__).resolve().parent
+URLS = {
+    "back-where.pdf": "https://raw.githubusercontent.com/Protonk/widdershins/"
+                      "a9358cefa6528a16d57ace0c478036afd3bcfde8/papers/back-where/back-where.pdf",
+    "landfall.pdf": "https://raw.githubusercontent.com/Protonk/landfall/"
+                    "0ae637a90ae33828bc557e74b4085e2343cd1427/papers/book/LANDFALL.pdf",
+    "tilings.pdf": "https://arxiv.org/pdf/0711.3963v1",
+    "galaxies.pdf": "https://arxiv.org/pdf/2207.00519v4",
+    "hyperbolic.pdf": "https://link.springer.com/content/pdf/10.1007/s00208-026-03349-0.pdf",
+}
+
+
+def load_source(name, source_dir):
+    if source_dir is not None and (source_dir / name).is_file():
+        return (source_dir / name).read_bytes()
+    if name not in URLS:
+        raise FileNotFoundError(f"supply {name} using --from-dir DIRECTORY")
+    with urlopen(URLS[name], timeout=45) as response:
+        return response.read()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--from-dir", type=Path, help="prefer PDFs with these names in DIRECTORY")
+    parser.add_argument("--check", action="store_true", help="verify existing files offline")
+    args = parser.parse_args()
+    cache = ROOM / "cache"
+    if not args.check:
+        cache.mkdir(exist_ok=True)
+    ok = True
+    for line in (ROOM / "SHA256SUMS").read_text().splitlines():
+        digest, name = line.split()
+        dest = cache / name
+        try:
+            present = dest.is_file()
+            if present or args.check:
+                data = dest.read_bytes()
+            else:
+                data = load_source(name, args.from_dir)
+            if sha256(data).hexdigest() != digest:
+                raise ValueError("SHA-256 differs from the pinned edition")
+            if not present:
+                with TemporaryDirectory(dir=cache) as staging:
+                    staged = Path(staging) / name
+                    staged.write_bytes(data)
+                    staged.replace(dest)
+            print(f"OK  {name}")
+        except (OSError, ValueError) as error:
+            ok = False
+            print(f"Unavailable  {name}  ({error})")
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
