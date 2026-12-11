@@ -42,6 +42,12 @@ In the closed arrangement, 6.98 mm of transverse travel in the direction of Alic
 
 The usual experiment command includes the birds. Run `python3 eighth_bird.py` for the replays and distance, rank and relay trials alone. The proof covers all nine-draw schedules. A three-step counterexample suggests searching for the earliest loss of isolation. The collision suggests cueing Alice to change heading between the two listens. [Pencil game and diagram](NOTEBOOK.md#d-the-eighth-bird) · [Reading notes](reading/README.md#7-spatial-anisotropy-in-wild-starlings)
 
+## What can Dido know about a prime?
+
+Five flashes on five successive cards leave two possible red counts, 2 and 3. Dido can say the count is prime. On a twelve-mark dial, put three pointers at 0, 3 and 1. Let Alice multiply all their positions by a secret integer, then double on a printed instruction. If the first two pointers meet on the double, their merger can tell Dido that Alice's earlier integer was even.
+
+Try secret instructions 2 and 14. Every pointer takes exactly the same journey. From the two frames of pair comparisons, Dido can prove the first integer contained exactly one factor of 2 and no factor of 3. If promised a prime power she can name the integer. Withdraw the promise and even the complete film leaves the factor 7 undecided. Run `python3 prime_history.py` to replay the hands, the dials and the extra comparisons. [Pencil games, proofs and decoders](NOTEBOOK.md#e-what-can-dido-know-about-a-prime)
+
 ## One next experiment
 
 At a randomly chosen fraction of the echo joins, let the outgoing interval ask the clock for a fresh reading. Give Dido only the interval counts. She can compare two blocks of equal length without knowing the echo rate. With a shared reading at every join their totals must differ by less than four. Can she produce a pair differing by four once Alice allows a reread?

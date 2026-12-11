@@ -226,6 +226,119 @@ Repeated windows of an evolving flock need a stationary law and ergodicity for t
 
 **Next tests.** The positive certificate suggests varying the frame width between nine draws and the explicit 23rd-draw crossing to find the earliest loss of closed isolation. The collision suggests a second trial without the tag. Arrange before release for Alice to reset her heading to straight on a cue just after draw 1. For the two scripted choices this separates the candidate headings **before** Dido samples. Test how much of that distinction survives uncertainty about the cue time. A pulse delivered after the histories have rejoined cannot recover the lost edge on A.
 
+## E. What can Dido know about a prime?
+
+**Play with cards first.** Alice lays a reference card and five more cards in alternating colours, face down. Give Dido a tick for each new card and one flash whenever the colour changes. Her slip reads five ones. Ask whether the five covered cards contain a prime number of reds. Now ask whether that prime is two. Exchange every red for a black and every black for a red, then try both questions again. Dido can answer the first before Alice reveals a card.
+
+### Which arithmetic survives exchanging the colours?
+
+Count the window cards only. Call their actual red count $N$. Assign the unseen reference the colour red, switch on each flash, and count the reds in the resulting word. Call this count $k$. The complete set of answers on any legal ordered tape is
+
+$$
+\{k,L-k\}.
+$$
+
+A reference colour and the flashes determine every subsequent colour. Exchanging all colours preserves every flash and the legality of every pair, even for a disclosed pairing offset. Both witnesses therefore exist in the paired and independent deals. If Alice reveals the reference colour, Dido knows which count to use. The length is already on the ordered slip, one bit per card. Notebook A's squared discrepancy is the common value of $(N-L/2)^2$ on these two answers.
+
+For **any** arithmetic question, evaluate it at both counts. Equal answers give a decoder. Unequal answers come with the two witness hands just constructed. In particular $\gcd(N,L)=\gcd(k,L)$ is always identified. Divisibility by every positive divisor of $L$ is determined, including parity for even $L$. For other divisors $d$, a yes requires $d\mid\gcd(k,L)$, and a no requires that $d$ divide neither count. Coprimality to $m$ is tested by taking the two gcds with $m$. A named prime can have the same multiplicity in both candidates, be absent in both, or have different multiplicities. Primality and being a power of *some* prime can agree even when the prime's name differs.
+
+For positive $L$, the exponent of $p$ in that known gcd is $\min(v_p(N),v_p(L))$. Thus if the measured exponent is below $v_p(L)$, Dido knows the full multiplicity in $N$. For example the five-flash hand excludes 5 even though she cannot tell 2 from 3.
+
+Use positive divisors and positive exponents in “prime power.” Zero is divisible by every positive divisor, $v_p(0)=+\infty$, and $\gcd(0,m)=m$. It has no finite prime factorization. One has the empty factorization and $v_p(1)=0$. Both zero and one give “no” to primality and prime power. If the window is empty its count is zero. The gcd of **positive** compatible answers is defined below only when there is at least one.
+
+| $L$ | Ordered flashes | Possible reds | What Dido can settle |
+| --- | --- | --- | --- |
+| 1 | 1 | 0, 1 | Neither is a prime power. Only 0 is even. |
+| 2 | 10 | 0, 2 | Even either way. Primality first becomes ambiguous. The hands are R \| BB and B \| RR. |
+| 3 | 111 | 1, 2 | The first such ambiguity with both counts positive. |
+| 5 | 11111 | 2, 3 | Definitely prime, definitely a prime power, possibly divisible by 2. |
+| 10 | 1111111110 | 4, 6 | Composite and coprime to 5. The exponent of 2 is 1 or 2. Only 4 is a prime power. |
+
+All these tapes occur in the paired deal. For odd $L=2a+1$, the window contains $a$ complete pairs and one unmatched card, so *every* paired tape admits exactly $a,a+1$. Take $a=p^e$. An uncertainty of one red then conceals exponents 0 and $e$, for arbitrarily large $e$. The paired count itself is always within one of $L/2$, by the endpoint balance in A. Independent cards can give a spread as large as $L$ on a single tape, for example no flashes.
+
+**Fold up the tape.** At $L=2$ one flash in total allows 0, 1 or 2 reds in either deal. On the paired deal, reporting offset 0 narrows this to 0 or 2 and offset 1 gives exactly 1. At general length reuse A's total-only decoder for $Q$, giving the integer counts $(L\pm\sqrt{4Q})/2$. For independent cards let $f$ be the flash total. The number $t$ of changes *within* the window is $f$ or $f-1$, subject to $0\le t<L$. Zero internal changes gives 0 or $L$ reds. Otherwise there are $t+1$ alternating runs. Assign one card to each run, distribute the extras, and allow either starting colour. Every count from $\lfloor(t+1)/2\rfloor$ to $L-\lfloor(t+1)/2\rfloor$ occurs. Take the union over feasible $t$. A total-only answer can therefore be computed without reconstructing any hidden deal. [Card decoders](dido.py)
+
+Already at length 3, a single flash in total gives $\{1,2\}$ in the paired deal and $\{0,1,2,3\}$ in the independent deal. At length 4, two flashes force exactly two reds in the paired deal. The independent deal admits 1, 2 or 3. Here disclosing the deal alone settles a primality question.
+
+### Three pointers on a covered dial
+
+**Play with a pencil.** Draw twelve marks numbered 0 through 11. Alice puts A at 0, B at 3 and C at 1. Cover the dial. On tick 1 Alice chooses a positive integer $m$. She multiplies all three positions by it and takes the remainder modulo 12. On tick 2 the printed instruction is to double every position, again modulo 12. At the end of **each** tick she tells Dido which pairs coincide, in the order AB, BC, AC. Try the first instructions 2, 3 and 5. The first frame in each game is $000$. Which replies on tick 2 distinguish the three?
+
+Alice also keeps the ordinary integer product, starting at $N_0=1$ and multiplying by each instruction **before any reduction**. This is the target at a named cut, typically the end of tick 1. Dido knows the departures, the modulus, the clock and which strokes have a printed multiplier. The film contains each named equality at every tick. The pointers are placed directly at their new marks. There are no readings of absolute positions, order, intermediate crossings, wraps, private instructions or the product. A free instruction can be any positive integer, including 1. A menu or a prime-power promise will be explicitly announced. Alice can choose an instruction or obtain it by a toss. Either produces the same reading for the same instruction.
+
+Two starts $a,b$ yield a lamp of **order** $q=M/\gcd(M,a-b)$ on an $M$-mark dial. They coincide exactly when $M\mid N_t(a-b)$, equivalently $q\mid N_t$. The three orders here are 4, 6 and 12. A lit lamp stays lit. All information in the base film concerns divisibility of the accumulated product.
+
+| Private $m$ | First frame | Frame after the printed double | What follows about $m$ |
+| --- | --- | --- | --- |
+| 2 or 14 | 000 | 100 | Even, indivisible by 4 or 3 |
+| 3 | 000 | 010 | Odd and divisible by 3 |
+| 5 | 000 | 000 | Coprime to 6 |
+
+A merger really can measure a decision one tick ago. At a known stroke $s$, the order-$q$ lamp reads $q/\gcd(q,s)\mid N_{t-1}$. If it has just lit, its earlier darkness also supplies $q\nmid N_{t-1}$. The AB merger after the double reads the evenness of the preceding product, and the BC merger reads divisibility by 3. At this departure the preceding product *is* Alice's decision. On the announced menu $\{2,3,5\}$ the second frame names her whole decision, including 5 when nobody merges. With unrestricted multipliers the last row admits 1, 5, 7, 25 and every other positive integer coprime to 6. Silence after all three lamps have already lit conveys no further restriction. Under an unknown next instruction, a new merger tests the product of two instructions and need not identify either. For instance $(1,4)$ and $(2,2)$ give the same $000,100$. Even here the later frame excludes a factor 3 at cut 1, since a multiple of both 3 and 4 at tick 2 would have lit BC. The clock fixes the time of the comparison. The rules determine which earlier quantity it measures.
+
+### The film, its common divisor and its missing primes
+
+Use $000,100$ with the **printed** double. Multipliers 2 and 14 give the following complete physical journeys.
+
+| Cut | Positions $(A,B,C)$ in both games | Integer in game I | Integer in game II |
+| --- | --- | --- | --- |
+| Departure | (0, 3, 1) | 1 | 1 |
+| 1 | (0, 6, 2) | 2 | 14 |
+| 2 | (0, 0, 4) | 4 | 28 |
+
+The first instructions are congruent modulo 12. Any common continuation preserves equality of every pointer position in the two games, even if Dido chooses the next ordinary stroke from the film so far. No length of subsequent observation on this apparatus can decide whether 7 divided the product at cut 1. A fresh message from Alice about her earlier instruction would be a new observation.
+
+In fact the complete compatible set at cut 1 is
+
+$$
+\mathcal N(r)=\{2u:u\ge1,\ \gcd(u,6)=1\},\qquad G(r)=2.
+$$
+
+The first dark AB rules out $4\mid m$. Illuminating AB on the double forces $2\mid m$. The dark BC on the double rules out $3\mid m$. Conversely **every** such $m$ reproduces both frames. Thus $v_2=1$ exactly, $v_3=0$ exactly, and $v_7$ may be any nonnegative integer (take $u=7^j$). At cut 2 multiply the entire answer set and its gcd by 2. Evenness there is guaranteed by the printed stroke alone. The extra factor of 2 and the absence of 3 come from the readings. The same apparatus gave a lit BC on Alice's choice of 3.
+
+Now promise that the cut-1 integer is $p^e$ for one prime and $e\ge1$. The *same film* then gives exactly 2. Its forced divisor names the base and the upper bound on its exponent fixes the integer. At cut 2 the analogous promise gives exactly 4. Withdraw the promise and 7 becomes possible again. The dark lamp still excludes 3. For comparison the card tape admitting 4 and 6 has the same gcd 2, permits 3 as a factor, and never realizes its own gcd. A gcd reports every forced divisor. It need not report exclusions or identify an attainable answer in an arbitrary game.
+
+### Decode any cut of the multiplication film
+
+Here the gcd **is** attainable. The following decoder works on any dial size, any list of pair comparisons, and any finite schedule of printed and free multipliers. It can use frames later than the requested cut. Dido needs only the public schedule and lamps.
+
+1. Let $K_t$ be the product of all printed multipliers through tick $t$. Index each stretch of constant **number of free strokes** by $b$. Block 0 starts at departure. A free stroke begins the next block. Write $N_t=K_t U_b$. The hidden positive integer $U_b$ stays fixed within its block, $U_0=1$, and $U_b\mid U_{b+1}$.
+2. A lamp of order $q$ at tick $t$ now tests $d\mid U_b$ with $d=q/\gcd(q,K_t)$. Let $L_b$ be the lcm of all *lit* reduced orders through the **end** of block $b$, carrying positives from earlier blocks and starting from 1. Keep each dark reduced order with its block. Every history has $L_b\mid U_b$. Choosing $L_b$ in every block satisfies all positive tests. Any reduced order that fails to divide the actual $U_b$ also fails to divide $L_b$. The ratios $L_b/L_{b-1}$ are permitted free instructions. A film is impossible exactly when $L_0\ne1$ or some dark reduced order divides its block minimum.
+3. At cut $c$ in block $b$, Dido can therefore return $G=K_cL_b$, both the minimum and the gcd. For a proposed $n=K_c u$, require $L_b\mid u$ and $u\ge1$. In block 0 require $u=1$. For every dark reduced order $d$ in block $j\ge b$, require $d\nmid\operatorname{lcm}(u,L_j)$. These tests are necessary because any continuation's free product contains both arguments of the lcm. To construct a history for each accepted candidate, use the minimal products before $b$, then $u$ at $b$, then $\operatorname{lcm}(u,L_j)$ thereafter.
+
+The allowed excess factors $n/G$ are closed under taking divisors. To get the range of $v_p$, start at $G$ and test $Gp,Gp^2,\ldots$. The first failure gives the upper bound. Once the added exponent reaches the largest $v_p(d)$ of the dark tests, no further power can change a divisibility test, so the upper end is infinite if none failed. A cut before the first free stroke has the single value $K_c$. A prime is forced absent exactly when its range is $[0,0]$. To apply a single-prime promise for a named base $p$, $G$ must itself be a power of $p$ or 1. Intersect that exponent range with $e\ge1$. This computes possible powers without factoring any hidden product. [Public decoder](dido.py) · [Private replays and scoring](prime_history.py)
+
+One consequence concerns all primes outside the dial. Fix a cut after a free stroke and a prime $p\nmid M$. Start with the history attaining $G$ and multiply a free instruction at or before the cut by any $p^j$. From then on every pointer is scaled by the same unit modulo $M$, a permutation of the marks that preserves every coincidence. Thus the film allows every $v_p$ from $v_p(G)$ upward. Any forced copies of such a prime come from printed instructions. For 2 versus 14 even the actual positions agree.
+
+### Ask at a different time
+
+Each permission below is chosen before the first private instruction, or by a rule agreed before it. The target remains the **first** product.
+
+| Resource | What Dido does and pays for | Result |
+| --- | --- | --- |
+| Wait one tick | Take the ordinary second frame in the printed-double game. | At tick 1 the choices 2, 3, 5 all fit the dark slip. Tick 2 distinguishes them on this menu. The unrestricted 2/14 pair survives every common future. |
+| One new comparison | Before departure put a fourth pointer at 6 and wire **only** its comparison with A. Read it after tick 1. | Its order is 2. One extra yes/no reply gives the parity at the cut immediately. |
+| Retain one earlier bit | In a final-frame-only variant, arm a latch at departure to save AB at tick 1. Try $(6,2)$ and $(12,2)$. | Both finish at (0, 0, 0). The latch reports whether 4 divided the first product. A keeper of the full film already has this bit. Any memory computed from the identical 2/14 films agrees. |
+| Different departure | Move B from 3 to 6 before release. Spend the original AB lamp on this new separation. | That lamp now reads parity at tick 1, at the cost of its original order-4 test. No change of starting marks on the twelve-dial separates 2 from 14. |
+| A second circuit | Run marks 0 and 1 on a seven-dial on the **same** instructions from departure. Read their equality at the cut or after the printed double. | Coincidence is $7\mid m$, since 2 is a unit modulo 7. A later replay needs the original instruction word. A fresh independent deal measures its own product. |
+| Change a stroke in flight | In a game with two free strokes, agree to replace the second by a public double if the first frame is dark. Dido sees only that frame when she acts. | This guarantees the parity test on that branch. Waiting for an arbitrary second choice would allow 1 on both the 2 and 3 histories, leaving both frames dark. Installing a fresh seven-dial *after* tick 1 only applies later multipliers to it. |
+
+**A comparison that must start late.** Give Alice two printed doubles, then a choice of the primes 2 or 5. Ask about the product at cut 3. The two ordinary games give $8$ and $20$. The entire pointer journey agrees again. After the doubles every possible starting mark has become a multiple of 4, and $5x-2x=3x$ vanishes modulo 12 at every such mark. This hides the final choice even from extra pointers installed at departure. Before play, Dido arranges to drop one fresh pointer into a socket at mark 6 **at cut 2**, then read its coincidence with A after tick 3. The clock tells her when to act. A is fixed at zero. The new pointer reaches zero on 2 and stays at 6 on 5. Installing the same pointer at departure would already have merged it with A on the first double. This version uses only prime instructions throughout and charges one timed placement and one comparison.
+
+### What accumulates? What fluctuates?
+
+For the private integer, multiplicativity gives $v_p(N_b)-v_p(N_a)=\sum_{a<t\le b}v_p(m_t)$. Reading both integer registers would give that difference, but the register is an unbounded physical counter kept by Alice. The public lamps give bounded endpoint quantities of their own. The number of *pairs* newly coincident in $(a,b]$ is the final number of lit lamps minus the initial number. It survives discarding every interior frame. If Dido installs comparisons of orders $p,p^2,\ldots,p^s$ on a dial divisible by $p^s$, the sum of their bits is $H=\min(v_p(N),s)$. Count the newly lit lamps to recover $H_b-H_a$ exactly, including thresholds crossed together in one tick.
+
+Subtracting two decoded gcd exponents can fail even when Alice discloses her final integer. With two free strokes the histories $(1,4)$ and $(2,2)$ have the same film $000,100$ and both end at 4. Dido's gcds at the successive cuts are 1 and 4. The gain in $v_2$ on the second stroke alone was 2 in the first history and 1 in the second. The film seals the factor into the final product without dating each copy.
+
+The full valuation can escape every such endpoint budget. Repeat the free choice 2 in one history and 14 in the other, following each by a printed double. All physical pointer positions agree at **every** cut. After $n$ free strokes the two gains in $v_7$ are 0 and $n$. Any correction depending only on the pointer endpoints agrees on these histories, and even a prediction from the entire film must miss one gain by at least $n/2$. A monitored prime can also keep accumulating after its lamps saturate. From a common product 12 all twelve-dial pointers are at zero, and repeating 1 or 2 changes the gain in $v_2$ by as much as desired.
+
+For one card fluctuation, use the paired fair law from A and choose $L=2p^e+1$. Conditional on any ordered tape, colour exchange pairs the hands with equal probability. The red count has variance $1/4$, while its $p$-valuation has variance $e^2/4$. Both counts here are positive. In the independent fair deal a finite window has positive probability of zero reds, so the convention $v_p(0)=+\infty$ prevents a finite unconditional valuation mean.
+
+Introduce a law only to ask about fluctuations. Choose 2 or 14 by a fresh fair toss at each of $n$ free strokes. The hidden $v_7$ gain is a sum of $n$ independent zero-one bits, with mean $n/2$ and variance $n/4$. Reuse one fair toss for every decision instead. The gain is now 0 or $n$, with the same mean and variance $n^2/4$. Both laws give exactly the same twelve-dial film, so neither repeated films nor a longer one can estimate which variance generated them. Independent reset trials with an instruction reveal at scoring can estimate either law's variance. Under fresh tosses a scorer with the reveals can also average fixed-length windows along one history by independence of disjoint blocks. With a reused toss, one history stays on its initial choice. The probabilities belong to these extra rules. The divisibility measured at a merger already held before anyone read the lamp.
+
+**Finite checks.** The tests score both card deals for all windows through length 9 and all five arithmetic questions against actual card counts through length 8. On the twelve-dial they check every possible binary film for the listed protocols through three ticks, including impossible films. On two dials they compare every compatible integer up to 36 at every cut of the listed protocols through four ticks. After the cut a representative of each multiplier residue suffices for this finite comparison. The lcm construction and the congruent-history obstruction above have no horizon or product bound. Run `python3 prime_history.py` for the worked examples. [Tests and exact ranges](test_prime_history.py)
+
 ## A delayed letter and a disk
 
 Place Alice, Dido and a relay at three non-collinear points. Let Dido send numbered letters to Alice both directly and via the relay. On a single clock Alice can record the arrival age, route and letter number. When an old relayed letter arrives she can compare it with the most recent direct letter, then send Dido those two numbers. They can agree on an ordering and a delay seen at one receiver. A propagation speed, relay waiting time, motion of the three points and the rule for assigning distances each enter when interpreting those records. Multiplicative echo ages in a coasting model give the clock of C once its return factors are specified. A spatial curvature or a law of event locations requires another assumption.
