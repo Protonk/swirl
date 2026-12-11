@@ -9,6 +9,7 @@ from cards import changes, count_laws, fair_windows, first_total_collision, pair
 from clocks import bent, dial_lap, disk_ratio, independent_counts, payment, rounded_span_law
 from clocks import shared_counts, walk
 from dido import estimate_stride, sliding_count_variance, squared_errors_from_total, squared_red_error
+from eighth_bird import show_birds
 
 
 def variance(law):
@@ -103,3 +104,4 @@ if __name__ == "__main__":
     show_rulers()
     show_echoes()
     show_disks()
+    show_birds()

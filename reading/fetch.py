@@ -1,10 +1,10 @@
-"""Populate the six-PDF reading cache, or verify it offline."""
+"""Populate the reading room's PDF cache, or verify it offline."""
 
 import argparse
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 
 ROOM = Path(__file__).resolve().parent
@@ -16,6 +16,9 @@ URLS = {
     "tilings.pdf": "https://arxiv.org/pdf/0711.3963v1",
     "galaxies.pdf": "https://arxiv.org/pdf/2207.00519v4",
     "hyperbolic.pdf": "https://link.springer.com/content/pdf/10.1007/s00208-026-03349-0.pdf",
+    "ballerini.pdf": "https://arxiv.org/pdf/0709.1916v1",
+    "bode-flocks.pdf": "https://europepmc.org/api/getPdf?pmcid=PMC3033030",
+    "bode-thesis.pdf": "https://etheses.whiterose.ac.uk/id/eprint/1609/1/thesis_Nikolai_final_submission.pdf",
 }
 
 
@@ -24,7 +27,11 @@ def load_source(name, source_dir):
         return (source_dir / name).read_bytes()
     if name not in URLS:
         raise FileNotFoundError(f"supply {name} using --from-dir DIRECTORY")
-    with urlopen(URLS[name], timeout=45) as response:
+    request = Request(URLS[name])
+    if name == "bode-flocks.pdf":
+        request.add_header("Accept", "application/pdf")
+        request.add_header("User-Agent", "Swirl-Reading-Room/1.0")
+    with urlopen(request, timeout=45) as response:
         return response.read()
 
 

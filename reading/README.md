@@ -8,14 +8,17 @@
 | 4. Tilings of space and superhomogeneous point processes | [arXiv:0711.3963v1](cache/tilings.pdf) | §§I–III, especially the tile expansion |
 | 5. The Disordered Heterogeneous Universe | [arXiv:2207.00519v4](cache/galaxies.pdf) | §§III, IV.A–D, Figs. 3–4 |
 | 6. Hyperuniformity of random measures on Euclidean and hyperbolic spaces | [Published version, 2026](cache/hyperbolic.pdf) | §§1.3–1.5, Theorem 1.4 and Definition 1.6 |
+| 7. Interaction ruling animal collective behavior depends on topological rather than metric distance | [Ballerini et al., arXiv:0709.1916v1](cache/ballerini.pdf) | Results, Figs. 2–3 and border correction |
+| 8. Limited interactions in flocks | [Bode, Franks & Wood, journal PDF](cache/bode-flocks.pdf) | §2, Table 1 and Figs. 1–2 |
+| 9. Modelling collective motion in animals and the impact of underlying social networks | [Bode, York PhD thesis](cache/bode-thesis.pdf#page=74) | Chapter 3, especially §3.5, pp. 83–87 |
 
-All six editions are present locally as PDFs. Git tracks their [SHA-256 manifest](SHA256SUMS). From the project root, verify the copies offline with
+All nine editions are present locally as PDFs. Git tracks their [SHA-256 manifest](SHA256SUMS). From the project root, verify the copies offline with
 
 ~~~sh
 python3 reading/fetch.py --check
 ~~~
 
-To populate an empty cache, supply the directory holding the original coda PDF under the name in the manifest. The command also accepts local copies of any of the other five files and fetches missing ones from the pinned URLs. The coda is the one edition for which this index has only a supplied copy. A second machine can use the existing six-PDF directory as its input and populate the entire cache offline.
+To populate an empty cache, supply the directory holding the original coda PDF under the name in the manifest. The command also accepts local copies of any of the other eight files and fetches missing ones from the pinned URLs. The coda is the one edition for which this index has only a supplied copy. A second machine can use the existing nine-PDF directory as its input and populate the entire cache offline.
 
 ~~~sh
 python3 reading/fetch.py --from-dir /path/to/source-pdfs
@@ -68,3 +71,21 @@ $$
 If $\eta_c(\{0\})>0$, then $\liminf NV(R)/(R^2V_R)>0$. If $\eta_c([\delta b,b])>0$ for some $0<\delta<1$, then $\liminf NV(R)/V_R^{1+\delta}>0$. Both lower limits are as $R\to\infty$. The first conclusion gives a subsequence of radii. Definition 1.6 instead requires $\eta_c=0$ and principal diffraction $\eta_p((0,\varepsilon])=o(\varepsilon^3)$. The power three is the local Poisson spectral scale. This criterion can distinguish processes even when ball counts retain volume-order fluctuations. [Published theorem, p. 7, and definition, p. 8](cache/hyperbolic.pdf#page=7)
 
 **Swirl scope check.** The strict lower bound concerns genuine fluctuations. A deterministic multiple of hyperbolic volume has identically zero centred diffraction and zero variance on every disk, even with positive intensity. The printed statement uses the general term “random measure”. The strict positivity step in §8 needs spectral mass. Our disk-count control uses a positive-intensity Poisson process, for which the variance can be computed directly. What additional observations would measure a spectrum, given only two echoes and a set of nested rings?
+
+## 7. Spatial anisotropy in wild starlings
+
+M. Ballerini and colleagues, *Interaction ruling animal collective behavior depends on topological rather than metric distance: Evidence from a field study*, PNAS 105 (2008), 1232–1237. The cache holds the September 2007 arXiv v1 preprint. Stereo photographs of ten Rome flocking events gave 3D positions. At rank $n$, average the outer products of unit bearings to the $n$th neighbour across reference birds, correcting for the flock border. The eigenvector of the smallest eigenvalue points along the least crowded direction. Its squared projection on the unit flock velocity, averaged over frames, gives $\gamma(n)$. Isotropy gives a reference value of $1/3$. The authors fitted the declining part of the curve to find its crossing of that level. Across densities the fitted rank averaged $6.5\pm0.9$ (s.e.), while its distance in metres grew with flock sparseness. [Preprint, Results and Fig. 3](https://arxiv.org/abs/0709.1916v1) · [Journal edition](https://doi.org/10.1073/pnas.0711437105)
+
+**Interpretation.** The authors infer an interaction range organized by neighbour rank and discuss limited visual tracking. Their separate perturbation simulations address cohesion. The photographs give spatial bearings. Identifying whom a particular bird consulted requires further evidence. Swirl's seven-eligible-neighbour control is our design.
+
+## 8. An apparent range from sampling one partner
+
+Nikolai W. F. Bode, Daniel W. Franks and A. Jamie Wood, *Limited interactions in flocks: relating model simulations to empirical data*, J. R. Soc. Interface 8 (2011), 301–304. The cache holds the four-page journal edition, published online in 2010. A uniformly selected focal bird draws one partner from its visible metric neighbourhood, with weight inversely proportional to distance. Repeated draws accumulate local responses. The authors interpret the combined displacement between observations. They explicitly deny a direct physical interpretation to any particular elementary update. Across their simulations, the same anisotropy fit gave mean range $8.81\pm0.749$ (s.e.m., Fig. 2). They recovered the qualitative rank and density pattern using a mechanism that admits every visible neighbour in range. [Journal article, §2 and Figs. 1–2](https://pmc.ncbi.nlm.nih.gov/articles/PMC3033030/)
+
+**Swirl question.** Could a signed displacement distinguish mechanisms that agree about the decline in spatial anisotropy? The nine-bird release measures that response directly.
+
+## 9. The update and the camera
+
+Nikolai W. F. Bode, *Modelling collective motion in animals and the impact of underlying social networks*, University of York PhD thesis (July 2011). In chapter 3, §3.5, eq. (3.2) specifies the partner lottery. Eqs. (3.3–3.5) give the desired repulsion, alignment and attraction velocities. The capped rotation comes before the position update in eq. (3.6). Only the focal bird advances. A step lasting $\Delta t$ comprises $N$ draws with replacement. Recording every $T=1$ second at $\Delta t=0.025$ seconds leaves 40 updates **on average** per individual between frames. The published comparison used 1,000 individuals and the final 90 seconds of 1,100-second runs. The appendix describes the convex-hull border treatment and how the breakpoint of the anisotropy fit was chosen. [Archived thesis, chapter 3](https://etheses.whiterose.ac.uk/id/eprint/1609/1/thesis_Nikolai_final_submission.pdf#page=74)
+
+**Swirl derivation.** The permitted turn is $120^\circ\times0.025=3^\circ$, enough to copy Alice's entire imposed $2^\circ$ signal in one alignment. A frame labelled “one step” can contain several updates of Dido or none.

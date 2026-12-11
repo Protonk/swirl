@@ -2,7 +2,9 @@
 
 from fractions import Fraction
 from itertools import accumulate
+from math import cos, radians, sin
 from statistics import pvariance
+from typing import NamedTuple, Optional, Tuple
 
 
 def squared_red_error(flashes):
@@ -50,3 +52,50 @@ def sliding_count_variance(interval_counts, width):
         raise ValueError("window must fit the record")
     prefix = list(accumulate(interval_counts, initial=0))
     return pvariance(prefix[j + width] - prefix[j] for j in range(len(prefix) - width))
+
+
+class FlockSetup(NamedTuple):
+    """Public recipe for the initial coordinates in notebook D (metres)."""
+    layout: str = "closed"
+    alice_distance: float = 8.0
+    gate_distance: Optional[float] = None
+
+
+Point = Tuple[float, float, float]
+
+
+class BirdRecord(NamedTuple):
+    """One frame interval starting at release. The clock reads model steps."""
+    setup: FlockSetup
+    sign: int
+    start: Point
+    finish: Point
+    steps: Fraction
+
+
+def signed_travel(record):
+    """Displacement along the imposed turn, in metres."""
+    return record.sign * (record.finish[2] - record.start[2])
+
+
+def heading_counts(record):
+    """Decode (straight moves, tilted moves) on a legal noiseless base-release record."""
+    if record.setup not in (FlockSetup(), FlockSetup("open")) or not 0 <= record.steps <= 1:
+        raise ValueError("the two-heading decoder is certified only through the first base step")
+    angle = radians(2)
+    tilted = round(signed_travel(record) / (0.2 * sin(angle)))
+    forward_distance = record.finish[0] - record.start[0]
+    straight = round(forward_distance / 0.2 - tilted * cos(angle))
+    return straight, tilted
+
+
+def excludes_seven(record):
+    """Certificates from a release frame. False means this test gives no exclusion."""
+    if not 0 < record.steps <= 1:
+        return False
+    if record.setup.layout == "closed" and 8 <= record.setup.alice_distance <= 16:
+        return signed_travel(record) > 0
+    if record.setup == FlockSetup("open"):
+        straight, tilted = heading_counts(record)
+        return tilted > 0 and straight + tilted == 9 * record.steps
+    return False

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 300" role="img" aria-labelledby="title desc">
+<title id="title">The closed and open releases</title>
+<desc id="desc">Looking along positive x. Positive y runs left and positive z up. Only R moves, across Dido to the point halfway to Alice.</desc>
+<rect width="770" height="300" fill="#fff"/>
+<g font-family="system-ui, sans-serif" fill="#172a3a">
+<g transform="translate(0 0)">
+<text x="28" y="30" font-size="21" font-weight="650">Closed</text>
+<circle cx="228" cy="145" r="84" fill="none" stroke="#bccbd1" stroke-dasharray="3 4"/>
+<path d="M334 145H38l6 -3m-6 3 6 3 M228 242V44l-3 6m3-6 3 6" fill="none" stroke="#98aab1"/>
+<g font-size="13" fill="#435b67"><text x="30" y="136">+y</text><text x="238" y="52">+z</text></g>
+<g transform="translate(228.00000 145.00000)"><title>Dido (y = 0, z = 0)</title>
+<circle r="6" fill="#263e53"/>
+<text y="23" text-anchor="middle" font-size="14" font-weight="600">Dido</text>
+</g>
+<g transform="translate(60.00000 145.00000)"><title>Alice (y = 8, z = 0)</title>
+<path d="M0 -8 8 6 -8 6Z" fill="#007b72"/>
+<text y="23" text-anchor="middle" font-size="14" font-weight="600">Alice</text>
+</g>
+<g transform="translate(228.00000 229.00000)"><title>L90 (y = 0, z = -4)</title>
+<circle r="4.5" fill="#263e53"/>
+</g>
+<g transform="translate(270.00000 217.74613)"><title>L60 (y = -2, z = -3.46)</title>
+<circle r="4.5" fill="#263e53"/>
+</g>
+<g transform="translate(300.74613 187.00000)"><title>L30 (y = -3.46, z = -2)</title>
+<circle r="4.5" fill="#263e53"/>
+</g>
+<g transform="translate(300.74613 103.00000)"><title>U30 (y = -3.46, z = 2)</title>
+<circle r="4.5" fill="#263e53"/>
+</g>
+<g transform="translate(270.00000 72.25387)"><title>U60 (y = -2, z = 3.46)</title>
+<circle r="4.5" fill="#263e53"/>
+</g>
+<g transform="translate(228.00000 61.00000)"><title>U90 (y = 0, z = 4)</title>
+<circle r="4.5" fill="#263e53"/>
+</g>
+<g transform="translate(312.00000 145.00000)"><title>R (y = -4, z = 0)</title>
+<path d="M0 -7 7 0 0 7 -7 0Z" fill="#b55420"/>
+<text y="23" text-anchor="middle" font-size="14" font-weight="600">R</text>
+</g>
+<path d="M40 258v6m0-3h84m0-3v6" fill="none" stroke="#435b67"/>
+<text x="82" y="282" font-size="13" text-anchor="middle">4 m</text></g>
+<g transform="translate(386 0)">
+<text x="28" y="30" font-size="21" font-weight="650">Open</text>
+<circle cx="228" cy="145" r="84" fill="none" stroke="#bccbd1" stroke-dasharray="3 4"/>
+<path d="M334 145H38l6 -3m-6 3 6 3 M228 242V44l-3 6m3-6 3 6" fill="none" stroke="#98aab1"/>
+<g font-size="13" fill="#435b67"><text x="30" y="136">+y</text><text x="238" y="52">+z</text></g>
+<g transform="translate(228.00000 145.00000)"><title>Dido (y = 0, z = 0)</title>
+<circle r="6" fill="#263e53"/>
+<text y="23" text-anchor="middle" font-size="14" font-weight="600">Dido</text>
+</g>
+<g transform="translate(60.00000 145.00000)"><title>Alice (y = 8, z = 0)</title>
+<path d="M0 -8 8 6 -8 6Z" fill="#007b72"/>
+<text y="23" text-anchor="middle" font-size="14" font-weight="600">Alice</text>
+</g>
+<g transform="translate(228.00000 229.00000)"><title>L90 (y = 0, z = -4)</title>
+<circle r="4.5" fill="#263e53"/>
+</g>
+<g transform="translate(270.00000 217.74613)"><title>L60 (y = -2, z = -3.46)</title>
+<circle r="4.5" fill="#263e53"/>
+</g>
+<g transform="translate(300.74613 187.00000)"><title>L30 (y = -3.46, z = -2)</title>
+<circle r="4.5" fill="#263e53"/>
+</g>
+<g transform="translate(300.74613 103.00000)"><title>U30 (y = -3.46, z = 2)</title>
+<circle r="4.5" fill="#263e53"/>
+</g>
+<g transform="translate(270.00000 72.25387)"><title>U60 (y = -2, z = 3.46)</title>
+<circle r="4.5" fill="#263e53"/>
+</g>
+<g transform="translate(228.00000 61.00000)"><title>U90 (y = 0, z = 4)</title>
+<circle r="4.5" fill="#263e53"/>
+</g>
+<g transform="translate(144.00000 145.00000)"><title>R (y = 4, z = 0)</title>
+<path d="M0 -7 7 0 0 7 -7 0Z" fill="#b55420"/>
+<text y="23" text-anchor="middle" font-size="14" font-weight="600">R</text>
+</g>
+<path d="M40 258v6m0-3h84m0-3v6" fill="none" stroke="#435b67"/>
+<text x="82" y="282" font-size="13" text-anchor="middle">4 m</text></g>
+</g></svg>

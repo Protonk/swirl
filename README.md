@@ -32,7 +32,15 @@ python3 -m unittest -v
 
 The strongest recovery here is exact on **each** flash tape. Dido can report $(N_{\rm red}-L/2)^2$ for any window. Now let the lamp report only the **total** flashes. Both `R | RB` and `R | BB` are legal with a suitable pairing offset. Each gives one flash. Their squared discrepancies are 0 and 1. Telling Dido where the pairs start resolves the ambiguity.
 
-The notebook gives the derivations, records for a second player, and the assumptions for estimating variance from one history. The reading room indexes the six PDF editions and gives the cache commands. [Mathematical notebook](NOTEBOOK.md) · [Reading room](reading/README.md)
+The notebook gives the derivations, records for a second player, and the assumptions for estimating variance from one history. The reading room indexes the nine PDF editions and gives the cache commands. [Mathematical notebook](NOTEBOOK.md) · [Reading room](reading/README.md)
+
+## The eighth bird
+
+**Can an observer establish that information crossed a boundary without establishing where it crossed?** Place seven birds four metres from Dido and Alice eight metres away. Move just one bird, R, to the point halfway between Alice and Dido. Each named bird keeps its initial probability of being heard by Dido. R now has access to Alice under the seven-neighbour rule.
+
+In the closed arrangement, 6.98 mm of transverse travel in the direction of Alice’s turn can rule out the seven-neighbour machine in one model step. Open the relay and two histories give exactly the same flight. R copies Alice. Dido then copies R in one history and Alice in the other. Every position and velocity still agrees after each of nine draws. With only Dido's endpoints, even the first recipient of Alice's signal can be ambiguous. A contact bit armed before release separates the two films. If Dido took all nine moves, no relay had time to hear Alice. A tilted move then establishes direct contact.
+
+The usual experiment command includes the birds. Run `python3 eighth_bird.py` for the replays and distance, rank and relay trials alone. The proof covers all nine-draw schedules. A three-step counterexample suggests searching for the earliest loss of isolation. The collision suggests cueing Alice to change heading between the two listens. [Pencil game and diagram](NOTEBOOK.md#d-the-eighth-bird) · [Reading notes](reading/README.md#7-spatial-anisotropy-in-wild-starlings)
 
 ## One next experiment
 
