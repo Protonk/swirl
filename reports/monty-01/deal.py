@@ -24,7 +24,7 @@ RULES = {
 READ = "question ruling contract studios penny ticket hire wire replay".split()
 
 
-def deal(seed, returning=False):
+def deal(seed, visit="cards"):
     rng = random.Random(seed)
     group = [(cue, "".join(order)) for cue in ("named", "later")
              for order in permutations("123")]
@@ -45,23 +45,23 @@ def deal(seed, returning=False):
             other = "exact" if arm == "law" else "law"
             stages = ["bench", arm, other, "test"]
         packets[s] = {k: cards[k].format_map(values) for k in stages}
-    if returning:
-        parts = (HERE / "return.md").read_text().split("\n## ")[1:]
+    if visit != "cards":
+        parts = (HERE / (visit + ".md")).read_text().split("\n## ")[1:]
         extra = dict(section.strip().split("\n\n", 1) for section in parts)
-        seats = [row for row in seats if row[2] == "builder"]
+        role = {"return": "builder", "quotes": "reader"}[visit]
+        seats = [row for row in seats if row[2] == role]
         packets = {s: extra for s, *_ in seats}
     return seats, packets
 
 
-def prepare(path, seed=SEED, returning=False):
-    seats, packets = deal(seed, returning)
-    cards = "return" if returning else "cards"
-    flight.write_desk(path, seats, packets, dict(seed=seed, cards=f"reports/monty-01/{cards}.md"))
+def prepare(path, seed=SEED, visit="cards"):
+    seats, packets = deal(seed, visit)
+    flight.write_desk(path, seats, packets, dict(seed=seed, cards=f"reports/monty-01/{visit}.md"))
 
 
 def verify(path):
     plan = json.loads((path / "plan.json").read_text())
-    seats, packets = deal(plan["seed"], plan["cards"].endswith("return.md"))
+    seats, packets = deal(plan["seed"], Path(plan["cards"]).stem)
     with (path / "roster.csv").open(newline="") as stream:
         rows = list(csv.DictReader(stream))
     if [tuple(row[k] for k in ("seat", "model", "topic", "order")) for row in rows] != seats:
@@ -99,11 +99,11 @@ if __name__ == "__main__":
     parser.add_argument("action", choices=["prepare", "check"])
     parser.add_argument("path", type=Path)
     parser.add_argument("--seed", type=int, default=SEED)
-    parser.add_argument("--returning", action="store_true")
+    parser.add_argument("--visit", choices=["cards", "quotes", "return"], default="cards")
     parser.add_argument("--mask", type=Path)
     args = parser.parse_args()
     if args.action == "prepare":
-        prepare(args.path, args.seed, args.returning)
+        prepare(args.path, args.seed, args.visit)
     else:
         replies = verify(args.path)
         print(len(replies), "seats,", sum(map(len, replies.values())), "answers")
