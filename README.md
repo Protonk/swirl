@@ -8,13 +8,7 @@ Alice and Dido live inside the experiment. A clock can tell them when to look. A
 
 **Can Dido deal the cards for somebody else?** She has never seen a card. Give her a penny and let her try. [Take the next deal](onboarding/README.md) for a first conversation about Swirl, four counterfactuals and their worked answers.
 
-**What would a star look like in a universe where P = NP?** Ask Alice to keep an unstable star quiet for three minutes. Now make Dido's penny out of the same stuff. [Play the round](onboarding/matter.md) or pick your own pushes with `python3 grains.py 010`.
-
-## Paper
-
-[**Penny For Your Thoughts?**](papers/penny-for-your-thoughts/penny-for-your-thoughts.pdf) · Five pages to take away. Alice keeps a penny under her hand. The clock keeps perfect time. Dido gets two slips in a row, both saying that no time has passed. Which way up is the penny?
-
-To rebuild the [paper](papers/penny-for-your-thoughts/penny-for-your-thoughts.tex), run `python3 papers/penny-for-your-thoughts/build.py` with ReportLab and pdfLaTeX installed. The script draws the figures and typesets the paper in a temporary directory. The experiments below work without either dependency.
+[**Papers**](papers/README.md) · Markdown texts, printable copies and a template for the next paper.
 
 ## Try it on a million numbers
 

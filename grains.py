@@ -1,4 +1,4 @@
-"""Investigator's bench for the three-minute round in onboarding/matter.md."""
+"""Investigator's bench for the round in Three Minutes Exactly."""
 
 from itertools import product
 

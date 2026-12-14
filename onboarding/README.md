@@ -13,16 +13,16 @@ Behind the cover Alice either tosses a fair coin for each card or deals independ
 
 Use one rule that works for either deal. For every length your new deck must have the right probabilities for whole strings of cards. Can your listener do it again? How many knocks does each generation cost?
 
-[Turn over the first card](deal.md)
+[Turn over the first card](../papers/dido-deals/dido-deals.md)
 
 ## Four counterfactuals
 
-When playing with Adam, try giving him the first consequence you can defend. He may take away something you used. When playing alone, work the example in the answer and try to break it. If a proposed universe won't run, show the two instructions that collide and run a nearby one that will.
+The worked answers are papers. Read the Markdown here or find the [print copies](../papers/README.md). When playing with Adam, try giving him the first consequence you can defend. He may take away something you used. When playing alone, work the example in the answer and try to break it. If a proposed universe won't run, show the two instructions that collide and run a nearby one that will.
 
-1. **What would a star look like in a universe where P = NP everywhere?** Keep it quiet for three minutes. Make the penny in Dido's hand out of the same stuff. What is the least Alice has to change to give Dido the other face? [Three minutes exactly](matter.md) · [The price of turning a penny](search.md) · [May I spend it?](keep.md)
-2. **Suppose every parameter could be identified. Would every experiment have a unique explanation?** BIDDER's watcher hears `1, −1`. The evaluator has put down the pencil. Can she certify that all later reports will be zero? [The two children of 342](identity.md)
-3. **Suppose a machine could always be detected by counting words in its output.** Give Dido the binary spellings of `2, 6, 10, 14, …` run together. Which word will expose the machine? What would have to go wrong with Copeland–Erdős? [The address of a zero](tape.md)
-4. **Suppose every machine could find out whether any machine would stop. Could we still build the machines we build here?** Let the answer operate a switch. Then try making a machine that issues only correct certificates, using integers for everything, including its own address. [Gödel and Turing at the same bench](machines.md) · [What can one bit from outside do?](contact.md)
+1. **What would a star look like in a universe where P = NP everywhere?** Keep it quiet for three minutes. Make the penny in Dido's hand out of the same stuff. What is the least Alice has to change to give Dido the other face? [Three minutes exactly](../papers/three-minutes-exactly/three-minutes-exactly.md) · [The price of turning a penny](../papers/turn-a-penny-for-five-cents/turn-a-penny-for-five-cents.md) · [May I spend it?](../papers/may-i-spend-the-penny/may-i-spend-the-penny.md)
+2. **Suppose every parameter could be identified. Would every experiment have a unique explanation?** BIDDER's watcher hears `1, −1`. The evaluator has put down the pencil. Can she certify that all later reports will be zero? [The two children of 342](../papers/the-two-children-of-342/the-two-children-of-342.md)
+3. **Suppose a machine could always be detected by counting words in its output.** Give Dido the binary spellings of `2, 6, 10, 14, …` run together. Which word will expose the machine? What would have to go wrong with Copeland–Erdős? [The address of a zero](../papers/the-address-of-a-zero/the-address-of-a-zero.md)
+4. **Suppose every machine could find out whether any machine would stop. Could we still build the machines we build here?** Let the answer operate a switch. Then try making a machine that issues only correct certificates, using integers for everything, including its own address. [Gödel and Turing at the same bench](../papers/godel-and-turing-at-the-same-bench/godel-and-turing-at-the-same-bench.md) · [What can one bit from outside do?](../papers/whose-turn-is-it/whose-turn-is-it.md)
 
 Run `python3 counterfactuals.py` from the Swirl root for the investigator's reveal. [The grain checks](../test_grains.py) try every start on rows and rings of 1–6 grains for 1–4 knocks with at most 12 starting bits, every push word on the rows and all $2^{19}$ one-knock settings of each penny apparatus.
 

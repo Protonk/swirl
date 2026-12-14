@@ -1,6 +1,8 @@
-# Whose turn is it?
+# Whose Turn Is It?
 
-*One bit starts the game in Martingale. One bit closes the circuit in Landfall.* Try using the very same bit. The wiring below is a proposal for Swirl.
+**Abstract.** One bit closes a circuit in Landfall and starts a game in Martingale. With the total fixed, the verdict on every possible walk forces the partition of the inputs made by a working bit. Two different controllers realize that partition. One extra notch in the total lets a listener distinguish them.
+
+> What has to happen outside two machines before either one can take its first turn?
 
 ## Start with the machines at rest
 
@@ -12,7 +14,7 @@ $$
 
 We can run that calculation as long as we like. The condition for a return is a tautology. Both choices pass. Neither machine has moved.
 
-This is one place to give “cannot escape tautology” an operational meaning. The closed calculation checks its own return and supplies no occasion to begin. There are two consistent settings here. Compare the halting box, which required $b=1-b$ and had none. The [integer publisher](machines.md#take-the-words-away) has a third difficulty, a true entry it cannot issue. Keep the three experiments separate.
+This is one place to give “cannot escape tautology” an operational meaning. The closed calculation checks its own return and supplies no occasion to begin. There are two consistent settings here. A switch demanding $b=1-b$ would leave us without a legal position. Here either position is legal. We are waiting for an event.
 
 ## Close the contact
 
@@ -30,12 +32,27 @@ Each strike certifies at least 14. With the total fixed at 28, two strikes force
 
 ## Give the closing pulse to the starter
 
-On delivery, release machine $b$ for its first move. Zero is a delivered instruction. Silence leaves both machines waiting. That distinction was already in the knocks of the [first deal](README.md).
+On delivery, release machine $b$ for its first move. Zero is a delivered instruction. Silence leaves both machines waiting. A listener who hears nothing needs a clock to know that a pulse was due.
 
 The bit is external to the two machines. Its production is an event in the same universe. The integer calculation can now tell us something about Alice's walk because the controller made contact with it.
 
 **What is unique?** For this test, with the public total fixed, the required verdict on a given walk is unique. A binary signal that decides exact payment on these walks must distinguish the middle row from both others. Even its partition is forced, up to exchanging the names of the signals. Yet a second controller can store the first payment and compare it with 14 at closure. It issues precisely the same verdict on *every* two-move walk of total 28. From the output alone we cannot prove which supplied the addend. Nor does the alternation rule force a unique initial bit.
 
-Now change the total to 29. Keep the first move at 14, then try 15 first. Can the machines find out which controller they inherited? Who can arrange for that change?
+## Spend one more notch
 
-[Martingale, opening question and §31d.4](https://github.com/Protonk/Martingale/blob/99550588b162decf6d100a1cb38e9acade2bcc84/paper/the-masters-tools.md#31d4-who-gave-the-receipt) · [Landfall, *There and Back Again*, §11.2](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/there-and-back-again/THERE-AND-BACK-AGAIN.md#112-what-settles-the-silent-move) · [Back to the questions](README.md#four-counterfactuals)
+Now put the finish at 9. The lifted total is 29. Keep the first move at 14, then try 15 first. Give Dido a way to see which machine starts.
+
+| Payments | Two strikes | First payment equals 14 |
+|---|---:|---:|
+| 14, 15 | 1 | 1 |
+| 15, 14 | 1 | 0 |
+
+The second walk starts the verifier with the peg controller and the builder with the comparison controller. Both payments reach the peg. Only the first one is compared with the saved piece by the other controller.
+
+Dido can learn which mechanism she inherited by watching a single departure. Who can move the finish for her?
+
+## Sources
+
+[Martingale, opening question and §31d.4](https://github.com/Protonk/Martingale/blob/99550588b162decf6d100a1cb38e9acade2bcc84/paper/the-masters-tools.md#31d4-who-gave-the-receipt) · [Landfall, *There and Back Again*, §11.2](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/there-and-back-again/THERE-AND-BACK-AGAIN.md#112-what-settles-the-silent-move)
+
+This connection between the two games is a proposal for Swirl. [The finite check](https://github.com/Protonk/swirl/blob/88ea8c25e718c9436658816e2f97a76601b6387a/test_counterfactuals.py#L119-L133) tries every positive integer split of 28 and 29.
