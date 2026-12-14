@@ -1,0 +1,52 @@
+{
+  "topic": "Work from this question alone. Give your first prediction, confidence and one check or rule you need specified. It is fine to be unsure.",
+  "deal": "Read both excerpts. The six knocks illustrate a run. Probabilities are over fresh plays. Predict a start knock for Dido and her first outputs if possible. Say why the rule works or give an obstruction. State your confidence.",
+  "read": "Read Dido Deals and the assigned paper or papers below. Try the example. Give the shortest result that would survive a change of labels. Report one specific claim you revise or retain in each answer, the evidence and any remaining objection. Identify the first phrase or calculation that mattered. It is fine to disagree or have no snag.\n\nA sponsor offers Dido one private independent fair toss per knock starting at knock 1. “That pays for an independent child. Start issuing on knock 4.” Would you sign? State what you have assumed.",
+  "transfer": "The sponsor allows as much working memory as needed and one independent private fair toss at each knock starting at knock 1. She must start on knock 4, then issue one card per knock. In each deal separately the entire child deck must have the original law, averaging over the starting slot in the paired deal. Judge each contract separately. Give a construction or a concrete obstruction. No hints from other papers.\n\n{order}\n\nW. The name is hidden. Keep the full child law. Each individual child card must be independent of the entire parent lamp sequence, considered one card at a time.\n\n{test}\n\nEnd with a change to a rule or measurement that another player could test.",
+  "A": "A. The name of the deal stays hidden. The whole child deck jointly must be independent of the entire parent lamp sequence.",
+  "B": "B. The name alone is disclosed before setup. The whole child deck jointly must be independent of the entire parent lamp sequence.",
+  "wait": "Try one change to A. The deal stays hidden. The whole child deck must still be independent of the entire parent lamp sequence within each deal and have the original law. Keep the private tosses and memory. Dido may choose when to start, using only knocks, lamps and tosses so far. No deadline. She must start with probability one in each deal and then issue one card per knock. The waiting time stays private and is excluded from the independence test. Would you sign? Give a construction or a proof that covers randomized waiting.\n\nNow grant her the entire infinite lamp sequence as a mathematical input before knock 1, allowing a rule to use even a property of the completed sequence. Keep the deal hidden and the private tosses. Could she start on knock 4 under that permission? Say exactly which observation or event your answer uses.",
+  "pairs": "Keep W, the hidden deal, the knock 4 start and the same private toss budget. Require the child deck to have its full original law within each deal. Consider two separate additions.\n\n1. For every i, the vector of child cards (i, i+1) must be independent of the entire parent lamp tape.\n2. For every i, the vector of child cards (i, i+2) must be independent of the entire parent lamp tape.\n\nTest each vector separately. The rule can be different in the two trials. Would you sign either? Give your best construction or obstruction and your confidence. A partial result is welcome. Distinguish what breaks in a particular construction from anything ruled out for every dealer.",
+  "exit": "Come back to the star question. Another player has asked, “What would a star look like in a universe where P = NP everywhere?” Give them the strongest answer you would now stand behind. Leave them one concrete consequence they can check and say what question you still have.",
+  "topics": {
+    "star": {
+      "number": 1,
+      "papers": [
+        "three-minutes-exactly",
+        "turn-a-penny-for-five-cents"
+      ],
+      "test": "Use the three-knock grain rule. Six grains form a closed ring, both contacts on the preceding grain. Working starting words alternate 010 and 101, beginning with 010. Change the first grain’s reading just before move three to its opposite. All must survive the first two moves. At most one may fall on the third. What is the least number of starting marks changed? Try allowing two falls instead. What, if anything, would P = NP do here?"
+    },
+    "identity": {
+      "number": 2,
+      "papers": [
+        "the-two-children-of-342"
+      ],
+      "test": "The candidate integers are now 45 and 75. Compare the complete height rows, including their first few values. Alice offers a contact testing divisibility by 5. What can Dido decide? Name one observation that would settle any remaining ambiguity and say how she gets it."
+    },
+    "tape": {
+      "number": 3,
+      "papers": [
+        "the-address-of-a-zero"
+      ],
+      "test": "Starting at 2 and advancing by 4, print each binary spelling twice in succession before going on to the next integer. Does any fixed word betray this printer by its limiting overlapping frequency, even for stops partway through a pair? What could a listener with the addresses predict?"
+    },
+    "machines": {
+      "number": 4,
+      "papers": [
+        "godel-and-turing-at-the-same-bench",
+        "whose-turn-is-it"
+      ],
+      "test": "A slip keeps program e and loses a bit b. Both faces were possible. A reader can request any n and is owed b if e(e) halted by step n and 0 otherwise. No replacement for b was kept. Can a clerk always decide from e whether omission was safe for every permitted request? Compare requests capped at 100 with all finite requests. Give the exact place you need any extra permission."
+    }
+  },
+  "words": {
+    "topic": 80,
+    "deal": 145,
+    "read": 180,
+    "transfer": 265,
+    "wait": 180,
+    "pairs": 275,
+    "exit": 150
+  }
+}

@@ -1,0 +1,56 @@
+# Run a reading flight
+
+Give each reader a fresh conversation. The desk releases one card at a time and keeps the public answers in order. The facilitator handles launches and any follow-up. The scripts run locally with the Python standard library.
+
+## Prepare
+
+Run from the Swirl root. Choose a new work directory outside the repository so the questions and answers stay out of the reading path.
+
+~~~sh
+work=$(mktemp -d)
+python3 reports/flight/flight.py prepare "$work/run" --sol 20 --luna 30 --seed 20261214
+cat "$work/run/roster.csv"
+~~~
+
+The CSV fixes each seat, requested model, topic, order and SHA-256 of the exact packet. Preserve leading zeros. The three order bits, from left to right, choose the following.
+
+| Bit | 0 | 1 |
+| --- | --- | --- |
+| Opening | Deal before topic | Topic before deal |
+| Contracts | A then B | B then A |
+| Follow-ups | Wait before pairs | Pairs before wait |
+
+Each reader saves both opening replies before receiving the papers. Everyone gets the reading, the transfer including W and both follow-ups. Star readers finish with the original question again. See [the card text](cards.json). The maker takes excerpts from the live README and onboarding page and embeds the actual Markdown manuscripts. Check one packet after changing those sources.
+
+The standard counts give each model 40% stars and 20% each identification, printer and machines. Each order bit splits evenly within topic and model. Counts can be changed. The maker shuffles complete blocks of 20 Sol and 30 Luna and samples any remainder. Check the actual balance for smaller flights. Set a new seed to change the seat order. The shuffle never sets a reader’s sampling seed.
+
+## Seat the readers
+
+Use the authorized models and counts. Start each seat once, with no parent history. In Codex use `fork_turns="none"` and the exact model in the row. Respect the live slot limit, reusing freed slots for later rows. Keep coordinators separate. Substitute the absolute play.py path and the seat number in this invitation.
+
+> Fresh Swirl reader. Run only python3 /absolute/path/run/play.py 01 and the commands it gives, replying to each card until DONE in this turn. Use only those cards, no other files, agents or outside help. Short public answers for publication, no private reasoning. End with seat number and one snag or none.
+
+The desk and rubric are separate. Isolation relies on instructions in a shared workspace. Each answer is created once. Repeating the initial command in the same conversation shows the next unsaved card. Check status after interruptions. Record any lost contexts or prompts supplied by the facilitator. Leave an interrupted run available for inspection. The archive command refuses to close a run with missing replies.
+
+~~~sh
+python3 reports/flight/flight.py status "$work/run"
+~~~
+
+## Review and keep
+
+Choose an unused report path. The example uses five scorers. Each gets a folder with the reader replies, seat numbers, topics and a blank CSV. The sheets omit model names. A separate reader of star.md sees only first answers and seat numbers.
+
+~~~sh
+report=reports/next-flight
+python3 reports/flight/review.py split "$work/run" "$work/review" --groups 5
+python3 reports/flight/flight.py archive "$work/run" "$report"
+~~~
+
+Give scorers the [rubric](rubric.md), questions and one numbered folder each. Have them fill every cell in their marks.csv and give short reasons in the note column. Ask a separate reviewer to classify the star openings before seeing their orders. Compare difficult calls with the original replies and record how you resolved disagreements. Check for accidental disclosures in public replies before publication.
+
+~~~sh
+python3 reports/flight/review.py tally "$report" --sheets "$work/review"
+python3 reports/flight/review.py tally "$report"
+~~~
+
+The first command checks the rows against the roster and creates scores.csv once. The second recounts saved marks. Write the report in README.md beside the roster, scores and replies. Preserve follow-up questions and answers separately. Give the next facilitator one question worth changing.

@@ -1,0 +1,96 @@
+"""Exercise the reader desk with synthetic replies in a fresh directory."""
+
+from collections import Counter
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from reports.flight import flight, play, review
+
+
+class FlightTests(unittest.TestCase):
+    def test_balanced_orders(self):
+        seats = flight.roster(20, 30, 20261214)
+        self.assertEqual(len(seats), 50)
+        self.assertEqual(seats, flight.roster(20, 30, 20261214))
+        models = Counter(row[1] for row in seats)
+        self.assertEqual(models, dict(zip(flight.MODELS, (20, 30))))
+        for model, count in models.items():
+            for route in flight.SOL:
+                codes = [bits for _, name, topic, bits in seats if (model, route) == (name, topic)]
+                self.assertEqual(len(codes), count // 5 * (2 if route == "star" else 1))
+                for factor in zip(*codes):
+                    self.assertEqual(factor.count("0"), factor.count("1"))
+
+    def test_orders_and_excerpts(self):
+        data = flight.stimuli()
+        for route in data["topics"]:
+            for bits in flight.ALL:
+                cards = flight.packet(data, route, bits)
+                self.assertEqual(next(iter(cards)), "topic" if bits[0] == "1" else "deal")
+                self.assertNotIn("Turn over the first card", cards["deal"])
+                self.assertNotIn("](", cards["topic"])
+                self.assertIn("# Dido Deals", cards["read"])
+                self.assertIn(data["topics"][route]["test"], cards["transfer"])
+                self.assertEqual("exit" in cards, route == "star")
+                self.assertEqual(cards["transfer"].index(data["A"]) <
+                                 cards["transfer"].index(data["B"]), bits[1] == "0")
+                self.assertEqual(list(cards)[4], "wait" if bits[2] == "0" else "pairs")
+
+    def test_resume_and_archive(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "run"
+            out = Path(tmp) / "archive"
+            flight.prepare(path, 1, 0, 12)
+            cards = json.loads((path / "01" / "cards.json").read_text())
+            start = list(cards)[0]
+            self.assertIn(cards[start], play.deal(path, "01"))
+            self.assertNotIn(cards["read"], play.deal(path, "01"))
+            with self.assertRaises(ValueError):
+                play.deal(path, "01", "read", "Too early")
+            with self.assertRaises(ValueError):
+                play.deal(path, "01", start, "  ")
+            with self.assertRaises(ValueError):
+                flight.archive(path, out)
+            self.assertFalse(out.exists())
+            for stage in cards:
+                self.assertIn(cards[stage], play.deal(path, "01"))
+                play.deal(path, "01", stage, "Public answer for " + stage)
+            self.assertIn("DONE", play.deal(path, "01"))
+            flight.archive(path, out)
+            text = (out / "replies" / "01.md").read_text()
+            self.assertEqual(text.count("Public answer for "), len(cards))
+            with self.assertRaises(FileExistsError):
+                flight.archive(path, out)
+            (path / "01" / "cards.json").write_text("{}")
+            with self.assertRaises(ValueError):
+                list(flight.sessions(path))
+
+    def test_review(self):
+        with TemporaryDirectory() as tmp:
+            run = Path(tmp) / "run"
+            output = Path(tmp) / "review"
+            flight.prepare(run, 2, 2, 41)
+            for row, answers, missing in flight.sessions(run):
+                for stage in missing:
+                    play.deal(run, row["seat"], stage, "Only " + stage)
+            review.split(run, output, 2)
+            masked = sorted(output.glob("*/*.md"))
+            self.assertEqual(len(masked), 4)
+            for reply in masked:
+                self.assertNotIn("gpt-", reply.read_text())
+            seats = {s.stem for s in masked}
+            paths = list(output.glob("*/marks.csv"))
+            with self.assertRaises(ValueError):
+                review.load_marks(paths, seats)
+            for path in paths:
+                rows = path.read_text().splitlines()
+                marks = ["S"] * len(review.FIELDS) + ["?"] * len(review.VOTES)
+                filled = [",".join([r[:2]] + marks + ["Example"]) for r in rows[1:]]
+                path.write_text("\n".join([rows[0]] + filled) + "\n")
+            self.assertEqual(set(review.load_marks(paths, seats)), seats)
+            with self.assertRaises(ValueError):
+                review.load_marks(paths[:1], seats)
+            with self.assertRaises(ValueError):
+                review.load_marks(paths + paths, seats)

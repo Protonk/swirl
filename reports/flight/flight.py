@@ -1,0 +1,165 @@
+"""Prepare, monitor and archive a Swirl reading session. Uses only local files."""
+
+import argparse
+import csv
+import hashlib
+import json
+from pathlib import Path
+import random
+import shutil
+import subprocess
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+# Each bit reverses one order, respectively deal/topic, A/B, wait/pairs.
+ALL = [format(i, "03b") for i in range(8)]
+EVEN = ["000", "011", "101", "110"]
+ODD = [bits for bits in ALL if bits not in EVEN]
+SOL = {"star": ALL, "identity": EVEN, "tape": ODD, "machines": EVEN}
+LUNA = {"star": ALL + ["000", "111", "001", "110"],
+        "identity": [x for x in ALL if x not in ("000", "111")],
+        "tape": [x for x in ALL if x not in ("001", "110")],
+        "machines": [x for x in ALL if x not in ("010", "101")]}
+MODELS = ("gpt-6.2-sol", "gpt-6-luna")
+
+
+def roster(sol, luna, seed):
+    rng = random.Random(seed)
+    seats = []
+    for model, template, count in zip(MODELS, (SOL, LUNA), (sol, luna)):
+        block = [(model, topic, bits) for topic, codes in template.items() for bits in codes]
+        while count > 0:
+            rng.shuffle(block)
+            seats.extend(block[:count])
+            count -= len(block)
+    rng.shuffle(seats)
+    return [(str(i).zfill(2), *row) for i, row in enumerate(seats, 1)]
+
+
+def stimuli():
+    data = json.loads((HERE / "cards.json").read_text())
+    start, _ = (ROOT / "README.md").read_text().split(" [Take the next deal]", 1)
+    onboarding = (ROOT / "onboarding/README.md").read_text()
+    game, _ = onboarding.split("[Turn over the first card]", 1)
+    if not start.endswith("let her try."):
+        raise ValueError("Check the opening excerpt against the current README.")
+    lines = onboarding.splitlines()
+    data["deal"] += "\n\n" + start.strip() + "\n\n" + game.strip()
+    for topic in data["topics"].values():
+        prefix = str(topic["number"]) + ". **"
+        line, = [line for line in lines if line.startswith(prefix)]
+        topic["question"], _ = line.split(" [", 1)
+        topic["text"] = "\n\n".join(
+            (ROOT / "papers" / slug / (slug + ".md")).read_text().strip()
+            for slug in ["dido-deals"] + topic["papers"])
+    return data
+
+
+def packet(data, route, bits):
+    topic = data["topics"][route]
+    order = ("AB", "BA")[int(bits[1])]
+    cards = {name: data[name] for name in ["topic", "deal", "read", "wait", "pairs", "exit"]}
+    cards["topic"] += "\n\n" + topic["question"]
+    cards["read"] += "\n\n" + topic["text"]
+    cards["transfer"] = data["transfer"].format(
+        order="\n\n".join(data[letter] for letter in order), test=topic["test"])
+    names = ["topic", "deal"] if bits[0] == "1" else ["deal", "topic"]
+    names += ["read", "transfer"]
+    names += ["pairs", "wait"] if bits[2] == "1" else ["wait", "pairs"]
+    if route == "star":
+        names.append("exit")
+    return {name: f"Aim for at most {data['words'][name]} words.\n\n{cards[name]}" for name in names}
+
+
+def prepare(path, sol, luna, seed):
+    if min(sol, luna) < 0 or not sol + luna:
+        raise ValueError("Request at least one reader and nonnegative counts.")
+    data = stimuli()
+    path.mkdir(parents=True, exist_ok=False)
+    shutil.copyfile(HERE / "play.py", path / "play.py")
+    with (path / "roster.csv").open("w", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["seat", "model", "topic", "order", "sha256"])
+        for number, model, route, bits in roster(sol, luna, seed):
+            (path / number).mkdir()
+            body = json.dumps(packet(data, route, bits), ensure_ascii=False, indent=2).encode()
+            (path / number / "cards.json").write_bytes(body)
+            writer.writerow([number, model, route, bits, hashlib.sha256(body).hexdigest()])
+    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    plan = dict(sol=sol, luna=luna, seed=seed, source=revision)
+    (path / "plan.json").write_text(json.dumps(plan, indent=2) + "\n")
+
+
+def sessions(path):
+    with (path / "roster.csv").open() as stream:
+        for row in csv.DictReader(stream):
+            seat = path / row["seat"]
+            packet_bytes = (seat / "cards.json").read_bytes()
+            if hashlib.sha256(packet_bytes).hexdigest() != row["sha256"]:
+                raise ValueError(f"{seat.name} has changed cards")
+            replies = {}
+            missing = []
+            for stage in json.loads(packet_bytes):
+                answer = seat / (stage + ".md")
+                if not answer.exists():
+                    missing.append(stage)
+                elif missing or not answer.read_text().strip():
+                    raise ValueError(f"Unexpected or empty reply at {seat.name} {stage}")
+                else:
+                    replies[stage] = answer.read_text().strip()
+            yield row, replies, missing
+
+
+def status(path):
+    done = 0
+    for row, replies, missing in sessions(path):
+        next_stage = missing[0] if missing else "done"
+        print(row["seat"], row["model"], row["topic"], len(replies), next_stage)
+        done += not missing
+    print(f"{done} complete")
+
+
+def archive(path, out):
+    rows = list(sessions(path))
+    unfinished = [row["seat"] for row, _, missing in rows if missing]
+    if unfinished:
+        raise ValueError("Missing answers at " + ", ".join(unfinished))
+    out.mkdir(parents=True, exist_ok=False)
+    for filename in ("roster.csv", "plan.json"):
+        shutil.copyfile(path / filename, out / filename)
+    replies = out / "replies"
+    replies.mkdir()
+    for row, answers, _ in rows:
+        number = row["seat"]
+        body = [f"# Reader {number}", f"{row['model']} · {row['topic']} · [Report](../README.md)"]
+        for stage, answer in answers.items():
+            body += [f"## {stage.title()}", answer]
+        (replies / (number + ".md")).write_text("\n\n".join(body) + "\n")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    subs = parser.add_subparsers(dest="action", required=True)
+    prep = subs.add_parser("prepare")
+    prep.add_argument("path", type=Path)
+    prep.add_argument("--sol", type=int, default=20)
+    prep.add_argument("--luna", type=int, default=30)
+    prep.add_argument("--seed", type=int, default=20261214)
+    subs.add_parser("status").add_argument("path", type=Path)
+    collect = subs.add_parser("archive")
+    collect.add_argument("path", type=Path)
+    collect.add_argument("out", type=Path)
+    args = parser.parse_args()
+    try:
+        if args.action == "prepare":
+            prepare(args.path, args.sol, args.luna, args.seed)
+        elif args.action == "status":
+            status(args.path)
+        else:
+            archive(args.path, args.out)
+    except (ValueError, OSError) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()
