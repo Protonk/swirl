@@ -1,0 +1,9 @@
+We suspect that circles have sometimes entered calculations whose natural geometry was a torus, a covering space or something else. On the boundary of a thin tube around a circle, the short trip around the cross-section can still carry a winding. Distinguish the boundary from the solid tube.
+
+Take two routes through an existing calculation. Allow an identification at its usual place on one route and preserve a distinction on the other. For a reduction q and a subsequent operation F, look for x and y with q(x) = q(y) and q(F(x)) different from q(F(y)). Explain why both states can arise and why the operation is permitted there. If outcomes involve chance, decide what has to agree across trials. Timing matters. A legitimate final identification can be premature during the computation.
+
+Possibilities include global phase under conditional control in quantum compilation, missed cycles in clock synchronization, multiplication of two unit complex numbers, a return in a numerical integration, and proximity versus incidence in geometry. You may choose another site.
+
+In an expedition we would check the original source, issue history and regression tests. Distinguish the author's actual promise from later demands. What did an extra counter, bit, flag, convention or register preserve? When did it learn it, when was it consulted, could it have been reconstructed then? Consider a repair that changes which histories can happen. Price what has to keep happening to make the representation adequate.
+
+Find a nearby control where the reduction works. Our suspicion should be able to fail. An arithmetic error may have no interesting geometry. If it helps, ask whether nearby states stay consequential at arbitrarily small thickness, and separate the cost of locating a point from the cost of distinguishing histories.
