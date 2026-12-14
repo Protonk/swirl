@@ -94,3 +94,27 @@ class FlightTests(unittest.TestCase):
                 review.load_marks(paths[:1], seats)
             with self.assertRaises(ValueError):
                 review.load_marks(paths + paths, seats)
+
+    def test_repetition_is_local_and_reproducible(self):
+        data = flight.stimuli()
+        seats = flight.roster(20, 30, 42)
+        plan = flight.reminders(["grain=split"], seats, 42)
+        self.assertEqual(plan, flight.reminders(["grain=split"], seats, 42))
+        reminder = plan["grain"]
+        self.assertEqual(len(reminder["seats"]), 20)
+        for model in flight.MODELS:
+            groups = Counter(reminder["seats"][n] for n, m, route, _ in seats
+                             if m == model and route == "star")
+            self.assertEqual(set(groups), {"omit", "source", "local"})
+            self.assertLessEqual(max(groups.values()) - min(groups.values()), 1)
+        baseline = flight.packet(data, "star", "000")
+        for form in ("omit", "source", "local"):
+            cards = baseline.copy()
+            flight.repeat(cards, reminder, form)
+            self.assertEqual([k for k in baseline if cards[k] != baseline[k]],
+                             [] if form == "omit" else ["transfer"])
+            if form != "omit":
+                self.assertIn(reminder[form], cards["transfer"])
+        for error in (dict(source="stale"), dict(before="stale"), dict(to="deal")):
+            with self.assertRaises(ValueError):
+                flight.repeat(baseline.copy(), dict(reminder, **error), "local")

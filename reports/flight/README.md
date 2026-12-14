@@ -24,6 +24,22 @@ Each reader saves both opening replies before receiving the papers. Everyone get
 
 The standard counts give each model 40% stars and 20% each identification, printer and machines. Each order bit splits evenly within topic and model. Counts can be changed. The maker shuffles complete blocks of 20 Sol and 30 Luna and samples any remainder. Check the actual balance for smaller flights. Set a new seed to change the seat order. The shuffle never sets a reader’s sampling seed.
 
+## Repeat a passage in a new location
+
+The ring problem uses a move a reader first saw several pages earlier. To put that move back at the point of use, prepare a second run with the same seed and counts.
+
+~~~sh
+python3 reports/flight/flight.py prepare "$work/second" --seed 20261214 --repeat grain=split
+~~~
+
+The [grain entry](repeats.json) keeps the original and the wording for this location side by side. The manuscript allows both contacts to go anywhere. Here they both touch the predecessor. The local version can therefore say “the push d is the opposite of the previous grain’s high bit.” Both versions preserve the update and the fall condition.
+
+* `grain=source` repeats the exact passage for all star readers.
+* `grain=local` uses the version written for the ring.
+* `grain=split` distributes omission, source and local wording as evenly as possible within each model in the star group. This uses its own shuffle. Seats, routes and other cards stay put.
+
+With no option the original cards stay unchanged. The archived plan records both texts, their locations and each assignment. To add another entry, give it a topic, the first card and exact passage, the later card, a unique insertion point and local wording. The desk checks both locations and their order before writing any packets. Review the meaning of the adapted rule separately. Multiple named entries can be used by repeating the option. Use fresh readers to compare versions. A return visit to the same reader tests something else.
+
 ## Seat the readers
 
 Use the authorized models and counts. Start each seat once, with no parent history. In Codex use `fork_turns="none"` and the exact model in the row. Respect the live slot limit, reusing freed slots for later rows. Keep coordinators separate. Substitute the absolute play.py path and the seat number in this invitation.

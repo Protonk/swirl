@@ -71,22 +71,70 @@ def packet(data, route, bits):
     return {name: f"Aim for at most {data['words'][name]} words.\n\n{cards[name]}" for name in names}
 
 
-def prepare(path, sol, luna, seed):
+def reminders(requests, seats, seed):
+    """Keep the same seats when a reader gets a passage again in a later game."""
+    library = json.loads((HERE / "repeats.json").read_text())
+    plan = {}
+    for request in requests:
+        name, _, form = request.partition("=")
+        if name not in library or name in plan or form not in ("source", "local", "split"):
+            raise ValueError("Choose a distinct named passage with =source, =local or =split.")
+        passage = library[name]
+        if not passage["local"].strip() or not passage["source"].strip():
+            raise ValueError(f"Empty passage {name}")
+        assignments = {}
+        for model in MODELS:
+            group = [seat for seat, family, topic, _ in seats
+                     if family == model and topic == passage["topic"]]
+            random.Random(f"{seed}/{name}/{model}").shuffle(group)
+            for i, seat in enumerate(group):
+                assignments[seat] = ("omit", "source", "local")[i % 3] if form == "split" else form
+        if not assignments:
+            raise ValueError(f"No matching readers for {name}")
+        plan[name] = dict(passage, seats=assignments)
+    return plan
+
+
+def repeat(cards, passage, form):
+    """Insert one checked reminder just before the specified line."""
+    stages = list(cards)
+    earlier, later = passage["from"], passage["to"]
+    anchor = passage["before"]
+    if stages.index(earlier) >= stages.index(later):
+        raise ValueError("A reminder must follow its first appearance.")
+    if cards[earlier].count(passage["source"]) != 1 or cards[later].count(anchor) != 1:
+        raise ValueError("Check the exact source and destination of the reminder.")
+    if form != "omit":
+        cards[later] = cards[later].replace(anchor, passage[form] + "\n\n" + anchor, 1)
+
+
+def prepare(path, sol, luna, seed, repeats=()):
     if min(sol, luna) < 0 or not sol + luna:
         raise ValueError("Request at least one reader and nonnegative counts.")
     data = stimuli()
+    seats = roster(sol, luna, seed)
+    notes = reminders(repeats, seats, seed)
+    packets = {}
+    for number, _, route, bits in seats:
+        cards = packet(data, route, bits)
+        for passage in notes.values():
+            if number in passage["seats"]:
+                repeat(cards, passage, passage["seats"][number])
+        packets[number] = json.dumps(cards, ensure_ascii=False, indent=2).encode()
     path.mkdir(parents=True, exist_ok=False)
     shutil.copyfile(HERE / "play.py", path / "play.py")
     with (path / "roster.csv").open("w", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(["seat", "model", "topic", "order", "sha256"])
-        for number, model, route, bits in roster(sol, luna, seed):
+        for number, model, route, bits in seats:
             (path / number).mkdir()
-            body = json.dumps(packet(data, route, bits), ensure_ascii=False, indent=2).encode()
+            body = packets[number]
             (path / number / "cards.json").write_bytes(body)
             writer.writerow([number, model, route, bits, hashlib.sha256(body).hexdigest()])
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     plan = dict(sol=sol, luna=luna, seed=seed, source=revision)
+    if notes:
+        plan["reminders"] = notes
     (path / "plan.json").write_text(json.dumps(plan, indent=2) + "\n")
 
 
@@ -145,6 +193,8 @@ def main():
     prep.add_argument("--sol", type=int, default=20)
     prep.add_argument("--luna", type=int, default=30)
     prep.add_argument("--seed", type=int, default=20261214)
+    prep.add_argument("--repeat", action="append", default=[], metavar="NAME=FORM",
+                      help="Use a reminder from repeats.json with source, local or split.")
     subs.add_parser("status").add_argument("path", type=Path)
     collect = subs.add_parser("archive")
     collect.add_argument("path", type=Path)
@@ -152,7 +202,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.action == "prepare":
-            prepare(args.path, args.sol, args.luna, args.seed)
+            prepare(args.path, args.sol, args.luna, args.seed, args.repeat)
         elif args.action == "status":
             status(args.path)
         else:

@@ -1,0 +1,10 @@
+{
+  "grain": {
+    "topic": "star",
+    "from": "read",
+    "source": "Set each grain on one of eight marks, numbered 0 through 7. Read 0 on the lower four and 1 on the upper four. Each grain has two contacts on grains of Alice’s choice. Read them all before anything moves. Two readings $a,b$ give a push $d=N(a,b)=1-ab$. Move the grain from $k$ to $2k-8d$. Falling off loses.",
+    "to": "transfer",
+    "before": "Use the three-knock grain rule.",
+    "local": "Each grain sits at a mark k from 0 to 7. At a knock, read all the high bits before moving anything. In this ring the push d is the opposite of the previous grain’s high bit. Move from k to 2k−8d. A grain outside 0 through 7 falls."
+  }
+}
