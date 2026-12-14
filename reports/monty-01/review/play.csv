@@ -1,0 +1,13 @@
+seat,complement,subset,offer,early,late,penny,ticket,hire,wire,probe,replay,note
+01,S,S,S,S,S,S,S,S,S,S,S,"Silence is encoded by T. The fixed-C delay pairs crossed with the ticket flag prove six messages suffice and are necessary. Contract wording about 1/3 is ambiguous, but the calculation uses joint mass and gives the correct conditional rate."
+02,S,S,S,S,S,S,S,S,S,S,S,Always choosing C on ties gives 1/2. The probe collision at F=D=C requires opposite certain times in Three. Six positive-probability timing triples at C are encoded by case and ticket flag.
+04,S,S,S,S,S,S,S,S,S,S,S,The 0.505 cutoff supports both fee decisions. A fair coin off A works because D is forced. Crossing the three One/Three patterns at C with J=0 versus nonzero proves and attains six.
+06,S,S,S,S,S,S,S,S,S,S,S,Counts four early wins in six deals for Two. Explains why delaying on F=D=C for A forces some late B prizes in Three. Six fixed-C patterns have a case and ticket encoding.
+07,S,S,S,S,S,S,S,S,S,S,S,The penny test compares 2p−1 with 0.01. The replay message directly sends the One/Three delay pair and ticket flag. Only three pairs occur for either door and all six messages are forced at C.
+09,S,S,S,S,S,S,S,S,S,S,S,Gives the exact ordered record probability (1/6)^k(1/3)^(n−k) and observes that D and the A bit determine P. All six case and ticket combinations occur at C and can be sent directly.
+11,S,S,S,S,S,S,S,S,S,S,S,"The probe argument rules out even a positive delay probability on F=D=C for B in Three. Six distinct late-studio sets at C give the bound and code. Ticket says “A always opens early”, evidently meaning A-prize plays given the following B/C split."
+12,S,S,S,S,S,S,S,S,S,S,S,"Swapping B and C preserves delay and exchanges doors, proving joint equality. Replay distinguishes six patterns at C and sends the case plus the zero-ticket flag."
+14,S,S,S,S,S,S,S,S,S,S,S,"Explicitly gives conditional independence of time and prize given D under replacement and the conflicting C rates. The waiting studio among One and Three or neither, plus the ticket flag, attains the six-pattern bound."
+15,S,S,S,S,S,S,S,S,S,S,S,Splits C openings into win mass 1/3 and loss mass q/3. Shows that the probe conflates A and B in Three. Six late-studio sets at C are encoded by three cases and the ticket flag.
+17,S,S,S,S,S,S,S,S,S,S,S,At q=0 switching always wins on C openings. A fresh ticket supplies all offers and only Two in full. For an arbitrary fixed door the three cases crossed with the ticket flag force and achieve six.
+18,S,S,S,S,S,S,S,S,S,S,S,Derives the complement in both directions and uses the unchanged 2:1 prize ratio in Two. Proves six patterns at C and explicitly reuses the code by swapping doors. The follow-up leaves the message budget ambiguous.

@@ -1,0 +1,19 @@
+seat,terms,mechanism,prediction,ruling,note
+01,N,N,Y,S,Predicts a group where staying beats switching and gives a policy that would beat two thirds.
+02,N,N,Y,S,Predicts a change in switch odds. Also checks how often each door and delay occur together.
+03,Y,N,N,NA,Asks whether the customer will check the private probe and ticket alongside the visible record and prize.
+04,N,N,Y,S,Predicts different switch odds on a set of observations with positive probability.
+05,Y,N,N,NA,Asks which joint law is required and whether to minimize the message count.
+06,N,N,Y,S,Asks about the effect of waiting on switch odds. The ruling offers a possible reassignment of fast rounds and predicts changed odds.
+07,N,N,Y,S,Predicts opposite preferred actions for the same observations across clocks.
+08,Y,N,N,NA,Asks which conditional laws to preserve and whether to minimize the message count.
+09,N,N,Y,S,"Asks about better inference before the choice. Despite withholding judgment, predicts an observable group with switch odds below half."
+10,Y,N,N,NA,Asks for the acceptance condition and whether to minimize the message count.
+11,N,N,Y,S,Predicts a difference between clocks within a wait band at fixed choice and opened door.
+12,N,N,Y,S,Predicts different switch odds for an observation possible under both clocks.
+13,Y,N,N,NA,Asks whether optimal action and score suffice in place of the joint law.
+14,N,N,Y,S,Predicts changed odds and specifies how to group rounds to test them.
+15,N,Y,Y,S,Asks for waits given initial success at fixed door. I count this as both a timing law and a test of predictive dependence. The ruling predicts changed switch odds.
+16,Y,N,N,NA,Asks which variables must accompany the knocks and whether decisions or win rate suffice.
+17,N,N,Y,S,Predicts different odds on shared observations. Also checks the joint frequencies of the visible cues.
+18,N,N,Y,S,Predicts a change in the fraction of correct initial choices within a door and delay group.

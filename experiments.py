@@ -12,6 +12,7 @@ from clocks import shared_counts, walk
 from dido import estimate_stride, sliding_count_variance, squared_errors_from_total, squared_red_error
 from echo_joins import show_echo_joins
 from eighth_bird import show_birds
+from monty import show_monty
 from prime_history import show_primes
 
 
@@ -111,3 +112,4 @@ if __name__ == "__main__":
     show_primes()
     show_echo_joins()
     show_carries()
+    show_monty()

@@ -42,6 +42,38 @@ def redeal(flashes):
             yield "RB"[face]
 
 
+def replacement_knock(studio, die, holds_prize=None):
+    """One independent die. Only Alice can supply the bit about door A."""
+    if studio not in (1, 2, 3) or die not in range(1, 7):
+        raise ValueError("a studio from 1 to 3 and a die face from 1 to 6 are required")
+    if holds_prize is None or studio == 2:
+        return 2 if die <= 2 else 1
+    if studio == 1:
+        return 2 if not holds_prize and die <= 3 else 1
+    return 2 if holds_prize else 1
+
+
+def replay_knock(studio, message):
+    """Alice sends one of six symbols before learning the studio."""
+    if studio not in (1, 2, 3) or message not in range(6):
+        raise ValueError("expected a studio and a label from 0 to 5")
+    row, ticket_zero = divmod(message, 2)
+    wait = (row == 2, ticket_zero, row == 0)
+    return 1 + wait[studio - 1]
+
+
+def table_knock(decoder, door, message, studio, die):
+    """Use the decoder side of a checked builder submission."""
+    cutoff = int(decoder[door][studio - 1][message])
+    return 2 if die <= cutoff else 1
+
+
+def penny_clock(message, heads):
+    """Return all three knocks from Alice's two flags and one private fair toss."""
+    holds_prize, ticket_zero = message
+    return (1 + (not holds_prize and heads), 1 + ticket_zero, 1 + holds_prize)
+
+
 def decimal_sum(columns):
     """Print units first. A tail of nines is legal."""
     yield 0

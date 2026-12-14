@@ -34,6 +34,12 @@ Print the same integers $2,6,10,14,\ldots$ in decimal. At each knock give Dido a
 
 Dido must issue the exact sum from left to right, units digit first. Each digit must eventually be issued and the ink is permanent. Would you take the job? Try changing just one convention about how a decimal may end. [Turn the page](../papers/who-carries-the-one/who-carries-the-one.md) · [Replay the columns](../carries.py)
 
+## What time is the goat?
+
+Alice runs a game show. Dido has replaced its clock. The waiting times have the same distribution. Each door opens as often as before. Anyone who always switches still wins with probability two thirds. Alice refuses to pay.
+
+You get one question before you rule. Save it. Now let the show charge one penny to switch for a dollar prize. Door C opens on the first knock. Would you spend the penny? [Visit three studios](../papers/what-time-is-the-goat/what-time-is-the-goat.md) · [Run the clocks](../monty.py)
+
 ## Leave somebody a turn
 
 Swirl asks what a universe must allow if one of its inhabitants is to build a universe in turn. The next player should be able to check something you got wrong. Leave them a public record, the move they can make and a question you haven't answered for them. Keep your prediction and the evidence for it separately.
