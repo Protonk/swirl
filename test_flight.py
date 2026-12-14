@@ -11,6 +11,41 @@ from reports.flight import flight, play, review
 
 
 class FlightTests(unittest.TestCase):
+    def test_letter_exchange(self):
+        dealer = runpy.run_path(str(flight.ROOT / "reports/inner-tube-02/deal.py"))
+        seats, partners = dealer["plan"]()
+        family = {s: m for s, m, _, arm in seats}
+        self.assertEqual(Counter(a for *_, a in seats), dict.fromkeys("ABCD", 5))
+        self.assertEqual(Counter(family.values()), dict.fromkeys(flight.MODELS, 10))
+        with TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            for visit in dealer["ROUNDS"]:
+                dealer["run"](work, visit)
+                if visit == "first":
+                    with self.assertRaises(ValueError):
+                        dealer["run"](work, "swap")
+                for s, model, _, arm in seats:
+                    other = partners[s]
+                    self.assertEqual(s, partners[other])
+                    self.assertNotEqual(model, family[other])
+                    cards = json.loads((work / visit / s / "cards.json").read_text())
+                    if visit == "first":
+                        self.assertEqual("deal" in cards, arm in "BD")
+                        self.assertEqual("global phase" in cards["field"], arm in "CD")
+                        self.assertEqual(list(cards)[-7:],
+                                         "field letter question cache point printer repair".split())
+                        self.assertIn("# Who Carries the One?", cards["repair"])
+                    elif visit == "swap":
+                        self.assertIn("letter by " + other, cards["challenge"])
+                    else:
+                        self.assertIn("challenge by " + other, cards["defence"])
+                    for card in cards:
+                        play.deal(work / visit, s, card, card + " by " + s)
+            dealer["run"](work, "archive")
+            records = list((work / "archive/replies").glob("*.md"))
+            self.assertEqual(len(records), 20)
+            self.assertEqual(sum(p.read_text().count(" by ") for p in records), 210)
+
     def test_proton_questions_follow_the_same_order(self):
         dealer = runpy.run_path(str(flight.ROOT / "reports/proton-01/deal.py"))
         with TemporaryDirectory() as tmp:

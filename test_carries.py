@@ -4,8 +4,8 @@ from fractions import Fraction
 from itertools import islice
 import unittest
 
-from carries import address, columns, replay
-from dido import canonical_units, decimal_sum
+from carries import address, columns, price, replay
+from dido import canonical_units, corrected_sum, decimal_sum
 
 
 class CarryTests(unittest.TestCase):
@@ -45,6 +45,34 @@ class CarryTests(unittest.TestCase):
         self.assertEqual(canonical_units(columns(signal())), 0)
         self.assertEqual(canonical_units(columns(iter([False])), 4), 1)
         self.assertIsNone(canonical_units(replay(3), 4))
+
+    def test_missing_signal_is_not_silence(self):
+        for n in range(4):
+            tape = tuple(columns([False] * n))
+            self.assertEqual(tape, replay(address(n + 1) - 1))
+            self.assertIsNone(canonical_units(tape))
+
+    def test_price_of_a_revision(self):
+        for final in range(1, 17):
+            end = address(final)
+            worst = 0
+            for halt in [None] + list(range(1, final + 1)):
+                k = address(halt) if halt else 0
+                record = replay(end + 1, halt)
+                target = (int(not halt),) + (9,) * k + (0,) * (end + 1 - k)
+                self.assertEqual(price(record), (target, k))
+                display, cost = price(record, end)
+                self.assertEqual(display, target)
+                worst = max(worst, cost)
+            self.assertEqual(worst, (end + 1) // 2)
+
+    def test_revision_clock(self):
+        self.assertEqual(list(corrected_sum(replay(3), 4)),
+                         [(0, None), (9, None), (0, None), (0, None)])
+        self.assertEqual(list(corrected_sum(replay(4, 1), 4))[-1], (9, (0, 9, 9, 9)))
+        self.assertEqual(list(corrected_sum(replay(4), 4))[-1], (0, (1, 0, 0, 0)))
+        with self.assertRaises(ValueError):
+            price(replay(14, 2), 4)
 
     def test_illegal_columns(self):
         for tape in [[(0, 8)]*2, [(1, 7)], [(9, 1)], [(-1, 10)]]:

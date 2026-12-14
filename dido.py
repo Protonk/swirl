@@ -70,6 +70,39 @@ def canonical_units(columns, last_possible=None):
     return None  # the supplied finite record ran out
 
 
+class Inscription(NamedTuple):
+    digit: int
+    replace_earlier: Optional[Tuple[int, ...]] = None
+
+
+def corrected_sum(columns, last_possible=None):
+    """Write at time zero and each knock. Replace earlier digits at most once.
+
+    last_possible is the column of a promised final check. Only figures
+    actually changed cost a unit. New figures and unchanged figures are free.
+    """
+    if last_possible is not None and last_possible < 1:
+        raise ValueError("the last possible column must be positive")
+    # With a deadline, give the first half of the disputed places to a
+    # late halt and the rest to silence. Without one, prepare for silence.
+    split = 0 if last_possible is None else last_possible // 2
+    yield Inscription(0 if split else 1)
+    digits = decimal_sum(columns)
+    next(digits)
+    settled = False
+    for k, total in enumerate(digits, 1):
+        if total == 8:
+            if settled:
+                raise ValueError("signal after the promised last check")
+            settled = True
+            yield Inscription(9, (0,) + (9,) * (k - 1))
+        elif k == last_possible and not settled:
+            settled = True
+            yield Inscription(0, (1,) + (0,) * (k - 1))
+        else:
+            yield Inscription(9 if not settled and k < split else 0)
+
+
 def squared_errors_from_total(length, total, offset=None):
     """All possible answers in the paired model. Card 0 is the predecessor.
 
