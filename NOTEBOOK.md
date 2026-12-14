@@ -339,6 +339,229 @@ Introduce a law only to ask about fluctuations. Choose 2 or 14 by a fresh fair t
 
 **Finite checks.** The tests score both card deals for all windows through length 9 and all five arithmetic questions against actual card counts through length 8. On the twelve-dial they check every possible binary film for the listed protocols through three ticks, including impossible films. On two dials they compare every compatible integer up to 36 at every cut of the listed protocols through four ticks. After the cut a representative of each multiplier residue suffices for this finite comparison. The lcm construction and the congruent-history obstruction above have no horizon or product bound. Run `python3 prime_history.py` for the worked examples. [Tests and exact ranges](test_prime_history.py)
 
+## F. A penny at the join
+
+**Give Dido three counts.** Cover the stride and the initial phase of the echo clock in C. The slip reads `0, 0, 3`. Did Alice use the same reading to close the first interval and open the second? What about the next join?
+
+Use one positive stride $\rho$ throughout. At cut $j$ the clock is at $x+j\rho=f_j+u_j$, with $f_j$ integer and $0\le u_j<1$. Alice first commits an incoming reading $A_j=f_j+X_j$, with a fresh bit $X_j$ equal to one with probability $u_j$. She either repeats the reading as her outgoing $B_j$, or asks for a fresh rounding at **that same phase**. The slip for interval $j$ reads $C_j=A_j-B_{j-1}$. Both sides are prepared at every cut. In a finite extract the opening incoming and closing outgoing sides go unused. The investigator sees the switch and both readings. Dido gets consecutive integer counts and their order. Score a claimed identification on every compatible history.
+
+Try the following reveal at $x=1/4$ and $\rho=\log_2(5/2)$.
+
+| Cut | Clock, approximately | Incoming | Outgoing | Slip just delivered |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 0.250 | 1 | 1 | |
+| 1 | 1.572 | 1 | 2 | 0 |
+| 2 | 2.894 | 2 | 2 | 0 |
+| 3 | 4.216 | 5 | 5 | 3 |
+| 4 | 5.538 | 6 | 6 | 1 |
+
+The 3 requires $\rho>1$, since rounding changes an interval by strictly less than two. A 0 requires $\rho<2$. Thus the floor advances by one or two. A 0 can only start up and end down. A 3 can only start down and end up. At cut 1 Alice closed down and opened up. At cut 2 she closed down and opened down. **The first join changed. The second kept its value.** She could have read twice there too. In general two reports three apart pin the two extreme kinds of interval in this way. [Read adjacent extremes](dido.py)
+
+Before the 3 arrived the two zeros admitted a single shared reading. For instance start at $1/4$, advance by $1/3$ and round up three times. The last report on Dido's three-count slip supplies the calibration needed to name an earlier operation.
+
+### Could one reading per cut have done it?
+
+Let $S_0=0$ and $S_j=\sum_{i=1}^j C_i$. On a shared clock the rounded readings are $S_j$ plus one integer. Subtract that integer from the true clock too. For some intercept $z$ all the inequalities $|S_j-z-j\rho|<1$ must hold. Conversely every such fit gives a legal history. Translate $z$ into $[0,1)$ by adding back an integer and use the same translation on each $S_j$. Each proposed integer is a permitted rounding, even at an exact tick where only that tick is permitted.
+
+The possible $z$ form an intersection of open intervals of radius one. Their centres have spread less than two exactly when
+
+$$
+\max\left(0,\max_{a<b}\frac{S_b-S_a-2}{b-a}\right)
+<\rho<
+\min_{a<b}\frac{S_b-S_a+2}{b-a}.
+$$
+
+This is the entire shared-clock answer. For two reports $c,d$ from C, both are in $\{0,1,2,3\}$. The three bounds above have centres $c,d,(c+d)/2$ and radii $2,2,1$. Their intersection contains a positive stride since $|c-d|\le3$. Three is the shortest tape from this experiment that can exclude all shared clocks with rate and phase covered. If Dido knows $\rho>1$ at launch, two zeros already suffice.
+
+Now give her the fourth count. The two successive pairs total 0 and 4. Shared readings put every width-$m$ total strictly within two of $m\rho$. This second test uses only blocks of equal width. Four reports are the earliest possible witness for it. On a shorter tape distinct equal widths either compare two single counts or reduce to that comparison by cancelling an overlap. [Both tests](dido.py)
+
+### Independent switches
+
+At each join independently switch with probability $p$. Use independent rounding draws throughout, conditional on the starting phase. Write $J_j=A_j-B_j$, $w_j=u_j(1-u_j)$ and $C(a,b]=\sum_{j=a+1}^b C_j$. For $m=b-a\ge1$,
+
+$$
+C(a,b]-m\rho=(A_b-f_b-u_b)-(B_a-f_a-u_a)+\sum_{a<j<b}J_j .
+$$
+
+Conditional on $x$ these terms are independent and centred. The two ends contribute $w_b+w_a$ to the variance, each interior join $2p w_j$. Averaging over a uniform launch phase gives
+
+$$
+\mathbb E C(a,b]=m\rho,\qquad
+\operatorname{Var}C(a,b]=\frac{1+(m-1)p}{3}.
+$$
+
+Even at $p=1$ the phases still follow one rotation. C's independent-interval control draws a new phase every interval. Every $p$ here gives the same one-interval law. At width two, three times the variance less one gives $p$.
+
+### Let the clock keep a penny
+
+Set $p=1/2$. Put a fair penny on the clock. Whenever the incoming rounding bit agrees with the penny, read again and set the penny to the new bit. Otherwise repeat the incoming reading and leave the penny alone. Alice has already given the closing reading to Dido when she makes this comparison. Every time she asks for a new reading, she gets a fresh draw.
+
+For $d\ge1$ pennies, start them independently fair and consult them in rotation, one per cut. To play at $0<p\le1/2$, on a match ask again with probability $2p$. The clock now keeps the penny faces and the position in the rotation. No waiting or additional echo is needed.
+
+Count the zeros in Alice's pocket immediately **before** cut $j$ and call this $Z_j$. A changed bit was necessarily a match followed by a reread. The change in the number of zeros is exactly $J_j$. Put
+
+$$
+H_j=Z_j+A_j-f_j-u_j.
+$$
+
+Then $Z_{j+1}-Z_j=J_j$ and $C(a,b]-m\rho=H_b-H_a$. The last identity follows by substituting the first into the count formula, including the change at cut $a$. The physical correction lies in $(-1,d+1)$ at every cut. The errors can cancel over a whole trip even when Dido has proved that they failed to cancel at a particular join.
+
+### How long can she be fooled?
+
+**The entire ordered law through $d+1$ consecutive intervals agrees with independent switching** at the same $p$, even conditional on the starting phase. At $d+2$ intervals the variances differ under uniform phase.
+
+At one cut write $u=u_j$, $Y=B_j-f_j$ and $F,F'$ for the consulted face before and after. With a fair face the switch has chance $p$ conditional on either incoming bit of positive probability. Thus the pair of readings has the independent-switch law at that cut. The two directions of a flip each have conditional probability $2pu(1-u)$ given their respective starting face. The new face stays fair, and the untouched pennies remain independent of it.
+
+There is a further cancellation. The outgoing bit and the new face are independent. Indeed
+
+$$
+\Pr(Y=1,F'=1\mid x)=\tfrac12u(1-2p)+pu=u/2.
+$$
+
+The terms are a matching one kept without a reread and a reread giving one. Hence the opening outgoing bit is independent of the whole pocket left behind. The closing incoming bit uses fresh randomness. Between them, at most $d$ interior joins consult distinct independent pennies. This proves equality of the whole count law including both ends. Dido can stop early on the basis of any of these counts and the stopped record still has the same law.
+
+For longer windows, count flips one penny at a time. Conditional on $x$, each flip probability $2pw_j$ is independent of the past because it is the same on either face. For one penny the square of its net change is the indicator of an odd number of flips. The signed change has mean zero. Different pennies use independent draws, and the end bits are independent of the interior changes as above. Thus the conditional variance on the penny clock is
+
+$$
+w_a+w_b+\frac12\sum_{r=0}^{d-1}
+\left[1-\prod_{\substack{a<j<b\\j\equiv r\pmod d}}(1-4pw_j)\right].
+$$
+
+The product is the mean sign of the flip parity. At width $d+2$ just one penny is consulted twice in the interior. The shortfall from independent switching is $8p^2w_{a+1}w_{a+d+1}$, positive for almost every phase. As width grows each penny visits phases in $[1/4,3/4]$ infinitely often since $d\rho$ is irrational. Its product tends to zero. Averaging over phase, the variance tends to $1/3+d/2$.
+
+Write $V_d(m)$ for that variance at width $m$. The order in which we give the two players more room now matters.
+
+$$
+\lim_{d\to\infty}\lim_{m\to\infty}\frac{V_d(m)}m=0,\qquad
+\lim_{m\to\infty}\lim_{d\to\infty}\frac{V_d(m)}m=\frac p3 .
+$$
+
+In the first game Alice commits her pocket before Dido lengthens the window. In the second Dido names a width and Alice can always afford another penny.
+
+### How many pennies has Alice got?
+
+Let $S(m)$ be the largest difference between two width-$m$ totals anywhere on a single continuing tape. For the irrational stride of C, almost surely **simultaneously at every width**,
+
+| Clock | $S(m)$ |
+| --- | ---: |
+| Shared | $3$ |
+| Independent switches, $p>0$ | $2m+1$ |
+| $d$ pennies, $0<p\le1/2$ | $2\min(m,d+1)+1$ |
+
+Over $m$ intervals the floor advances by $\lfloor m\rho\rfloor$ or one more. The two end bits contribute between $-1$ and $1$. The $m-1$ interior jumps contribute at most $m-1$ in either direction. In the pocket their sum is also bounded in magnitude by $d$. These give the upper bounds on every history.
+
+To attain the high total choose the higher floor advance, open down and close up. Take as many positive interior jumps as allowed, then keep the remaining joins equal. On the penny clock use the first $\min(d,m-1)$ interior cuts, all different slots. Prepare their faces at one during the preceding circuit by asking for a change wherever needed. To attain the low total choose the lower advance and reverse the bit choices. At a cut with nonintegral phase any requested unchanged bit can be obtained on either face, since even a compulsory reread can repeat a bit.
+
+Here is why these instructions eventually work on one tape. Include $d$ preparation cuts before each proposed block on the penny clock. Each floor alternative permits an open interval of starting phases. Avoid the finitely many phases giving an integral tick anywhere in the script and choose a closed subinterval of positive length inside what remains. All the required draws now have a common positive lower bound on success for this finite script, from **any** entering pocket. Try disjoint scripts at spacing $m+d+1$ cuts (use $d=0$ without pennies). The irrational rotation visits the subinterval infinitely often. Conditional failure at each such attempt has probability at most $1-c$ for some $c>0$, so missing the first $n$ attempts costs at most $(1-c)^n$. Apply this to both extremes and intersect the countably many probability-one conclusions. This argument also works at any fixed launch phase. In particular the first four-count gap arrives almost surely under either positive-rate rule.
+
+There is a sharp budget here. Allow **any** clock whose count error is a difference of a fixed correction with range of length at most $d+2$. Its width-$m$ totals are confined to $m\rho\pm(d+2)$. At $m=d+2$ the independent law gives positive mass to two totals $2d+5$ apart. They cannot both fit. The penny clock matches every shorter ordered law at the same stride and $0<p\le1/2$. This is a bound on the range of the correction. It places no restriction on how a clock encodes its state.
+
+**What can Dido take home?** Start her counter at zero. Whenever she sees two equal widths differing by $s$, raise it if necessary to $\lceil(s-3)/2\rceil$. She need know neither $\rho$ nor $p$. Every increase is a sound lower bound on the number of pennies in the penny game. At positive rate it eventually reaches $d$ and stays there. With independent positive-rate switches it increases without bound.
+
+Can she mark the last increase when it happens? Fix even a known $p$ in $(0,1/2]$. Every finite penny record of positive probability is possible with independent switches. Conversely for any fixed horizon a large enough pocket gives exactly the independent law. A rule that stopped and correctly announced the final count on a positive-probability set of finite records would give that same announcement on some histories where the counter goes on rising. The investigator can check a lower bound immediately. Nobody has given Dido a pocket size at which to stop checking.
+
+### Two counts and permission to wait
+
+Take just one count $C_i$. Let $k\ge1$ intervals pass unheard and take $C_{i+k+1}$. Nothing happens to Alice's rule while Dido is away. For a uniform launch phase define
+
+$$
+D_k=-\operatorname{Cov}(C_i,C_{i+k+1}).
+$$
+
+For independent switches every $D_k$ vanishes. For $d$ pennies the first positive one is $D_d$. More curiously,
+
+$$
+\sum_{k\ge1}D_k=p/6
+$$
+
+**however many pennies Alice has**. Taking more consecutive readings can be an expensive way to find the second member of a pair.
+
+To see where the amount goes, condition on $x$. The mean of either count is still $\rho$. The opening outgoing bit at cut $i-1$ is independent of the remaining experiment, and the final incoming bit at $i+k+1$ is fresh. What remains in the negative covariance is the covariance of the incoming bit at $i$ with the outgoing bit at $i+k$. With independent switches or different penny slots this is zero.
+
+Write $\sigma_j,\sigma'_j$ for the consulted face before and after cut $j$, now coded $-1,+1$ for bits 0,1. With $Y_j=B_j-f_j$,
+
+$$
+\begin{aligned}
+\mathbb E[(X_j-u_j)\sigma'_j\mid x]&=-2p w_j,\\
+\mathbb E[Y_j-u_j\mid x,\sigma_j]&=-2p w_j\sigma_j,\\
+\mathbb E[\sigma'_j\mid x,\sigma_j]&=(1-4p w_j)\sigma_j .
+\end{aligned}
+$$
+
+For the first line the old face was independent of the incoming bit. Each flip direction has mass $pw_j$ and changes the sign by two. For the second line only a flip changes the outgoing bit from the incoming one. The last line uses the conditional flip chance on either face. Write $g_k$ for the conditional negative covariance. It vanishes for different slots. At $k=nd$, $n\ge1$, the same face is consulted again and
+
+$$
+g_k(u_i)=4p^2 w_i w_{i+nd}\prod_{r=1}^{n-1}(1-4p w_{i+rd}).
+$$
+
+Start with $pw_i$. At each subsequent consultation of that penny take the fraction $4p w_{i+nd}$ of what remains. This gives exactly $g_{nd}$. The remainder tends to zero by the same rotation argument as for the variance. Integrating over phase gives the asserted sum. The adjacent counts, omitted from this sum, have covariance $-(1-p)/6$ on **both** clocks by the width-two variance. Independent switching loses $p/6$ of negative covariance there. The pocket puts all of it back at later separations.
+
+### One continuing experiment
+
+Dido does not know $p$, $d$ or $\rho$. She can count how many reports she lets pass. At stage $s=1,2,\ldots$, take $2^s$ pairs at each gap $k=1,\ldots,s$, in that order. Each pair uses $k+2$ successive intervals. Start the next pair on the next interval, without restarting the trains or touching the pocket. Call the left and right reports $L,R$. Keep the sums of $L,R,LR$ over the $s2^s$ pairs in this stage and report
+
+$$
+T_s=s(\overline L\,\overline R-\overline{LR}).
+$$
+
+The price of the two readings includes the waiting. Stage $s$ consumes $2^s s(s+5)/2$ intervals. The three sums can grow. [Dido's scheduled requests](dido.py) · [The clock while she waits](echo_joins.py)
+
+**Claim.** Almost surely $T_s$ tends to zero with independent switching and to $p/6$ with pennies. Even the guesses “pennies if $T_s>1/s$” are eventually correct in these two games at positive rate.
+
+First centre both reports at the true $\rho$. For fixed $k$ the successive left indices within the group advance by $k+2$. The mean of $g_k$ on those $2^s$ phases tends to its phase integral, uniformly in the group's starting phase. Indeed $g_k$ is continuous on the circle and $(k+2)\rho$ irrational. For each nonconstant Fourier character the geometric sum divided by the block length tends uniformly to zero, and trigonometric polynomials approximate continuous functions uniformly. The tail over $k$ is uniformly small. In a bounded number of consultations the rotation by $d\rho$ must visit $(1/4,3/4)$ from every phase, by density and a finite subcover of the circle. The products in $g_k$ therefore decay geometrically for each fixed pocket and $p>0$. This justifies summing the group means as $s$ grows. For independent switching each conditional mean of $(\rho-L)(R-\rho)$ is already zero.
+
+Here is a check on fluctuations in this use of a single tape. Given $x$, run two different pockets with common future incoming bits, match coins and potential fresh readings. A successful match coin (probability $2p$) with the potential new bit **different** from the incoming one leaves the consulted face the same in both runs. A matching face changes and the opposite face stays. This event has probability $4pw_j$ and the unused potential reading can be drawn privately for this comparison. The same geometric product, summed over the $d$ slots, bounds the chance that any disagreement survives a gap. Hence conditional covariances of bounded functions of two observed pairs decay geometrically in the number of intervening pairs. Couple from the first pair's end to a fresh fair pocket independent of that pair, then bound the change in the second function by twice its supremum on a failed coupling. Under independent switches only adjacent pairs can share a cut.
+
+Each stage average of $L,R,(\rho-L)(R-\rho)$ thus has conditional variance $O(1/(s2^s))$. The probability of an error greater than $\varepsilon/s^2$ is $O(s^3 2^{-s}/\varepsilon^2)$, summable over stages. For each fixed clock the three errors are almost surely $o(s^{-2})$. Replacing the true centring in the scaled product average adds $s(\overline L-\rho)(\overline R-\rho)$. This proves both assertions. Dido can revise her guess indefinitely. There is still no finite announcement that a guess is her last.
+
+### A letter without a date
+
+Alice mails a separate slip for every interval. Each arrives with probability $q$, independently of the entire experiment and of other deliveries, with $0<q<1$. Deliver the survivors in order, with dates and gaps removed. A missing letter takes its count with it. Alice still closes and opens every interval in the usual way. This is a new experiment. If Alice added the missed counts into her next letter she would be measuring a longer window.
+
+Dido takes the outside two of three successive arrivals $U_1,U_2,U_3$. With uniform start,
+
+$$
+-\operatorname{Cov}(U_1,U_3)
+=\sum_{k\ge1} kq^2(1-q)^{k-1} D_k .
+$$
+
+Given the first arrival, exactly one of the next $k$ letters must arrive, then the following one must arrive. The choice of the middle letter supplies the factor $k$. Every possible outside count has mean $\rho$ regardless of the gap. Thus the negative covariance is zero under independent switches and **strictly positive for every finite pocket** at positive reread rate. The term $k=d$ alone suffices. With no losses and $d\ge2$ the two clocks give exactly the same triple law.
+
+Yet the missing letters spoil the bounded count error. In the sum of all positive-lag covariances of the delivered tape, each original lag contributes with weight $q$. Conditional on the first delivery, its later partner is either lost or takes exactly one place in the delivered order. The absolute sums converge by the pocket calculation. For $n$ successive delivered counts this gives
+
+$$
+\lim_{n\to\infty}\frac1n\operatorname{Var}\left(\sum_{i=1}^n U_i\right)
+=\operatorname{Var}U_1+2\sum_{h\ge1}\operatorname{Cov}(U_1,U_{1+h})
+=\begin{cases}
+(1-q+pq)/3 & \text{independent switches},\\
+(1-q)/3 & \text{pennies}.
+\end{cases}
+$$
+
+Indeed lag $h<n$ has weight $1-h/n$ in the finite variance per count. Compare the [catalogue in reading 5](reading/README.md#5-a-catalogue-of-galaxies). Here losing observations makes the variance grow and brings a previously distant dependence into a three-letter measurement. Dido could perform the same deletion herself on a complete tape. She has paid for short records with an uncontrolled span of the original clock.
+
+**From one mailbag.** Average the products of the outside two over all overlapping triples and subtract that average from the product of their separate means. The score converges almost surely to the displayed negative covariance. To verify this, temporarily restore the dates for scoring. At each fixed gap $k$ average the product times the indicator that these are the outside letters of a delivered triple. The mean per original interval tends to $kq^3(1-q)^{k-1}(\rho^2-D_k)$. The extra $q$ pays for the first delivery. As in the continuing experiment, the phase average follows by rotation and the conditional variance over $N$ starting positions is $O_k(1/N)$ by geometric forgetting beyond the fixed window. Take $N$ through the squares for summability and interpolate using boundedness. The same argument gives the separate means. To bound the omitted tail beyond $k=K$, count starts with fewer than two deliveries in the next $K+1$ intervals. Their limiting fraction is $(1-q)^{K+1}+(K+1)q(1-q)^K$, tending to zero. Divide by the delivery fraction $q$. The final two unfinished triples have no effect.
+
+Neither rate is supplied to [the receiver](dido.py). She can use a fixed number of running sums and keep the last two counts. The conclusion about the triple concerns its law. In fact every finite word over $0,1,2,3$ can arrive under either rule. Choose widely spaced intervals whose floor advances permit the desired counts, using density as above. Arrange equal readings on the two sides of every cut, with the required rounding bits at the chosen endpoints. Lose the intervening mail. All those choices have positive probability.
+
+### Replay
+
+Run `python3 echo_joins.py`. For each row restart the generator with seed 25, use the machine approximation to C's stride, and take 20,000 intervals. Search the first 512 for the earliest pair of totals differing by at least four. The table gives the ending cut, common width and two totals, then empirical sliding variances on the entire tape. These are individual waits with a cutoff.
+
+| Switch rule | $p$ | End | Width | Totals | Var at 2 | Var at 64 |
+| --- | ---: | ---: | ---: | --- | ---: | ---: |
+| Independent | 0 | none | | | 0.3338 | 0.3331 |
+| Independent | 1/8 | 80 | 20 | 24, 28 | 0.3701 | 2.7644 |
+| Independent | 1/4 | 57 | 3 | 6, 2 | 0.4185 | 5.9192 |
+| Independent | 1/2 | 36 | 12 | 20, 16 | 0.5038 | 11.2615 |
+| Independent | 1 | 10 | 4 | 4, 8 | 0.6703 | 19.8125 |
+| One penny | 1/2 | 21 | 2 | 1, 5 | 0.5013 | 0.8180 |
+| Three pennies | 1/2 | 10 | 3 | 2, 6 | 0.4949 | 1.7045 |
+
+The same command runs ten stages of scheduled listening and a separate 200,000-interval delivery trial at half rate for both switching and mail. With three pennies the score on intact triples was 0.00088 and on delivered triples 0.00732. Both use the same count history with seed 25. A second generator with seed 26 handles only delivery. The tests check the negative covariance at gaps 1 through 6 exactly at phase $1/11$, stride $4/3$, switch rate $1/4$, with independent switches and with one, two and three pennies. They check the delivered contributions through gap four at $q=2/3$, leaving the tail out of the finite check.
+
+**Finite checks.** For $d=1,2,3$ and $p=1/4,1/2$ enumerate the ordered laws through $d+1$ reports at phase $1/11$ and stride $4/3$, then check the conditional variance difference at $d+2$. At stride $22/17$ and phases $1/34,33/34$, check both total extremes through width eight for shared, independent half-rate and one and three pennies at half-rate. These rational controls test the finite laws. The single-tape result uses the irrational clock. The first-witness search is checked against all overlapping pairs on every six-count word over $0,1,2,3$. [Experiment](echo_joins.py) · [Public tests on the slip](dido.py) · [Exact enumeration](test_echo_joins.py)
+
 ## A delayed letter and a disk
 
 Place Alice, Dido and a relay at three non-collinear points. Let Dido send numbered letters to Alice both directly and via the relay. On a single clock Alice can record the arrival age, route and letter number. When an old relayed letter arrives she can compare it with the most recent direct letter, then send Dido those two numbers. They can agree on an ordering and a delay seen at one receiver. A propagation speed, relay waiting time, motion of the three points and the rule for assigning distances each enter when interpreting those records. Multiplicative echo ages in a coasting model give the clock of C once its return factors are specified. A spatial curvature or a law of event locations requires another assumption.
@@ -354,6 +577,4 @@ With $R=6$ and $k=2$, a player given just the two radii and this geometry predic
 
 ## Next experiment
 
-Give Alice a switch at each interior echo boundary. With probability $p$ she rounds afresh for the outgoing interval, independently given the same phase. Otherwise she reuses the incoming reading. Keep the switch choices from Dido. The proposed variance of an $m$-interval count is $[1+(m-1)p]/3$. The end readings contribute $1/3$. Each reread adds a difference of two conditionally centred errors at one phase, with expected variance $1/3$, and the conditional cross terms vanish. The one-interval law stays fixed as $p$ changes.
-
-Dido can compare blocks of equal length on one tape, even with $\rho$ covered. At $p=0$, each block total is within two of the same $m\rho$, so any pair differs by less than four. A difference of four is a finite witness against that model. Vary $p$ and record the first such witness and the variance by width. Persistent bounded variance with a verified positive reread rate would challenge the assumption of fresh independent rounding at the joins.
+In F, remove the promise that the post loses letters independently of their contents. Suppose a zero is kept at a different rate from the other counts. Can the post alone give the outside two of three arrivals the sign Dido had attributed to the pennies? If so, what could she check before trusting that sign?

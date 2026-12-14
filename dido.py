@@ -61,6 +61,123 @@ def sliding_count_variance(interval_counts, width):
     return pvariance(prefix[j + width] - prefix[j] for j in range(len(prefix) - width))
 
 
+def shared_stride_range(counts):
+    """Open interval of positive strides admitting this tape with no rereads.
+
+    The launch phase is covered. None means an empty interval.
+    """
+    sums = list(accumulate(counts, initial=0))
+    if len(sums) < 2:
+        raise ValueError("give at least one interval")
+    lower, upper = Fraction(0), inf
+    for b in range(1, len(sums)):
+        for a in range(b):
+            total = sums[b] - sums[a]
+            lower = max(lower, Fraction(total - 2, b - a))
+            upper = min(upper, Fraction(total + 2, b - a))
+            if lower >= upper:
+                return None
+    return lower, upper
+
+
+def extreme_joins(counts):
+    """On a legal tape, decode incoming minus outgoing between adjacent extremes.
+
+    Key j names the join after j intervals. A missing key makes no claim.
+    """
+    if not counts:
+        return {}
+    low, high = min(counts), max(counts)
+    if high - low < 3:
+        return {}
+    if high - low > 3:
+        raise ValueError("incompatible with a single stride")
+    # Each extreme pins both rounding bits of its interval.
+    bits = {low: (1, 0), high: (0, 1)}
+    return {j: bits[left][1] - bits[right][0]
+            for j, (left, right) in enumerate(zip(counts, counts[1:]), 1)
+            if left in bits and right in bits}
+
+
+class EchoGap(NamedTuple):
+    """Two blocks (a, a + width] and (b, b + width] and their counts."""
+    a: int
+    b: int
+    width: int
+    first: int
+    second: int
+
+
+def first_echo_gap(counts, threshold=4):
+    """Stop on the first prefix containing equal widths separated by threshold."""
+    if threshold < 1:
+        raise ValueError("use a positive threshold")
+    sums = [0]
+    low, high = {}, {}
+    for end, count in enumerate(counts, 1):
+        sums.append(sums[-1] + count)
+        # Overlapping blocks reduce to disjoint ones by cancelling the overlap.
+        for width in range(1, end // 2 + 1):
+            b = end - width
+            a = b - width
+            earlier = (sums[b] - sums[a], a)
+            low[width] = min(low.get(width, earlier), earlier)
+            high[width] = max(high.get(width, earlier), earlier)
+            last = sums[end] - sums[b]
+            for total, start in (low[width], high[width]):
+                if abs(last - total) >= threshold:
+                    return EchoGap(start, b, width, total, last)
+    return None
+
+
+def echo_spread(counts, width):
+    """Largest difference between two reported totals at the specified width."""
+    if not 1 <= width <= len(counts):
+        raise ValueError("window must fit the record")
+    total = low = high = sum(counts[:width])
+    for j in range(width, len(counts)):
+        total += counts[j] - counts[j - width]
+        low, high = min(low, total), max(high, total)
+    return high - low
+
+
+def penny_bound(spread):
+    """Lower bound on the pocket size from this spread alone."""
+    return max(0, (spread - 2) // 2)
+
+
+def _negative_covariance(pairs):
+    left = right = paired = n = 0
+    for a, b in pairs:
+        n += 1
+        left += a
+        right += b
+        paired += a*b
+    if not n:
+        raise ValueError("at least one pair of reports is needed")
+    return Fraction(left*right - n*paired, n*n)
+
+
+def delayed_echo_score(stage, read_after):
+    """One stage on a continuing clock. read_after(k) skips k, then gives one count."""
+    if stage < 1:
+        raise ValueError("stages start at one")
+    pairs = ((read_after(0), read_after(gap))
+             for gap in range(1, stage+1) for _ in range(2**stage))
+    return stage * _negative_covariance(pairs)
+
+
+def third_echo_score(counts):
+    """Compare the outside two of each three arrivals, with no clock labels."""
+    def pairs():
+        older = previous = None
+        for count in counts:
+            if older is not None:
+                yield older, count
+            older, previous = previous, count
+    return _negative_covariance(pairs())
+
+
 class FlockSetup(NamedTuple):
     """Public recipe for the initial coordinates in notebook D (metres)."""
     layout: str = "closed"

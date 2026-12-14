@@ -48,6 +48,10 @@ Five flashes on five successive cards leave two possible red counts, 2 and 3. Di
 
 Try secret instructions 2 and 14. Every pointer takes exactly the same journey. From the two frames of pair comparisons, Dido can prove the first integer contained exactly one factor of 2 and no factor of 3. If promised a prime power she can name the integer. Withdraw the promise and even the complete film leaves the factor 7 undecided. Run `python3 prime_history.py` to replay the hands, the dials and the extra comparisons. [Pencil games, proofs and decoders](NOTEBOOK.md#e-what-can-dido-know-about-a-prime)
 
-## One next experiment
+## A penny at the join
 
-At a randomly chosen fraction of the echo joins, let the outgoing interval ask the clock for a fresh reading. Give Dido only the interval counts. She can compare two blocks of equal length without knowing the echo rate. With a shared reading at every join their totals must differ by less than four. Can she produce a pair differing by four once Alice allows a reread?
+Cover the rate of the echo clock. Alice sends three interval counts, `0, 0, 3`. Dido can name one join where Alice must have read the clock twice. Add a fourth count, `1`, and Dido can show a friend two blocks of equal length whose totals differ by four.
+
+Now let a penny decide when to ask for a second reading. With $d$ pennies Alice can match the probabilities of **every** ordered record through $d+1$ intervals of independent switching. Her total counting error stays bounded however long she runs. Give Dido a choice of when to listen. How much can she learn from two counts separated by a wait? What if the post loses half the letters and removes the dates?
+
+Run `python3 echo_joins.py` for the first gaps of four, the listening schedule and the undated mail. [Pencil game and proofs](NOTEBOOK.md#f-a-penny-at-the-join) · [Next experiment](NOTEBOOK.md#next-experiment)

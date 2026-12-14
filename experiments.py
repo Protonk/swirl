@@ -9,6 +9,7 @@ from cards import changes, count_laws, fair_windows, first_total_collision, pair
 from clocks import bent, dial_lap, disk_ratio, independent_counts, payment, rounded_span_law
 from clocks import shared_counts, walk
 from dido import estimate_stride, sliding_count_variance, squared_errors_from_total, squared_red_error
+from echo_joins import show_echo_joins
 from eighth_bird import show_birds
 from prime_history import show_primes
 
@@ -107,3 +108,4 @@ if __name__ == "__main__":
     show_disks()
     show_birds()
     show_primes()
+    show_echo_joins()
