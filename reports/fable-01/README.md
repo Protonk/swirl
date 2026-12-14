@@ -39,7 +39,7 @@ If the true stride is disclosed and the histogram must match it, all four rates 
 
 ## What was measured
 
-Run `python3 reports/fable-01/replay.py` from the repository root. The [replay](replay.py) uses [Alice's clock](../../echo_joins.py) and [Dido's score](../../dido.py#L278-L290). It checks the histogram algebra with rational arithmetic at the machine approximation to $\rho$, then simulates the post. Four tapes of a million original intervals per clock use seeds 25, 27, 29 and 31. The post uses each seed plus one and reuses its draws across rules. Entries give the mean score and population standard deviation across those four tapes.
+Run `python3 reports/fable-01/replay.py` from the repository root. The [replay](replay.py) uses [Alice's clock](../../echo_joins.py) and [Dido's score](../../dido.py#L308-L317). It checks the histogram algebra with rational arithmetic at the machine approximation to $\rho$, then simulates the post. Four tapes of a million original intervals per clock use seeds 25, 27, 29 and 31. The post uses each seed plus one and reuses its draws across rules. Entries give the mean score and population standard deviation across those four tapes.
 
 | Post | Shared mean | SD | Reread at 1/2 mean | SD |
 |---|---:|---:|---:|---:|

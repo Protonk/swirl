@@ -42,6 +42,36 @@ def redeal(flashes):
             yield "RB"[face]
 
 
+def sticky_deal(flashes, *, pairs=None):
+    """Start a sticky deck using only the lamp. A one has probability 1/3.
+
+    Try at most this many disjoint pairs before switching to the private
+    start. Use zero for a private appointment, None for a public one.
+    """
+    if pairs is not None and (not isinstance(pairs, int) or pairs < 0):
+        raise ValueError("expected a nonnegative pair count or None")
+    face = None
+    for knock, flash in enumerate(flashes, 1):
+        if flash not in (0, 1):
+            raise ValueError("a flash report must be a bit")
+        if face is not None:
+            face ^= flash
+        elif pairs is None or knock <= 2 * pairs:
+            if knock % 2:
+                left = flash
+                continue
+            if left == flash == 1:
+                continue
+            face = left ^ flash
+        else:
+            # Stop on a first light, otherwise on the next dark knock.
+            first = knock == 2 * pairs + 1
+            if (first and not flash) or (not first and flash):
+                continue
+            face = knock % 2
+        yield "RB"[face]
+
+
 def replacement_knock(studio, die, holds_prize=None):
     """One independent die. Only Alice can supply the bit about door A."""
     if studio not in (1, 2, 3) or die not in range(1, 7):
