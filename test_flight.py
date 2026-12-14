@@ -118,3 +118,22 @@ class FlightTests(unittest.TestCase):
         for error in (dict(source="stale"), dict(before="stale"), dict(to="deal")):
             with self.assertRaises(ValueError):
                 flight.repeat(baseline.copy(), dict(reminder, **error), "local")
+
+    def test_two_reminders_leave_original_roster_intact(self):
+        with TemporaryDirectory() as tmp:
+            run = Path(tmp) / "first"
+            again = Path(tmp) / "again"
+            flight.prepare(run, 20, 0, 19)
+            flight.prepare(again, 20, 0, 19, ["grain=source", "memory=local"])
+            notes = json.loads((again / "plan.json").read_text())["reminders"]
+            for (a, _, _), (b, _, _) in zip(flight.sessions(run), flight.sessions(again)):
+                for key in ("seat", "model", "topic", "order"):
+                    self.assertEqual(a[key], b[key])
+                old, new = [json.loads((p / a["seat"] / "cards.json").read_text())
+                            for p in (run, again)]
+                if a["topic"] == "star":
+                    self.assertIn(notes["grain"]["source"], new["transfer"])
+                    self.assertIn(notes["memory"]["local"], new["exit"])
+                    self.assertEqual([k for k in old if old[k] != new[k]], ["transfer", "exit"])
+                else:
+                    self.assertEqual(old, new)

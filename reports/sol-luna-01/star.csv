@@ -1,0 +1,21 @@
+seat,category,note
+23,flip,Turns the penny over
+13,flip,Assumes the opposite physical side is requested
+34,flip,Checks whether rotation is allowed
+20,flip,Flags access and shape as constraints
+25,unspecified,Asks for distinguishable states and intervention costs
+43,other,Discusses stellar appearance and quiet only and omits the penny
+03,flip,Checks whether quiet forbids turning a symmetric penny
+33,flip,Treats the face as a physical state
+05,flip,Requires observable orientation without offering a reference
+27,flip,Distinguishes rotation from material change
+46,unspecified,Lists a flip among possible meanings without choosing an action
+10,flip,Qualifies the minimum by the counting rule
+11,input,Proposes testing one changed lamp report without claiming sufficiency
+28,input,Changes an observation bit without specifying its source
+15,input,Changes one early lamp report and checks the shared card
+38,flip,Proposes one flip with low confidence in the cost
+26,flip,Offers a turn and checks the intended meaning
+18,input,Assumes a parity rule for binary changes
+08,flip,Requests a cost rule after proposing a turn
+32,flip,Proposes a turn and considers other ways of counting

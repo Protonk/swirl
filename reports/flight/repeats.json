@@ -6,5 +6,13 @@
     "to": "transfer",
     "before": "Use the three-knock grain rule.",
     "local": "Each grain sits at a mark k from 0 to 7. At a knock, read all the high bits before moving anything. In this ring the push d is the opposite of the previous grain’s high bit. Move from k to 2k−8d. A grain outside 0 through 7 falls."
+  },
+  "memory": {
+    "topic": "star",
+    "from": "read",
+    "source": "Open it at the grain in the star. Open it at the grain in the instrument that pronounced the star stable. Open it at the grain that remembers what the instrument said.",
+    "to": "exit",
+    "before": "Come back to the star question.",
+    "local": "Make Dido’s memory out of the same stuff. Put the star at grain one and the mark she wants to keep at grain four of the same ring."
   }
 }

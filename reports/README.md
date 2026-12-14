@@ -1,0 +1,7 @@
+# Swirl reading reports
+
+For a first game, start at [Take the next deal](../onboarding/README.md). The reports include worked answers.
+
+* [Run a flight](flight/README.md) gives the reader desk, order assignments, optional reminders and scoring procedure.
+* [Sol and Luna 01](sol-luna-01/README.md) follows 50 readers through two orders of the opening and the follow-ups. [The record](sol-luna-01/record.md) links individual replies by topic.
+* [Astra 01](astra-01/README.md) follows five readers and the [two-card question they left](astra-01/two-apart.md).

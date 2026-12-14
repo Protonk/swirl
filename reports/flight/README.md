@@ -38,7 +38,9 @@ The [grain entry](repeats.json) keeps the original and the wording for this loca
 * `grain=local` uses the version written for the ring.
 * `grain=split` distributes omission, source and local wording as evenly as possible within each model in the star group. This uses its own shuffle. Seats, routes and other cards stay put.
 
-With no option the original cards stay unchanged. The archived plan records both texts, their locations and each assignment. To add another entry, give it a topic, the first card and exact passage, the later card, a unique insertion point and local wording. The desk checks both locations and their order before writing any packets. Review the meaning of the adapted rule separately. Multiple named entries can be used by repeating the option. Use fresh readers to compare versions. A return visit to the same reader tests something else.
+With no option the original cards stay unchanged. The archived plan records both texts, their locations and each assignment. To add another entry, give it a topic, the first card and exact passage, the later card, a unique insertion point and local wording. The desk checks both locations and their order before writing any packets. Review the meaning of the adapted rule separately.
+
+Use `--repeat grain=local --repeat memory=local` to bring back the move at transfer and the instrument at exit. The second reminder gives Dido’s memory an address on the ring. The [return visits](../sol-luna-01/returns.md#reader-08) show what happened with an additional explicit order to keep a reading fixed. Use fresh readers to compare versions. A return visit to the same reader tests something else.
 
 ## Seat the readers
 

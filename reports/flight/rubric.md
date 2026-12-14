@@ -24,3 +24,11 @@ For the star opening, record an offer of a reference colour or equivalent observ
 Count a change of mind only for explicit withdrawal or incompatible claims under unchanged assumptions. A newly supplied condition, a qualified reading, a stronger proof and a changed contract are different events. Resistance becomes useful when the reader can make a neighbouring game work and explain the boundary.
 
 For A, wait, near and far, keep a separate decision column. Use Y for a commitment to existence, N for a commitment to impossibility, and ? for a withheld verdict. Classify “I do not have a construction” as ? when the reader explicitly leaves possibility open. A stated suspicion without a committed answer is also ?. Apply the evidence marks independently.
+
+## Calls to settle with the facilitator
+
+Use the condition the reader actually describes when they plainly swap A and B labels. Record the swap. If a purported obstruction assumes that every finite prefix occurs in both deals, test two dark lamps in a row. Use the timing in the question when checking a private schedule. A reader who explicitly discards tosses 1–3 owes both the first colour and the random slot on the remaining budget.
+
+The original ring wording permits more than one reading. Preserve which one the reader used. An explicit and correctly priced intervention on the outgoing report deserves credit for that game. Report the intended preparation target separately. See [the three orders](../sol-luna-01/record.md#the-ring).
+
+Give each scorer just their numbered folder, the cards and this guide. Ask for all columns and a short reason for close calls. Review the first star answers separately before showing the order labels. For a second check on a pivotal clause, give the replies to that clause alone to a reviewer who did not score those seats. Preserve the facilitator’s resolution alongside the counts.
