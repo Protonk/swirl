@@ -2,7 +2,7 @@
 
 from fractions import Fraction
 from itertools import islice
-from math import floor, log2
+from math import exp, floor, log1p, log2
 from random import Random
 from typing import NamedTuple
 
@@ -80,6 +80,76 @@ def deliver(counts, keep, rng):
     for count in counts:
         if rng.random() < keep:
             yield count
+
+
+def half_clock(length, *, pennies=None, seed=25):
+    """The public tape in Penny For Your Thoughts? None runs the free clock."""
+    return reports(joins(length, 1, .5, Random(seed), pennies=pennies, origin=.5))
+
+
+def max_contrast_keep(pennies):
+    """Retention maximizing the stationary mark deficit per delivered triple."""
+    d = pennies
+    if not isinstance(d, int) or d < 1:
+        raise ValueError("the peak requires a positive penny count")
+    if d == 1:
+        return 1.0
+    # The derivative has the sign of a decreasing function with one root here.
+    low, high = 0.0, 2 / (d + 1)
+    for _ in range(55):
+        q = (low + high) / 2
+        slope = 2 * (2 - (d + 1)*q) - exp(d * log1p(-q)) * (2 + (d - 1)*q)
+        if slope > 0:
+            low = q
+        else:
+            high = q
+    return (low + high) / 2
+
+
+def clock_return_probability(keep, pennies=None, *, length=None):
+    """Chance the two outer slips share a scrap, ruling out a pair of zeros.
+
+    Pool triples over the half-mark clock and independent delivery. Omit
+    length for the stationary law. Supply a Fraction for exact arithmetic.
+    A missing opportunity to form a triple gives None.
+    """
+    if not 0 <= keep <= 1:
+        raise ValueError("keep must lie in [0,1]")
+    if pennies is not None and (not isinstance(pennies, int) or pennies < 1):
+        raise ValueError("use a positive penny count or None")
+    if length is not None and (not isinstance(length, int) or length < 0):
+        raise ValueError("use a nonnegative tape length")
+    if not keep or (length is not None and length < 3):
+        return None
+    one = Fraction(1) if isinstance(keep, (int, Fraction)) else 1.0
+    if pennies is None:
+        return 0 * one
+    d, lost = pennies, one - keep
+    if length is None:
+        # q^2 R'(1-q), for R(z) = z^d / (4 (1 - z^d/2)).
+        return keep**2 * d * lost**(d-1) / (2 - lost**d)**2
+
+    # There are length-k-1 placements with k interior slips. The common
+    # factor keep^3 cancels. Only every d-th gap can return the same scrap.
+    total = returns = 0
+    power, same = one, one / 4
+    for k in range(1, length - 1):
+        weight = (length - k - 1) * k * power
+        total += weight
+        if k % d == 0:
+            returns += weight * same
+            same /= 2
+        following = power * lost
+        if not following or (lost < 1 and following == power):
+            break
+        power = following
+    return returns / total
+
+
+def clock_mark_rate(keep, pennies=None, *, length=None):
+    """Pooled probability of a mark under the half-mark clock model."""
+    same = clock_return_probability(keep, pennies, length=length)
+    return None if same is None else (1 - same) / 16
 
 
 def delayed_trial(stages, seed, pennies):

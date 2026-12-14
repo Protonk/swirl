@@ -178,6 +178,25 @@ def third_echo_score(counts):
     return _negative_covariance(pairs())
 
 
+def is_zero(value):
+    return value == 0
+
+
+def marked_triples(arrivals, *, event=is_zero):
+    """Count marks and eligible middles on a single, possibly undated record.
+
+    Mark a middle when both neighbours satisfy event. Triples overlap.
+    """
+    older = previous = False
+    marks = length = 0
+    for value in arrivals:
+        hit = bool(event(value))
+        marks += older and hit
+        older, previous = previous, hit
+        length += 1
+    return marks, max(0, length - 2)
+
+
 class FlockSetup(NamedTuple):
     """Public recipe for the initial coordinates in notebook D (metres)."""
     layout: str = "closed"
