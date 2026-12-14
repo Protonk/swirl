@@ -1,0 +1,14 @@
+{
+  "first": {
+    "01": "730d26166a4d109631a3247698c92c74eb9d9a53729484ac64d86e1fed08d992",
+    "02": "677e5f1d00b23635c6d5cbb20e37aa5bacb0d24bbd89af067d27cced3bb71bf2"
+  },
+  "swap": {
+    "01": "7a95ea1b7e8bfa74704cad6cea9174effbcaf750c85e0262d922f2f00d58185e",
+    "02": "da134fd27aae6e9b5edc3f37a743d093543fc75a581ac6f78e5fb9a5f9733a8b"
+  },
+  "last": {
+    "01": "cc57301e947cd8bd0126d3cce41c16ac35f5f516ade7d23106ca347ff8fbb2d6",
+    "02": "1581ac5bc61b00541d7b20141e176c80b1e0ce925df5d2e56f999789474428cf"
+  }
+}
