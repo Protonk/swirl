@@ -4,6 +4,7 @@ For a first game, start at [Take the next deal](../onboarding/README.md). The re
 
 * [Run a flight](flight/README.md) gives the reader desk, order assignments, optional reminders and scoring procedure.
 * [The price of an appointment](fable-01/appointment.md) gives the listener one bit about when Fable’s dealer started. Which bit costs as much as the entire clock?
+* [The post that manufactures a penny](fable-01/post.md) asks what the middle of three letters is worth for a bet and for a proof.
 * [Fable’s problem about the post](fable-01/README.md) asks whether selective delivery can preserve an honest histogram and imitate the penny signal. Includes a replay of the six trials.
 * [Two wrongs](two-wrongs/README.md) audits the thirteen papers. A change of names on a wire lets two private pennies do the work of a shared one.
 * [What did Monty leave on the clock?](monty-01/README.md) gives twelve Sol readers the usual answer and asks six Sol builders to supply the game. Two of their clocks can correct each other with a penny.

@@ -8,6 +8,8 @@ from math import floor, log2
 from random import Random
 from unittest.mock import Mock
 
+import zero_post
+from clocks import rounded_span_law
 from dido import delayed_echo_score, echo_spread, extreme_joins, first_echo_gap
 from dido import penny_bound, shared_stride_range, third_echo_score
 from echo_joins import Join, deliver, joins, receiver, reports, switch_chance
@@ -278,6 +280,55 @@ class DelayedEchoTests(unittest.TestCase):
             self.assertEqual(dict(amount), {k: expected[k] for k in range(1, 5)})
             if d:
                 self.assertGreater(sum(amount.values()), 0)
+
+
+class ZeroPostTests(unittest.TestCase):
+    def test_integration_rule(self):
+        rule = list(zero_post.integration_rule())
+        for degree in range(20):
+            self.assertEqual(sum(w*x**degree for x, w in rule), Q(1, degree+1))
+        lo, hi = zero_post.stride_bounds()
+        self.assertLess(zero_post.STRIDE, lo)
+        self.assertLess(lo, hi)
+        self.assertLess(hi, zero_post.STRIDE + zero_post.EPSILON)
+
+    def test_against_every_raw_word(self):
+        x, stride = Q(3, 4), Q(13, 10)
+        for p, d in ((Q(0), 0), (Q(1, 2), 0), (Q(1, 2), 3)):
+            # Use the original full-tape enumerator, including both sides
+            # of cut zero. Apply the post only after all nine slips exist.
+            expected = Counter()
+            for word, mass in tape_law(9, x, stride, p, d or None).items():
+                if word[0]:
+                    expected[tuple(c for c in word if c)[:3]] += mass
+            self.assertEqual(zero_post.triple_mass(x, stride, p, d), expected)
+
+    def test_three_clocks(self):
+        stride = zero_post.STRIDE
+        shared = zero_post.arrivals(stride, 0)
+        free = zero_post.arrivals(stride, Q(1, 2))
+        pocket = zero_post.arrivals(stride, Q(1, 2), 3)
+        one = rounded_span_law(stride)
+        kept = 1 - one[0]
+        for law, result in ((shared, '0.02291547420998'), (free, '0.00815026087236'),
+                            (pocket, '0.00819690915841')):
+            self.assertEqual(sum(law.values()), 1)
+            for i in range(3):
+                counts = Counter()
+                for word, mass in law.items():
+                    counts[word[i]] += mass
+                self.assertEqual(counts, {c: one[c]/kept for c in (1, 2, 3)})
+            self.assertEqual(zero_post.decimal(zero_post.score(law), zero_post.SCORE_ERROR), result)
+        gap = zero_post.pair_11(free) - zero_post.pair_11(pocket)
+        self.assertEqual(gap*kept, zero_post.lost_word(stride))
+        self.assertGreater(gap, 2*zero_post.MASS_ERROR)
+        self.assertEqual(set(free), set(product((1, 2, 3), repeat=3)))
+        self.assertEqual(set(pocket), set(free) - {(3, 3, 3)})
+        self.assertGreater(min(free.values()), zero_post.MASS_ERROR)
+        self.assertGreater(min(pocket.values()), zero_post.MASS_ERROR)
+        distance = zero_post.check_bet(free, pocket)
+        self.assertEqual(zero_post.decimal((1+distance)/2, zero_post.MASS_ERROR),
+                         '0.50004778707541')
 
 
 if __name__ == "__main__":

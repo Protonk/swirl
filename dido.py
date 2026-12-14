@@ -316,6 +316,15 @@ def third_echo_score(counts):
     return _negative_covariance(pairs())
 
 
+def bet_on_pennies(first, third):
+    """One triple after losing all zeros. Even odds on three pennies vs
+    independent half-rate rereads, at the stride log2(5/2).
+    """
+    if first not in (1, 2, 3) or third not in (1, 2, 3):
+        raise ValueError("expected the outside two delivered counts")
+    return first % 2 != third % 2
+
+
 def is_zero(value):
     return value == 0
 
