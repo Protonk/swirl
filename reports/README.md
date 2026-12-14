@@ -3,6 +3,7 @@
 For a first game, start at [Take the next deal](../onboarding/README.md). The reports include worked answers.
 
 * [Run a flight](flight/README.md) gives the reader desk, order assignments, optional reminders and scoring procedure.
+* [Two wrongs](two-wrongs/README.md) audits the thirteen papers. A change of names on a wire lets two private pennies do the work of a shared one.
 * [What did Monty leave on the clock?](monty-01/README.md) gives twelve Sol readers the usual answer and asks six Sol builders to supply the game. Two of their clocks can correct each other with a penny.
 * [Inner-tube 02](inner-tube-02/README.md) follows twenty Sol and Luna readers through a promise to discard something, a cache, a decimal carry and an exchange of letters.
 * [The wrong proton](proton-01/README.md) asks when a prediction about a rock becomes part of the order. Two Astra readers left a replacement that can pass every single snapshot.

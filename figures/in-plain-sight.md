@@ -45,7 +45,7 @@ Keep the exact five-symbol tables from builders [03](../reports/monty-01/again/r
 
 Matching the original law forces the ends to agree almost surely. Their two possible joint delays, zero and two per six, must average to one. So each matching table must run half the time. Those two requirements pin down the joint choice. A fresh private fair penny implements it. The [full count](../reports/monty-01/again/README.md#one-more-move-by-the-facilitator) checks sufficiency over every prize, door and studio. The same wager still pays zero if the customer sees the penny. Now a different test works. Conditional on heads alone, the original with an independent penny has one joint delay and 03 has none.
 
-The necessity belongs to these two fixed tables. Dido can also recover the joint law with [four messages and her own penny](../reports/monty-01/again/README.md#can-we-save-another-symbol). And a different naming of the five symbols could change the crossed rows. Which changes of name preserve a wager that catches both crossings?
+Exchange the names 2 and 3 at both ends of 05. Every knock of 05 stays put. Cross the wires again. Now the wager pays four in one direction and loses four in the other. The two crossed rows average to the original in every column. **Two independent private pennies suffice.** [All 120 namings](../reports/two-wrongs/wires.md) · [Four messages and Dido’s own penny](../reports/monty-01/again/README.md#can-we-save-another-symbol)
 
 ## The ink and the counts
 
