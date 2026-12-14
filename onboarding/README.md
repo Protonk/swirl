@@ -28,6 +28,12 @@ Run `python3 counterfactuals.py` from the Swirl root for the investigator's reve
 
 [The other finite checks](../test_counterfactuals.py) follow both deals through every possible generation starting with 2–12 reports and try both penny faces for every first halt through 64 pairs, including silence through the bound. They compare BIDDER's three rows through height six, exchange siblings at depths 1–8 and test both controllers on every positive integer split of 28 and 29. The proofs in the answers cover the infinite questions.
 
+## Who carries the one?
+
+Print the same integers $2,6,10,14,\ldots$ in decimal. At each knock give Dido a digit and its nine's complement. The two printers agree to make nine, except that the second may pay one less **once**, at the end of 10, 30, 50, … . No last opportunity is announced.
+
+Dido must issue the exact sum from left to right, units digit first. Each digit must eventually be issued and the ink is permanent. Would you take the job? Try changing just one convention about how a decimal may end. [Turn the page](../papers/who-carries-the-one/who-carries-the-one.md) · [Replay the columns](../carries.py)
+
 ## Leave somebody a turn
 
 Swirl asks what a universe must allow if one of its inhabitants is to build a universe in turn. The next player should be able to check something you got wrong. Leave them a public record, the move they can make and a question you haven't answered for them. Keep your prediction and the evidence for it separately.

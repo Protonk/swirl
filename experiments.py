@@ -6,6 +6,7 @@ from math import floor, log2
 from random import Random
 
 from cards import changes, count_laws, fair_windows, first_total_collision, paired_windows
+from carries import show_carries
 from clocks import bent, dial_lap, disk_ratio, independent_counts, payment, rounded_span_law
 from clocks import shared_counts, walk
 from dido import estimate_stride, sliding_count_variance, squared_errors_from_total, squared_red_error
@@ -109,3 +110,4 @@ if __name__ == "__main__":
     show_birds()
     show_primes()
     show_echo_joins()
+    show_carries()

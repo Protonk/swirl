@@ -42,6 +42,34 @@ def redeal(flashes):
             yield "RB"[face]
 
 
+def decimal_sum(columns):
+    """Print units first. A tail of nines is legal."""
+    yield 0
+    changed = False
+    for a, b in columns:
+        if not (isinstance(a, int) and isinstance(b, int) and 0 <= a <= 9 and 0 <= b <= 9):
+            raise ValueError("expected two decimal digits")
+        if (a, b) == (0, 8) and not changed:
+            changed = True
+        elif a + b != 9:
+            raise ValueError("expected complements with at most one short payment")
+        yield a + b
+
+
+def canonical_units(columns, last_possible=None):
+    """Only an agreed final column can certify silence."""
+    if last_possible is not None and last_possible < 1:
+        raise ValueError("the last possible column must be positive")
+    digits = decimal_sum(columns)
+    next(digits)
+    for position, digit in enumerate(digits, 1):
+        if digit == 8:
+            return 0
+        if position == last_possible:
+            return 1
+    return None  # the supplied finite record ran out
+
+
 def squared_errors_from_total(length, total, offset=None):
     """All possible answers in the paired model. Card 0 is the predecessor.
 

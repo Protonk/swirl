@@ -15,6 +15,7 @@ Open a title for the full Markdown text. The second column opens the PDF. To loo
 | [The Two Children of 342](the-two-children-of-342/the-two-children-of-342.md) | [PDF](the-two-children-of-342/the-two-children-of-342.pdf) | If you could identify every parameter, would the experiment have just one explanation? |
 | [Three Minutes Exactly](three-minutes-exactly/three-minutes-exactly.md) | [PDF](three-minutes-exactly/three-minutes-exactly.pdf) | What would a star look like in a universe where P = NP? |
 | [Turn a Penny for Five Cents](turn-a-penny-for-five-cents/turn-a-penny-for-five-cents.md) | [PDF](turn-a-penny-for-five-cents/turn-a-penny-for-five-cents.pdf) | How much of the room has to change to turn over the penny in Dido’s hand? |
+| [Who Carries the One?](who-carries-the-one/who-carries-the-one.md) | [PDF](who-carries-the-one/who-carries-the-one.pdf) | When may Dido write the digit to the left of the point? |
 | [Whose Turn Is It?](whose-turn-is-it/whose-turn-is-it.md) | [PDF](whose-turn-is-it/whose-turn-is-it.pdf) | What has to happen outside two machines before either one can take its first turn? |
 <!-- /papers -->
 
