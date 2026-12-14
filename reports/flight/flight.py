@@ -120,7 +120,15 @@ def prepare(path, sol, luna, seed, repeats=()):
         for passage in notes.values():
             if number in passage["seats"]:
                 repeat(cards, passage, passage["seats"][number])
-        packets[number] = json.dumps(cards, ensure_ascii=False, indent=2).encode()
+        packets[number] = cards
+    plan = dict(sol=sol, luna=luna, seed=seed)
+    if notes:
+        plan["reminders"] = notes
+    write_desk(path, seats, packets, plan)
+
+
+def write_desk(path, seats, packets, plan):
+    """Use the same one-card desk and archive format for a custom reading."""
     path.mkdir(parents=True, exist_ok=False)
     shutil.copyfile(HERE / "play.py", path / "play.py")
     with (path / "roster.csv").open("w", newline="") as stream:
@@ -128,14 +136,11 @@ def prepare(path, sol, luna, seed, repeats=()):
         writer.writerow(["seat", "model", "topic", "order", "sha256"])
         for number, model, route, bits in seats:
             (path / number).mkdir()
-            body = packets[number]
+            body = json.dumps(packets[number], ensure_ascii=False, indent=2).encode()
             (path / number / "cards.json").write_bytes(body)
             writer.writerow([number, model, route, bits, hashlib.sha256(body).hexdigest()])
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    plan = dict(sol=sol, luna=luna, seed=seed, source=revision)
-    if notes:
-        plan["reminders"] = notes
-    (path / "plan.json").write_text(json.dumps(plan, indent=2) + "\n")
+    (path / "plan.json").write_text(json.dumps(dict(plan, source=revision), indent=2) + "\n")
 
 
 def sessions(path):

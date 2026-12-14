@@ -3,6 +3,7 @@
 from collections import Counter
 import json
 from pathlib import Path
+import runpy
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -10,6 +11,24 @@ from reports.flight import flight, play, review
 
 
 class FlightTests(unittest.TestCase):
+    def test_proton_questions_follow_the_same_order(self):
+        dealer = runpy.run_path(str(flight.ROOT / "reports/proton-01/deal.py"))
+        with TemporaryDirectory() as tmp:
+            run = Path(tmp) / "run"
+            dealer["prepare"](run)
+            cold, warm = (json.loads((run / seat / "cards.json").read_text())
+                          for seat in ("01", "02"))
+            self.assertEqual(list(warm)[:3], ["deal", "topic", "read"])
+            self.assertIn("# Dido Deals", warm["read"])
+            self.assertIn("# The Two Children of 342", warm["read"])
+            self.assertEqual(list(warm.items())[3:], list(cold.items()))
+            self.assertEqual(list(cold)[:3], ["question", "verdict", "order"])
+            opening = play.deal(run, "01")
+            self.assertIn("wrong proton", opening)
+            self.assertNotIn(cold["order"], opening)
+            self.assertNotIn("slip", opening)
+            self.assertEqual(len(list(flight.sessions(run))), 2)
+
     def test_balanced_orders(self):
         seats = flight.roster(20, 30, 20261214)
         self.assertEqual(len(seats), 50)
