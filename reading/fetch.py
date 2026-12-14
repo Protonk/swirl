@@ -19,6 +19,7 @@ URLS = {
     "ballerini.pdf": "https://arxiv.org/pdf/0709.1916v1",
     "bode-flocks.pdf": "https://europepmc.org/api/getPdf?pmcid=PMC3033030",
     "bode-thesis.pdf": "https://etheses.whiterose.ac.uk/id/eprint/1609/1/thesis_Nikolai_final_submission.pdf",
+    "condensate.pdf": "https://arxiv.org/pdf/1108.3986v1",
 }
 
 

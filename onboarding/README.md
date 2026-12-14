@@ -19,12 +19,14 @@ Use one rule that works for either deal. For every length your new deck must hav
 
 When playing with Adam, try giving him the first consequence you can defend. He may take away something you used. When playing alone, work the example in the answer and try to break it. If a proposed universe won't run, show the two instructions that collide and run a nearby one that will.
 
-1. **What breaks in a mathematical universe where P = NP everywhere?** Give every inhabitant a fast way to decide whether a proposed circuit can work. The lamp says `01`. Build a past for it. Now tell me which past happened. [The first free choice](search.md)
+1. **What would a star look like in a universe where P = NP everywhere?** Keep it quiet for three minutes. Make the penny in Dido's hand out of the same stuff. What is the least Alice has to change to give Dido the other face? [Three minutes exactly](matter.md) · [The price of turning a penny](search.md) · [May I spend it?](keep.md)
 2. **Suppose every parameter could be identified. Would every experiment have a unique explanation?** BIDDER's watcher hears `1, −1`. The evaluator has put down the pencil. Can she certify that all later reports will be zero? [The two children of 342](identity.md)
 3. **Suppose a machine could always be detected by counting words in its output.** Give Dido the binary spellings of `2, 6, 10, 14, …` run together. Which word will expose the machine? What would have to go wrong with Copeland–Erdős? [The address of a zero](tape.md)
 4. **Suppose every machine could find out whether any machine would stop. Could we still build the machines we build here?** Let the answer operate a switch. Then try making a machine that issues only correct certificates, using integers for everything, including its own address. [Gödel and Turing at the same bench](machines.md) · [What can one bit from outside do?](contact.md)
 
-Run `python3 counterfactuals.py` from the Swirl root for the investigator's reveal. [The finite checks](../test_counterfactuals.py) follow both deals through every possible generation starting with 2–12 reports. They compare BIDDER's three rows through height six, exchange siblings at depths 1–8 and test both controllers on every positive integer split of 28 and 29. The proofs in the answers cover the infinite questions.
+Run `python3 counterfactuals.py` from the Swirl root for the investigator's reveal. [The grain checks](../test_grains.py) try every start on rows and rings of 1–6 grains for 1–4 knocks with at most 12 starting bits, every push word on the rows and all $2^{19}$ one-knock settings of each penny apparatus.
+
+[The other finite checks](../test_counterfactuals.py) follow both deals through every possible generation starting with 2–12 reports and try both penny faces for every first halt through 64 pairs, including silence through the bound. They compare BIDDER's three rows through height six, exchange siblings at depths 1–8 and test both controllers on every positive integer split of 28 and 29. The proofs in the answers cover the infinite questions.
 
 ## Leave somebody a turn
 

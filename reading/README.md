@@ -11,14 +11,15 @@
 | 7. Interaction ruling animal collective behavior depends on topological rather than metric distance | [Ballerini et al., arXiv:0709.1916v1](cache/ballerini.pdf) | Results, Figs. 2–3 and border correction |
 | 8. Limited interactions in flocks | [Bode, Franks & Wood, journal PDF](cache/bode-flocks.pdf) | §2, Table 1 and Figs. 1–2 |
 | 9. Modelling collective motion in animals and the impact of underlying social networks | [Bode, York PhD thesis](cache/bode-thesis.pdf#page=74) | Chapter 3, especially §3.5, pp. 83–87 |
+| 10. Bose-Einstein Condensate general relativistic stars | [Chavanis & Harko, arXiv:1108.3986v1](cache/condensate.pdf#page=12) | §VI.C, equations (84)–(90), Figs. 7 and 9 |
 
-All nine editions are present locally as PDFs. Git tracks their [SHA-256 manifest](SHA256SUMS). From the project root, verify the copies offline with
+Git tracks the [SHA-256 manifest](SHA256SUMS) of these ten PDF editions. From the project root, verify the copies offline with
 
 ~~~sh
 python3 reading/fetch.py --check
 ~~~
 
-To populate an empty cache, supply the directory holding the original coda PDF under the name in the manifest. The command also accepts local copies of any of the other eight files and fetches missing ones from the pinned URLs. The coda is the one edition for which this index has only a supplied copy. A second machine can use the existing nine-PDF directory as its input and populate the entire cache offline.
+To populate an empty cache, supply the directory holding the original coda PDF under the name in the manifest. The command also accepts local copies of the other files and fetches missing ones from the pinned URLs. The coda is the one edition for which this index has only a supplied copy. A second machine can use the existing cache directory as its input and populate the entire cache offline.
 
 ~~~sh
 python3 reading/fetch.py --from-dir /path/to/source-pdfs
@@ -89,3 +90,25 @@ Nikolai W. F. Bode, Daniel W. Franks and A. Jamie Wood, *Limited interactions in
 Nikolai W. F. Bode, *Modelling collective motion in animals and the impact of underlying social networks*, University of York PhD thesis (July 2011). In chapter 3, §3.5, eq. (3.2) specifies the partner lottery. Eqs. (3.3–3.5) give the desired repulsion, alignment and attraction velocities. The capped rotation comes before the position update in eq. (3.6). Only the focal bird advances. A step lasting $\Delta t$ comprises $N$ draws with replacement. Recording every $T=1$ second at $\Delta t=0.025$ seconds leaves 40 updates **on average** per individual between frames. The published comparison used 1,000 individuals and the final 90 seconds of 1,100-second runs. The appendix describes the convex-hull border treatment and how the breakpoint of the anisotropy fit was chosen. [Archived thesis, chapter 3](https://etheses.whiterose.ac.uk/id/eprint/1609/1/thesis_Nikolai_final_submission.pdf#page=74)
 
 **Swirl derivation.** The permitted turn is $120^\circ\times0.025=3^\circ$, enough to copy Alice's entire imposed $2^\circ$ signal in one alignment. A frame labelled “one step” can contain several updates of Dido or none.
+
+## 10. Two stars
+
+Pierre-Henri Chavanis and Tiberiu Harko, *Bose-Einstein Condensate general relativistic stars*, [arXiv:1108.3986v1](https://arxiv.org/pdf/1108.3986v1#page=12). Use the relativistic equation of state (84). The series of static solutions continues past the first mass peak at $\sigma=K\rho_c/c^2\simeq0.398$. The authors assign radial instability to that branch. See (89), Figs. 7 and 9, and the discussion following (95). For the growing solution when a squared radial frequency is negative, see [Kokkotas and Ruoff, §2](https://www.aanda.org/articles/aa/pdf/2001/05/aa10245.pdf#page=3).
+
+**Swirl calculation.** Give Dido only the radius and the static vacuum metric outside the star. Equation (54) makes this a measurement of radius and mass. Can two equilibria give the same readings? Let Alice choose different material constants $K=2\pi a\hbar^2/m^3$ for the two interiors.
+
+Run `python3 condensate.py`. In units $R_*=\sqrt{K/(2\pi G)}$ and $M_*=c^2R_*/G$ from (61)–(64), write $x=r/R_*$ and $z=M(r)/M_*$. Put $y=K\rho/c^2$ and $q=KP/c^4$. Equation (84) gives $y=w+3w^2$ and $q=w^2$ for $w\ge0$. Use enthalpy $h=\int_0^q dq/(y+q)=\tfrac12\log(1+4w)$. Hydrostatic balance and mass continuity (50)–(51) become
+
+$$
+\frac{dz}{dx}=2x^2 y,\qquad
+\frac{dh}{dx}=-\frac{z+2x^3q}{x(x-2z)}.
+$$
+
+Start with $y(0)=\sigma$. The leading central terms are $z=2\sigma x^3/3$ and $h=h(0)-(\sigma/3+q(0))x^2$. Integrate to the first zero of $h$. Bisect in $[0.30,0.31]$ and $[17,18]$ for surface compactness $z/x=0.15$. Radial steps 0.001 and 0.0005 give the following rounded values.
+
+| Interior | $\sigma$ | $R/R_*$ | $M/M_*$ | Radial stability from the paper |
+|---|---:|---:|---:|---|
+| A | 0.300808 | 2.035384 | 0.305308 | Stable |
+| B | 17.0365 | 1.227625 | 0.184144 | Unstable |
+
+Choose $K_B/K_A=(x_A/x_B)^2\simeq2.748912$ to match radii. Equal compactness then matches the masses to numerical precision. The [integrator](../condensate.py) computes static profiles only. The [checks](../test_counterfactuals.py) include both brackets and the paper's first peak. These are model equilibria. The [three-minute game](../onboarding/matter.md) takes only the doubling of a growing contribution from the stellar example.

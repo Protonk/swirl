@@ -20,6 +20,8 @@ What did we just lose? If the universe must admit **every** assembly of these pa
 
 [The halting problem and relative computability, §§3.2 and 3.5](https://plato.stanford.edu/entries/recursive-functions/)
 
+Now let Dido keep the program number and throw away one bit. [Can she decide whether any future reader will miss it?](keep.md)
+
 ## An adder with a halting light
 
 Here is a job for the second population. Take [BIDDER's tape](tape.md) as a binary fraction $C$. After `10 | 110` come sibling pairs, starting with `1010 | 1110`. At depth $d\ge1$ there are $2^d$ words of length $d+3$. Run an ordinary blank-input program $P$ one instruction per depth, counting the halt instruction. If it first stops at $d$, exchange the first two words at that depth only. Call the resulting fraction $C_P$.

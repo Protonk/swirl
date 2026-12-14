@@ -6,7 +6,8 @@ from fractions import Fraction
 from itertools import product
 
 from cards import changes, fair_windows, paired_windows
-from counterfactuals import closing_bit, coefficient, swap_positions
+from condensate import matched_pair, surface
+from counterfactuals import checked_departures, closing_bit, coefficient, swap_positions
 from dido import redeal
 
 
@@ -48,6 +49,41 @@ class NextDealTests(unittest.TestCase):
 
 
 class CounterfactualTests(unittest.TestCase):
+    def test_two_stars_at_the_same_compactness(self):
+        for step in (0.001, 0.0005):
+            r, m = surface(0.398, step)
+            self.assertAlmostEqual(r, 1.923, places=3)
+            self.assertAlmostEqual(m, 0.3076, places=4)
+            for below, above in ((0.30, 0.31), (18, 17)):
+                r, m = surface(below, step)
+                self.assertLess(m/r, 0.15)
+                r, m = surface(above, step)
+                self.assertGreater(m/r, 0.15)
+            a, b = matched_pair(step)
+            self.assertAlmostEqual(a[0], 0.300808, places=6)
+            self.assertAlmostEqual(b[0], 17.0365, places=4)
+            for _, r, m in (a, b):
+                self.assertAlmostEqual(m/r, 0.15, places=9)
+            self.assertAlmostEqual((a[1]/b[1])**2, 2.748912, places=6)
+
+    def test_one_checked_departure_per_pair(self):
+        # Compute x_n directly by normalizing 3**n into [1,2).
+        powers = [3**n for n in range(128)]
+        orbit = [Fraction(p, 1 << (p.bit_length() - 1)) for p in powers]
+        for delay in range(65):
+            stopped = [j >= delay for j in range(64)]
+            straight = list(checked_departures(0, stopped))
+            switched = list(checked_departures(1, stopped))
+            self.assertEqual(straight, list(enumerate(orbit))[::2])
+            self.assertEqual(switched[:delay], straight[:delay])
+            self.assertEqual(len(switched), 64)
+            for j, (n, x) in enumerate(switched):
+                self.assertEqual(n // 2, j)
+                self.assertEqual(x, orbit[n])
+                if j >= delay:
+                    self.assertEqual(n % 2, orbit[2*j] < Fraction(4, 3))
+                    self.assertGreaterEqual(x, Fraction(4, 3))
+
     def test_two_evaluators_and_three_inputs(self):
         def slots(k, j):
             if j == 1:

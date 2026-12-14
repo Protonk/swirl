@@ -8,6 +8,8 @@ Alice and Dido live inside the experiment. A clock can tell them when to look. A
 
 **Can Dido deal the cards for somebody else?** She has never seen a card. Give her a penny and let her try. [Take the next deal](onboarding/README.md) for a first conversation about Swirl, four counterfactuals and their worked answers.
 
+**What would a star look like in a universe where P = NP?** Ask Alice to keep an unstable star quiet for three minutes. Now make Dido's penny out of the same stuff. [Play the round](onboarding/matter.md) or pick your own pushes with `python3 grains.py 010`.
+
 ## Paper
 
 [**Penny For Your Thoughts?**](papers/penny-for-your-thoughts/penny-for-your-thoughts.pdf) · Five pages to take away. Alice keeps a penny under her hand. The clock keeps perfect time. Dido gets two slips in a row, both saying that no time has passed. Which way up is the penny?
@@ -51,7 +53,7 @@ python3 -m unittest -v
 
 The strongest recovery here is exact on **each** flash tape. Dido can report $(N_{\rm red}-L/2)^2$ for any window. Now let the lamp report only the **total** flashes. Both `R | RB` and `R | BB` are legal with a suitable pairing offset. Each gives one flash. Their squared discrepancies are 0 and 1. Telling Dido where the pairs start resolves the ambiguity.
 
-The notebook gives the derivations, records for a second player, and the assumptions for estimating variance from one history. The reading room indexes the nine PDF editions and gives the cache commands. [Mathematical notebook](NOTEBOOK.md) · [Reading room](reading/README.md)
+The notebook gives the derivations, records for a second player, and the assumptions for estimating variance from one history. The reading room indexes the PDF editions and gives the cache commands. [Mathematical notebook](NOTEBOOK.md) · [Reading room](reading/README.md)
 
 ## The eighth bird
 
