@@ -6,6 +6,12 @@ Alice lays three cards under a cover, in order red, red, black. She uses the fir
 
 Alice and Dido live inside the experiment. A clock can tell them when to look. A lamp can give them a relation between things they cannot see. Their evidence is the sequence of replies they can take home. The investigator keeps the hidden cards to score the answer.
 
+## Paper
+
+[**Penny For Your Thoughts?**](papers/penny-for-your-thoughts/penny-for-your-thoughts.pdf) · Five pages to take away. Alice keeps a penny under her hand. The clock keeps perfect time. Dido gets two slips in a row, both saying that no time has passed. Which way up is the penny?
+
+To rebuild the [paper](papers/penny-for-your-thoughts/penny-for-your-thoughts.tex), run `python3 papers/penny-for-your-thoughts/build.py` with ReportLab and pdfLaTeX installed. The script draws the figures and typesets the paper in a temporary directory. The experiments below work without either dependency.
+
 ## Three things to try with a pencil
 
 **Back Where?** Set a covered hand to one of twelve marks and advance it by 6, 4 and 2. Dido records each tick by leg and hears whether each leg ends home or away. The hand crosses zero on the four and finishes that leg away from zero. Try starting at 3, 4 and 5. After the four, the hand reads 1, 2 and 3 respectively. All three walks finish where they began. Leave the hand in place and change the next lap to 8, 2, 2. Start 3 now ticks on the second leg and ends it away. Start 4 ticks on the first and lands home. Start 5 ticks on the first and ends it away. The cost of naming this mark was one choice of departure and one more lap. Even a known mark leaves a question about the penny on sheet 9. Flipping at the rim seam or at the hand seam gives the same final face on every fixed-row circuit. Hold the rim still and climb twelve rows. Only the hand goes round. Which question requires giving the player a new move? [Sheets 6a–9](reading/cache/back-where.pdf#page=7)

@@ -170,6 +170,36 @@ class PennyClockTests(unittest.TestCase):
                     self.assertEqual(penny_bound(spread), min(m-1, d))
 
 
+class HalfMinuteTests(unittest.TestCase):
+    """The half-mark clock of Penny For Your Thoughts? has a fair bit at every cut."""
+
+    def test_longest_match_and_first_impossible_run(self):
+        for d in range(1, 6):
+            free = tape_law(d+1, Q(1, 2), 1, Q(1, 2))
+            self.assertEqual(tape_law(d+1, Q(1, 2), 1, Q(1, 2), d), free)
+            self.assertEqual(free[(0,)*(d+1)], Q(1, 4*8**d))
+            kept = tape_law(d+2, Q(1, 2), 1, Q(1, 2), d, totals=True)
+            self.assertEqual(kept[0], 0)
+            free = tape_law(d+2, Q(1, 2), 1, Q(1, 2), totals=True)
+            self.assertEqual(free[0], Q(1, 4*8**(d+1)))
+            self.assertEqual(variance(free), Q(d+3, 4))
+
+    def test_two_outside_zeros_and_the_post(self):
+        # Enumerate Alice's actual readings. The paper instead tracks labels.
+        for d in (None, 1, 2, 3, 4, 5):
+            for k in range(1, 11):
+                law = tape_law(k+2, Q(1, 2), 1, Q(1, 2), d, ends=True)
+                same = Q(1, 2**(1+k//d)) if d and k % d == 0 else 0
+                self.assertEqual(law[0, 0], (1-same)/16)
+
+        # Sum the first ten possible returns and price the geometric tail.
+        for d, answer in enumerate((Q(1, 18), Q(45, 784), Q(71, 1200)), 1):
+            lost = sum(Q(n*d, 2**(n*d+1))*Q(1, 2**(n+1)) for n in range(1, 11))
+            z = Q(1, 2**(d+1))
+            tail = d*z**11 * (11-10*z) / (4*(1-z)**2)
+            self.assertEqual((1-lost-tail)/16, answer)
+
+
 class DelayedEchoTests(unittest.TestCase):
     def test_negative_covariance_by_gap_and_unspent_remainder(self):
         x, stride, p = Q(1, 11), Q(4, 3), Q(1, 4)
