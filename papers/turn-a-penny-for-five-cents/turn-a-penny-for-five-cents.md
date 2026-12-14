@@ -73,11 +73,11 @@ For larger orders use a circuit description with a given size limit. At each NAN
 
 ## What else is made of it?
 
-Go round the room. For each grain on each knock ask for the cheapest way it could have shown the other face. Keep a separate answer to each question, marking impossible requests. There are $nT$ questions. **The whole book still takes polynomial time to write.** Open it at the grain in the star. Open it at the grain in the instrument that pronounced the star stable. Open it at the grain that remembers what the instrument said.
+Grant Alice $\mathsf P=\mathsf{NP}$ and the solver again. Go round the room. For each grain on each knock ask for the cheapest way it could have shown the other face. Keep a separate answer to each question, marking impossible requests. There are $nT$ questions. **The whole book still takes polynomial time to write.** Open it at the grain in the star. Open it at the grain in the instrument that pronounced the star stable. Open it at the grain that remembers what the instrument said.
 
 Start anywhere, even with a heap of grains that falls apart at the first knock. Use the heap as the reference for the bill. Cover any part of a working film. Hold the rest fixed and ask for the cheapest way to fill the hole. Cut right across the boundary between the apparatus and its maker. The procedure never asked which was which.
 
-Change the material. The same argument works whenever a proposed history has polynomial length and the rules, the bill and the required readings can be checked in polynomial time. Include any required assembly steps in the history and pay for writing them out.
+Change the material. Let both a history and its price in whole pennies fit in polynomially many bits. Suppose the rules, the bill and the required readings can be checked in polynomial time. Even if the bill runs to $b$ bits, halving the range of prices takes just $b$ questions once we know a history exists. Include any required assembly steps in the history and pay for writing them out.
 
 Give Dido her hand back. Ask for **one** preparation that survives **every** allowed sequence of pushes in the round. For a proposed preparation a defeating sequence is a short witness, assuming we can check the pushes and their consequences as above. Under the equality Alice can decide in polynomial time whether one exists. That makes safety a polynomial-time test too. Use it to search for a safe preparation. For a single grain driven directly by Dido, `010` requires mark 2 and `011` requires mark 3. She can spoil either preparation.
 

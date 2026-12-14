@@ -72,6 +72,28 @@ class PennyTests(unittest.TestCase):
         self.assertIsNone(first_loss(penny_contacts(), try_five, 3))
         self.assertEqual(first_loss(penny_contacts(True), try_five, 3), (3, (6,)))
 
+    def test_a_changed_mark_can_cost_more_than_one_bit(self):
+        # One changed column gives identical minimum prices under two tariffs.
+        # Ask for the same change at BOTH ends of 010 to tell them apart.
+        for changed, price in enumerate((5, 14)):
+            table = self.tables[changed]
+
+            def marks(columns):
+                return tuple(4*a + 2*b + c for a, b, c in zip(*columns))
+
+            side, middle = table[0, 1, 0], table[1, 0, 1]
+            start = marks((side, middle, side))
+            offers = {3: [], 7: []}
+            for columns in product(table.values(), repeat=3):
+                end = marks(columns)
+                if end[0] in offers:
+                    self.assertIsNone(first_loss(penny_contacts(changed), end, 3))
+                    digits = sum(bin(a ^ b).count("1") for a, b in zip(start, end))
+                    offers[end[0]].append((moved(start, end), digits))
+            for word, count in ((3, 1), (7, 2)):
+                best_marks, best_digits = map(min, zip(*offers[word]))
+                self.assertEqual((best_marks, best_digits), (price, count*price))
+
     def test_fixed_wiring_including_attempts_to_rewrite_the_question(self):
         wires, w = sample_contacts()
         self.assertEqual(len(wires), 269)

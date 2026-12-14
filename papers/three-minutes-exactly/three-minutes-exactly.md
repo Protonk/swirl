@@ -1,10 +1,10 @@
 # Three Minutes Exactly
 
-**Abstract.** Two stellar equilibria can agree in mass, radius and exterior field and differ in radial stability. We keep one feature of an unstable mode and give Alice a row of grains. She can prepare it to survive any prescribed sequence of pushes. A change to the last push on the order slip changes the initial position of every grain. The same change made by hand during the round has a different effect.
+**Abstract.** Two stellar models of the same radius agree in compactness to six decimal places and differ in radial stability. We keep one feature of an unstable mode and give Alice a row of grains. She can prepare it to survive any prescribed sequence of pushes. A change to the last push on the order slip changes the initial position of every grain. The same change made by hand during the round has a different effect.
 
 > What would a star look like in a universe where P = NP?
 
-Alice offers Dido two stars. She gives her the radius and as many readings of the static gravitational field outside as she likes. They agree. Squeeze one star a little and it rings. The other has a radial disturbance that grows.
+Alice offers Dido two spherical stars. Each comes with a slip giving the radius $R$ and the compactness $GM/(Rc^2)$ to six decimal places. The slips agree. Squeeze one star a little and it rings. The other has a radial disturbance that grows.
 
 Here is one way to make the offer. Use the relativistic equation of state (84) of Chavanis and Harko. Allow Alice to choose the material constant $K$ separately for each interior. Write $R_*=\sqrt{K/(2\pi G)}$, $M_*=c^2R_*/G$ and $\sigma=K\rho_c/c^2$ for the scaled central density. Integrating out to zero pressure gives the following two solutions, rounded.
 
@@ -13,7 +13,7 @@ Here is one way to make the offer. Use the relativistic equation of state (84) o
 | A | 0.300808 | 2.035384 | 0.305308 | 0.150000 |
 | B | 17.0365 | 1.227625 | 0.184144 | 0.150000 |
 
-Take $K_B/K_A=(2.035384/1.227625)^2$ to the displayed precision. The radii match, so the common compactness matches the masses as well. The vacuum metric outside depends only on the mass at a given radius. Yet the first mass peak, where the authors find the onset of radial instability, lies between the two at $\sigma\simeq0.398$.
+Choose $K$ in each row to give the agreed radius. This takes $K_B/K_A\simeq 2.74891$. At fixed radius, exact equality of compactness would match the masses and hence the static vacuum metrics outside. We chose the densities by fitting the last column. The first mass peak, where the authors find the onset of radial instability, lies between them at $\sigma\simeq0.398$.
 
 Ask Alice to keep the second star looking quiet for three minutes exactly. A growing contribution $A e^{\gamma t}$ stays below $\epsilon$ in magnitude through time $T$ if $|A|<\epsilon e^{-\gamma T}$. Each extra doubling time costs one more binary place of precision in $A$.
 

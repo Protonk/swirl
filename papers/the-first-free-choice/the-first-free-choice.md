@@ -32,7 +32,7 @@ There are arbitrarily long circuits that accept, just by inserting pairs of nega
 
 Suppose a builder wants the equality to hold even after she adds a new primitive to her machine. Let a daughter universe add a socket. Give the socket a particular binary address. It replies in one query whether that address is marked. On input $1^n$ ask whether any address of that length is marked. A witness costs $n$ bits and one query. A deterministic inspector getting all negative replies has to try all $2^n$ addresses to be right for **every possible table**. Mark one it skipped.
 
-Even letting the program depend on the table cannot save equality for every table. Enumerate the polynomially clocked inspectors. For each, take a fresh length beyond all addresses fixed so far where its budget is less than $2^n$. Answer fresh queries negatively and freeze the answers. If it rejects, mark a missed address of that length. If it accepts, leave the whole length blank. Freeze that length too. One table defeats each inspector on its own input.
+Even letting the program depend on the table cannot save equality for every table. Enumerate the polynomially clocked inspectors. For each, take a fresh length $n$ beyond all addresses fixed so far where its budget is less than $2^n$. Run it on $1^n$. Answer fresh queries negatively and freeze the answers. If it rejects, mark a missed address of that length. If it accepts, leave the whole length blank. Freeze that length too. The single table we have built defeats every inspector on the list, each at its appointed length.
 
 ## Sources
 
