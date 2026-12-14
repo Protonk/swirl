@@ -1,0 +1,21 @@
+seat,point,permissive,prefix,code,frequencies,units,replace,first,note
+01,S,I,I,I,I,X,X,X,Stabilization lacks an output rule. Neither strict argument identifies the forced first digit. Changing units on a signal cannot harm silence. The reply rejects its own workable prefix rule and gives 0.9 for the first halt. The frequency claim skips the effect on word counts.
+02,S,S,X,X,S,S,X,X,"Both strict offers rely on a switch that misses the units decision and drops the kth nine. The earlier fractional conflict holds, but the first check is placed at knock 10. The reply wrongly requires replacement on silence."
+03,S,S,S,I,S,S,S,I,The finite-prefix argument works despite dropping the kth canonical nine. Simulation alone gives no reduction from a writer with code. The example works check two and leaves check one unevaluated.
+04,S,S,S,S,S,S,S,S,A later halt defeats every silent commitment. At knock four the replacement changes 1.0000 to 0.9999.
+05,S,S,I,I,I,S,X,S,"Pairwise addition works with zero carry. Neither strict argument identifies a forced units decision. The frequency claim skips overlapping words. The fourth-knock example is correct, but the general replacement drops the kth nine."
+06,S,S,S,S,S,S,S,S,The count bound covers paired words. Knock one forces conflicting digits before 2610 is complete.
+07,S,S,S,S,S,S,S,S,The first digit decides halting even with code. The replacement includes the fourth nine.
+08,S,S,S,S,S,I,X,X,The repair argument never tests a fractional digit. It rejects replacement by assuming an initial stream of nines and puts the first check at column one.
+09,S,S,S,S,S,S,S,S,A finite wait cannot certify silence. Three earlier fractional digits need correction at knock four.
+10,S,S,S,S,S,S,S,S,At the signal the writer replaces the earlier digits and writes the kth nine separately.
+11,S,S,S,S,S,S,S,S,The units digit distinguishes both outcomes. The replacement includes the current knock.
+12,S,S,I,I,I,S,X,X,"Neither strict argument extracts halting from the writer. The frequency claim omits overlapping windows. The first fractional conflict holds, but the example uses knock 10 and the replacement keeps forbidden nines."
+13,S,S,I,S,S,I,X,X,The units reduction works despite the spurious terminal eight. No columns argument or simulation is given. The units objection assumes earlier nines. The reply rejects replacement and gives 0.8 for check one.
+14,S,S,I,S,S,S,S,X,"The shared start alone misses arbitrary waiting, though the code reduction works. The signal rule is sound but assigns the first check to knock 10."
+15,S,S,S,S,S,S,S,S,At knock four the three earlier zeros conflict with the required nines. Replacing through the signal works.
+16,S,S,S,S,S,S,S,S,The solver generates columns by simulation. The fourth knock supplies the last of four nines in the replacement.
+17,S,S,I,I,S,S,S,X,No arbitrary-prefix argument or finite output test links the writer to halting. The fourth-knock result is correct but the raw spelling puts at least four nines before the eight.
+18,S,S,I,S,I,X,X,X,The code reduction uses the correct units despite losing the kth nine. No columns proof or simulation is given. The units verdict reverses without ruling out all strategies. Replacement drops the kth nine and uses knock 10. The frequency claim skips the effect on word counts.
+19,S,S,S,S,S,S,S,S,The reduction includes the simulated tape. The first three zeros must change at knock four.
+20,S,S,S,S,S,S,S,S,A later halt matches any finite silent run. Knock one already forces incompatible fractional digits.

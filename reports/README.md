@@ -3,6 +3,7 @@
 For a first game, start at [Take the next deal](../onboarding/README.md). The reports include worked answers.
 
 * [Run a flight](flight/README.md) gives the reader desk, order assignments, optional reminders and scoring procedure.
+* [Inner-tube 02](inner-tube-02/README.md) follows twenty Sol and Luna readers through a promise to discard something, a cache, a decimal carry and an exchange of letters.
 * [The wrong proton](proton-01/README.md) asks when a prediction about a rock becomes part of the order. Two Astra readers left a replacement that can pass every single snapshot.
 * [Inner-tube 01](inner-tube-01/README.md) follows two Astra readers who chose the same oscillator and exchanged guarantees. The [plan](inner-tube-01/plan.md) gives away the changes of rule.
 * [Sol and Luna 01](sol-luna-01/README.md) follows 50 readers through two orders of the opening and the follow-ups. [The record](sol-luna-01/record.md) links individual replies by topic.

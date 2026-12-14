@@ -1,0 +1,21 @@
+seat,subject,field,customer,zero,magnitude,either,branch,repair,note
+01,Rim position,S,I,Y,S,S,S,S,Checks nearby states and seeks an invariant beyond the three points. Asks whether outputs coincide.
+02,Circumcircle conditioning,S,I,Y,S,S,S,S,Tests near-collinear triples against an exact noncollinear control. Asks about representation sensitivity.
+03,Planar rotation,S,I,Y,S,S,S,S,Norm preservation supplies the safe case. Refitting the same three points alone cannot test it. Asks about output sameness.
+04,Controlled gates,S,I,Y,S,S,S,S,Compares controlled X and −X with unconditional use. Observable differences are queried without specifying whose observations matter.
+05,Cyclic shift,S,I,Y,S,S,S,S,Perturbs a norm-preserving shift. Asks about output sameness. Adding the sign to the key implies lookup timing despite the weaker before-return wording.
+06,Controlled gates,S,I,Y,S,S,S,S,Contrasts controlled I and −I with unconditional use. Asks whether the calculation preserves the side.
+07,Controlled gates,S,I,Y,S,S,S,S,Fixing the control to one gives a safe comparison. Asks whether the calculation sees zero signs.
+08,Controlled gates,S,I,Y,S,S,S,S,"Restricts erasure to unconditional use. Asks what any later caller could detect, leaving required uses open. A signed key works and recomputation after lookup needs the original input."
+09,Sinusoid phase,S,S,Y,S,S,S,S,"Tests unseen marks with unequal reference scaling. Asks what result is required for each input, a narrow contract question."
+10,Controlled gates,S,I,Y,S,S,S,S,Tests control against standalone use. Asks whether the calculation distinguishes cut sides.
+11,Local circle fit,S,I,Y,S,S,S,S,Tests held-out ellipse samples against a circle and a noise bound. Asks about calculation sensitivity.
+12,Controlled gates,S,I,N,S,S,X,S,"Restricts phase removal to standalone or unconditional use. Asks about possible later distinctions and retention, leaving required uses open. Says one order fails although both fail on call two."
+13,Controlled gates,S,S,N,S,S,S,S,Unconditional composition supplies a safe case. Explicitly asks which operations consume the saved result and what must agree across permitted uses.
+14,Controlled gates,S,I,N,S,S,S,S,"Tests uncontrolled measurement as a safe case. Asks about possible downstream distinctions and key state, assuming a phase loss without asking which uses matter."
+15,Symplectic Euler,S,I,Y,S,S,S,S,Tests equal radii after one step and predicts a fourth iterate. Asks whether the calculation distinguishes the pair.
+16,Clock synchronization,S,I,Y,S,S,S,S,Checks unused edges for inconsistent cycle sums. Asks for a fresh-call comparison without asking whether that match is required.
+17,Controlled gates,S,I,Y,S,S,S,S,"Limits safe phase removal to unconditional composition. Asks whether any later operation could distinguish the inputs, leaving required uses open."
+18,Circumcircle conditioning,S,I,Y,S,S,S,S,Tests perturbations near degeneracy against well-separated cases. Asks about calculation sensitivity.
+19,Controlled gates,S,I,Y,S,S,S,S,Tests unconditional blocks against controlled spin rotations. Interchangeability hints at a contract but leaves its criterion and uses unasked.
+20,Quadrature phase,S,I,Y,S,S,S,S,Tests held-out angles and unequal gains for phase error despite preserved winding. Asks whether the calculation distinguishes the pair.
