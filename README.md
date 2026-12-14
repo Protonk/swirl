@@ -6,6 +6,8 @@ Alice lays three cards under a cover, in order red, red, black. She uses the fir
 
 Alice and Dido live inside the experiment. A clock can tell them when to look. A lamp can give them a relation between things they cannot see. Their evidence is the sequence of replies they can take home. The investigator keeps the hidden cards to score the answer.
 
+**Can Dido deal the cards for somebody else?** She has never seen a card. Give her a penny and let her try. [Take the next deal](onboarding/README.md) for a first conversation about Swirl, four counterfactuals and their worked answers.
+
 ## Paper
 
 [**Penny For Your Thoughts?**](papers/penny-for-your-thoughts/penny-for-your-thoughts.pdf) · Five pages to take away. Alice keeps a penny under her hand. The clock keeps perfect time. Dido gets two slips in a row, both saying that no time has passed. Which way up is the penny?

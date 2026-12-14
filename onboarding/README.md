@@ -1,0 +1,33 @@
+# Take the next deal
+
+Alice covers the cards. At every knock she slides one card past its predecessor. The lamp lights if the colours differ. You are Dido. You get
+
+~~~text
+knock    1 2 3 4 5 6
+lamp     0 1 1 1 0 1
+~~~
+
+Behind the cover Alice either tosses a fair coin for each card or deals independent fair pairs `RB` and `BR`. In the second game you might have joined at either place in a pair, with equal chances. She keeps her choice of game to herself.
+
+**Can you take Alice's place for the next player?** You have a penny, a supply of cards with red on one side and black on the other, and a second lamp wired like the first. You can set the penny and turn it over. No tossing. Count off a fixed number of reports to get started. Issue your first card on the last of those knocks and one card on every knock thereafter. The next player gets the comparisons on the new deck and the corresponding knocks.
+
+Use one rule that works for either deal. For every length your new deck must have the right probabilities for whole strings of cards. Can your listener do it again? How many knocks does each generation cost?
+
+[Turn over the first card](deal.md)
+
+## Four counterfactuals
+
+When playing with Adam, try giving him the first consequence you can defend. He may take away something you used. When playing alone, work the example in the answer and try to break it. If a proposed universe won't run, show the two instructions that collide and run a nearby one that will.
+
+1. **What breaks in a mathematical universe where P = NP everywhere?** Give every inhabitant a fast way to decide whether a proposed circuit can work. The lamp says `01`. Build a past for it. Now tell me which past happened. [The first free choice](search.md)
+2. **Suppose every parameter could be identified. Would every experiment have a unique explanation?** BIDDER's watcher hears `1, −1`. The evaluator has put down the pencil. Can she certify that all later reports will be zero? [The two children of 342](identity.md)
+3. **Suppose a machine could always be detected by counting words in its output.** Give Dido the binary spellings of `2, 6, 10, 14, …` run together. Which word will expose the machine? What would have to go wrong with Copeland–Erdős? [The address of a zero](tape.md)
+4. **Suppose every machine could find out whether any machine would stop. Could we still build the machines we build here?** Let the answer operate a switch. Then try making a machine that issues only correct certificates, using integers for everything, including its own address. [Gödel and Turing at the same bench](machines.md) · [What can one bit from outside do?](contact.md)
+
+Run `python3 counterfactuals.py` from the Swirl root for the investigator's reveal. [The finite checks](../test_counterfactuals.py) follow both deals through every possible generation starting with 2–12 reports. They compare BIDDER's three rows through height six, exchange siblings at depths 1–8 and test both controllers on every positive integer split of 28 and 29. The proofs in the answers cover the infinite questions.
+
+## Leave somebody a turn
+
+Swirl asks what a universe must allow if one of its inhabitants is to build a universe in turn. The next player should be able to check something you got wrong. Leave them a public record, the move they can make and a question you haven't answered for them. Keep your prediction and the evidence for it separately.
+
+For example, put the lamp back under the cover between flashes. Take away the knocks. How will your listener know that a zero has happened?

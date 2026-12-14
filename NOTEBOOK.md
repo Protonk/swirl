@@ -1,10 +1,11 @@
 # What can Dido take home?
 
-Give Alice a hidden history $h$ and Dido a public record $r(h)$. Cover the reveal column before doing each experiment. Three tests use the same table in different ways.
+Give Alice a hidden history $h$ and Dido a public record $r(h)$. Cover the reveal column before doing each experiment. Four tests use the same table in different ways.
 
 1. **Identification.** Write the possible values of a target $T(h)$ beside each record. A singleton gives an exact decoder. Two different entries on one row defeat every decoder of that record.
 2. **Accumulation.** Specify a physical state $s_j$ at a cut before running the experiment. Try to write the discrepancy on $(a,b]$ as $H(s_b)-H(s_a)$ with one fixed bounded $H$. Joining intervals then cancels the common term. Record which part of $s_j$ the player can observe.
 3. **Fluctuation.** Choose a stationary law, an observable and a family of windows. For a count $N(W)$ compare $\operatorname{Var}N(W)$ with the window volume $|W|$. The geometric hyperuniformity test is $\operatorname{Var}N(W)/|W|\to0$ as the windows grow. The numerator may grow. An endpoint formula for the count minus its mean gives a sufficient bound. An ensemble variance alone gives Dido no decoder for a particular history.
+4. **Construction.** Can Dido use what she receives to give a new player the same game? Specify which observations, laws and moves the new player inherits. Account for the clock, the material and any part of the record spent in getting started. [Deal from the lamp](onboarding/README.md) and try it a second time.
 
 ## A. A lamp between cards
 

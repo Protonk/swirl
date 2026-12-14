@@ -27,6 +27,21 @@ def squared_red_error(flashes):
     return Fraction(sign_sum**2, 4)
 
 
+def redeal(flashes):
+    """Make cards from timed lamp reports. The second report issues the reference."""
+    face = 0
+    first = True
+    for changed in flashes:
+        if changed not in (0, 1):
+            raise ValueError("a flash report must be a bit")
+        if changed:
+            face ^= 1
+        if first:
+            first = False
+        else:
+            yield "RB"[face]
+
+
 def squared_errors_from_total(length, total, offset=None):
     """All possible answers in the paired model. Card 0 is the predecessor.
 
