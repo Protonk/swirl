@@ -1,0 +1,1059 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In plain sight · Swirl</title>
+<style>
+:root{--night:#071820;--milk:#faf2dc;--ink:#163134;--aqua:#84dfcf;--gold:#ffbc76;
+  --paper:#f5f0e4;--copper:#9f4829;--line:#17353b38;--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html{background:var(--night);scroll-behavior:smooth}
+body,figure,h1,h2,h3,p{margin:0}
+body{font:16px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper)}
+button,select,input{font:inherit;color:inherit;cursor:pointer}
+button,a,select,input{touch-action:manipulation}
+button,select{background:none;border:1px solid var(--line);border-radius:4px;padding:.58em .98em;min-height:41px;
+  font-size:14px;font-weight:550;transition:color .15s,background .15s,border .15s}
+button:hover,select:hover{border-color:currentColor}
+button[aria-pressed=true],.filled{background:var(--ink);color:var(--paper);border-color:transparent}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #ee884c;outline-offset:3px}
+button:disabled{cursor:default;opacity:.45}
+[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:.2em}
+h1,h2,h3,.display{font:400 1em/1.04 var(--serif);letter-spacing:-.044em;text-wrap:balance}
+h1,h2{font-size:clamp(42px,4.15vw,67px);margin:.24em 0 .22em}
+h3{font-size:clamp(26px,2.4vw,36px);margin-bottom:.42em}
+small,.small{font-size:14px;line-height:1.48}
+.kicker,nav,.tag,.figure-no{font:500 12px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.115em}
+.kicker,.tag{color:var(--copper)}
+.wrap{width:min(90%,1420px);margin:auto}
+.flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.mast{border-bottom:1px solid var(--line);padding:19px 0}
+.mast a{text-decoration:none}
+.wordmark{display:flex;align-items:center;gap:10px;font:italic 30px/1 var(--serif);letter-spacing:-.055em}
+nav{display:flex;align-items:center;gap:clamp(16px,3vw,50px)}
+nav a:hover,.wordmark:hover{color:var(--aqua)}
+.issue{color:#b8cac9;letter-spacing:.07em;font:12px var(--mono);margin-left:12px;border-left:1px solid var(--line);padding:4px 0 4px 20px}
+.night{--line:#adcdc93a;background:var(--night);color:var(--milk);color-scheme:dark}
+.night .kicker,.night .tag,.night em{color:var(--gold)}
+.night button[aria-pressed=true],.night .filled{color:var(--night);background:var(--milk)}
+.night .small,.night small{color:#c0d3d3}
+.hall{overflow:hidden}
+.duet{display:grid;grid-template-columns:minmax(318px,33%) minmax(0,1fr);gap:3%;padding:clamp(29px,3.5vw,60px) 0 26px;position:relative}
+.prompt{position:relative;z-index:1;align-self:start}
+.lead{font:400 clamp(18px,1.55vw,23px)/1.38 var(--serif);text-wrap:pretty}
+.prompt .lead{max-width:24em}
+.board{display:grid;grid-template-columns:repeat(8,1fr);width:min(100%,clamp(210px,30vh,315px));aspect-ratio:1;margin:18px 0 5px;
+  box-shadow:0 0 0 1px #dce4cd40,0 14px 26px #0002;background:#dacfb4}
+.sq{position:relative;display:grid;place-items:center;color:#173f42;background:#e2d9be}
+.sq.dark{background:#51787b;color:#eff0ce}
+.sq.mark{background:#e7a85f;color:#061c21}
+.sq.from{box-shadow:inset 0 0 0 2px #efbd77}
+.sq svg{width:94%;height:94%;position:absolute;overflow:visible}
+.file,.rank{position:absolute;font:9px/1 var(--mono);bottom:1px;right:2px;opacity:.85}
+.rank{left:2px;top:2px;bottom:auto;right:auto}
+.decisions{display:flex;gap:8px;margin:14px 0}
+.decisions button{min-width:118px}
+#sequence{color:#e8c185;letter-spacing:.01em;font:14px/1.6 var(--mono);min-height:22px}
+#chessResult{margin-top:8px;max-width:31em;min-height:0}
+.text-btn{border:0;text-decoration:underline;text-underline-offset:.22em;padding:0 4px;font-weight:400}
+.plate{min-width:0;display:flex;flex-direction:column;position:relative}
+.plate-top{position:relative;z-index:2;pointer-events:none}
+.plate-top button{pointer-events:auto}
+.plate-top .tag{color:var(--aqua)}
+#caption,#targetName{text-transform:none}
+.plate-top button,.turn{border:0;font:12px var(--mono);padding:5px;min-height:32px}
+.scene{position:relative;flex:1;min-height:clamp(390px,55vh,720px);margin:0 -4%;display:grid;place-items:center}
+#tree{display:block;width:100%;height:100%;position:absolute;cursor:grab;touch-action:pan-y;user-select:none}
+#tree.grabbing{cursor:grabbing}
+.legend{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 13px;padding:4px 0 14px}
+#count{font:400 clamp(29px,3vw,44px)/1 var(--serif);letter-spacing:-.035em;font-variant-numeric:lining-nums tabular-nums}
+.legend .tag{margin-left:auto;font-size:11px;color:#c1d3d3}
+.legend b{font-weight:500;color:var(--gold)}
+.controls{padding:13px 0 2px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;align-items:center}
+.controls button{font-weight:450;min-height:36px;padding:.4em .8em}
+.choices{display:flex;gap:5px;flex-wrap:wrap}
+.choices button:not([aria-pressed=true]){border-color:transparent}
+.choices button:hover{border-color:currentColor}
+.flow{display:flex;align-items:center;flex:1;min-width:192px;max-width:312px;gap:10px;color:#c6d9d7;font:12px var(--mono)}
+.flow input{flex:1;min-width:64px;width:100%;accent-color:var(--aqua)}
+.flow output{min-width:4em;text-align:right}
+.inspect{padding:20px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(280px,32%) 1fr;gap:3%;align-items:center}
+.inspect select{max-width:100%;min-width:102px}
+.inspect p{max-width:50em}
+details{border-top:1px solid var(--line);font-size:15px;padding:18px 0}
+summary{cursor:pointer;font-size:14px;width:fit-content}
+details p{max-width:55em;margin:.7em 0}
+details .math{font:18px/1.6 var(--serif)}
+aside{padding:25px 0 39px}
+.chapter{padding:clamp(50px,6vw,94px) 0}
+.chapter h2{max-width:13em}
+.chapter .lead{max-width:25em}
+.chapter .split+details{margin-top:30px}
+.split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:7%;align-items:start}
+.story p+p{margin-top:1em}
+.story .small{max-width:32em}
+.story .flex{margin-top:19px;gap:7px}
+.story button{min-width:96px}
+.answer{padding:17px 0;min-height:6em;max-width:30em}
+.answer strong{font:normal 23px/1.25 var(--serif);color:var(--copper);display:block;margin-bottom:6px}
+.game{min-width:0}
+.spread-cards{display:flex;gap:clamp(4px,.63vw,10px)}
+.pip{font:normal clamp(18px,2vw,28px) var(--serif);color:#143b42;line-height:1}
+.red{color:#b7422e}
+.card{position:relative;display:flex;align-items:center;justify-content:center;background:#fffcf3;border:1px solid #978f771f;
+  box-shadow:0 2px 2px #3b28181c,0 6px 14px #3b28180c;border-radius:6px;aspect-ratio:5/7;width:clamp(0px,15.5%,91px);font-size:clamp(24px,3.7vw,59px)}
+.card span{position:absolute;top:7%;left:10%;font:bold .37em/1 var(--serif);letter-spacing:-.1em}
+.card span:last-child{inset:auto 10% 7% auto;transform:rotate(180deg)}
+.card.used{box-shadow:0 0 0 2px #b25532,0 5px 13px #ac572832;transform:translateY(-3px)}
+.deal{display:grid;grid-template-columns:88px 1fr;gap:8px;align-items:center;margin-bottom:15px}
+.deal .tag{font-size:11px;color:var(--ink)}
+.lab{margin-top:18px;border-top:1px solid var(--line);padding-top:17px}
+.pair-row{display:flex;gap:5px;margin:14px 0 9px;align-items:flex-start}
+.pair-row button{min-width:0;flex:1;padding:.6em 0;color:inherit}
+.pair-row .pip{font:500 clamp(14px,1.35vw,19px) var(--serif);letter-spacing:-.04em}
+.pair-row button[aria-pressed=true] .pip{color:var(--paper)}
+.pair-row button[aria-pressed=true] .red{color:#ffb68f}
+.dots{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;width:72%;max-width:57px;margin:9px auto 1px}
+.dots i{display:block;aspect-ratio:1;background:#9da7a0;border-radius:50%}
+.dots .good{background:#d46935;border-radius:1px;transform:rotate(45deg) scale(.95)}
+#scan{min-height:3.2em}
+.partner{background:#103338;--night:#103338}
+.partner .split{align-items:center}
+.partner .tag{color:var(--aqua)}
+.partner .lab{margin-top:30px}
+.partner .choices{margin:16px 0}
+.partner .choices button{font-weight:500}
+#targets{display:grid;grid-template-columns:1fr 1fr;gap:8%;margin:14px 0 24px}
+.half{text-align:center;flex:1;min-width:0}
+.half .rail{height:44px;display:flex;align-items:flex-end;gap:3%;border-bottom:1px solid var(--line);margin-bottom:8px}
+.rail i{flex:1;height:54%;background:#6e9a98;border-radius:1px 1px 0 0}
+.rail .hit{height:100%;background:var(--gold)}
+#scouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#scouts .play{text-align:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.play .pair{display:flex;justify-content:center;gap:7px;margin:6px 0}
+.play .toss{width:31px;height:31px;border:1px solid #89a7a7;border-radius:50%;display:grid;place-items:center;font:16px var(--serif)}
+.play .toss.hit{background:var(--gold);color:#152a33;border:0}
+#coverage{margin:22px 0 6px;font-size:clamp(25px,2.35vw,35px);letter-spacing:-.025em}
+#record{font-size:14px;margin-top:8px}
+.coin-chapter{background:#dfebe6;--copper:#8c3c23}
+.coin{display:block;width:110px;height:110px;flex:none;filter:drop-shadow(0 5px 3px #69240027)}
+.money{display:flex;align-items:center;gap:16px;margin:24px 0}
+.money .small{max-width:20em}
+#coins{display:grid;gap:16px}
+.coin-controls{margin:6px 0 25px}
+.coin-controls button{padding-inline:.72em}
+.slips{display:grid;grid-template-columns:1.16fr repeat(4,1fr);align-items:center;gap:6px}
+.slips>div{text-align:center}
+.slips .who{text-align:left}
+.slips.head{font-size:13px;line-height:1.26;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.slips .n{font:400 clamp(28px,3vw,42px)/1 var(--serif);font-variant-numeric:lining-nums}
+.slips .diff{color:#a03916;background:#f8d3af75;border-radius:6px}
+.slips .cell{padding:9px 0;min-height:75px}
+.marks{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin:8px auto 0;max-width:80px}
+.marks i{display:block;width:9px;height:13px;border-radius:2px;background:#17534e}
+.diff .marks i{background:#b25026}
+#coinAnswer{font:21px/1.33 var(--serif);margin-top:20px;max-width:32em;text-wrap:pretty}
+#coinMore{margin-top:12px}
+footer{padding:46px 0}
+footer .display{font-size:clamp(27px,3.1vw,48px);line-height:1.13;max-width:27em;letter-spacing:-.03em}
+footer .small{margin-top:28px}
+@media(max-width:1040px){
+  .wrap{width:92%}.duet{grid-template-columns:303px minmax(0,1fr)}.inspect{grid-template-columns:303px 1fr}
+  .split{gap:5%}.controls{gap:9px}.deal{grid-template-columns:77px 1fr}.scene{min-height:375px}
+  .legend .tag{display:none}.flow{max-width:100%}.choices button{font-size:13px}.pip.card{width:18%}
+}
+@media(max-width:780px){
+  .wrap{width:89%}.mast{padding:13px 0}.wordmark{font-size:26px}.wordmark svg{width:30px}.issue{display:none}
+  nav{letter-spacing:0;font-size:11px;gap:15px}
+  .duet,.split,.inspect{display:flex;flex-direction:column;gap:23px}
+  .prompt,.game,.plate,.story,.inspect>*{width:100%}
+  .prompt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px}
+  .prompt>h1,.prompt>.kicker,.prompt>.lead{grid-column:1/-1;max-width:100%}
+  .prompt .lead{margin-bottom:19px}.board{width:min(100%,280px);margin:0;align-self:center}
+  .decisions{margin:5px 0;flex-wrap:wrap;gap:6px}.decisions button{min-width:0}
+  .scene{min-height:0;aspect-ratio:1.32}.plate-top{position:relative}.plate{border-top:1px solid var(--line);padding-top:10px}
+  .inspect{gap:12px}.chapter h2{max-width:100%}.chapter .lead,.story .small{max-width:100%}
+  .card{font-size:clamp(29px,7vw,55px)}.pip.card{width:min(18%,84px)}.pair-row .pip{font-size:17px}
+  .answer{min-height:0;padding-bottom:0}.lab{margin-top:12px}.coin-controls{margin-top:0}
+}
+@media(max-width:500px){
+  .prompt{gap:0 12px;grid-template-columns:56% 1fr}.file,.rank{font-size:7px}
+  .prompt .lead{font-size:17px}.prompt h1{font-size:41px}.decisions{display:grid}.decisions button{padding:6px 4px;min-height:38px;font-size:13px}
+  #sequence{font-size:12px}#chessResult{font-size:13px;min-height:0;grid-column:1/-1}
+  .scene{aspect-ratio:1.15}.legend{gap:7px;padding-bottom:10px}.legend small{font-size:13px}
+  .controls .choices{width:100%;justify-content:space-between}.controls button{padding:.45em .61em}
+  .deal{display:block}.deal .tag{display:block;margin:12px 0 7px}.spread-cards{gap:6px}
+  .card{font-size:9vw}.pair-row{gap:3px}.pair-row .pip{font-size:4vw}.dots{gap:2px}
+  .slips{gap:2px}.slips.head{font-size:12px}.slips .small{font-size:13px}.marks{max-width:48px}
+  .coin-controls button{font-size:13px}.coin{width:85px;height:85px}.marks i{width:7px;height:10px}
+  .kicker,.tag{font-size:11px}.partner .choices button{font-size:13px;padding-inline:.56em}.play .toss{width:26px;height:26px}.play .pair{gap:3px}.play .small{font-size:12px}.issue{display:none}nav{gap:9px;letter-spacing:0;font-size:10px}.wordmark{gap:5px}
+  .plate-top button{font-size:11px}.plate-top{gap:5px}.plate-top .tag{letter-spacing:.03em}.plate-top button{padding-inline:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="night hall" id="queen">
+<div class="wrap">
+<header class="flex spread mast">
+  <div class="flex">
+    <a class="wordmark" href="#queen"><svg viewBox="0 0 40 40" width="37" height="37" fill="none" stroke="currentColor" aria-hidden="true">
+      <ellipse id="orbit" cx="20" cy="20" rx="18" ry="8" transform="rotate(-25 20 20)"/>
+      <use href="#orbit" transform="rotate(30 20 20)"/><use href="#orbit" transform="rotate(60 20 20)"/>
+      <use href="#orbit" transform="rotate(90 20 20)"/><use href="#orbit" transform="rotate(120 20 20)"/><use href="#orbit" transform="rotate(150 20 20)"/>
+    </svg>Swirl</a><span class="issue">In plain sight</span>
+  </div>
+  <nav aria-label="Plates"><a href="#queen">Chess</a><a href="#river">Poker</a><a href="#partners">Partners</a><a href="#penny">Penny</a></nav>
+</header>
+<div class="duet">
+  <div class="prompt">
+    <div class="kicker">I &nbsp; / &nbsp; The offer</div>
+    <h1>Take my <em>queen.</em></h1>
+    <p class="lead">I’ve just moved my knight to e5. You’re Black. Which capture keeps me from forcing mate in my next two moves?</p>
+    <div class="board" id="board" role="img"></div>
+    <div>
+      <div id="sequence"></div>
+      <div class="decisions">
+        <button id="queenTake" aria-pressed="false">Take queen</button>
+        <button id="knightTake" aria-pressed="false">Take knight</button>
+      </div>
+      <div class="flex" id="replay" hidden>
+        <button id="nextMove"></button>
+        <button id="again" class="text-btn">Start over</button>
+      </div>
+    </div>
+    <p id="chessResult" class="small" aria-live="polite"></p>
+  </div>
+  <figure class="plate" aria-label="The tree of legal moves">
+    <div class="plate-top flex spread">
+      <span class="tag" id="caption">After 5…Bxd1</span>
+      <button id="save" aria-label="Save the current tree as a high resolution PNG">Save print ↓</button>
+    </div>
+    <div class="scene">
+      <canvas id="tree" role="img" tabindex="0" aria-label="Drag or use arrow keys to rotate the tree" aria-describedby="countText"></canvas>
+    </div>
+    <figcaption>
+      <div id="countText" class="legend" aria-live="polite">
+        <span id="count"></span><small id="measure"></small><span class="tag">Drag to turn</span>
+      </div>
+      <div class="controls">
+        <div class="choices" role="group" aria-label="Which lines to light">
+          <button data-filter="all" aria-pressed="true">All lines</button>
+          <button data-filter="mate" aria-pressed="false">Mates</button>
+          <button data-filter="force" aria-pressed="false">Forced mates</button>
+        </div>
+        <label for="time" class="flow">Flow <input id="time" type="range" min="0" max="200" value="68" aria-label="Time of the unforced flow">
+          <output id="timeValue" for="time"></output></label>
+      </div>
+    </figcaption>
+  </figure>
+</div>
+<div class="inspect">
+  <label class="flex">White’s first move <select id="attack"></select></label>
+  <p class="small" id="reply" aria-live="polite"></p>
+</div>
+<details>
+  <summary>How to read the tree</summary>
+  <p>The board starts after 1. e4 e5 2. Nf3 Nc6 3. Bc4 d6 4. Nc3 Bg4 5. Nxe5. We compare two of Black’s legal captures. The first picture assumes Black takes the queen. Turn it with a drag or the arrow keys.</p>
+  <p>From the foot of the tree, every stem is a White move, every fork a Black reply and every fine tip a legal White finish. Lines can meet the same position. We count histories. In the full tree the colours distinguish nearby bundles. Select Mates to light just the paths ending in checkmate.</p>
+  <p>For a force, pick one White move. Every Black reply to <em>that move</em> must admit a mating finish. White can choose the finish after seeing the reply. A single escape spoils the guarantee. The test ends at White’s seventh move.</p>
+  <p>Suppose I play 5. Nxe5 counting on you to grab my queen. You can see every piece. What you can’t see is which reply I’ve worked out, or how far I’ve guessed you’ll look.</p>
+  <p class="small"><a href="https://handbook.fide.com/chapter/e012023">FIDE Laws of Chess, articles 3 and 5</a> · Legal moves and checkmates counted with chess 1.11.2.</p>
+  <button id="poster">Save the two-tree comparison ↓</button>
+</details>
+<details>
+  <summary>What moves the ink?</summary>
+  <p>Put the tree in a periodic box of side 2π. Each point of ink rides a horizontal shear. Write e(s) = (sin s, cos s, 0). The two waves have (k, a, φ) equal to (1, 1.35, 0) and (2, 1.8, 0.7).</p>
+  <p class="math">u(z,t) = ∑ a exp(−k²t) e(kz + φ)</p>
+  <p>The velocity has no vertical component and varies only in height. Its divergence and advective derivative u·∇u both vanish. Each term solves the heat equation. With constant pressure and viscosity one this solves the unforced three-dimensional Navier–Stokes equations.</p>
+  <p>Height is fixed along a path. The displacement from time zero is therefore</p>
+  <p class="math">∑ a (1 − exp(−k²t)) e(kz + φ) / k².</p>
+  <p>We evaluate that expression directly on the ink, showing a continuous lift of the box. The camera, finite curve samples and pixels are drawing choices. The tree comes from the moves. The flow only carries it.</p>
+</details>
+<aside><p class="lead">I can show you the whole board and still bet on where you’ll stop looking.</p></aside>
+</div>
+</section>
+
+<section id="river" class="chapter">
+<div class="wrap">
+  <div class="split">
+    <div class="story">
+      <div class="kicker">II &nbsp; / &nbsp; The river</div>
+      <h2>I’ll turn mine <em>up.</em></h2>
+      <p class="lead">One chip in the pot. I bet one more. You see all thirteen cards. Do you call?</p>
+      <p class="small">Watch the shuffle if you like. Play Omaha high with both hands exposed. Each of us must use exactly two cards from our own hand and three from the board. No cards are coming.</p>
+      <div class="flex">
+        <button id="fold" aria-pressed="false">Fold</button>
+        <button id="call" aria-pressed="false">Call one</button>
+        <button class="text-btn" id="newBet" hidden>Try again</button>
+      </div>
+      <div class="answer" id="pokerAnswer" aria-live="polite"></div>
+    </div>
+    <div class="game">
+      <div class="deal"><span class="tag">Board</span><div class="spread-cards" id="common"></div></div>
+      <div class="deal"><span class="tag">My bet</span><div class="spread-cards" id="bettor"></div></div>
+      <div class="deal"><span class="tag">Your hand</span><div class="spread-cards" id="caller"></div></div>
+      <div class="lab">
+        <div class="flex spread">
+          <label class="small">Check the first <select id="budget" aria-label="Number of pairs checked"></select> pairs</label>
+          <button id="reverse">Reverse order</button>
+        </div>
+        <div class="pair-row" id="pairs" role="group" aria-label="Your two-card choices"></div>
+        <div class="small" id="scan" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <details>
+    <summary>What did the bluff buy?</summary>
+    <p>I know I’m beaten. Checking loses the pot. If I bet and you fold, I gain the chip already there. If you call, my extra chip goes to you. With even stakes I need you to fold more than half the time for the bet to pay on average.</p>
+    <p>Try five pairs in each order. Give me all six in both trials. I’m betting on which calculation you’ll finish before you choose. An exact evaluator with time to finish leaves me no such opening here.</p>
+    <p>The exposed hands remove a second reason to bluff in ordinary poker. Players there can have different cards consistent with the same public betting history. Here the cards stay put, even when the verdict changes.</p>
+    <p class="small"><a href="https://www.pokerstars.com/poker/games/omaha/">Omaha high, hand construction</a> · Each pair combines with ten triples, in board order. A copper diamond marks a five-card hand that beats my best.</p>
+  </details>
+</div>
+</section>
+
+<section class="chapter night partner" id="partners">
+<div class="wrap">
+  <div class="split">
+    <div class="story">
+      <div class="kicker">III &nbsp; / &nbsp; The search</div>
+      <h2>You take <em>half.</em></h2>
+      <p class="lead">You and a friend each have time to check half the list. You can’t talk once you start. Each of you must be equally likely to take the left half or the right.</p>
+      <p class="small">Exactly one entry pays. Either of you will find it half the time. How often will you both miss?</p>
+      <div class="choices flex" role="group" aria-label="What to search">
+        <button data-job="cards" aria-pressed="true">Poker pairs</button>
+        <button data-job="moves" aria-pressed="false">Chess moves</button>
+      </div>
+    </div>
+    <div class="game">
+      <div class="tag" id="targetName"></div>
+      <div id="targets" role="img"></div>
+      <div class="choices" role="group" aria-label="How to assign the two searches">
+        <button data-rule="separate" aria-pressed="true">Two pennies</button>
+        <button data-rule="same" aria-pressed="false">Same half</button>
+        <button data-rule="opposite" aria-pressed="false">Opposite halves</button>
+      </div>
+      <p id="rule" class="small"></p>
+      <div id="scouts" role="img"></div>
+      <div id="coverage" class="display" aria-live="polite"></div>
+      <p class="small">Each column is equally likely. You’re first in each pair. Gold marks a find.</p>
+    </div>
+  </div>
+  <details class="lab">
+    <summary>What exactly does one bit buy?</summary>
+    <p>We use the original card order. For chess we sort White’s first moves by their written notation after Black takes the queen. Checking a move includes every answer and finish under it. We divide by number of first moves. The work beneath them varies.</p>
+    <p>For either list, a friend assigned the losing half has only one way to guarantee a find between you. You must have the other half. Fair assignments give each friend a one-half chance to miss. With no joint misses, those two events exhaust the possibilities. The assignments have to be opposite. One friend’s assignment determines the other’s, one shared bit.</p>
+    <p>If all you want is coverage, agree beforehand that you always take the left. The coin buys the fair individual assignments. Even a public toss would work here. Now let a customer ask whether the two of you have the same clock as Alice.</p>
+  </details>
+  <details>
+    <summary>What happens as the tree grows?</summary>
+    <p>Give me a list of possible defences made of d binary choices. There are 2ᵈ routes. Suppose your only test of my claim “they all lose” is to check one complete route at a time. I can report a loss on every route you check. While even one route remains unchecked, those reports fit two tables. In one I was telling the truth. In the other an unchecked route wins.</p>
+    <p>Every finite table yields to enumeration. Every fixed allowance of checks fails on some size. A rule connecting different entries may let a player settle many at once. The argument concerns independent entries and that one test. It supplies no general lower bound for chess or poker.</p>
+  </details>
+</div>
+</section>
+
+<section id="penny" class="chapter coin-chapter">
+<div class="wrap">
+  <div class="split">
+    <div class="story">
+      <div class="kicker">IV &nbsp; / &nbsp; The wire</div>
+      <h2>Lend me <em>a penny.</em></h2>
+      <p class="lead">Two clocks ring late on three slips and two slips out of six. How often do they ring late together?</p>
+      <p class="small">Alice knows the slip. She sends one of five symbols to Dido, who rings both clocks. Two builders, 03 and 05, can each fool a customer listening to either clock alone.</p>
+      <div class="money">
+        <svg class="coin" viewBox="0 0 120 120" role="img" aria-label="One penny engraved with two winding strokes">
+          <defs>
+            <linearGradient id="metal" x1="0" y1="0" x2=".84" y2=".9">
+              <stop stop-color="#783620"/><stop offset=".28" stop-color="#ffc997"/><stop offset=".48" stop-color="#d48a56"/><stop offset=".79" stop-color="#b35b34"/><stop offset="1" stop-color="#f6b17d"/>
+            </linearGradient>
+            <path id="rim" d="M 20 60 a40 40 0 1 1 80 0 a40 40 0 1 1 -80 0"/>
+          </defs>
+          <circle cx="60" cy="62" r="56" fill="#74381d"/>
+          <circle cx="60" cy="59" r="56" fill="url(#metal)" stroke="#fcca94"/>
+          <g fill="none" stroke="#783319"><circle cx="60" cy="59" r="52"/><circle cx="60" cy="59" r="49" stroke-width="3" stroke-dasharray="1.3 2.4"/>
+            <circle cx="60" cy="59" r="35"/><path d="M38 68 Q32 35 60 34 Q87 34 80 69 Q74 89 57 79 Q44 73 53 53 Q61 38 70 58 Q76 75 59 71 Q51 69 59 59" stroke-width="2" transform="rotate(35 60 60)"/>
+          </g>
+          <text fill="#5a2516" font-size="9" letter-spacing="2.9" font-family="Georgia,serif"><textPath href="#rim" textLength="248">ONE PENNY · ALICE · DIDO · SWIRL · </textPath></text>
+        </svg>
+        <p class="small">Let them share a fresh fair toss for each slip. Heads, they both use 03. Tails, they both use 05. Keep the choice for both rings.</p>
+      </div>
+    </div>
+    <div class="game">
+      <div class="choices coin-controls" role="group" aria-label="What the customer sees">
+        <button data-coin="one" aria-pressed="true">03</button><button data-coin="two" aria-pressed="false">05</button>
+        <button data-coin="apart" aria-pressed="false">Two pennies</button>
+        <button data-coin="pool" aria-pressed="false">Share in private</button><button data-coin="show" aria-pressed="false">Show the face</button>
+      </div>
+      <div class="slips head" aria-hidden="true"><div></div><div>Both<br>late</div><div>One<br>alone</div><div>Two<br>alone</div><div>Neither<br>late</div></div>
+      <div id="coins"></div>
+      <p id="coinAnswer" aria-live="polite"></p>
+      <p id="coinMore" class="small"></p>
+      <div id="record"></div><p class="small">Earn 2 for One alone. Pay 3 for Two alone and 1 for both. Expand the wager below to see why.</p>
+    </div>
+  </div>
+  <details>
+    <summary>Why does this wager detect mismatches?</summary>
+    <p>Try this wager. Earn 2 when One alone waits. Pay 3 when Two alone waits. Pay 1 when both wait. Nobody pays when both are early. In the order above the payoffs are (−1, 2, −3, 0).</p>
+    <p id="receipts"></p>
+    <p>Take any joint choice of the two machines, independent of the slip. The expected payment per play here is exactly the probability of a mismatch divided by six. So matching the original law forces the two ends to agree every time. Then the joint delays, zero or two, must average one. They must choose each machine half the time.</p>
+    <p>This pins down the law of the shared choice for these particular tables, including their symbol labels. The actual source of the bit stays private. A short run can still mislead you. Open the next note for a different design.</p>
+  </details>
+  <details>
+    <summary>Where did the six slips come from?</summary>
+    <p>From the three studios in Swirl. Fix the prize at C and the opened door at B. The probe is B or C and the ticket is 0, 1 or 2, independently and uniformly. In the original, One waits if the probe hits C. Two waits on ticket 0. Three is always early here. The replacement counts come from the builders’ submitted tables.</p>
+    <p>On this slice let x count joint delays. The single-clock totals force the four counts to be x, 3 − x, 2 − x, 1 + x. The two builders have x = 0 and x = 2. Their equal mixture gives x = 1. The same cancellation works for prize B and door C. At prize A each builder already agrees with the original. Three is determined by the prize. This covers the entire one-play law of prize, door and all three rings.</p>
+    <p>Sharing synchronizes these two codebooks. Another design lets Dido flip a penny alone. Alice sends two flags, whether the prize is A and whether the ticket is zero. Three and Two use those flags. One waits only off A on heads. Off A the probe hits with probability one half independently of the ticket, so this also gives the correct law. Neither design promises to reproduce the original hidden slip.</p>
+  </details>
+  <details>
+    <summary>What if we lend them the penny for a whole season?</summary>
+    <p>Keep the toss secret. Take two independent slips in this same slice and listen for both clocks to be late on both plays.</p>
+    <p>With fresh tosses the chance is (1/6)² = 1/36. Reuse the face and it is ½ × 0² + ½ × (2/6)² = 1/18. The two-show law changes even for a customer who never sees the coin.</p>
+  </details>
+</div>
+</section>
+<footer class="night">
+<div class="wrap">
+  <p class="display">You’ve seen every card. You’ve watched every move. Have you seen what your friend worked out?</p>
+  <div class="small flex spread"><span>Swirl &nbsp; · &nbsp; In plain sight</span><a href="#queen">Back to the board ↑</a></div>
+</div>
+</footer>
+</main>
+<script type="application/json" id="evidence">
+{"chess":{"cases":[{"tree":{"Ba6":{"Be2":35,"Be7":38,"Bf3":36,"Bg4":36,"Bh5":37,"Bxc2":38,"Ke7":38,"Na5":38,"Nb4":37,"Nb8":38,"Nce7":38,"Nd4":37,"Nf6":38,"Nge7":38,"Nh6":38,"Nxe5":30,"Qb8":38,"Qc8":38,"Qd7":38,"Qe7":38,"Qf6":38,"Qg5":38,"Qh4":35,"Rb8":38,"Rc8":38,"b5":35,"b6":39,"bxa6":32,"d5":39,"dxe5":30,"f5":39,"f6":38,"g5":38,"g6":38,"h5":38,"h6":38},
+"Bb3":{"Be2":33,"Be7":35,"Bf3":33,"Bg4":33,"Bh5":34,"Bxc2":36,"Ke7":35,"Na5":35,"Nb4":35,"Nb8":35,"Nce7":[35,{"7":"Bxf7#"}],"Nd4":34,"Nf6":35,"Nge7":[35,{"7":"Bxf7#"}],"Nh6":35,"Nxe5":27,"Qb8":35,"Qc8":35,"Qd7":35,"Qe7":35,"Qf6":35,"Qg5":35,"Qh4":32,"Rb8":35,"Rc8":35,"a5":35,"a6":35,"b5":35,"b6":35,"d5":34,"dxe5":27,"f5":37,"f6":36,"g5":35,"g6":35,"h5":35,"h6":35},
+"Bb5":{"Be2":35,"Be7":38,"Bf3":36,"Bg4":36,"Bh5":37,"Bxc2":38,"Ke7":38,"Ne7":38,"Nf6":38,"Nh6":38,"Qb8":38,"Qc8":38,"Qd7":38,"Qe7":38,"Qf6":38,"Qg5":38,"Qh4":35,"Rb8":38,"Rc8":38,"a5":38,"a6":38,"b6":38,"d5":39,"dxe5":30,"f5":39,"f6":38,"g5":38,"g6":38,"h5":38,"h6":38},
+"Bd3":{"Be2":31,"Be7":34,"Bf3":32,"Bg4":32,"Bh5":33,"Bxc2":35,"Ke7":34,"Na5":34,"Nb4":33,"Nb8":34,"Nce7":34,"Nd4":34,"Nf6":34,"Nge7":34,"Nh6":34,"Nxe5":27,"Qb8":34,"Qc8":34,"Qd7":34,"Qe7":34,"Qf6":34,"Qg5":34,"Qh4":31,"Rb8":34,"Rc8":34,"a5":34,"a6":34,"b5":33,"b6":34,"d5":35,"dxe5":27,"f5":35,"f6":34,"g5":34,"g6":34,"h5":34,"h6":34},
+"Bd5":{"Be2":34,"Be7":36,"Bf3":34,"Bg4":34,"Bh5":35,"Bxc2":36,"Ke7":36,"Na5":37,"Nb4":36,"Nb8":37,"Nce7":[37,{"17":"Bxf7#"}],"Nd4":36,"Nf6":36,"Nge7":[36,{"16":"Bxf7#"}],"Nh6":36,"Nxe5":29,"Qb8":36,"Qc8":36,"Qd7":36,"Qe7":36,"Qf6":36,"Qg5":36,"Qh4":33,"Rb8":36,"Rc8":36,"a5":36,"a6":36,"b5":36,"b6":36,"dxe5":28,"f5":38,"f6":37,"g5":36,"g6":36,"h5":36,"h6":36},
+"Be2":{"Be7":40,"Bxc2":39,"Bxe2":30,"Ke7":40,"Na5":40,"Nb4":39,"Nb8":40,"Nce7":40,"Nd4":39,"Nf6":40,"Nge7":40,"Nh6":40,"Nxe5":32,"Qb8":40,"Qc8":40,"Qd7":40,"Qe7":40,"Qf6":40,"Qg5":40,"Qh4":37,"Rb8":40,"Rc8":40,"a5":40,"a6":40,"b5":39,"b6":40,"d5":41,"dxe5":32,"f5":41,"f6":40,"g5":40,"g6":40,"h5":40,"h6":40},
+"Be6":{"Be2":39,"Be7":41,"Bf3":39,"Bg4":38,"Bh5":40,"Bxc2":41,"Ke7":41,"Na5":41,"Nb4":40,"Nb8":41,"Nce7":[41,{"30":"Bxf7#"}],"Nd4":40,"Nf6":41,"Nge7":[41,{"30":"Bxf7#"}],"Nh6":41,"Nxe5":33,"Qb8":41,"Qc8":41,"Qd7":40,"Qe7":41,"Qf6":41,"Qg5":41,"Qh4":38,"Rb8":41,"Rc8":41,"a5":41,"a6":41,"b5":41,"b6":41,"d5":40,"dxe5":33,"f5":41,"f6":42,"fxe6":32,"g5":41,"g6":41,"h5":41,"h6":41},
+"Bf1":{"Be2":30,"Be7":34,"Bf3":32,"Bg4":32,"Bh5":33,"Bxc2":34,"Ke7":34,"Na5":34,"Nb4":33,"Nb8":34,"Nce7":34,"Nd4":33,"Nf6":34,"Nge7":34,"Nh6":34,"Nxe5":26,"Qb8":34,"Qc8":34,"Qd7":34,"Qe7":34,"Qf6":34,"Qg5":34,"Qh4":31,"Rb8":34,"Rc8":34,"a5":34,"a6":34,"b5":33,"b6":34,"d5":35,"dxe5":26,"f5":35,"f6":34,"g5":34,"g6":34,"h5":34,"h6":34},
+"Bxf7+":{"Ke7":[39,{"9":"Nd5#"}]},
+"Kf1":{"Be2+":5,"Be7":37,"Bf3":36,"Bg4":36,"Bh5":37,"Bxc2":38,"Ke7":37,"Na5":37,"Nb4":36,"Nb8":37,"Nce7":[37,{"18":"Bxf7#"}],"Nd4":36,"Nf6":37,"Nge7":[37,{"18":"Bxf7#"}],"Nh6":37,"Nxe5":30,"Qb8":37,"Qc8":37,"Qd7":37,"Qe7":37,"Qf6":37,"Qg5":37,"Qh4":36,"Rb8":37,"Rc8":37,"a5":37,"a6":37,"b5":36,"b6":37,"d5":36,"dxe5":30,"f5":39,"f6":38,"g5":37,"g6":37,"h5":37,"h6":37},
+"Kxd1":{"Be7":39,"Ke7":39,"Na5":39,"Nb4":38,"Nb8":39,"Nce7":[39,{"18":"Bxf7#"}],"Nd4":37,"Nf6":39,"Nge7":[39,{"18":"Bxf7#"}],"Nh6":39,"Nxe5":32,"Qb8":39,"Qc8":39,"Qd7":39,"Qe7":39,"Qf6":39,"Qg5":39,"Qh4":38,"Rb8":39,"Rc8":39,"a5":39,"a6":39,"b5":38,"b6":39,"d5":38,"dxe5":32,"f5":41,"f6":40,"g5":39,"g6":39,"h5":39,"h6":39},
+"Na4":{"Be2":34,"Be7":37,"Bf3":35,"Bg4":35,"Bh5":36,"Bxc2":36,"Ke7":37,"Na5":37,"Nb4":36,"Nb8":37,"Nce7":[37,{"16":"Bxf7#"}],"Nd4":36,"Nf6":37,"Nge7":[37,{"16":"Bxf7#"}],"Nh6":37,"Nxe5":30,"Qb8":37,"Qc8":37,"Qd7":37,"Qe7":37,"Qf6":37,"Qg5":37,"Qh4":34,"Rb8":37,"Rc8":37,"a5":37,"a6":37,"b5":36,"b6":37,"d5":36,"dxe5":30,"f5":39,"f6":38,"g5":37,"g6":37,"h5":37,"h6":37},
+"Nb1":{"Be2":33,"Be7":36,"Bf3":34,"Bg4":34,"Bh5":35,"Bxc2":35,"Ke7":36,"Na5":36,"Nb4":35,"Nb8":36,"Nce7":[36,{"15":"Bxf7#"}],"Nd4":35,"Nf6":36,"Nge7":[36,{"15":"Bxf7#"}],"Nh6":36,"Nxe5":29,"Qb8":36,"Qc8":36,"Qd7":36,"Qe7":36,"Qf6":36,"Qg5":36,"Qh4":33,"Rb8":36,"Rc8":36,"a5":36,"a6":36,"b5":35,"b6":36,"d5":35,"dxe5":29,"f5":38,"f6":37,"g5":36,"g6":36,"h5":36,"h6":36},
+"Nb5":{"Be2":36,"Be7":39,"Bf3":37,"Bg4":37,"Bh5":38,"Bxc2":38,"Ke7":39,"Na5":39,"Nb4":38,"Nb8":39,"Nce7":[39,{"18":"Bxf7#"}],"Nd4":38,"Nf6":39,"Nge7":[39,{"18":"Bxf7#"}],"Nh6":39,"Nxe5":32,"Qb8":39,"Qc8":39,"Qd7":39,"Qe7":39,"Qf6":39,"Qg5":39,"Qh4":36,"Rb8":39,"Rc8":39,"a5":39,"a6":39,"b6":39,"d5":38,"dxe5":32,"f5":41,"f6":40,"g5":39,"g6":39,"h5":39,"h6":39},
+"Nd3":{"Be2":31,"Be7":33,"Bf3":31,"Bg4":31,"Bh5":32,"Bxc2":33,"Kd7":33,"Ke7":33,"Na5":33,"Nb4":32,"Nb8":33,"Nce7":33,"Nd4":33,"Ne5":32,"Nf6":33,"Nge7":33,"Nh6":33,"Qb8":33,"Qc8":33,"Qd7":33,"Qe7":33,"Qf6":33,"Qg5":33,"Qh4":30,"Rb8":33,"Rc8":33,"a5":33,"a6":33,"b5":32,"b6":33,"d5":32,"f5":35,"f6":34,"g5":33,"g6":33,"h5":33,"h6":33},
+"Nd5":{"Be2":37,"Be7":40,"Bf3":38,"Bg4":38,"Bh5":39,"Bxc2":39,"Na5":40,"Nb4":39,"Nb8":40,"Nce7":40,"Nd4":39,"Nf6":40,"Nge7":40,"Nh6":40,"Nxe5":33,"Qb8":40,"Qc8":40,"Qd7":40,"Qe7":40,"Qf6":40,"Qg5":40,"Qh4":37,"Rb8":40,"Rc8":40,"a5":40,"a6":40,"b5":39,"b6":40,"dxe5":33,"f5":41,"f6":40,"g5":40,"g6":40,"h5":40,"h6":40},
+"Nd7":{"Be2":37,"Be7":40,"Bf3":38,"Bg4":38,"Bh5":39,"Bxc2":40,"Ke7":40,"Kxd7":34,"Na5":40,"Nb4":39,"Nb8":40,"Nce7":40,"Nd4":39,"Ne5":39,"Nf6":40,"Nge7":40,"Nh6":40,"Qb8":40,"Qc8":40,"Qe7":40,"Qf6":40,"Qg5":40,"Qh4":37,"Qxd7":34,"Rb8":40,"Rc8":40,"a5":40,"a6":40,"b5":39,"b6":40,"d5":39,"f5":42,"f6":41,"g5":40,"g6":40,"h5":40,"h6":40},
+"Ne2":{"Be7":38,"Bxc2":36,"Bxe2":32,"Ke7":38,"Na5":38,"Nb4":37,"Nb8":38,"Nce7":[38,{"12":"Bxf7#"}],"Nd4":37,"Nf6":38,"Nge7":[38,{"12":"Bxf7#"}],"Nh6":38,"Nxe5":31,"Qb8":38,"Qc8":38,"Qd7":38,"Qe7":38,"Qf6":38,"Qg5":38,"Qh4":35,"Rb8":38,"Rc8":38,"a5":38,"a6":38,"b5":37,"b6":38,"d5":37,"dxe5":31,"f5":40,"f6":39,"g5":38,"g6":38,"h5":38,"h6":38},
+"Nf3":{"Be2":34,"Be7":37,"Bxc2":37,"Bxf3":32,"Kd7":37,"Ke7":37,"Na5":37,"Nb4":36,"Nb8":37,"Nce7":37,"Nd4":36,"Ne5":36,"Nf6":37,"Nge7":37,"Nh6":37,"Qb8":37,"Qc8":37,"Qd7":37,"Qe7":37,"Qf6":37,"Qg5":37,"Qh4":36,"Rb8":37,"Rc8":37,"a5":37,"a6":37,"b5":36,"b6":37,"d5":36,"f5":39,"f6":38,"g5":37,"g6":37,"h5":37,"h6":37},
+"Ng4":{"Be2":34,"Be7":37,"Bf3":35,"Bxc2":37,"Bxg4":32,"Kd7":37,"Ke7":37,"Na5":37,"Nb4":36,"Nb8":37,"Nce7":37,"Nd4":36,"Ne5":36,"Nf6":37,"Nge7":37,"Nh6":37,"Qb8":37,"Qc8":37,"Qd7":37,"Qe7":37,"Qf6":37,"Qg5":37,"Qh4":34,"Rb8":37,"Rc8":37,"a5":37,"a6":37,"b5":36,"b6":37,"d5":36,"f5":39,"f6":38,"g5":37,"g6":37,"h5":37,"h6":37},
+"Ng6":{"Be2":37,"Be7":40,"Bf3":38,"Bg4":38,"Bh5":39,"Bxc2":40,"Kd7":40,"Na5":40,"Nb4":39,"Nb8":40,"Nce7":40,"Nd4":39,"Ne5":39,"Nf6":40,"Nge7":40,"Nh6":40,"Qb8":40,"Qc8":40,"Qd7":40,"Qe7":40,"Qf6":40,"Qg5":40,"Qh4":37,"Rb8":40,"Rc8":40,"a5":40,"a6":40,"b5":39,"b6":40,"d5":39,"f5":42,"f6":41,"fxg6":35,"h5":40,"h6":40,"hxg6":34},
+"Nxc6":{"Be2":39,"Be7":42,"Bf3":40,"Bg4":40,"Bh5":41,"Bxc2":42,"Kd7":42,"Ne7":42,"Nf6":42,"Nh6":42,"Qb8":42,"Qc8":42,"Qd7":42,"Qe7":42,"Qf6":42,"Qg5":42,"Qh4":39,"Rb8":42,"Rc8":42,"a5":42,"a6":42,"b5":41,"b6":42,"bxc6":34,"d5":41,"f5":44,"f6":43,"g5":42,"g6":42,"h5":42,"h6":42},
+"Nxd1":{"Be7":37,"Ke7":37,"Na5":37,"Nb4":36,"Nb8":37,"Nce7":[37,{"14":"Bxf7#"}],"Nd4":35,"Nf6":37,"Nge7":[37,{"14":"Bxf7#"}],"Nh6":37,"Nxe5":30,"Qb8":37,"Qc8":37,"Qd7":37,"Qe7":37,"Qf6":37,"Qg5":37,"Qh4":34,"Rb8":37,"Rc8":37,"a5":37,"a6":37,"b5":36,"b6":37,"d5":36,"dxe5":30,"f5":39,"f6":38,"g5":37,"g6":37,"h5":37,"h6":37},
+"Nxf7":{"Be2":36,"Be7":39,"Bf3":37,"Bg4":37,"Bh5":38,"Bxc2":39,"Kd7":39,"Ke7":39,"Na5":39,"Nb4":38,"Nb8":39,"Nce7":39,"Nd4":38,"Ne5":38,"Nf6":39,"Nge7":39,"Nh6":39,"Qb8":39,"Qc8":39,"Qd7":39,"Qe7":39,"Qf6":39,"Qg5":39,"Qh4":36,"Rb8":39,"Rc8":39,"a5":39,"a6":39,"b5":38,"b6":39,"d5":39,"g5":39,"g6":39,"h5":39,"h6":39},
+"O-O":{"Be2":37,"Be7":37,"Bf3":36,"Bg4":36,"Bh5":37,"Bxc2":37,"Ke7":37,"Na5":37,"Nb4":36,"Nb8":37,"Nce7":[37,{"18":"Bxf7#"}],"Nd4":36,"Nf6":37,"Nge7":[37,{"18":"Bxf7#"}],"Nh6":37,"Nxe5":30,"Qb8":37,"Qc8":37,"Qd7":37,"Qe7":37,"Qf6":37,"Qg5":37,"Qh4":36,"Rb8":37,"Rc8":37,"a5":37,"a6":37,"b5":36,"b6":37,"d5":36,"dxe5":30,"f5":39,"f6":38,"g5":37,"g6":37,"h5":37,"h6":37},
+"Rb1":{"Be2":36,"Be7":39,"Bf3":37,"Bg4":37,"Bh5":38,"Bxc2":39,"Ke7":39,"Na5":39,"Nb4":38,"Nb8":39,"Nce7":[39,{"18":"Bxf7#"}],"Nd4":38,"Nf6":39,"Nge7":[39,{"18":"Bxf7#"}],"Nh6":39,"Nxe5":32,"Qb8":39,"Qc8":39,"Qd7":39,"Qe7":39,"Qf6":39,"Qg5":39,"Qh4":36,"Rb8":39,"Rc8":39,"a5":39,"a6":39,"b5":38,"b6":39,"d5":38,"dxe5":32,"f5":41,"f6":40,"g5":39,"g6":39,"h5":39,"h6":39},
+"Rf1":{"Be2":37,"Be7":37,"Bf3":35,"Bg4":35,"Bh5":36,"Bxc2":37,"Ke7":37,"Na5":37,"Nb4":36,"Nb8":37,"Nce7":[37,{"18":"Bxf7#"}],"Nd4":36,"Nf6":37,"Nge7":[37,{"18":"Bxf7#"}],"Nh6":37,"Nxe5":30,"Qb8":37,"Qc8":37,"Qd7":37,"Qe7":37,"Qf6":37,"Qg5":37,"Qh4":34,"Rb8":37,"Rc8":37,"a5":37,"a6":37,"b5":36,"b6":37,"d5":36,"dxe5":30,"f5":39,"f6":38,"g5":37,"g6":37,"h5":37,"h6":37},
+"Rg1":{"Be2":37,"Be7":39,"Bf3":37,"Bg4":37,"Bh5":38,"Bxc2":39,"Ke7":39,"Na5":39,"Nb4":38,"Nb8":39,"Nce7":[39,{"19":"Bxf7#"}],"Nd4":38,"Nf6":39,"Nge7":[39,{"19":"Bxf7#"}],"Nh6":39,"Nxe5":32,"Qb8":39,"Qc8":39,"Qd7":39,"Qe7":39,"Qf6":39,"Qg5":39,"Qh4":36,"Rb8":39,"Rc8":39,"a5":39,"a6":39,"b5":38,"b6":39,"d5":38,"dxe5":32,"f5":41,"f6":40,"g5":39,"g6":39,"h5":39,"h6":39},
+"a3":{"Be2":39,"Be7":42,"Bf3":40,"Bg4":40,"Bh5":41,"Bxc2":42,"Ke7":42,"Na5":42,"Nb4":42,"Nb8":42,"Nce7":[42,{"21":"Bxf7#"}],"Nd4":41,"Nf6":42,"Nge7":[42,{"21":"Bxf7#"}],"Nh6":42,"Nxe5":35,"Qb8":42,"Qc8":42,"Qd7":42,"Qe7":42,"Qf6":42,"Qg5":42,"Qh4":39,"Rb8":42,"Rc8":42,"a5":42,"a6":42,"b5":41,"b6":42,"d5":41,"dxe5":35,"f5":44,"f6":43,"g5":42,"g6":42,"h5":42,"h6":42},
+"a4":{"Be2":39,"Be7":42,"Bf3":40,"Bg4":40,"Bh5":41,"Bxc2":42,"Ke7":42,"Na5":41,"Nb4":41,"Nb8":42,"Nce7":[42,{"21":"Bxf7#"}],"Nd4":41,"Nf6":42,"Nge7":[42,{"21":"Bxf7#"}],"Nh6":42,"Nxe5":35,"Qb8":42,"Qc8":42,"Qd7":42,"Qe7":42,"Qf6":42,"Qg5":42,"Qh4":39,"Rb8":42,"Rc8":42,"a5":41,"a6":42,"b5":42,"b6":42,"d5":41,"dxe5":35,"f5":44,"f6":43,"g5":42,"g6":42,"h5":42,"h6":42},
+"b3":{"Be2":37,"Be7":40,"Bf3":38,"Bg4":38,"Bh5":39,"Bxc2":40,"Ke7":40,"Na5":40,"Nb4":39,"Nb8":40,"Nce7":[40,{"19":"Bxf7#"}],"Nd4":39,"Nf6":40,"Nge7":[40,{"19":"Bxf7#"}],"Nh6":40,"Nxe5":33,"Qb8":40,"Qc8":40,"Qd7":40,"Qe7":40,"Qf6":40,"Qg5":40,"Qh4":37,"Rb8":40,"Rc8":40,"a5":40,"a6":40,"b5":39,"b6":40,"d5":39,"dxe5":33,"f5":42,"f6":41,"g5":40,"g6":40,"h5":40,"h6":40},
+"b4":{"Be2":38,"Be7":41,"Bf3":39,"Bg4":39,"Bh5":40,"Bxc2":41,"Ke7":41,"Na5":42,"Nb8":41,"Nce7":[41,{"20":"Bxf7#"}],"Nd4":40,"Nf6":41,"Nge7":[41,{"20":"Bxf7#"}],"Nh6":41,"Nxb4":40,"Nxe5":34,"Qb8":41,"Qc8":41,"Qd7":41,"Qe7":41,"Qf6":41,"Qg5":41,"Qh4":38,"Rb8":41,"Rc8":41,"a5":42,"a6":41,"b5":39,"b6":41,"d5":40,"dxe5":34,"f5":43,"f6":42,"g5":41,"g6":41,"h5":41,"h6":41},
+"d3":{"Be2":39,"Be7":41,"Bf3":39,"Bg4":39,"Bh5":40,"Bxc2":41,"Ke7":41,"Na5":41,"Nb4":40,"Nb8":41,"Nce7":[41,{"21":"Bxf7#"}],"Nd4":40,"Nf6":41,"Nge7":[41,{"21":"Bxf7#"}],"Nh6":41,"Nxe5":35,"Qb8":41,"Qc8":41,"Qd7":41,"Qe7":41,"Qf6":41,"Qg5":39,"Qh4":38,"Rb8":41,"Rc8":41,"a5":41,"a6":41,"b5":40,"b6":41,"d5":40,"dxe5":35,"f5":43,"f6":42,"g5":40,"g6":41,"h5":41,"h6":41},
+"d4":{"Be2":42,"Be7":45,"Bf3":43,"Bg4":43,"Bh5":44,"Bxc2":45,"Ke7":45,"Na5":45,"Nb4":44,"Nb8":45,"Nce7":[45,{"24":"Bxf7#"}],"Nf6":45,"Nge7":[45,{"24":"Bxf7#"}],"Nh6":45,"Nxd4":44,"Nxe5":39,"Qb8":45,"Qc8":45,"Qd7":45,"Qe7":45,"Qf6":45,"Qg5":43,"Qh4":42,"Rb8":45,"Rc8":45,"a5":45,"a6":45,"b5":44,"b6":45,"d5":43,"dxe5":39,"f5":47,"f6":46,"g5":44,"g6":45,"h5":45,"h6":45},
+"f3":{"Be2":36,"Be7":39,"Bxc2":39,"Bxf3":39,"Ke7":39,"Na5":39,"Nb4":38,"Nb8":39,"Nce7":[39,{"19":"Bxf7#"}],"Nd4":38,"Nf6":39,"Nge7":[39,{"19":"Bxf7#"}],"Nh6":39,"Nxe5":33,"Qb8":39,"Qc8":39,"Qd7":39,"Qe7":39,"Qf6":39,"Qg5":39,"Qh4+":3,"Rb8":39,"Rc8":39,"a5":39,"a6":39,"b5":38,"b6":39,"d5":38,"dxe5":33,"f5":41,"f6":40,"g5":39,"g6":39,"h5":39,"h6":39},
+"f4":{"Be2":37,"Be7":40,"Bf3":40,"Bg4":38,"Bh5":39,"Bxc2":40,"Ke7":40,"Na5":40,"Nb4":39,"Nb8":40,"Nce7":[40,{"19":"Bxf7#"}],"Nd4":39,"Nf6":40,"Nge7":[40,{"19":"Bxf7#"}],"Nh6":40,"Nxe5":34,"Qb8":40,"Qc8":40,"Qd7":40,"Qe7":40,"Qf6":40,"Qg5":41,"Qh4+":3,"Rb8":40,"Rc8":40,"a5":40,"a6":40,"b5":39,"b6":40,"d5":39,"dxe5":34,"f5":41,"f6":41,"g5":41,"g6":40,"h5":40,"h6":40},
+"g3":{"Be2":36,"Be7":39,"Bf3":36,"Bg4":37,"Bh5":38,"Bxc2":39,"Ke7":39,"Na5":39,"Nb4":38,"Nb8":39,"Nce7":[39,{"19":"Bxf7#"}],"Nd4":38,"Nf6":39,"Nge7":[39,{"19":"Bxf7#"}],"Nh6":39,"Nxe5":32,"Qb8":39,"Qc8":39,"Qd7":39,"Qe7":39,"Qf6":39,"Qg5":39,"Qh4":39,"Rb8":39,"Rc8":39,"a5":39,"a6":39,"b5":38,"b6":39,"d5":38,"dxe5":32,"f5":41,"f6":40,"g5":39,"g6":39,"h5":39,"h6":39},
+"g4":{"Be2":35,"Be7":38,"Bf3":35,"Bxc2":38,"Bxg4":37,"Ke7":38,"Na5":38,"Nb4":37,"Nb8":38,"Nce7":[38,{"19":"Bxf7#"}],"Nd4":37,"Nf6":38,"Nge7":[38,{"19":"Bxf7#"}],"Nh6":38,"Nxe5":32,"Qb8":38,"Qc8":38,"Qd7":38,"Qe7":38,"Qf6":38,"Qg5":37,"Qh4":35,"Rb8":38,"Rc8":38,"a5":38,"a6":38,"b5":37,"b6":38,"d5":37,"dxe5":32,"f5":41,"f6":39,"g5":37,"g6":38,"h5":39,"h6":38},
+"h3":{"Be2":37,"Be7":40,"Bf3":38,"Bg4":39,"Bh5":39,"Bxc2":40,"Ke7":40,"Na5":40,"Nb4":39,"Nb8":40,"Nce7":[40,{"19":"Bxf7#"}],"Nd4":39,"Nf6":40,"Nge7":[40,{"19":"Bxf7#"}],"Nh6":40,"Nxe5":33,"Qb8":40,"Qc8":40,"Qd7":40,"Qe7":40,"Qf6":40,"Qg5":40,"Qh4":37,"Rb8":40,"Rc8":40,"a5":40,"a6":40,"b5":39,"b6":40,"d5":39,"dxe5":33,"f5":42,"f6":41,"g5":40,"g6":40,"h5":40,"h6":40},
+"h4":{"Be2":38,"Be7":41,"Bf3":39,"Bg4":39,"Bh5":39,"Bxc2":41,"Ke7":41,"Na5":41,"Nb4":40,"Nb8":41,"Nce7":[41,{"19":"Bxf7#"}],"Nd4":40,"Nf6":41,"Nge7":[41,{"19":"Bxf7#"}],"Nh6":41,"Nxe5":34,"Qb8":41,"Qc8":41,"Qd7":41,"Qe7":41,"Qf6":41,"Qg5":42,"Qxh4":39,"Rb8":41,"Rc8":41,"a5":41,"a6":41,"b5":40,"b6":41,"d5":40,"dxe5":34,"f5":43,"f6":42,"g5":42,"g6":41,"h5":40,"h6":41}},
+"moves":["Bxd1","Bxf7+","Ke7","Nd5#"],"frames":[["r2qkbnr/ppp2ppp/2np4/4N3/2B1P1b1/2N5/PPPP1PPP/R1BQK2R","f3e5"],["r2qkbnr/ppp2ppp/2np4/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R","g4d1"],["r2qkbnr/ppp2Bpp/2np4/4N3/4P3/2N5/PPPP1PPP/R1BbK2R","c4f7"],["r2q1bnr/ppp1kBpp/2np4/4N3/4P3/2N5/PPPP1PPP/R1BbK2R","e8e7"],["r2q1bnr/ppp1kBpp/2np4/3NN3/4P3/8/PPPP1PPP/R1BbK2R","c3d5"]]},{"tree":{"Ba6":{"Bc8":33,"Bd7":33,"Be2":27,"Be6":33,"Be7":30,"Bf3":29,"Bf5":34,"Bh3":32,"Bh5":32,"Bxd1":30,"Kd7":30,"Ke7":30,"Nc4":28,"Nc6":31,"Nd3+":3,"Nd7":31,"Ne7":30,"Nf3+":4,"Nf6":30,"Ng6":31,"Nh6":30,"Qb8":30,"Qc8":30,"Qd7":30,"Qe7":30,"Qf6":30,"Qg5":30,"Qh4":27,"Rb8":30,"Rc8":30,"b5":27,"b6":31,"bxa6":24,"c5":30,"c6":30,"d5":31,"f5":31,"f6":30,"g5":30,"g6":30,"h5":30,"h6":30},
+"Bb3":{"Bc8":30,"Bd7":30,"Be2":25,"Be6":29,"Be7":27,"Bf3":26,"Bf5":31,"Bh3":29,"Bh5":29,"Bxd1":27,"Kd7":27,"Ke7":27,"Nc4":25,"Nc6":28,"Nd3+":2,"Nd7":28,"Ne7":27,"Nf3+":4,"Nf6":27,"Ng6":28,"Nh6":27,"Qb8":27,"Qc8":27,"Qd7":27,"Qe7":27,"Qf6":27,"Qg5":27,"Qh4":24,"Rb8":27,"Rc8":27,"a5":27,"a6":27,"b5":27,"b6":27,"c5":27,"c6":27,"d5":26,"f5":29,"f6":28,"g5":27,"g6":27,"h5":27,"h6":27},
+"Bb5+":{"Bd7":34,"Ke7":32,"Nc6":31,"Nd7":32,"Qd7":31,"c6":30},
+"Bd3":{"Bc8":30,"Bd7":30,"Be2":24,"Be6":30,"Be7":27,"Bf3":26,"Bf5":31,"Bh3":29,"Bh5":29,"Bxd1":27,"Kd7":27,"Ke7":27,"Nc4":26,"Nc6":28,"Nd7":28,"Ne7":27,"Nf3+":4,"Nf6":27,"Ng6":28,"Nh6":27,"Nxd3+":2,"Qb8":27,"Qc8":27,"Qd7":27,"Qe7":27,"Qf6":27,"Qg5":27,"Qh4":24,"Rb8":27,"Rc8":27,"a5":27,"a6":27,"b5":26,"b6":27,"c5":27,"c6":27,"d5":28,"f5":28,"f6":27,"g5":27,"g6":27,"h5":27,"h6":27},
+"Bd5":{"Bc8":32,"Bd7":32,"Be2":27,"Be6":31,"Be7":29,"Bf3":28,"Bf5":33,"Bh3":31,"Bh5":31,"Bxd1":29,"Kd7":29,"Ke7":29,"Nc4":29,"Nc6":29,"Nd3+":2,"Nd7":30,"Ne7":29,"Nf3+":4,"Nf6":29,"Ng6":30,"Nh6":29,"Qb8":29,"Qc8":29,"Qd7":29,"Qe7":29,"Qf6":29,"Qg5":29,"Qh4":26,"Rb8":29,"Rc8":29,"a5":29,"a6":29,"b5":30,"b6":30,"c5":29,"c6":28,"f5":31,"f6":30,"g5":29,"g6":29,"h5":29,"h6":29},
+"Be2":{"Bc8":29,"Bd7":29,"Be6":29,"Be7":27,"Bf3":26,"Bf5":30,"Bh3":28,"Bh5":29,"Bxe2":22,"Kd7":27,"Ke7":27,"Nc4":26,"Nc6":28,"Nd3+":3,"Nd7":28,"Ne7":27,"Nf3+":3,"Nf6":27,"Ng6":28,"Nh6":27,"Qb8":27,"Qc8":27,"Qd7":27,"Qe7":27,"Qf6":27,"Qg5":27,"Qh4":24,"Rb8":27,"Rc8":27,"a5":27,"a6":27,"b5":26,"b6":27,"c5":27,"c6":27,"d5":28,"f5":28,"f6":27,"g5":27,"g6":27,"h5":27,"h6":27},
+"Be6":{"Be2":31,"Be7":32,"Bf3":32,"Bf5":35,"Bh3":35,"Bh5":35,"Bxd1":33,"Bxe6":27,"Ke7":32,"Nc4":32,"Nc6":33,"Nd3+":2,"Nd7":32,"Ne7":32,"Nf3+":4,"Nf6":32,"Ng6":33,"Nh6":32,"Qb8":32,"Qc8":32,"Qd7":31,"Qe7":32,"Qf6":32,"Qg5":32,"Qh4":29,"Rb8":32,"Rc8":32,"a5":32,"a6":32,"b5":32,"b6":32,"c5":32,"c6":32,"d5":31,"f5":33,"f6":33,"fxe6":24,"g5":32,"g6":32,"h5":32,"h6":32},
+"Bf1":{"Bc8":29,"Bd7":29,"Be2":22,"Be6":29,"Be7":26,"Bf3":25,"Bf5":30,"Bh3":28,"Bh5":28,"Bxd1":26,"Kd7":26,"Ke7":26,"Nc4":25,"Nc6":27,"Nd3+":2,"Nd7":27,"Ne7":26,"Nf3+":3,"Nf6":26,"Ng6":27,"Nh6":26,"Qb8":26,"Qc8":26,"Qd7":26,"Qe7":26,"Qf6":26,"Qg5":26,"Qh4":23,"Rb8":26,"Rc8":26,"a5":26,"a6":26,"b5":25,"b6":26,"c5":26,"c6":26,"d5":27,"f5":27,"f6":26,"g5":26,"g6":26,"h5":26,"h6":26},
+"Bxf7+":{"Kd7":32,"Ke7":32,"Kxf7":24,"Nxf7":25},
+"Kf1":{"Bc8":35,"Bd7":35,"Be2+":6,"Be6":34,"Be7":32,"Bf3":31,"Bf5":36,"Bh3":32,"Bh5":34,"Bxd1":30,"Kd7":32,"Ke7":32,"Nc6":33,"Nd3":30,"Nd7":33,"Ne7":32,"Nf3":30,"Nf6":32,"Ng6":33,"Nh6":32,"Nxc4":25,"Qb8":32,"Qc8":32,"Qd7":32,"Qe7":32,"Qf6":32,"Qg5":32,"Qh4":31,"Rb8":32,"Rc8":32,"a5":32,"a6":32,"b5":31,"b6":32,"c5":32,"c6":32,"d5":31,"f5":34,"f6":33,"g5":32,"g6":32,"h5":32,"h6":32},
+"Na4":{"Bc8":34,"Bd7":34,"Be2":28,"Be6":33,"Be7":31,"Bf3":30,"Bf5":35,"Bh3":33,"Bh5":33,"Bxd1":30,"Kd7":31,"Ke7":31,"Nc6":32,"Nd3+":3,"Nd7":32,"Ne7":31,"Nf3+":4,"Nf6":31,"Ng6":32,"Nh6":31,"Nxc4":23,"Qb8":31,"Qc8":31,"Qd7":31,"Qe7":31,"Qf6":31,"Qg5":31,"Qh4":28,"Rb8":31,"Rc8":31,"a5":31,"a6":31,"b5":30,"b6":31,"c5":31,"c6":31,"d5":30,"f5":33,"f6":32,"g5":31,"g6":31,"h5":31,"h6":31},
+"Nb1":{"Bc8":33,"Bd7":33,"Be2":27,"Be6":32,"Be7":30,"Bf3":29,"Bf5":34,"Bh3":32,"Bh5":32,"Bxd1":29,"Kd7":30,"Ke7":30,"Nc6":31,"Nd3+":3,"Nd7":31,"Ne7":30,"Nf3+":4,"Nf6":30,"Ng6":31,"Nh6":30,"Nxc4":22,"Qb8":30,"Qc8":30,"Qd7":30,"Qe7":30,"Qf6":30,"Qg5":30,"Qh4":27,"Rb8":30,"Rc8":30,"a5":30,"a6":30,"b5":29,"b6":30,"c5":30,"c6":30,"d5":29,"f5":32,"f6":31,"g5":30,"g6":30,"h5":30,"h6":30},
+"Nb5":{"Bc8":36,"Bd7":36,"Be2":30,"Be6":35,"Be7":33,"Bf3":32,"Bf5":37,"Bh3":35,"Bh5":35,"Bxd1":32,"Kd7":33,"Ke7":33,"Nc6":34,"Nd3+":3,"Nd7":34,"Ne7":33,"Nf3+":4,"Nf6":33,"Ng6":34,"Nh6":33,"Nxc4":27,"Qb8":33,"Qc8":33,"Qd7":33,"Qe7":33,"Qf6":33,"Qg5":33,"Qh4":30,"Rb8":33,"Rc8":33,"a5":33,"a6":33,"b6":33,"c5":33,"c6":33,"d5":32,"f5":35,"f6":34,"g5":33,"g6":33,"h5":33,"h6":33},
+"Nd5":{"Bc8":37,"Bd7":37,"Be2":31,"Be6":37,"Be7":34,"Bf3":33,"Bf5":38,"Bh3":36,"Bh5":36,"Bxd1":33,"Kd7":34,"Nc6":35,"Nd3+":3,"Nd7":35,"Ne7":34,"Nf3+":4,"Nf6":34,"Ng6":35,"Nh6":34,"Nxc4":29,"Qb8":34,"Qc8":34,"Qd7":34,"Qe7":34,"Qf6":34,"Qg5":34,"Qh4":31,"Rb8":34,"Rc8":34,"a5":34,"a6":34,"b5":33,"b6":34,"c5":34,"c6":34,"f5":35,"f6":34,"g5":34,"g6":34,"h5":34,"h6":34},
+"Ne2":{"Bc8":30,"Bd7":30,"Be6":29,"Be7":29,"Bf3":29,"Bf5":31,"Bh3":29,"Bh5":30,"Bxe2":26,"Kd7":29,"Ke7":29,"Nc6":30,"Nd3+":3,"Nd7":30,"Ne7":29,"Nf3+":2,"Nf6":29,"Ng6":30,"Nh6":29,"Nxc4":23,"Qb8":29,"Qc8":29,"Qd7":29,"Qe7":29,"Qf6":29,"Qg5":29,"Qh4":26,"Rb8":29,"Rc8":29,"a5":29,"a6":29,"b5":28,"b6":29,"c5":29,"c6":29,"d5":28,"f5":31,"f6":30,"g5":29,"g6":29,"h5":29,"h6":29},
+"O-O":{"Bc8":33,"Bd7":33,"Be2":30,"Be6":32,"Be7":31,"Bf3":30,"Bf5":34,"Bh3":32,"Bh5":33,"Bxd1":30,"Kd7":31,"Ke7":31,"Nc6":32,"Nd3":30,"Nd7":32,"Ne7":31,"Nf3+":3,"Nf6":31,"Ng6":32,"Nh6":31,"Nxc4":24,"Qb8":31,"Qc8":31,"Qd7":31,"Qe7":31,"Qf6":31,"Qg5":31,"Qh4":30,"Rb8":31,"Rc8":31,"a5":31,"a6":31,"b5":30,"b6":31,"c5":31,"c6":31,"d5":30,"f5":33,"f6":32,"g5":31,"g6":31,"h5":31,"h6":31},
+"Qe2":{"Bc8":37,"Bd7":37,"Be6":36,"Be7":35,"Bf3":34,"Bf5":38,"Bh3":36,"Bh5":37,"Bxe2":30,"Kd7":35,"Ke7":35,"Nc6":36,"Nd3+":5,"Nd7":36,"Ne7":35,"Nf3+":4,"Nf6":35,"Ng6":36,"Nh6":35,"Nxc4":30,"Qb8":35,"Qc8":35,"Qd7":35,"Qe7":35,"Qf6":35,"Qg5":35,"Qh4":32,"Rb8":35,"Rc8":35,"a5":35,"a6":35,"b5":34,"b6":35,"c5":35,"c6":35,"d5":34,"f5":37,"f6":36,"g5":35,"g6":35,"h5":35,"h6":35},
+"Qf3":{"Bc8":44,"Bd7":44,"Be6":43,"Be7":42,"Bf5":43,"Bh3":43,"Bh5":44,"Bxf3":31,"Kd7":42,"Ke7":42,"Nc6":[43,{"34":"Qxf7#"}],"Nd3+":6,"Nd7":[43,{"34":"Qxf7#"}],"Ne7":42,"Nf6":41,"Ng6":[43,{"34":"Qxf7#"}],"Nh6":42,"Nxc4":34,"Nxf3+":4,"Qb8":42,"Qc8":42,"Qd7":42,"Qe7":42,"Qf6":41,"Qg5":42,"Qh4":41,"Rb8":42,"Rc8":42,"a5":42,"a6":42,"b5":41,"b6":42,"c5":42,"c6":42,"d5":41,"f5":42,"f6":42,"g5":42,"g6":42,"h5":42,"h6":42},
+"Qxg4":{"Be7":48,"Ke7":48,"Nc6":49,"Nd3+":5,"Nd7":48,"Ne7":48,"Nf3+":5,"Nf6":48,"Ng6":48,"Nh6":48,"Nxc4":40,"Nxg4":34,"Qb8":48,"Qc8":48,"Qd7":47,"Qe7":48,"Qf6":48,"Qg5":46,"Qh4":45,"Rb8":48,"Rc8":48,"a5":48,"a6":48,"b5":47,"b6":48,"c5":48,"c6":48,"d5":47,"f5":47,"f6":49,"g5":46,"g6":47,"h5":48,"h6":48},
+"Rb1":{"Bc8":35,"Bd7":35,"Be2":29,"Be6":34,"Be7":32,"Bf3":31,"Bf5":36,"Bh3":34,"Bh5":34,"Bxd1":32,"Kd7":32,"Ke7":32,"Nc6":33,"Nd3+":3,"Nd7":33,"Ne7":32,"Nf3+":4,"Nf6":32,"Ng6":33,"Nh6":32,"Nxc4":24,"Qb8":32,"Qc8":32,"Qd7":32,"Qe7":32,"Qf6":32,"Qg5":32,"Qh4":29,"Rb8":32,"Rc8":32,"a5":32,"a6":32,"b5":31,"b6":32,"c5":32,"c6":32,"d5":31,"f5":34,"f6":33,"g5":32,"g6":32,"h5":32,"h6":32},
+"Rf1":{"Bc8":33,"Bd7":33,"Be2":30,"Be6":32,"Be7":30,"Bf3":29,"Bf5":34,"Bh3":32,"Bh5":32,"Bxd1":30,"Kd7":30,"Ke7":30,"Nc6":31,"Nd3+":2,"Nd7":31,"Ne7":30,"Nf3+":3,"Nf6":30,"Ng6":31,"Nh6":30,"Nxc4":23,"Qb8":30,"Qc8":30,"Qd7":30,"Qe7":30,"Qf6":30,"Qg5":30,"Qh4":27,"Rb8":30,"Rc8":30,"a5":30,"a6":30,"b5":29,"b6":30,"c5":30,"c6":30,"d5":29,"f5":32,"f6":31,"g5":30,"g6":30,"h5":30,"h6":30},
+"Rg1":{"Bc8":35,"Bd7":35,"Be2":30,"Be6":34,"Be7":32,"Bf3":31,"Bf5":36,"Bh3":34,"Bh5":34,"Bxd1":32,"Kd7":32,"Ke7":32,"Nc6":33,"Nd3+":3,"Nd7":33,"Ne7":32,"Nf3+":4,"Nf6":32,"Ng6":33,"Nh6":32,"Nxc4":24,"Qb8":32,"Qc8":32,"Qd7":32,"Qe7":32,"Qf6":32,"Qg5":32,"Qh4":29,"Rb8":32,"Rc8":32,"a5":32,"a6":32,"b5":31,"b6":32,"c5":32,"c6":32,"d5":31,"f5":34,"f6":33,"g5":32,"g6":32,"h5":32,"h6":32},
+"a3":{"Bc8":38,"Bd7":38,"Be2":32,"Be6":37,"Be7":35,"Bf3":34,"Bf5":39,"Bh3":37,"Bh5":37,"Bxd1":35,"Kd7":35,"Ke7":35,"Nc6":36,"Nd3+":3,"Nd7":36,"Ne7":35,"Nf3+":4,"Nf6":35,"Ng6":36,"Nh6":35,"Nxc4":26,"Qb8":35,"Qc8":35,"Qd7":35,"Qe7":35,"Qf6":35,"Qg5":35,"Qh4":32,"Rb8":35,"Rc8":35,"a5":35,"a6":35,"b5":34,"b6":35,"c5":35,"c6":35,"d5":34,"f5":37,"f6":36,"g5":35,"g6":35,"h5":35,"h6":35},
+"a4":{"Bc8":38,"Bd7":38,"Be2":32,"Be6":37,"Be7":35,"Bf3":34,"Bf5":39,"Bh3":37,"Bh5":37,"Bxd1":35,"Kd7":35,"Ke7":35,"Nc6":36,"Nd3+":3,"Nd7":36,"Ne7":35,"Nf3+":4,"Nf6":35,"Ng6":36,"Nh6":35,"Nxc4":26,"Qb8":35,"Qc8":35,"Qd7":35,"Qe7":35,"Qf6":35,"Qg5":35,"Qh4":32,"Rb8":35,"Rc8":35,"a5":34,"a6":35,"b5":35,"b6":35,"c5":35,"c6":35,"d5":34,"f5":37,"f6":36,"g5":35,"g6":35,"h5":35,"h6":35},
+"b3":{"Bc8":36,"Bd7":36,"Be2":30,"Be6":35,"Be7":33,"Bf3":32,"Bf5":37,"Bh3":35,"Bh5":35,"Bxd1":33,"Kd7":33,"Ke7":33,"Nc6":34,"Nd3+":3,"Nd7":34,"Ne7":33,"Nf3+":4,"Nf6":33,"Ng6":34,"Nh6":33,"Nxc4":27,"Qb8":33,"Qc8":33,"Qd7":33,"Qe7":33,"Qf6":33,"Qg5":33,"Qh4":30,"Rb8":33,"Rc8":33,"a5":33,"a6":33,"b5":32,"b6":33,"c5":33,"c6":33,"d5":32,"f5":35,"f6":34,"g5":33,"g6":33,"h5":33,"h6":33},
+"b4":{"Bc8":37,"Bd7":37,"Be2":31,"Be6":36,"Be7":34,"Bf3":33,"Bf5":38,"Bh3":36,"Bh5":36,"Bxd1":34,"Kd7":34,"Ke7":34,"Nc6":35,"Nd3+":3,"Nd7":35,"Ne7":34,"Nf3+":4,"Nf6":34,"Ng6":35,"Nh6":34,"Nxc4":26,"Qb8":34,"Qc8":34,"Qd7":34,"Qe7":34,"Qf6":34,"Qg5":34,"Qh4":31,"Rb8":34,"Rc8":34,"a5":35,"a6":34,"b5":32,"b6":34,"c5":35,"c6":34,"d5":33,"f5":36,"f6":35,"g5":34,"g6":34,"h5":34,"h6":34},
+"d3":{"Bc8":39,"Bd7":39,"Be2":34,"Be6":38,"Be7":36,"Bf3":35,"Bf5":40,"Bh3":38,"Bh5":38,"Bxd1":35,"Kd7":36,"Ke7":36,"Nc6":37,"Nd7":37,"Ne7":36,"Nf3+":4,"Nf6":36,"Ng6":37,"Nh6":36,"Nxc4":31,"Nxd3+":5,"Qb8":36,"Qc8":36,"Qd7":36,"Qe7":36,"Qf6":36,"Qg5":34,"Qh4":33,"Rb8":36,"Rc8":36,"a5":36,"a6":36,"b5":35,"b6":36,"c5":36,"c6":36,"d5":35,"f5":38,"f6":37,"g5":35,"g6":36,"h5":36,"h6":36},
+"d4":{"Bc8":44,"Bd7":44,"Be2":38,"Be6":43,"Be7":41,"Bf3":40,"Bf5":45,"Bh3":43,"Bh5":43,"Bxd1":39,"Kd7":41,"Ke7":41,"Nc6":41,"Nd3+":5,"Nd7":41,"Ne7":41,"Nf3+":4,"Nf6":41,"Ng6":41,"Nh6":41,"Nxc4":31,"Qb8":41,"Qc8":41,"Qd7":41,"Qe7":41,"Qf6":41,"Qg5":39,"Qh4":38,"Rb8":41,"Rc8":41,"a5":41,"a6":41,"b5":40,"b6":41,"c5":42,"c6":41,"d5":39,"f5":43,"f6":42,"g5":40,"g6":41,"h5":41,"h6":41},
+"f3":{"Bc8":33,"Bd7":33,"Be6":32,"Be7":33,"Bf5":34,"Bh3":32,"Bh5":33,"Bxf3":33,"Kd7":33,"Ke7":33,"Nc6":34,"Nd3+":4,"Nd7":34,"Ne7":33,"Nf6":33,"Ng6":34,"Nh6":33,"Nxc4":25,"Nxf3+":5,"Qb8":33,"Qc8":33,"Qd7":33,"Qe7":33,"Qf6":33,"Qg5":33,"Qh4+":3,"Rb8":33,"Rc8":33,"a5":33,"a6":33,"b5":32,"b6":33,"c5":33,"c6":33,"d5":32,"f5":35,"f6":34,"g5":33,"g6":33,"h5":33,"h6":33},
+"f4":{"Bc8":37,"Bd7":37,"Be2":31,"Be6":36,"Be7":34,"Bf3":35,"Bf5":37,"Bh3":36,"Bh5":36,"Bxd1":34,"Kd7":34,"Ke7":34,"Nc6":34,"Nd3+":3,"Nd7":34,"Ne7":34,"Nf3+":5,"Nf6":34,"Ng6":34,"Nh6":34,"Nxc4":25,"Qb8":34,"Qc8":34,"Qd7":34,"Qe7":34,"Qf6":34,"Qg5":35,"Qh4+":2,"Rb8":34,"Rc8":34,"a5":34,"a6":34,"b5":33,"b6":34,"c5":34,"c6":34,"d5":33,"f5":35,"f6":35,"g5":35,"g6":34,"h5":34,"h6":34},
+"g3":{"Bc8":35,"Bd7":35,"Be2":29,"Be6":34,"Be7":32,"Bf3":30,"Bf5":36,"Bh3":31,"Bh5":34,"Bxd1":32,"Kd7":32,"Ke7":32,"Nc6":33,"Nd3+":3,"Nd7":33,"Ne7":32,"Nf3+":3,"Nf6":32,"Ng6":33,"Nh6":32,"Nxc4":24,"Qb8":32,"Qc8":32,"Qd7":32,"Qe7":32,"Qf6":32,"Qg5":32,"Qh4":32,"Rb8":32,"Rc8":32,"a5":32,"a6":32,"b5":31,"b6":32,"c5":32,"c6":32,"d5":31,"f5":34,"f6":33,"g5":32,"g6":32,"h5":32,"h6":32},
+"h3":{"Bc8":36,"Bd7":36,"Be2":30,"Be6":35,"Be7":34,"Bf3":32,"Bf5":37,"Bh5":35,"Bxd1":33,"Bxh3":37,"Kd7":34,"Ke7":34,"Nc6":35,"Nd3+":3,"Nd7":35,"Ne7":34,"Nf3+":4,"Nf6":34,"Ng6":35,"Nh6":34,"Nxc4":26,"Qb8":34,"Qc8":34,"Qd7":34,"Qe7":34,"Qf6":34,"Qg5":34,"Qh4":31,"Rb8":34,"Rc8":34,"a5":34,"a6":34,"b5":33,"b6":34,"c5":34,"c6":34,"d5":33,"f5":36,"f6":35,"g5":34,"g6":34,"h5":34,"h6":34},
+"h4":{"Bc8":37,"Bd7":37,"Be2":31,"Be6":36,"Be7":34,"Bf3":33,"Bf5":38,"Bh3":38,"Bh5":35,"Bxd1":34,"Kd7":34,"Ke7":34,"Nc6":35,"Nd3+":3,"Nd7":35,"Ne7":34,"Nf3+":4,"Nf6":34,"Ng6":35,"Nh6":34,"Nxc4":26,"Qb8":34,"Qc8":34,"Qd7":34,"Qe7":34,"Qf6":34,"Qg5":35,"Qxh4":32,"Rb8":34,"Rc8":34,"a5":34,"a6":34,"b5":33,"b6":34,"c5":34,"c6":34,"d5":33,"f5":36,"f6":35,"g5":35,"g6":34,"h5":33,"h6":34}},
+"moves":["Nxe5","Qf3","Nc6","Qxf7#"],"frames":[["r2qkbnr/ppp2ppp/2np4/4N3/2B1P1b1/2N5/PPPP1PPP/R1BQK2R","f3e5"],["r2qkbnr/ppp2ppp/3p4/4n3/2B1P1b1/2N5/PPPP1PPP/R1BQK2R","c6e5"],["r2qkbnr/ppp2ppp/3p4/4n3/2B1P1b1/2N2Q2/PPPP1PPP/R1B1K2R","d1f3"],["r2qkbnr/ppp2ppp/2np4/8/2B1P1b1/2N2Q2/PPPP1PPP/R1B1K2R","e5c6"],["r2qkbnr/ppp2Qpp/2np4/8/2B1P1b1/2N5/PPPP1PPP/R1B1K2R","f3f7"]]}],"escape":["r2qkbnr/ppp2ppp/3p4/8/2B1P1b1/2N2n2/PPPP1PPP/R1B1K2R","e5f3"]},
+"poker":{"board":["As","Ks","Qs","Qh","3d"],"players":[{"hand":["Js","9s","8d","4h"],"rows":[{"pair":["Js","9s"],"ranks":[[5,14,13,12,11,9],[0,14,13,12,11,9],[0,14,13,11,9,3],[1,12,14,11,9],[0,14,12,11,9,3],[0,14,12,11,9,3],[1,12,13,11,9],[0,13,12,11,9,3],[0,13,12,11,9,3],[1,12,11,9,3]]},{"pair":["Js","8d"],"ranks":[[0,14,13,12,11,8],[0,14,13,12,11,8],[0,14,13,11,8,3],[1,12,14,11,8],[0,14,12,11,8,3],[0,14,12,11,8,3],[1,12,13,11,8],[0,13,12,11,8,3],[0,13,12,11,8,3],[1,12,11,8,3]]},{"pair":["Js","4h"],"ranks":[[0,14,13,12,11,4],[0,14,13,12,11,4],[0,14,13,11,4,3],[1,12,14,11,4],[0,14,12,11,4,3],[0,14,12,11,4,3],[1,12,13,11,4],[0,13,12,11,4,3],[0,13,12,11,4,3],[1,12,11,4,3]]},{"pair":["9s","8d"],"ranks":[[0,14,13,12,9,8],[0,14,13,12,9,8],[0,14,13,9,8,3],[1,12,14,9,8],[0,14,12,9,8,3],[0,14,12,9,8,3],[1,12,13,9,8],[0,13,12,9,8,3],[0,13,12,9,8,3],[1,12,9,8,3]]},{"pair":["9s","4h"],"ranks":[[0,14,13,12,9,4],[0,14,13,12,9,4],[0,14,13,9,4,3],[1,12,14,9,4],[0,14,12,9,4,3],[0,14,12,9,4,3],[1,12,13,9,4],[0,13,12,9,4,3],[0,13,12,9,4,3],[1,12,9,4,3]]},{"pair":["8d","4h"],"ranks":[[0,14,13,12,8,4],[0,14,13,12,8,4],[0,14,13,8,4,3],[1,12,14,8,4],[0,14,12,8,4,3],[0,14,12,8,4,3],[1,12,13,8,4],[0,13,12,8,4,3],[0,13,12,8,4,3],[1,12,8,4,3]]}]},{"hand":["Jh","Td","3c","Qc"],"rows":[{"pair":["Jh","Td"],"ranks":[[4,14],[4,14],[0,14,13,11,10,3],[1,12,14,11,10],[0,14,12,11,10,3],[0,14,12,11,10,3],[1,12,13,11,10],[0,13,12,11,10,3],[0,13,12,11,10,3],[1,12,11,10,3]]},{"pair":["Jh","3c"],"ranks":[[0,14,13,12,11,3],[0,14,13,12,11,3],[1,3,14,13,11],[1,12,14,11,3],[1,3,14,12,11],[1,3,14,12,11],[1,12,13,11,3],[1,3,13,12,11],[1,3,13,12,11],[2,12,3,11]]},{"pair":["Jh","Qc"],"ranks":[[1,12,14,13,11],[1,12,14,13,11],[0,14,13,12,11,3],[3,12,14,11],[1,12,14,11,3],[1,12,14,11,3],[3,12,13,11],[1,12,13,11,3],[1,12,13,11,3],[3,12,11,3]]},{"pair":["Td","3c"],"ranks":[[0,14,13,12,10,3],[0,14,13,12,10,3],[1,3,14,13,10],[1,12,14,10,3],[1,3,14,12,10],[1,3,14,12,10],[1,12,13,10,3],[1,3,13,12,10],[1,3,13,12,10],[2,12,3,10]]},{"pair":["Td","Qc"],"ranks":[[1,12,14,13,10],[1,12,14,13,10],[0,14,13,12,10,3],[3,12,14,10],[1,12,14,10,3],[1,12,14,10,3],[3,12,13,10],[1,12,13,10,3],[1,12,13,10,3],[3,12,10,3]]},{"pair":["3c","Qc"],"ranks":[[1,12,14,13,3],[1,12,14,13,3],[1,3,14,13,12],[3,12,14,3],[2,12,3,14],[2,12,3,14],[3,12,13,3],[2,12,3,13],[2,12,3,13],[6,12,3]]}]}]},
+"penny":[["01","00","00","11","10","10"],["01","01","00","10","10","10"],["00","00","00","11","11","10"],["10","10","00","11","11","11"],["00","00","00","10","10","01"]]}
+</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId("evidence").textContent);
+function press(button, on) {
+  button.setAttribute("aria-pressed", String(on));
+}
+const fmt = n => n.toLocaleString("en-US");
+const {sin, cos, PI, sqrt, exp, min, max} = Math;
+
+// A lifted periodic shear carries a branching drawing. Each edge is sampled
+// on its own parameter interval and joins its parent's exact endpoint.
+const tree = byId("tree");
+const timeInput = byId("time");
+const tau = PI * 2;
+let yaw = .25, pitch = .24, filter = "all", focus = "", model;
+const stride = 7;
+function buildTree(census) {
+  const stems = Object.entries(census);
+  const groups = [];
+  let total = 0, mates = 0, replies = 0, forces = 0;
+  for (const [name, row] of stems) {
+    const i = groups.length, n = stems.length;
+    const spread = sqrt((i + .5) / n);
+    const azimuth = i * PI * (3 - sqrt(5));
+    // Interleave the alphabetic list across three sectors so similar
+    // replies (e.g. three knight retreats) can be seen separately.
+    const sorted = Object.entries(row);
+    const branches = [0,1,2].flatMap(r=>sorted.filter((_,i)=>i%3===r));
+    const forced = branches.every(([,value]) => Array.isArray(value));
+    const group = {name, forced, permitted:0, count:0, edges:[], replies:branches.length};
+    forces += Number(forced);
+    groups.push(group);
+
+    function edge(level, j, k, m, isMate) {
+      const steps = [28, 20, 12][level];
+      const start = [0, .29, .61][level];
+      const stop = [.29, .61, 1][level];
+      const vertices = new Float32Array((steps+1)*stride);
+      const f = branches.length === 1 ? 0 : j/(branches.length-1) - .5;
+      const g = k / max(m-1,1) - .5;
+      for (let u=0; u<=steps; u++) {
+        const s = start + (stop-start) * u/steps;
+        const fan = max(0, (s-.29)/.71), ray = max(0, (s-.61)/.39);
+        const b = f * fan, c = g * ray;
+        const t = azimuth + 2.4*s - .55*sin(PI*s) + .84*b + .18*c;
+        const radius = (.32 + 2.33*spread) * (s*s + .12*sin(PI*s))
+                     + .31*b + .48*c + .06*ray*cos(tau*f);
+        const height = 2.35 - 2.56*spread*spread + .26*cos(azimuth*3);
+        const z = -2.74 + (height+2.74)*s + (.58*spread+.12)*sin(PI*s)
+                + .94*b + .46*c + .23*fan*sin(tau*f+azimuth);
+        const q = u*stride;
+        vertices[q] = radius*cos(t);
+        vertices[q+1] = radius*sin(t);
+        vertices[q+2] = z;
+        vertices[q+3] = sin(z);
+        vertices[q+4] = cos(z);
+        vertices[q+5] = sin(2*z+.7);
+        vertices[q+6] = cos(2*z+.7);
+      }
+      group.edges.push({vertices,level,isMate});
+    }
+    edge(0, 0, 0, 1, branches.some(([,v])=>Array.isArray(v)));
+    branches.forEach(([,value],j) => {
+      const [size, hits] = Array.isArray(value) ? value : [value,{}];
+      const mating = Object.keys(hits).length;
+      replies++;
+      group.permitted += Number(mating > 0);
+      group.count += size;
+      mates += mating;
+      total += size;
+      edge(1,j,0,1,!!mating);
+      for (let k=0; k<size; k++) edge(2,j,k,size,!!hits[k]);
+    });
+  }
+  return {groups,total,mates,replies,forces};
+}
+function render(surface, w, h, ratio, quick=false, pose={model,filter,focus,yaw,pitch,t:+timeInput.value/100}) {
+  const {model,filter,focus,yaw,pitch,t} = pose;
+  const ctx = surface.getContext("2d");
+  const width = Math.round(w*ratio), height = Math.round(h*ratio);
+  if (surface.width!==width || surface.height!==height) {
+    surface.width=width;
+    surface.height=height;
+  }
+  const a = 1.35 * (1-exp(-t)), b = .45 * (1-exp(-4*t));
+  const C=cos(yaw), S=sin(yaw), cp=cos(pitch), sp=sin(pitch);
+  let scale = min(w/7.95,h/6.85);
+  const bright = [], embers = [];
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  ctx.globalCompositeOperation="source-over";
+  ctx.clearRect(0,0,w,h);
+  const glow = ctx.createRadialGradient(w*.5,h*.48,0,w*.5,h*.48,min(w,h)*.5);
+  glow.addColorStop(0,"#0a2529");
+  glow.addColorStop(1,"#07182000");
+  ctx.fillStyle=glow;
+  ctx.fillRect(0,0,w,h);
+  // Fit the whole tree even when only one continuation is lit. Keeping this
+  // camera independent of the filter makes different searches comparable.
+  let left=Infinity, right=-Infinity, low=Infinity, high=-Infinity;
+  for (const group of model.groups) for (const {vertices:v} of group.edges) {
+    for(let i=0;i<v.length;i+=stride) {
+      const x=v[i]+a*v[i+3]+b*v[i+5], y=v[i+1]+a*v[i+4]+b*v[i+6], z=v[i+2];
+      const radial=S*x+C*y;
+      const size=12/(12-cp*radial-sp*z);
+      const u=size*(C*x-S*y), vScreen=size*(sp*radial-cp*z);
+      left=min(left,u); right=max(right,u); low=min(low,vScreen); high=max(high,vScreen);
+    }
+  }
+  scale=min(scale,.94*w/(right-left),.93*h/(high-low));
+  const ox=max(w*.03-scale*left,min(w*.97-scale*right,w*.5-scale*.28*a*C));
+  const oy=max(h*.035-scale*low,min(h*.965-scale*high,h*.56));
+  ctx.lineCap="round";
+  ctx.lineJoin="round";
+  ctx.globalCompositeOperation="source-over";
+  const muted = filter!=="all" || !!focus;
+
+  function trace(v, move=true) {
+    let x, y, depth;
+    const step = quick ? stride*2 : stride;
+    for(let q=0; q<v.length; q+=step) {
+      const l = v[q] + a*v[q+3] + b*v[q+5];
+      const r = v[q+1] + a*v[q+4] + b*v[q+6];
+      const z = v[q+2], radial = S*l+C*r;
+      depth = cp*radial+sp*z;
+      const size = scale*12/(12-depth);
+      x = ox + size*(C*l-S*r);
+      y = oy - size*(cp*z-sp*radial);
+      if (!q && move) ctx.moveTo(x,y);
+      else ctx.lineTo(x,y);
+    }
+    return [x,y,depth];
+  }
+  for (const [i,group] of model.groups.entries()) {
+    const warm = i%7===1 || i%7===2;
+    const tint = warm ? ["#ff9b5c","#ffc07a","#ffdc9b"] :
+        ["#299ca3","#5bc7bd","#9ffce3","#82cbea"][i%4];
+    const color = warm ? tint[i%3] : tint;
+    let prev = -1;
+    const alpha = [0.50,0.19,0.055];
+    for (const e of group.edges) {
+      const {vertices,level,isMate} = e;
+      const light = (filter==="mate" && isMate) || (filter==="force" && group.forced && isMate)
+                 || (focus===group.name && filter==="all");
+      if (light) bright.push(e);
+      if (level!==prev) {
+        if (prev>=0) ctx.stroke();
+        ctx.lineWidth = [1.4,.78,.47][level] * min(1.25,max(.76,scale/100));
+        ctx.strokeStyle = color;
+        ctx.globalAlpha = alpha[level]*(muted?.23:1);
+        ctx.beginPath();
+        prev=level;
+      }
+      const end = trace(vertices);
+      if (level===1 || (level===2 && !quick)) embers.push([end,color,level]);
+    }
+    ctx.stroke();
+  }
+  for(const [[x,y,z],color,level] of embers) {
+    const s = level===1 ? 1.2 : .68+z*.075;
+    ctx.fillStyle=color;
+    ctx.globalAlpha=(muted?.08:.43)*min(1,.7+z*.14);
+    ctx.fillRect(x-s/2,y-s/2,s,s);
+  }
+  if (bright.length) {
+    const single = filter==="force" || (filter==="mate" && model.mates<5);
+    for(const e of bright) {
+      ctx.beginPath();
+      const [x,y] = trace(e.vertices);
+      ctx.strokeStyle = filter==="all" ? "#b1ffec" : "#ffb763";
+      ctx.lineWidth = single ? 2.2 : filter==="mate" ? 1.15 : .67;
+      ctx.globalAlpha = single?.98:filter==="mate"?.74:.47;
+      ctx.stroke();
+      if (filter!=="all" && (single || e.level===2)) {
+        ctx.fillStyle="#fff6bf";
+        ctx.beginPath();
+        ctx.arc(x,y,single?3.5:1.75,0,tau);
+        ctx.fill();
+      }
+    }
+  }
+  ctx.globalAlpha=1;
+  if(!quick && "filter" in ctx) {
+    ctx.save();
+    ctx.setTransform(1,0,0,1,0,0);
+    ctx.filter="blur("+Math.round(4*ratio)+"px)";
+    ctx.globalCompositeOperation="screen";ctx.globalAlpha=.20;
+    ctx.drawImage(surface,0,0);
+    ctx.restore();
+  }
+  ctx.globalCompositeOperation="destination-over";
+  ctx.fillStyle="#071820";
+  ctx.fillRect(0,0,w,h);
+  ctx.globalCompositeOperation="source-over";
+}
+let scheduled = false, finish;
+function draw(quick=false) {
+  const box = tree.getBoundingClientRect();
+  if(box.width && box.height) render(tree,box.width,box.height,quick?1:min(2.5,max(1.5,window.devicePixelRatio)));
+}
+function schedule() {
+  if (!scheduled) {
+    scheduled = true;
+    requestAnimationFrame(()=>{draw(true); scheduled=false;});
+  }
+  clearTimeout(finish);
+  finish=setTimeout(()=>draw(),160);
+}
+let last;
+tree.onpointerdown = e=>{
+  tree.setPointerCapture(e.pointerId);
+  tree.classList.add("grabbing");
+  last=[e.clientX,e.clientY];
+};
+tree.onpointermove = e=>{
+  if (!last) return;
+  yaw+=(e.clientX-last[0])*.009;
+  pitch=max(-1.45,min(1.45,pitch+(e.clientY-last[1])*.008));
+  last=[e.clientX,e.clientY];
+  schedule();
+};
+tree.onlostpointercapture=()=>{last=null;tree.classList.remove("grabbing")};
+tree.onkeydown=e=>{
+  if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)) return;
+  e.preventDefault();
+  yaw+=(e.key==="ArrowLeft"?-.14:e.key==="ArrowRight"?.14:0);
+  pitch=max(-1.45,min(1.45,pitch+(e.key==="ArrowDown"?.12:e.key==="ArrowUp"?-.12:0)));
+  schedule();
+};
+function savePrint(canvas, name, mime="image/png") {
+  canvas.toBlob(blob=>{
+    if(!blob) return;
+    const link=document.createElement("a");
+    link.download=name;
+    link.href=URL.createObjectURL(blob);
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  },mime,.955);
+}
+byId("save").onclick=()=>{
+  const print=document.createElement("canvas");
+  render(print,1200,950,3);
+  savePrint(print,"swirl-"+(capture?"knight":"queen")+"-"+filter+".png");
+};
+byId("poster").onclick=()=>{
+  const sheet=document.createElement("canvas"), c=sheet.getContext("2d");
+  const r=2.5,w=1400,h=1010;
+  sheet.width=r*w;sheet.height=h*r;c.scale(r,r);
+  c.fillStyle="#071820";c.fillRect(0,0,w,h);
+  const ivory="#faf2dc",gold="#ffbc76",aqua="#88ddd2",gray="#b4cacb";
+  function label(s,x,y,font,fill=ivory,align="left"){
+    c.font=font;c.fillStyle=fill;c.textAlign=align;c.fillText(s,x,y);
+  }
+  const roman="Georgia,serif",mono="Menlo,monospace";
+  function rule(y){c.fillStyle="#335156";c.fillRect(52,y,w-104,1)}
+  label("In plain sight",52,76,"italic 54px "+roman);
+  label("S W I R L     /     W H I T E   T O   M A T E   I N   T W O",w-52,66,"16px "+mono,aqua,"right");
+  rule(108);
+  const panel=document.createElement('canvas');
+  for(let i=0;i<2;i++){
+    const y=126+i*421;
+    const model=buildTree(data.chess.cases[i].tree);
+    const steps=[model.total.toLocaleString("en-US")+" lines",model.mates+" mates", model.forces?"1 forcing move":"0 forcing moves"];
+    const moves=["5…Bxd1","5…Nxe5"];
+    label("0"+(i+1),54,y+118,"18px "+mono,aqua);
+    label("Take the",52,y+171,"37px "+roman);
+    label(i?"knight.":"queen.",52,y+217,"italic 45px "+roman,gold);
+    label(moves[i],54,y+270,"23px "+mono,gray);
+    ["all","mate","force"].forEach((mode,j)=>{
+      const x=232+376*j;
+      render(panel,368,326,r,false,{model,filter:mode,focus:"",yaw:.25,pitch:.24,t:.68});
+      c.drawImage(panel,x,y,368,326);
+      label(steps[j],x+184,y+372,"31px "+roman,j===2?gold:ivory,"center");
+    });
+    rule(y+403);
+  }
+  label("White moves, Black replies, White finishes. A forcing move allows a mate against every reply.",52,985,"21px "+roman,gray);
+  label("5. Nxe5",w-52,985,"18px "+mono,gray,"right");
+  savePrint(sheet,"in-plain-sight.jpg","image/jpeg");
+};
+function updateTime() {
+  byId("timeValue").value="t "+(+timeInput.value/100).toFixed(2);
+}
+timeInput.oninput=()=>{updateTime();schedule();};
+updateTime();
+
+// The board replays a few inspected paths. The census above includes all siblings.
+const silhouettes = {
+  p:'<path d="M14 34q1-6 5-10c-8-5-4-15 3-15s11 10 3 15q4 4 5 10Z"/>',
+  r:'<path d="M12 34l2-16-4-3V7h6v5h4V7h5v5h4V7h6v8l-4 3 2 16Z"/><path d="M14 18h17M14 30h17"/>',
+  b:'<path d="M14 34l3-7Q5 18 22 7q17 11 5 20l3 7ZM15 27h14M17 13l6 7"/><circle cx="22" cy="6" r="2.3"/>',
+  n:'<path d="M11 34q0-9 10-14l-8 3-6-3 8-10-1-5 6 3 4-4c8 6 11 19 10 30Z"/><path d="M23 10q8 9 6 18M17 14l1-1" stroke-width="2.6"/>',
+  q:'<path d="M12 31L6 13l10 9-1-13 7 11 7-11-1 13 10-9-6 18v3H12Z"/><path d="M13 29q9-3 18 0"/><circle cx="6" cy="12" r="2"/><circle cx="15" cy="8" r="2"/><circle cx="29" cy="8" r="2"/><circle cx="38" cy="12" r="2"/>',
+  k:'<path d="M22 3v11M18 7h8" stroke-width="2.7"/><path d="M13 34v-6C0 13 12 9 18 15L22 11l4 4c6-6 18-2 5 13v6ZM13 28q9-4 18 0M18 15l4 10 4-10"/>'
+};
+function piece(code) {
+  const white = code===code.toUpperCase(), letter=code.toLowerCase();
+  return '<svg viewBox="0 0 44 44" aria-hidden="true"><g fill="'+(white?"#fffdf0":"#071a24")+
+    '" stroke="'+(white?"#162b32":"#d0d9c7")+'" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round">'+
+    silhouettes[letter]+'<path d="M11 34h22l3 5H8Z"/></g></svg>';
+}
+function drawBoard([fen, last]) {
+  const letters = "abcdefgh";
+  const cells=fen.replaceAll("/", "").replace(/\d/g,n=>".".repeat(+n));
+  byId("board").setAttribute("aria-label","Chess position, White at bottom. Last move "+last.slice(0,2)+" to "+last.slice(2)+". Pieces in FEN order "+fen);
+  byId("board").innerHTML=Array.from(cells,(c,i)=>{
+    const f=i%8, r=8-Math.floor(i/8), square=letters[f]+r;
+    const mark=last.slice(0,2)===square?" from":last.slice(2)===square?" mark":"";
+    return '<div class="sq '+((f+r)%2?"dark":"")+mark+'">'+(c==="."?"":piece(c))+
+      (f?"":'<span class="rank">'+r+'</span>')+(r!==1?"":'<span class="file">'+letters[f]+'</span>')+'</div>';
+  }).join("");
+}
+let capture=0, stage=0, escaped=false;
+const attack = byId("attack");
+const filters = document.querySelectorAll("[data-filter]");
+function census() {return data.chess.cases[capture]}
+function showTree() {
+  const {groups,total,mates,replies,forces}=model;
+  const selected=groups.find(g=>g.name===focus);
+  const count = selected ? selected.count : {all:total,mate:mates,force:forces}[filter];
+  byId("count").textContent=fmt(count);
+  byId("measure").textContent=selected ? "lines starting with 6. "+focus :
+    {all:"lines in three half-moves",mate:"checkmates in "+fmt(total)+" lines",
+     force:forces===1?"first move forces mate":"first moves force mate"}[filter];
+  byId("caption").textContent="After 5…"+census().moves[0]+"  ·  "+groups.length+"  /  "+fmt(replies)+"  /  "+fmt(total);
+  filters.forEach(el=>press(el,el.dataset.filter===filter&&!selected));
+  let text;
+  if(selected){
+    const row=census().tree[selected.name];
+    const escape=Object.keys(row).find(key=>!Array.isArray(row[key]));
+    const hit=Object.keys(row).find(key=>Array.isArray(row[key]));
+    text = "After 6. "+selected.name+", "+(selected.replies===1?"the only reply allows mate. ":
+      selected.permitted+" of "+selected.replies+" replies allow mate. ")+(hit?"Try "+hit+" "+Object.values(row[hit][1])[0]+". ":"")+
+      (escape?"Black can escape with "+escape+".":"Black has no escape.");
+  } else if(filter==="all") {
+    text=groups.length+" first moves, "+fmt(replies)+" ways to answer them, "+fmt(total)+
+      " finishes. Choose a first move to isolate its branches.";
+  } else if(filter==="mate") {
+    text="White can reach these endings if Black cooperates. Now ask which attack works against every reply.";
+  } else {
+    text=forces ? "Only 6. Bxf7+ forces mate. Black has just one legal answer, 6…Ke7. Then 7. Nd5#." :
+      "All three mates follow 6. Qf3. Only 3 of 41 replies permit them. Try 6…Nxf3+ to take the queen safely through this test.";
+  }
+  byId("reply").textContent=text;
+  draw();
+}
+function changeView(value, move="") {
+  filter=value;focus=move;attack.value=move;
+  showTree();
+}
+function prepareTree(index) {
+  capture=index;
+  model=buildTree(census().tree);
+  attack.replaceChildren(new Option("All moves",""),...model.groups.map(g=>new Option(g.name,g.name)));
+  changeView("all");
+}
+attack.onchange=()=>changeView("all",attack.value);
+filters.forEach(el=>el.onclick=()=>changeView(el.dataset.filter));
+
+function showBoard() {
+  const {moves,frames}=census();
+  drawBoard(escaped?data.chess.escape:frames[stage]);
+  const notation=["5. Nxe5","5…"+moves[0],"6. "+moves[1],escaped?"Nxf3+":moves[2],"7. "+moves[3]];
+  byId("sequence").textContent=stage?notation.slice(1,stage+1).join(" "):notation[0];
+  press(byId("queenTake"),stage>0&&!capture);
+  press(byId("knightTake"),stage>0&&!!capture);
+  byId("replay").hidden=stage===0;
+  const next=byId("nextMove");
+  next.hidden=(!capture&&stage===4)||escaped;
+  next.textContent=stage===4?"Try Black’s escape":stage===3?"Play mate":"Next move →";
+  const queen=["","You took the queen. Can I make you pay?","Check. You have just one legal reply.",
+    "Your king has moved to e7. Where should my other knight go?","Mate. Once you took the queen, I could insist on this ending."];
+  const knight=["","You took my knight. Watch me try to mate you anyway.","I threaten f7. Only three of your 41 replies let me do it.",
+    "This retreat gives me a mate. You had a choice.","Mate, with your help. Go back one turn and make me prove it."];
+  byId("chessResult").textContent=escaped?"You took my queen with check. I have no mate on move seven.":(capture?knight:queen)[stage];
+}
+function take(index) {
+  stage=1;escaped=false;prepareTree(index);showBoard();
+}
+byId("queenTake").onclick=()=>take(0);
+byId("knightTake").onclick=()=>take(1);
+byId("again").onclick=()=>{stage=0;escaped=false;prepareTree(0);showBoard()};
+byId("nextMove").onclick=()=>{
+  if(stage===4) {escaped=true;stage=3}
+  else stage++;
+  showBoard();
+  if(stage===2) changeView("all",census().moves[1]);
+  if(stage===4||escaped) changeView(escaped||!capture?"force":"mate");
+};
+showBoard();
+prepareTree(0);
+new ResizeObserver(()=>draw()).observe(tree);
+
+// The river. Keep the house's search complete while varying the caller's.
+const {board,players} = data.poker;
+const suits = {s:"♠",h:"♥",d:"♦",c:"♣"};
+const categories = ["high card","a pair","two pair","three of a kind","a straight","a flush","a full house","four of a kind","a straight flush"];
+function pip(c,card=false) {
+  const rank = c[0]==="T"?"10":c[0];
+  const suit=suits[c[1]];
+  const className="pip"+(card?" card":"")+("hd".includes(c[1])?" red":"");
+  const corner="<span>"+rank+"</span>";
+  return '<span class="'+className+'" aria-label="'+rank+suit+'" data-id="'+c+'">'+
+    (card?corner+suit+corner:rank+suit)+"</span>";
+}
+for(const [id,cards] of [["common",board],["bettor",players[0].hand],["caller",players[1].hand]]) {
+  byId(id).innerHTML=cards.map(c=>pip(c,true)).join("");
+}
+function compare(a,b) {
+  for(let i=0;i<a.length;i++) if(a[i]!==b[i]) return a[i]-b[i];
+  return 0;
+}
+function best(rows) {
+  let result;
+  for (const row of rows) row.ranks.forEach((rank,index)=>{
+    if(!result||compare(rank,result.rank)>0) result={rank,index,pair:row.pair};
+  });
+  return result;
+}
+const dealer=best(players[0].rows);
+const triples=[];
+for(let i=0;i<3;i++) for(let j=i+1;j<4;j++) for(let k=j+1;k<5;k++) triples.push([board[i],board[j],board[k]]);
+const budget=byId("budget");
+for(let i=1;i<=6;i++) budget.add(new Option(i,i));
+let backwards=false, decision="", single=-1;
+function showPoker() {
+  const rows=players[1].rows.slice();
+  if(backwards) rows.reverse();
+  const count=+budget.value;
+  const seen=single>=0?[rows[single]]:rows.slice(0,count);
+  const candidate=best(seen);
+  const win=compare(candidate.rank,dealer.rank)>0;
+  byId("pairs").replaceChildren(...rows.map((row,i)=>{
+    const el=document.createElement("button");
+    const active=seen.includes(row);
+    press(el,active);
+    el.setAttribute("aria-label","Inspect "+row.pair.join(" and "));
+    el.innerHTML='<span style="display:flex;justify-content:center;gap:2px">'+row.pair.map(c=>pip(c)).join("")+
+      '</span><span class="dots" aria-hidden="true">'+row.ranks.map(r=>'<i class="'+
+      (active&&compare(r,dealer.rank)>0?"good":"")+'"></i>').join("")+'</span>';
+    el.onclick=()=>{single=single===i?-1:i;showPoker();byId("pairs").children[i].focus({preventScroll:true})};
+    return el;
+  }));
+  byId("scan").textContent=(single>=0?"This pair":seen.length*10+" hands checked")+
+    " · Your best is "+categories[candidate.rank[0]]+". My best is "+categories[dealer.rank[0]]+
+    ". "+(win?"You’re ahead.":"I’m ahead so far.");
+  const bestFive=[...candidate.pair,...triples[candidate.index]];
+  document.querySelectorAll(".card").forEach(el=>el.classList.toggle("used",
+    (single>=0||!!decision||count===6)&&bestFive.includes(el.dataset.id)));
+  byId("newBet").hidden=!decision;
+  press(byId("call"),decision==="call");press(byId("fold"),decision==="fold");
+  const title = decision==="call"?"You win two chips net.":"My bluff wins the pot.";
+  byId("pokerAnswer").innerHTML=decision?"<strong>"+title+"</strong>"+
+    (decision==="call"?"":"A call would have won. ")+
+    "Your 3♣ and Q♣ make queens full of threes. My ace-high flush loses. Try stopping at five pairs and reversing their order." :
+    '<span class="small">I check all six pairs. Your search starts one pair short. Each dot stands for a choice of three board cards. Tap a pair to inspect it.</span>';
+}
+function deal() {
+  decision="";single=-1;backwards=false;budget.value="5";showPoker();
+}
+function decide(action) {decision=action;single=-1;budget.value="6";showPoker()}
+byId("fold").onclick=()=>decide("fold");
+byId("call").onclick=()=>decide("call");
+byId("newBet").onclick=deal;
+byId("reverse").onclick=()=>{backwards=!backwards;single=-1;showPoker()};
+budget.onchange=()=>{single=-1;showPoker()};
+deal();
+
+// Assign equal numbers of first moves, irrespective of subtree size.
+let job="cards", rule="separate";
+const jobs=document.querySelectorAll("[data-job]"), rules=document.querySelectorAll("[data-rule]");
+function assign() {
+  const isPoker=job==="cards";
+  const entries=isPoker?players[1].rows.map(row=>compare(best([row]).rank,dealer.rank)>0):
+    Object.values(data.chess.cases[0].tree).map(row=>Object.values(row).every(Array.isArray));
+  const middle=entries.length/2, at=entries.indexOf(true), hit=at<middle?"L":"R";
+  byId("targetName").textContent=isPoker?"One winning pair  ·  3♣ Q♣":"One forcing move  ·  Bxf7+";
+  const halves=[entries.slice(0,middle),entries.slice(middle)];
+  byId("targets").innerHTML=halves.map((list,i)=>
+    '<div class="half"><div class="rail">'+list.map(found=>'<i class="'+(found?"hit":"")+'"></i>').join("")+
+    '</div><span class="small">'+(i?"Right":"Left")+" · "+(i*middle+1)+"–"+((i+1)*middle)+"</span></div>").join("");
+  byId("targets").setAttribute("aria-label","Entry "+(at+1)+" of "+entries.length+" wins, on the "+(hit==="L"?"left.":"right."));
+  const cases={separate:["LL","LR","RL","RR"],same:["LL","RR"],opposite:["LR","RL"]}[rule];
+  byId("rule").textContent={
+    separate:"Toss independently. Heads sends each of you left.",
+    same:"Share one toss. Both go left on heads, right on tails.",
+    opposite:"Share one toss. On heads you go left and your friend goes right. Reverse on tails."
+  }[rule];
+  const scouts=byId("scouts");
+  scouts.style.gridTemplateColumns="repeat("+cases.length+",minmax(0,1fr))";
+  scouts.innerHTML=cases.map(pair=>{
+    const n=Array.from(pair).filter(s=>s===hit).length;
+    return '<div class="play"><div class="pair">'+Array.from(pair,s=>'<span class="toss'+(s===hit?" hit":"")+'">'+s+'</span>').join("")+
+      '</div><span class="small">'+["Miss","One finds","Both find"][n]+'</span></div>';
+  }).join("");
+  scouts.setAttribute("aria-label","Equally likely assignments "+cases.join(", ")+". "+hit+" finds the answer.");
+  const misses=cases.filter(pair=>!pair.includes(hit)).length;
+  byId("coverage").textContent=misses?"Both miss "+misses+" time in "+cases.length+".":"Exactly one of you finds it every time.";
+  jobs.forEach(el=>press(el,job===el.dataset.job));
+  rules.forEach(el=>press(el,rule===el.dataset.rule));
+}
+jobs.forEach(el=>el.onclick=()=>{job=el.dataset.job;assign()});
+rules.forEach(el=>el.onclick=()=>{rule=el.dataset.rule;assign()});
+assign();
+
+// These are exact lists of slips, never random samples.
+const [alice,heads,tails,ht,th]=data.penny;
+const pay = {"11":-1,"10":2,"01":-3,"00":0};
+const payment = slips=>slips.reduce((s,k)=>s+pay[k],0);
+byId("receipts").textContent=["03 → 03","05 → 05","03 → 05","05 → 03"].map((label,i)=>{
+  const slips=data.penny[i+1];
+  const row=["11","10","01","00"].map(k=>slips.filter(s=>s===k).length);
+  return label+" gives ("+row.join(", ")+") and pays "+payment(slips)+".";
+}).join(" ");
+const coinButtons=document.querySelectorAll("[data-coin]");
+function showPenny(state) {
+  coinButtons.forEach(el=>press(el,el.dataset.coin===state));
+  const rows={
+    one:[["Original",alice],["03",heads]],
+    two:[["Original",alice],["05",tails]],
+    apart:[["Original",Array(4).fill(alice).flat()],["Separate",[heads,ht,th,tails].flat()]],
+    pool:[["Original",alice.concat(alice)],["Shared",heads.concat(tails)]],
+    show:[["Original · H",alice],["03 · H",heads],["Original · T",alice],["05 · T",tails]]
+  }[state];
+  const outcomes=["11","10","01","00"];
+  const labels=["both late","One alone late","Two alone late","neither late"];
+  const target=rows[0][1];
+  byId("coins").innerHTML=rows.map(([name,slips])=>{
+    const counts=outcomes.map(v=>slips.filter(s=>s===v).length);
+    const desc=name+" out of "+slips.length+" slips. "+counts.map((n,i)=>n+" "+labels[i]).join(", ");
+    return '<div class="slips" role="img" aria-label="'+desc+'"><div class="who small">'+name+
+      '<br>of '+slips.length+'</div>'+counts.map((n,i)=>{
+        const same=n===target.filter(s=>s===outcomes[i]).length;
+        return '<div class="cell'+(same?"":" diff")+'"><div class="n">'+n+
+          '</div><div class="marks">'+"<i></i>".repeat(n)+"</div></div>";
+      }).join("")+"</div>";
+  }).join("");
+  const copy={
+    one:["They never ring late together.","The customer wanted one joint delay in six. Try the other builder."],
+    two:["Now they ring late together twice.","Both clocks still pass every single-clock test on these slips. Try sharing the penny."],
+    apart:["Five joint delays. We wanted four.","Let each end toss independently to choose its machine. The four pairings count equally. Two of them cross a sender with the other decoder."],
+    pool:["Every count agrees. Can you catch them?","Each face supplies six equally likely slips. The customer sees twelve possibilities pooled. Try showing the face."],
+    show:["The discrepancy returns on both faces.","Give the original show an independent penny too. It has one joint delay on heads and one on tails. The replacements split them zero and two."]
+  }[state];
+  byId("coinAnswer").textContent=copy[0];
+  byId("coinMore").textContent=copy[1];
+  const records=rows.filter((r,i)=>i%2===1).flatMap(r=>r[1]);
+  byId("record").textContent="Customer’s wager  ·  "+payment(records)+" over "+records.length+" slips. Original pays 0.";
+}
+coinButtons.forEach(el=>el.onclick=()=>showPenny(el.dataset.coin));
+showPenny("one");
+</script>
+</body>
+</html>

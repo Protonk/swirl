@@ -10,6 +10,8 @@ Alice and Dido live inside the experiment. A clock can tell them when to look. A
 
 [**Papers**](papers/README.md) · Markdown texts, printable copies and a template for the next paper.
 
+[**In plain sight**](figures/in-plain-sight.md) · Take my queen, call my bluff, then split the search with a friend. Four interactive pictures and a print.
+
 ## Try it on a million numbers
 
 Keep Alice's tape fixed. Each time Dido gets three letters in a row, she marks the middle one if both neighbours say zero. How many marks would she make if each letter had one chance in ten of arriving?
