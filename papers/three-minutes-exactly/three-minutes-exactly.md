@@ -57,15 +57,9 @@ Try four grains for three knocks. Pick a working preparation uniformly. Listen t
 
 An even ring of $n$ grains has $2^T$ surviving preparations. Choose one word and alternate it with its complement all the way round. An odd ring has none. With four grains, eight of 4,096 preparations survive. Among the survivors every grain taken alone gives a full tape of fair independent tosses. From any one tape and the wiring you can write down every other toss in the room.
 
-Try a hundred grains for three minutes, one knock per second. Set the hundred marks independently and uniformly. The chance of lasting the round is $2^{180}/2^{18000}=2^{-17820}$. How long did it take you to arrange it?
+Try a hundred grains for three minutes, one knock per second. Set the hundred marks independently and uniformly. The chance of lasting the round is $2^{180}/2^{18000}=2^{-17820}$. How would you prepare a survivor?
 
-## Give Dido her penny back
-
-So far a child with a pencil could have done Alice’s job. Rarity alone made a poor argument for difficulty. Keep the grain, its two contacts and the rule for a push. Let Dido choose the wiring.
-
-Hand Alice a working arrangement. Point to one grain and ask for the other face on the last knock. Guarantee that it can be done. Alice may reset grains before the first knock. She pays one penny per grain whose starting mark changes, however far she moves it.
-
-What is the least she has to pay? Try pricing the penny in Dido’s hand by the same rule as the star.
+Choose any 180 bits for the first strip. Copy the word and its complement alternately round the ring. In 18,000 bit writes you have a survivor. You never needed $\mathsf P=\mathsf{NP}$.
 
 ## Sources
 

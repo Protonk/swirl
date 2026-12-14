@@ -83,9 +83,7 @@ Give Dido her hand back. Ask for **one** preparation that survives **every** all
 
 Now make the extra physical bet. Give each grain zero energy at its original mark and one unit anywhere else. Allow only settings where each grain and its two contacts obey the rule in every binary place. Hold the penny to the requested face. Suppose every such sample with a legal setting settles into a lowest-energy allowed preparation in polynomial time.
 
-Go back to the fixed sample. Dido need only set down the question, turn the penny and read one grain. **The material does the search.** We gave it the settling rule. The mathematical equality supplies an algorithm for computing the preparation. How to get there and how long a polynomial takes on her clock are still questions for the builder.
-
-Can Dido throw away the penny?
+Go back to the fixed sample. Dido need only set down the question, turn the penny and read one grain. From $\mathsf P=\mathsf{NP}$ we got an algorithm for finding a preparation. We gave the material a settling rule. **Now the material does the search.**
 
 ## Sources
 

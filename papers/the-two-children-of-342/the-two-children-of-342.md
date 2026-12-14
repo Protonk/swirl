@@ -16,13 +16,11 @@ Dido hears $1,-1$, one rational number per height. Will every later number be ze
 
 With parent 342 promised, the third reading identifies the child. If she must decide at height two, give the evaluator a cube test and let it send one bit. Both answers occur on the same two readings, so that bit earns its keep.
 
-Admit 763. **The complete infinite report fails to identify the integer.** Dido can still settle the question about future zeros after three readings. A contact testing divisibility by 11 would separate 341 from 763. Who can install it?
+Admit 763. **The complete infinite report fails to identify the integer.** Dido can still settle the question about future zeros after three readings. A contact testing divisibility by 11 would separate 341 from 763.
 
 **Check the silence.** For odd $k$, let $\tau_j(k)$ count ordered factorizations into $j$ positive integers including ones. Put $R(j)=\tau_j(k)/j$. The reading at height $h$ is $(-1)^{h-1}\Delta^{h-1}R(1)$, where $\Delta R(j)=R(j+1)-R(j)$. Each of two distinct primes can go in any slot, so $R(j)=j$ on the first and last rows. Distributing three copies of 7 gives $R(j)=(j+1)(j+2)/6$. Take differences. This is why the two quiet rows agree forever.
 
-**Now grant perfect identification.** Expose the complete integer $k$. Build one evaluator by enumerating the ordered factorizations, another by distributing the prime exponents among slots. The second counts precisely the choices the first lists. They agree for *every* allowed input and height. Keep their private work and timing covered. No further question on those ports can tell which evaluator was used. An inspection of the work tape would change the game.
-
-If we identify machines by all their answers, we have made a choice about what to forget.
+**Now grant perfect identification.** Expose the complete integer $k$. Build one evaluator by enumerating the ordered factorizations, another by distributing the prime exponents among slots. The second counts precisely the choices the first lists. They agree for *every* allowed input and height. Keep their private work and timing covered. No further question on those ports can tell which evaluator was used.
 
 ## Sources
 

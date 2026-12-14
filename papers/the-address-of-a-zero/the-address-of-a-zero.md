@@ -32,13 +32,7 @@ At stage $j\ge1$ print the least unused atom. Let $L$ be the number of digits pr
 
 Both are 2 modulo 4. The first word has two ones, the second has one zero. After each long word the fraction of the minority digit is at most $(L+2)/m$, tending to zero. Ones therefore have lower frequency zero and upper frequency one. The least-unused instruction eventually prints every atom the long words miss.
 
-The population below every numerical bound is unchanged. Dido can now expose *this* printer by counting a single digit. The original challenge about **every** printer has already failed.
-
-## Leave the printer running
-
-Restore increasing order. Give Dido a program and let her simulate one step of it at the start of each new binary width. If it first halts there, exchange the first two atoms of that width once. Begin the test at width four, where there are two choices. Every later width has at least two atoms.
-
-For any one program either the tape stays put or finitely many digits change. For a word of length $r$, changing $k$ digits affects at most $rk$ starts, so the limiting frequencies remain fair. Could the ability to certify that the tape will be exactly the original one give Dido a way to decide halting?
+The population below every numerical bound is unchanged. Dido can now expose *this* printer by counting a single digit.
 
 ## Sources
 

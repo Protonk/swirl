@@ -27,8 +27,8 @@ In either game, even with the pair boundaries fixed, $X_0$ is independent of the
 
 Try one knock earlier. In the paired game the chance of a first flash is $3/4$. Half the time the comparison is inside a pair and certain, half the time between independent pairs. No deterministic use of that report gives the first card odds of $1/2$.
 
-Give your listener the same apparatus. Each generation spends two comparisons. You can predict every one of your child’s reports from your own. What would it cost if the child had to be independent?
+Give your listener the same apparatus. Each generation spends two comparisons. You can predict every report your child gets. The first is your third, the second your fourth, and so on.
 
 ## Sources
 
-[Swirl’s dealer](https://github.com/Protonk/swirl/blob/88ea8c25e718c9436658816e2f97a76601b6387a/dido.py#L30-L42) uses only the reports. [The finite check](https://github.com/Protonk/swirl/blob/88ea8c25e718c9436658816e2f97a76601b6387a/test_counterfactuals.py#L20-L49) follows both deals through every generation starting with 2 to 12 reports. Who supplies the apparatus? Compare [Toromi’s plan for an unforced history](https://github.com/Protonk/toromi/blob/d057c9b6ae80e2086d0f9bee5a69ebe109687915/PLAN.md).
+[Swirl’s dealer](https://github.com/Protonk/swirl/blob/88ea8c25e718c9436658816e2f97a76601b6387a/dido.py#L30-L42) uses only the reports. [The finite check](https://github.com/Protonk/swirl/blob/88ea8c25e718c9436658816e2f97a76601b6387a/test_counterfactuals.py#L20-L49) follows both deals through every generation starting with 2 to 12 reports.

@@ -47,9 +47,7 @@ Now put the finish at 9. The lifted total is 29. Keep the first move at 14, then
 | 14, 15 | 1 | 1 |
 | 15, 14 | 1 | 0 |
 
-The second walk starts the verifier with the peg controller and the builder with the comparison controller. Both payments reach the peg. Only the first one is compared with the saved piece by the other controller.
-
-Dido can learn which mechanism she inherited by watching a single departure. Who can move the finish for her?
+On the second walk both payments reach the peg, but the first payment exceeds the saved piece. If the verifier starts, Dido inherited the peg controller. If the builder starts, she inherited the comparison controller.
 
 ## Sources
 

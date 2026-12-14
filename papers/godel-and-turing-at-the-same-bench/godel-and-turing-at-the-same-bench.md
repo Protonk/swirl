@@ -50,7 +50,7 @@ Run $g$ on $g$. A certificate for $g$ would stop it. Soundness therefore keeps t
 
 Here is the connection to Gödel. Make $A$ scan integer codes of proposed proofs in increasing order, check each by the fixed rules and print $i$ for a successful proof that no finite run of $i(i)$ ends in a halt. A run of length $t$ can itself be encoded and checked with integers. Assuming this publisher is sound, it misses the true arithmetic assertion about $g(g)$. This is the machine version of the obstruction. Gödel's arithmetic coding and diagonal argument give the formal result under precise hypotheses. [Russell's paradox, §1](https://plato.stanford.edu/entries/russell-paradox/) · [Gödel's incompleteness theorems, §§2.3–2.5](https://plato.stanford.edu/entries/goedel-incompleteness/)
 
-Now agree on **one** question, about the old $g$ watching the old $A$. A second publisher can accept a trusted bit authorizing that entry. Freeze the old wiring. If you make the old watcher listen to the new certificate, it will stop. If you give the enlarged mechanical publisher its own watcher, you get another missing entry. The bit can settle one agreed question. Who established its truth, and what did they have to keep, are still live questions.
+Now agree on **one** question, about the old $g$ watching the old $A$. A second publisher can accept a trusted bit authorizing that entry. Freeze the old wiring. If you make the old watcher listen to the new certificate, it will stop. If you give the enlarged mechanical publisher its own watcher, you get another missing entry. The bit can settle one agreed question.
 
 ## Sources
 

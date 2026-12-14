@@ -20,6 +20,8 @@ class PaperTests(unittest.TestCase):
     def test_new_and_find_without_a_pdf(self):
         manuscript = paper.new(self.root, "Gödel’s Clock?")
         self.assertEqual(manuscript.name, "godels-clock.md")
+        self.assertNotIn("Template note", manuscript.read_text())
+        self.assertNotIn("one more move", manuscript.read_text())
         self.assertEqual(list(paper.find(self.root, "godel CLOCK")),
                          [(manuscript, "Gödel’s Clock?")])
         self.assertEqual(list(paper.find(self.root, "lunar")), [])

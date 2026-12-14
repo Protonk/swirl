@@ -10,8 +10,9 @@ Give the reader the apparatus, the clock and a move to make. Work the smallest e
 
 Show the calculation. Give a rule that succeeds on every permitted history or exhibit two histories that require different answers. Say what a finite check covers.
 
-Leave the reader one change to the experiment.
-
 ## Sources
 
 Give the author, title, link and exact section, page or equation for borrowed claims. For a replay name the command and its range.
+
+<!-- Template note -->
+A choice here can travel a long way. This template once asked for one more move at the end. Several papers kept going after the reader had the answer.

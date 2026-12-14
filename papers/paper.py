@@ -27,6 +27,7 @@ def new(root, title):
     if not name or len(title.splitlines()) != 1:
         raise ValueError("give a single-line title containing letters or digits")
     body = (root / "TEMPLATE.md").read_text(encoding="utf-8")
+    body = body.partition("<!-- Template note -->")[0].rstrip() + "\n"
     source = root / name / (name + ".md")
     source.parent.mkdir()  # A repeated title must never overwrite a draft.
     source.write_text(body.replace("{{title}}", title), encoding="utf-8")

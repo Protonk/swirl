@@ -49,7 +49,7 @@ Try a cheaper instrument. Feed it the schedule program with $p=1$. Let it ring o
 
 What about an alarm for failure? Exchange “has stopped” and “has not stopped” in step 2. Now a halt restores the dense even tail. Running forever misses the interval forever. A reliable alarm for every failure would again ring for nonhalting. Both versions still pay for one check in every pair.
 
-The unbounded computation came in with the program on the slip. Eve still takes the same walk. Grant Dido as much computing power as the equality of P and NP would give her. There is still no uniform signal to release the penny.
+The unbounded computation came in with the program on the slip. Eve still takes the same walk.
 
 ## Sources
 

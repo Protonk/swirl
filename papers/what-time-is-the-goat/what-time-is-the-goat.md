@@ -82,7 +82,7 @@ The last two rows average to the first. On A both machines already give the righ
 
 Try giving the penny to Dido alone. Alice can send just four messages, the answers to “A?” and “ticket zero?” Dido reads Three and Two straight off. For One she waits on heads if the prize is off A. Conditional on prize and door, that toss has exactly the independence from the ticket that the old probe had.
 
-Could she do it with three messages?
+Could she do it with three messages? At a fixed door, Three keeps the messages for A separate from those off A. On each side Two must wait one time in three. With a single message and one fair toss Dido can wait never, half the time or always. She needs two messages on each side.
 
 ## Sources
 

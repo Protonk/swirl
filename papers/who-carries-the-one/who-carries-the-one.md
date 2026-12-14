@@ -45,7 +45,7 @@ Changing one digit affects at most $r$ starts of any word of length $r$. Even th
 
 For accuracy $10^{-N}$ the partial sum through column $N$ always suffices. The remaining columns contribute between zero and $10^{-N}$. For the canonical units digit, grant instead a known last check by which any halt must occur. Dido can now wait that long and settle the matter.
 
-Take away the deadline. Keep the ban on permanent nines but allow a single correction to the units digit. Can she leave every fractional digit untouched if each must be written at its own knock?
+Cover the program again. Let Dido correct the units digit once, but make her write each fractional digit at its own knock in the spelling without permanent nines. At the first knock a halt at the first check and a program that runs forever give her the same pair, 2 and 7. For $0.9999$ she owes a nine. For $1.0000\ldots$ she owes a zero. Correcting the units digit won’t help.
 
 ## Sources
 
