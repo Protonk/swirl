@@ -40,7 +40,7 @@ On Grandmother’s night you saw two neighbouring houses dark. On the birthday y
 
 We each made a complete inspection. Neither of us has so much as a spelling mistake in the names of the houses. We check the clock. It’s a good clock. In fact it’s the same clock.
 
-At breakfast a third account comes in. According to this one there was exactly one dark house at every instant of both evenings. The darkness moved just once each evening, one house along, between my second and third looks. By then you’d had five looks.
+At breakfast a third account comes in. Try the two evenings separately. According to this account there was exactly one dark house at every instant. The darkness moved just once each evening, one house along, between my second and third looks. By then you’d had five looks.
 
 Can both our lists of sightings agree with the breakfast report?[^pond]
 
@@ -168,7 +168,7 @@ He reads Copeland and Erdős a second time. In the margin he writes, “I have l
 
 Where has Dido been standing?[^printer]
 
-[^printer]: At the end of each spelling. Every number on the order is even. She bets on zero. The spellings grow longer and her appointments take up a vanishing share of the tape. The bookmaker can honour every bet and the theorem every word. [*The Address of a Zero*][printer].
+[^printer]: I had her at the end of each spelling betting on zero. Every number is even. Four readers put her at the beginning betting on one. Their bet still works if I let the printer print odd numbers too. Either list of appointments takes up a vanishing share of this tape. [*The Address of a Zero*][printer].
 
 <!-- page break -->
 
@@ -338,6 +338,8 @@ You’ve established that the whole of your universe can be visited on a single 
 
 I gave you quite a bit when I told you what sort of roads you lived on. On the first trip, for instance, how did you know that the third and fourth doors hadn’t been joined to one another somewhere out of sight?
 
+That’s how I’d try out a new post office. Send a letter on each of the two permitted routes. Can I tell from what comes home which route it took?
+
 Now take a hand in building the roads.
 
 <!-- page break -->
@@ -374,9 +376,17 @@ In [*What Must Be Put Right*][repair] Alice cuts squares off a rectangle. She re
 
 Lay out a row of squares with a gap for every round. When Alice and Dido both say yes, put a divider in that gap. Each group of squares is one entry in Alice’s list.
 
-To read her list put a finger at the left end of a fresh strip. For each gap, crease the piece you’re on down the middle. At an empty gap stay at your end. At a divider move your finger to the opposite end. Keep the half nearest your finger. Start the next round at that very end of the piece you kept. Left and right still belong to the table.
+Hand me the list instead. I lay the groups end to end. Run a finger along the row. **Between neighbours Alice took together, leave the gap empty. Wherever she stopped and started again, stand a divider.** Read the groups back to Alice. If she took three together you ought to find three squares side by side with two empty gaps between them.
 
-Try the mail we just delivered. Start with four squares. Leave the first gap empty, put a divider in the next, leave the last empty. Alice has taken two squares together and two more together.
+I stand on the first square with a penny heads up. I haven’t posted anything yet. If Alice took just one square there would be no mail at all.
+
+I step to the next square. If I cross a divider I turn the penny over. Otherwise I leave it alone. Now I write in the gap I just crossed. Heads, clean. Tails, stamped. Keep the penny as it lies for the next step. Stop when I reach the last square.
+
+Read the gaps from left to right. There’s a letter in each. There’s nowhere else to put one.
+
+To read the same list on the ruler put a finger at the left end of a fresh strip. For each gap, crease the piece you’re on down the middle. At an empty gap stay at your end. At a divider move your finger to the opposite end. Keep the half nearest your finger. Start the next round at that very end of the piece you kept. Left and right still belong to the table.
+
+Try two squares together and two more together. Into the second square, stay heads up. Write clean. Into the third, cross a divider. Tails. Write stamped. Into the fourth, stay tails up. Write stamped again.
 
 Start at the left. Stay there. At the divider go to the right end of the piece you kept. At the last gap stay there. Left, right, right, each time within the piece you kept. You’ve visited precisely the same three pieces as the reader of the letters.
 
@@ -404,13 +414,13 @@ I built [Toromi][toromi] so I could ask questions like this without rounding any
 
 I’d like to trade you the last detail of my address for the turn I left out. Keep the old letters. We’re going to rebuild from the plans and post the letters again.
 
-Let Dido say yes throughout. We can still produce any sequence of letters. Alice says yes to change the kind of letter you get and no to keep it. Count the letter before play as clean.
+Let Dido say yes throughout. We can still produce any sequence of letters. Alice says yes to change the kind of letter you get and no to keep it. Begin with the penny heads up and the mailbox empty.
 
-Keep at least two letters. If the last two are alike, leave the roads alone. If they differ, change Alice’s decision on the *next to last* stretch. Leave her last decision alone.
+Keep at least two letters. If the last two are alike, leave the roads alone. If they differ, change Alice’s decision on the *next to last* stretch. Put a divider there if the gap was empty. Take it out if it was there. Leave the very last gap alone.
 
 Try the version with the last two squares taken singly. We got a clean letter, a stamped letter and a clean one. Change Alice’s second decision. The second letter comes home clean now. Her last decision still calls for a change, so the last letter comes home stamped.
 
-Changing Alice’s decision reverses the procession on both of the last two trips. On two unlike letters this has the effect of exchanging them. The part of the address that said right now says left. The turn that said left now says right. Nothing earlier has moved.
+Changing Alice’s decision reverses the procession on both of the last two trips. On two unlike letters this has the effect of exchanging them. The part of the address that said right now says left. The turn that said left now says right. Nothing earlier has moved. Changing just the last gap would have given us the other turn at the old address. This time we’ve moved the bookmark.
 
 [Do it again][swap]. The letters still differ, so you change the very same switch back. When they agree you already have the exchange for free.
 
@@ -422,7 +432,7 @@ I made Dido say yes. What did that buy me?
 
 ### A reader builds a world
 
-On a round when Dido says no, Alice can put her switch either way and leave the letter visiting exactly the same doors. With Dido’s consent, Alice can send you a letter of her choice every round. She can take you to any piece of the strip you care to name.
+On a round when Dido says no, Alice can put her switch either way and leave the letter visiting exactly the same doors. We’ve just priced the trade. We need leave to change the next to last gap. With Dido’s consent, Alice can send you a letter of her choice every round. She can take you to any piece of the strip you care to name.
 
 Now you be Alice. You’ve kept every letter and forgotten everything you did. Dido tells you she said yes throughout. Wherever the stamp changed, you said yes. Wherever it stayed the same, you said no. A survey of the neighbourhood has turned out to be your autobiography.
 
@@ -460,9 +470,7 @@ Between meetings the two journeys cover the perimeter once between them. Each do
 
 There’s your clock. Each keeper can count the visits at her own door. The intervals she waits needn’t agree with her neighbour’s. At the next meeting there will be one reply from each.
 
-There’s a new sort of distance available here. In [our experiment][clock] we tell a stranger the walking speeds, the length of the perimeter and the position of Alice’s door. Let the stranger hear just the successive decisions about which door goes first, beginning who knows when. We’ve given the stranger enough to [locate Dido’s door][address] as closely as desired.
-
-We’ve yet to say how the keepers decide.
+The travellers have been carrying one instruction from their last meeting. It says who goes first.
 
 <!-- page break -->
 
@@ -472,9 +480,13 @@ The keepers, Alice and Dido, each start with a penny tails up. Turn it over for 
 
 First is an instruction about which face to post. You can be first and see your caller hours later.
 
+In [our experiment][clock] we give a stranger the two walking speeds, the perimeter and the position of Alice’s door. Then we let the stranger hear just the successive announcements of who goes first, starting who knows when. That’s enough to [locate Dido’s door][address] as closely as desired. How? A run of Dido’s name tells the stranger which meeting points to mark. In order round the rim, the marked points make one stretch. As the gaps fill in, its width gives away the door. Losing the starting date turns the whole pattern round together. The width survives.
+
 I selected [eight occasions][ledger] on this walk when Alice went first. I wrote four things on a slip for each occasion. Who called on Alice? Who called on Dido? What face did Alice send? What face did Dido send?
 
-Here’s enough to make the slips. Each possible pair of callers occurs twice. For each pair, each keeper sends heads once and tails once. The replies agree precisely when the companion called at both doors.
+Here’s enough to make the slips. Each possible pair of callers occurs twice. When the companion visits both doors, make one slip with two heads and one with two tails. For every other pair of callers, make one slip with heads for Alice and tails for Dido, and one the other way round.
+
+For each pair of callers, each keeper sends heads once and tails once. The replies agree precisely when the companion called at both doors.
 
 [Retire the keepers][hear]. Give the replacements copies of all the slips. Let them confer. Then separate them. Draw one slip at random and tell each who’s at her own door. No date, no old pennies. Can they always get the agreement right?
 
