@@ -47,8 +47,8 @@ class Lens {
   }
   reset(){this.yaw=-.67;this.pitch=.4;this.panX=this.panY=0;this.zoom=1;this.dirty=true;}
   zoomBy(f){this.zoom=Math.max(.35,Math.min(10,this.zoom*f));this.dirty=true;}
-  set(world,view,route,path,width,chain) {
-    Object.assign(this,{world,view,route,path,width,chain,dirty:true});
+  set(world,view,route,path,width,chain,centred,fullTrail) {
+    Object.assign(this,{world,view,route,path,width,chain,centred,fullTrail,dirty:true});
   }
   draw() {
     if(!this.dirty||!this.world) return;
@@ -71,7 +71,7 @@ class Lens {
     const half=(n-1)/2;
     // Place seams away from the launch for a single rider. For the chain
     // translate only z, so the row along the diagonal stays together.
-    const shift=[0,1,2].map(j=>this.chain?(j===2?n/2:0):view==="rider"?
+    const shift=[0,1,2].map(j=>view==="rider" && !this.centred?0:this.chain?(j===2?n/2:0):view==="rider"?
       n+n/2-Math.floor(xyz[3*path[0]+j]/2):0);
     const coords=slot=>[(xyz[3*slot]/2+shift[0])%n-half,
       (xyz[3*slot+1]/2+shift[1])%n-half,(xyz[3*slot+2]/2+shift[2])%n-half];
@@ -130,21 +130,52 @@ class Lens {
         }
         for(const p of dots) dot(p,this.gold,unit*(15+p[2]*9)*Math.sqrt(thin),thin*(1.1+p[2]));
       } else {
-        const trail=path.slice(-257);
-        for(let i=0;i<trail.length;i++) {
+        const trail=this.fullTrail?path:path.slice(-257);
+        // Draw a repeated location or edge only at its most recent age.
+        // Hundreds of laps of the same square would swamp the first new hop.
+        const sites=new Set(), legs=new Set(), span=2*n;
+        const key=i=>(xyz[3*i]*span+xyz[3*i+1])*span+xyz[3*i+2];
+        const line=(a,b)=>{
+          const p=point(...a), q=point(...b);
+          g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1]);g.stroke();
+        };
+        for(let i=trail.length-1;i>=0;i--) {
+          const to=key(trail[i]), from=i?key(trail[i-1]):to;
+          const leg=Math.min(from,to)*span**3+Math.max(from,to);
+          if(sites.has(to) && (!i || legs.has(leg))) continue;
           const p=coords(trail[i]),q=point(...p),age=(i+1)/trail.length;
-          if(i>0) {
-            const prev=coords(trail[i-1]),q0=point(...prev);
-            if(p.every((v,j)=>Math.abs(v-prev[j])<=1)) {
-              g.strokeStyle="#56dace";g.lineWidth=2;g.globalAlpha=.1+.72*age;
-              g.beginPath();g.moveTo(q0[0],q0[1]);g.lineTo(q[0],q[1]);g.stroke();
+          if(i>0 && !legs.has(leg)) {
+            legs.add(leg);
+            const prev=coords(trail[i-1]);
+            const wrap=p.map((x,j)=>Math.round((x-prev[j])/n)*n);
+            g.strokeStyle="#56dace";g.lineWidth=2;g.globalAlpha=.26+.64*age;
+            const cut=wrap.findIndex(x=>x!==0);
+            if(cut<0) line(prev,p);
+            else {
+              // Continue across the opposite face in the fixed camera too.
+              const d=p.map((x,j)=>x-prev[j]-wrap[j]);
+              const f=(Math.sign(d[cut])*edge-prev[cut])/d[cut];
+              const hit=prev.map((x,j)=>x+f*d[j]);
+              line(prev,hit);
+              line(hit.map((x,j)=>x+wrap[j]),p);
             }
           }
-          dot(q,this.sea,11,.32*age);
-          if(i===trail.length-1){
-            dot(q,this.gold,40,1);
-            g.globalAlpha=.95;g.lineWidth=1;g.strokeStyle="#fdc184";
-            g.beginPath();g.arc(q[0],q[1],12,0,Math.PI*2);g.stroke();
+          if(!sites.has(to)) dot(q,this.sea,12,.2+.45*age);
+          sites.add(to);
+        }
+        const now=coords(trail[trail.length-1]), current=point(...now);
+        dot(current,this.gold,40,1);
+        g.globalAlpha=.95;g.lineWidth=1;g.strokeStyle="#fdc184";
+        g.beginPath();g.arc(current[0],current[1],12,0,Math.PI*2);g.stroke();
+        if(trail.length>1) {
+          // Bring the preceding point onto the same sheet before projection.
+          const prev=coords(trail[trail.length-2]);
+          const from=point(...prev.map((x,j)=>x+Math.round((now[j]-x)/n)*n));
+          const dx=current[0]-from[0],dy=current[1]-from[1];
+          if(Math.hypot(dx,dy)>.01) {
+            g.translate(current[0],current[1]);g.rotate(Math.atan2(dy,dx));
+            g.fillStyle="#ffbc79";
+            g.beginPath();g.moveTo(19,0);g.lineTo(10,-5);g.lineTo(10,5);g.fill();
           }
         }
       }

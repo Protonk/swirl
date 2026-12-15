@@ -94,7 +94,7 @@ p{color:#b1bfcb;margin:12px 0;font-size:14px;line-height:1.5}
 .fine{font-size:12px;color:var(--quiet);margin:2px 0}
 #recipe{padding:19px clamp(20px,2.1vw,34px);margin-top:auto;color:#a3b4c5;font:11px var(--mono)}
 #recipe .link{font:12px -apple-system,BlinkMacSystemFont,sans-serif}
-#tape{display:grid;gap:4px;grid-template-columns:repeat(16,1fr);margin:22px 0}
+#tape{display:grid;gap:4px;grid-template-columns:repeat(16,1fr);margin:12px 0}
 #tape i{aspect-ratio:1;border-radius:2px;background:#2c3948}
 #tape i.arrived{background:var(--gold)}
 #tape i.empty{background:#131c28}
@@ -113,6 +113,20 @@ dialog p{line-height:1.6}
 #fold{color:var(--sea)}
 #pointGame,#walkGame{display:block;margin-top:15px;font-size:14px}
 #pickTag input{flex:1}
+#pickTag{margin:6px 0 13px}
+#pickTag label{margin:0}
+#pool{display:flex;gap:8px;margin:10px 0 6px}
+#pool button{display:grid;flex:1;gap:3px;border:1px solid var(--line);background:#0a111b;padding:8px 0;color:#bac8d5;font-size:12px}
+#pool span{font:16px var(--mono);color:var(--paper)}
+#pool .current{border-color:#437e79;background:#193437;color:var(--sea)}
+#pool button:enabled:hover{border-color:var(--sea)}
+#pool button:disabled,#findFifth:disabled{cursor:default;opacity:.65}
+#events{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:4px}
+#events button{margin-top:9px}
+#flipLaunch{display:block;margin:0 0 19px}
+#findFifth{margin-top:12px;width:100%;color:var(--sea);font-size:13px}
+#itinerary .choices{margin:12px 0 0;font-size:12px;justify-content:space-between;gap:5px}
+#heard{font-size:13px}
 #lift{width:100%;height:auto;font:14px var(--mono);background:#0b111a;border-radius:7px}
 #scores{margin:18px 0}
 #plays,.choices{display:flex;gap:12px;margin:19px 0}

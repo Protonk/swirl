@@ -16,8 +16,12 @@ let view=["circuits","traffic","rider"].includes(params.get("view"))?params.get(
 let width=read("width",1,1,spec.side/2);
 if(width&(width-1)) width=1;
 el("retain").value=read("observe",100,1,100);
+el("centred").checked=params.get("centre")!=="0";
+el("fullTrail").checked=params.get("full")!=="0";
 let world, control, mapped, route, rider, path, calls, tag, origin;
-let goal=read("tick",64,0,2048), playing=false, pending=true;
+const horizon=Number(el("clock").max);
+let goal=read("tick",64,0,horizon), playing=false, pending=true;
+let visits, firstExchange, firstChange, finding=false;
 let requestedTag=read("tag",0,1,6*spec.side**3);
 let folded=params.get("fold")==="1";
 const twoClocks=()=>spec.sigma===1 && (spec.mode==="equal" || spec.mode==="chain");
@@ -25,6 +29,8 @@ const lens=new Lens(el("sky"));
 function reset() {
   const {side,seed,mode,sigma}=spec;
   world=new PostOffice.World(side,seed,mode,sigma);
+  visits=new Visits(world);
+  firstExchange=firstChange=null;finding=false;
   control=world.frozen?world:new PostOffice.World(side,seed,mode,sigma);
   control.frozen=true;
   if(requestedTag>6*side**3) requestedTag=0;
@@ -33,6 +39,7 @@ function reset() {
   tag=requestedTag||world.letters[world.home];
   el("letter").max=6*side**3;
   el("letter").value=tag;
+  el("flipLaunch").textContent=sigma===1?"Try this letter with the switch crossed ↗":"Try this letter with the switch straight ↗";
   rider=origin=world.letters.indexOf(tag);
   path=[rider]; calls=[0];
   width=Math.min(width,side/2);
@@ -54,18 +61,40 @@ function reset() {
   }
   pending=true;
 }
+function arrivals(slot) {
+  const ports=PostOffice.ports;
+  if(slot>=ports*world.size) return [];
+  const start=slot-slot%ports, tags=[];
+  for(let j=start;j<start+ports;j++) if(world.letters[j]) tags.push(world.letters[j]);
+  return tags;
+}
 function step(back) {
   if(back) {
     if (calls[calls.length-1]===world.tick) calls.pop();
     path.pop();
     rider=path[path.length-1];
+    if(firstExchange===world.tick-1) firstExchange=null;
+    if(firstChange===world.tick) firstChange=null;
   } else {
+    visits.advance(world);
+    if(!world.frozen && firstExchange===null && arrivals(rider).length===2) firstExchange=world.tick;
+    if(firstChange===null && world.exits[rider]!==control.exits[rider]) firstChange=world.tick+1;
     rider=world.exits[rider];
     path.push(rider);
     if(rider===origin) calls.push(world.tick+1);
   }
   world.step(back);
   if(control!==world) control.step(back);
+}
+function groups(t) {
+  const passed=visits.totals[t], reached=Boolean(visits.fifth(tag,t));
+  for(const [id,n,selected] of [["few",6*world.size-passed,!reached],["many",passed,reached]]) {
+    const b=el(id);
+    b.querySelector("span").textContent=fmt(n);
+    b.classList.toggle("current",selected);
+    b.disabled=n===0 || (n===1 && selected);
+    b.title=fmt(n)+" letters have visited "+b.firstChild.textContent+" junctions";
+  }
 }
 function fill(input) {
   const x=100*(Number(input.value)-Number(input.min))/(Number(input.max)-Number(input.min));
@@ -94,20 +123,39 @@ function refresh() {
   const inside=view==="rider";
   let trail=path;
   el("test").hidden=view!=="circuits";
-  el("listener").hidden=!inside;el("scales").hidden=inside;
+  el("listener").hidden=el("itinerary").hidden=!inside;el("scales").hidden=inside;
   document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));
   if(inside) {
     const last=calls[calls.length-1];
+    const junctions=new Set();
+    for(const slot of path) {
+      if(slot<visits.limit) junctions.add(Math.floor(slot/PostOffice.ports));
+    }
+    const fifth=visits.fifth(tag,t);
+    const here=arrivals(rider);
+    const situation=!here.length ? "Waiting halfway along an edge." :
+      here.length===2 && !world.frozen ?
+        "Alone with letter "+fmt(here.find(x=>x!==tag))+". They use the old exits now, then exchange them." :
+        (here.length===1?"One letter":here.length+" letters")+" here. The exits stay put.";
     el("alternate").hidden=!twoClocks();
     el("fold").textContent=folded?"Show every hop":"Hide square trips";
     if(folded) trail=path.filter((_,i)=>!i || (i-1)%8>=4);
-    panel("A letter’s journey","Letter "+fmt(tag),t-last,"knocks since home",
+    panel("A letter’s journey","Letter "+fmt(tag),junctions.size,junctions.size===1?"junction visited":"junctions visited",
       folded ? "Kept "+fmt(trail.length-1)+" hops. This letter follows the circuit drawn at knock 4, one kept hop at a time." :
-       "The line follows the letter for up to 256 knocks. The lamp sees only visits to its starting slot.",
+       situation,
       folded ? ["Kept hops","Last kept position"] : ["Journey","Current letter"]);
     const wind=calls.length<2?"—":seamCounts(world,path.slice(calls[calls.length-2],last+1)).join(", ");
-    counts([["Returns",fmt(calls.length-1)],["Last visit",last===0?"Launch":fmt(last)],
-      ["Last trip winding",wind]]);
+    const xyz=world.xyz.subarray(rider*3,rider*3+3);
+    counts([["Position",Array.from(xyz,x=>x/2).join(", ")],["Returns",fmt(calls.length-1)],
+      ["Knocks since home",fmt(t-last)],["Last trip winding",wind]]);
+    el("exchange").hidden=firstExchange===null;
+    el("exchange").textContent="First exchange "+fmt(firstExchange||0)+" ↗";
+    el("changed").hidden=firstChange===null;
+    el("changed").textContent="First changed hop "+fmt(firstChange||0)+" ↗";
+    el("findFifth").textContent=fifth?"Fifth junction at knock "+fmt(fifth)+" ↗":
+      t===horizon?"No fifth junction through "+fmt(horizon):"Find fifth junction →";
+    el("findFifth").disabled=!fifth && t===horizon;
+    groups(t);
     let tape="";
     for(let i=t-63;i<=t;i++) tape+='<i class="'+(i<0?"empty":calls.includes(i)?"arrived":"")+'"></i>';
     el("tape").innerHTML=tape;
@@ -148,33 +196,59 @@ function refresh() {
       }
     });
   }
-  lens.set(world,view,route,trail,width,spec.mode==="chain");
+  lens.set(world,view,route,trail,width,spec.mode==="chain",el("centred").checked,el("fullTrail").checked);
 }
 function pause(state=false) {
+  if(finding) {
+    finding=false;goal=world.tick;pending=true;
+  }
   playing=state;
   el("play").querySelector("use").setAttribute("href",state?"#i-pause":"#i-play");
   el("play").setAttribute("aria-label",state?"Pause":"Play");
 }
 function seek(t) {
-  pause();goal=Math.max(0,Math.min(2048,t));
+  pause();goal=Math.max(0,Math.min(horizon,t));
   el("clock").value=goal;fill(el("clock"));
 }
 function play() {
-  if(!playing && ((goal===2048 && el("rate").value>0)||(goal===0 && el("rate").value<0))) return;
+  if(finding) {seek(world.tick);return;}
+  if(!playing && ((goal===horizon && el("rate").value>0)||(goal===0 && el("rate").value<0))) return;
   pause(!playing);
 }
 el("clock").oninput=ev=>seek(+ev.target.value);
 el("reset").onclick=()=>seek(0);
-el("prev").onclick=()=>seek(goal-1);
-el("next").onclick=()=>seek(goal+1);
+el("prev").onclick=()=>seek((finding?world.tick:goal)-1);
+el("next").onclick=()=>seek((finding?world.tick:goal)+1);
 el("play").onclick=play;
 el("retain").oninput=()=>{pending=true;};
+el("centred").onchange=el("fullTrail").onchange=()=>{pending=true;};
+el("exchange").onclick=()=>seek(firstExchange);
+el("changed").onclick=()=>seek(firstChange);
+el("flipLaunch").onclick=()=>{
+  seek(world.tick);requestedTag=tag;spec.sigma*=-1;reset();
+};
+el("findFifth").onclick=()=>{
+  if(finding) {seek(world.tick);return;}
+  const fifth=visits.fifth(tag,world.tick);
+  seek(fifth||horizon);
+  if(!fifth) {
+    finding=true;
+    el("findFifth").textContent="Stop search";
+  }
+};
+for(const id of ["few","many"]) el(id).onclick=()=>{
+  const next=visits.example(world.tick,id==="many",tag);
+  if(next) {seek(world.tick);requestedTag=next;reset();}
+};
 el("pickTag").onsubmit=e=>{
-  e.preventDefault();pause();
+  e.preventDefault();seek(world.tick);
   requestedTag=Number(el("letter").value);reset();
 };
 el("fold").onclick=()=>{folded=!folded;pending=true;};
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{view=b.dataset.view;pending=true;});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  if(finding) pause();
+  view=b.dataset.view;pending=true;
+});
 el("centre").onclick=()=>lens.reset();
 el("plus").onclick=()=>lens.zoomBy(1.25);
 el("minus").onclick=()=>lens.zoomBy(.8);
@@ -182,8 +256,8 @@ el("expand").onclick=()=>document.body.classList.toggle("wide");
 document.onkeydown=e=>{
   if(document.querySelector("dialog[open]")||["SELECT","INPUT"].includes(e.target.tagName)) return;
   if(e.key===" " && e.target.tagName!=="BUTTON") play();
-  else if(e.key==="ArrowLeft") seek(goal-1);
-  else if(e.key==="ArrowRight") seek(goal+1);
+  else if(e.key==="ArrowLeft") el("prev").click();
+  else if(e.key==="ArrowRight") el("next").click();
   else return;
   e.preventDefault();
 };
@@ -208,7 +282,8 @@ el("details").onsubmit=e=>{
 };
 el("share").onclick=async()=>{
   pause();
-  location.hash=new URLSearchParams({...spec,view,tick:goal,tag,width,fold:+folded,observe:el("retain").value});
+  location.hash=new URLSearchParams({...spec,view,tick:goal,tag,width,fold:+folded,
+    centre:+el("centred").checked,full:+el("fullTrail").checked,observe:el("retain").value});
   try{await navigator.clipboard.writeText(location.href);el("share").textContent="Copied";}
   catch{el("share").textContent="See address bar";}
   setTimeout(()=>{el("share").textContent="Copy replay link";},2200);
@@ -225,7 +300,7 @@ el("test").onclick=()=>{
     fmt(remaining)+" of "+fmt(initial)+" letters still agree at the "+hops+"-hop test limit. No verdict yet.";
   el("trialText").textContent=line;
   const chain=spec.mode==="chain" && twoClocks() && world.tick===4 && route.includes(0);
-  const to=chain?2*route.length:Math.min(2048,world.tick+hops);
+  const to=chain?2*route.length:Math.min(horizon,world.tick+hops);
   el("ride").hidden=!initial;
   el("ride").textContent="Follow letter "+fmt(chain?1:lastTag)+" to knock "+fmt(to)+" →";
   el("ride").onclick=()=>{
@@ -342,15 +417,16 @@ function loop(now) {
     const speed=Number(el("rate").value);
     credit+=Math.min(now-last,150)*Math.abs(speed)/1000;
     if(credit>=1) {
-      goal=Math.max(0,Math.min(2048,goal+Math.sign(speed)*Math.floor(credit)));
+      goal=Math.max(0,Math.min(horizon,goal+Math.sign(speed)*Math.floor(credit)));
       credit%=1;
-      if(goal===0||goal===2048) pause();
+      if(goal===0||goal===horizon) pause();
     }
   } else credit=0;
   last=now;
   const start=performance.now();
   while(goal!==world.tick && performance.now()-start<16) {
     step(goal<world.tick);pending=true;
+    if(finding && (visits.fifth(tag,world.tick) || world.tick===horizon)) seek(world.tick);
   }
   if(pending && (playing||goal===world.tick)) { refresh();pending=false; }
   if(world.tick===goal||playing) {
@@ -359,7 +435,7 @@ function loop(now) {
   } else {
     el("tick").textContent=world.tick;
     el("seeking").hidden=false;
-    el("seeking").textContent="Replaying · "+world.tick+" → "+goal;
+    el("seeking").textContent=(finding?"Seeking fifth junction":"Replaying")+" · "+world.tick+" → "+goal;
   }
   requestAnimationFrame(loop);
 }

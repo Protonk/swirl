@@ -170,6 +170,62 @@ const PostOffice = (() => {
 })();
 if (typeof module!=="undefined") module.exports=PostOffice;
 
+// Investigator only. Keep four distinct junctions per letter until its
+// first visit to a fifth. Waiting midway along an edge does not count.
+class Visits {
+  constructor(world) {
+    const count=6*world.size;
+    this.limit=PostOffice.ports*world.size;
+    this.first=new Uint32Array(count+1);
+    this.sites=new Uint32Array(4*(count+1));
+    this.active=new Uint32Array(count);
+    this.remaining=0;
+    this.totals=[0];
+    for(let i=0;i<world.length;i++) {
+      const tag=world.letters[i];
+      if(!tag) continue;
+      this.active[this.remaining++]=i;
+      if(i<this.limit) this.sites[4*tag]=1+Math.floor(i/PostOffice.ports);
+    }
+  }
+  // Read the old instructions immediately before sending. After a rewind,
+  // the deterministic prefix is still valid. Queries always take a knock.
+  advance(world) {
+    const t=world.tick+1;
+    if(t<this.totals.length) return;
+    const {active,sites}=this;
+    let kept=0;
+    for(let k=0;k<this.remaining;k++) {
+      const slot=active[k], dest=world.exits[slot];
+      if(dest<this.limit) {
+        const tag=world.letters[slot], site=1+Math.floor(dest/PostOffice.ports);
+        let i=4*tag;
+        while(i<4*tag+4 && sites[i] && sites[i]!==site) i++;
+        if(i===4*tag+4) {
+          this.first[tag]=t;
+          continue;
+        }
+        sites[i]=site;
+      }
+      active[kept++]=dest;
+    }
+    this.remaining=kept;
+    this.totals.push(active.length-kept);
+  }
+  fifth(tag,t) {
+    return this.first[tag]<=t?this.first[tag]:0;
+  }
+  // Cycle in label order within a group. No look ahead when choosing.
+  example(t,passed,current) {
+    const count=this.active.length;
+    for(let i=1;i<=count;i++) {
+      const tag=(current-1+i)%count+1;
+      if(Boolean(this.fifth(tag,t))===passed) return tag;
+    }
+    return null;
+  }
+}
+
 // Copy the two changing buffers. The original world and clock never advance.
 function testLap(world, route, maxHops=512) {
   const live = Object.create(PostOffice.World.prototype);
@@ -251,4 +307,4 @@ function windingTrial() {
   }
   return {rows,wind:seamCounts(p,track.slice(32))};
 }
-if (typeof module!=="undefined") Object.assign(module.exports,{testLap,threePoints,seamCounts,windingTrial});
+if (typeof module!=="undefined") Object.assign(module.exports,{Visits,testLap,threePoints,seamCounts,windingTrial});

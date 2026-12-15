@@ -49,6 +49,17 @@
      <div class="headline"><strong id="amount"></strong><span id="unit"></span></div>
      <p id="explain"></p>
      <div id="more"></div>
+     <div id="itinerary" hidden>
+      <div id="events">
+       <button class="link" id="exchange" hidden></button>
+       <button class="link" id="changed" hidden></button>
+      </div>
+      <button class="border" id="findFifth">Find fifth junction</button>
+      <div class="choices">
+       <label><input id="centred" type="checkbox" checked> Centre on launch</label>
+       <label><input id="fullTrail" type="checkbox" checked> Full trail</label>
+      </div>
+     </div>
      <button class="border" id="test">Test a lap <span>↗</span></button>
    </div>
    <div class="block" id="scales">
@@ -62,13 +73,20 @@
      <p class="fine">Expected over independent loss. Only the chart changes.</p>
    </div>
    <div class="block" id="listener" hidden>
-     <div class="eyebrow">At the home gate</div>
-     <div id="tape"></div>
-     <p id="heard"></p>
+     <div class="eyebrow">Junctions visited by each letter</div>
+     <div id="pool">
+       <button id="few">4 or fewer<span></span></button>
+       <button id="many">5 or more<span></span></button>
+     </div>
+     <p class="fine">Pick a group to follow its next letter in number order at this knock.</p>
      <form id="pickTag" class="split">
        <label for="letter">Letter</label><input type="number" id="letter" min="1" required>
        <button class="border" type="submit">Follow</button>
      </form>
+     <button id="flipLaunch" class="link"></button>
+     <div class="eyebrow">At the home gate</div>
+     <div id="tape"></div>
+     <p id="heard"></p>
      <button class="link" id="pointGame">Three points, one clock ↗</button>
      <button class="link" id="walkGame">A trip the maps miss ↗</button>
      <div id="alternate" hidden>
@@ -87,7 +105,7 @@
    <button id="next" title="One knock forward (→)" aria-label="One knock forward"><svg class="flip"><use href="#i-back"/></svg></button>
   </div>
   <div class="time"><label for="clock">Knock</label><output for="clock" id="tick">0</output></div>
-  <input type="range" id="clock" value="0" min="0" max="2048" aria-label="Knock">
+  <input type="range" id="clock" value="0" min="0" max="4096" aria-label="Knock">
   <select id="rate" aria-label="Knocks per second"><option value="-8">−8 / s</option><option value="1">1 / s</option><option value="4">4 / s</option><option value="8" selected>8 / s</option><option value="32">32 / s</option><option value="96">96 / s</option></select>
  </footer>
 </main>
@@ -158,6 +176,10 @@
  <p>Two circuits become one, or one becomes two. The junction does the same work either way.</p>
  <h3>Three views of the same knock</h3>
  <p><b>Circuits</b> traces the longest route if all switches were held still now. The curves round the corners. A path leaving one face returns through the other. <b>Traffic</b> counts letters in sliding boxes. Choose a width to change the scale. <b>Inhabitants</b> follows one real letter through the changing routes. Its home gate sees only returns.</p>
+ <h3>Will this letter ever leave its square?</h3>
+ <p>Try Find fifth junction under Inhabitants. It runs the same post up to knock 4,096. A six-hop square has four junctions and two waits. An exchange changes the exits for later visits. First exchange goes to a departure with one other letter. First changed hop goes to the first arrival that differs from a copy with its launch wiring held fixed.</p>
+ <p>The arrow shows the latest hop. A letter can reverse around the same four corners. Try letter 17 at knock 40 on the straight mixed post, side 16, seed 25. To compare two launches of the same letter at the same knock, change just the launch switch.</p>
+ <p>The group counts include all knocks since launch. Switch off Centre on launch to keep the box fixed when changing letters. Switch off Full trail to see only the last 256 hops. Only the home lamp belongs to the local observer.</p>
  <h3 id="read">What changes with the window?</h3>
  <p>Each bar takes every possible origin of a cube of the marked width. A value of 1 means count variance equals the mean. The second bar holds the initial wiring fixed for the whole replay. Dim the observation slider to see how much spread missed letters could add. The mail itself keeps moving.</p>
  <p>Try equal routes with the straight switch. Watch the wires change. Then count the letters every fourth knock.</p>

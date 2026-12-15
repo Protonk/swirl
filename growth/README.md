@@ -4,13 +4,31 @@ Can a place acquire a direction of travel from the mail that passes through it?
 
 [Open the player](index.html) locally in a browser. On a Mac, run `open growth/index.html` from the repository root. The page works offline, directly from disk. No server or installation is needed.
 
-Play forward or backward, step with the arrow keys, drag to orbit and scroll to zoom. Shift and drag to pan. **World** replays another launch to the same knock. **Copy replay link** saves the world and observation settings in the address, with the same local file path. The browser clock runs from 0 through 2048.
+Play forward or backward, step with the arrow keys, drag to orbit and scroll to zoom. Shift and drag to pan. **World** replays another launch to the same knock. **Copy replay link** saves the world and observation settings in the address, with the same local file path. The browser clock runs from 0 through 4096.
 
 * **Circuits** holds the current exits fixed and draws a longest circuit. Gold points are its present letters. The curves round the corners. A break at the edge of the picture continues on the opposite face. Choose **Test a lap** before pressing play.
 * **Traffic** counts letters at the same knock. Change the counting window while the post stands still. A bright region in the wiring need not be crowded with mail.
 * **Inhabitants** follows an actual letter. The investigator can see its trail, including the last completed trip's winding. A lamp at one slot can only recognize that letter's seal there. [Dido](../dido.py) counts the gaps between flashes. Try **Three points, one clock** to change what counts as home.
 
 [**Who went round?**](LAP.md) gives two proofs, a counterexample in the other direction and a game for two observers.
+
+## Why do I keep seeing a square?
+
+Try [letter 9980](index.html#view=rider&tag=9980). At the opening knock, 64, it has made sixteen laps of one square. Choose **Find fifth junction**. The first exchange happens on knock 2817, when only 9980 and 9884 are present at one junction. They take the old exits. Letter 9980 gets home once more, completing lap 705. It comes back to the exchanged port at 2821, then [arrives at a fifth junction](index.html#view=rider&tag=9980&tick=2822) at 2822. The original player stopped at 2048.
+
+Change just the launch switch. The same letter visits its fifth junction on knock **6**. At 4096 the straight and crossed journeys have visited 232 and 1,624 distinct junctions respectively. The clock and both initial positions agree.
+
+The **4 or fewer** and **5 or more** buttons count the whole population from launch through the displayed knock, and select another letter in number order. Each junction counts once per letter, no matter how many incoming slots it uses. Mid-edge waits do not count. A search that reaches 4096 with four junctions settles only that prefix.
+
+| Mixed, side 16, seed 25, straight | 4 or fewer | 5 or more |
+|---:|---:|---:|
+| 64 | 14,600 | 9,976 |
+| 2048 | 1,808 | 22,768 |
+| 4096 | 629 | 23,947 |
+
+By knock 64, 437 of the letters with four junctions have already taken a different exit from the one on their launch map. Watch [letter 17 reverse at hop 40](index.html#view=rider&tag=17&tick=40). The same square can hide a change of order. For a longer journey at the opening knock, [letter 22526](index.html#view=rider&tag=22526) has visited 38 junctions.
+
+The arrow points along the last hop. Each segment is drawn once at its most recent age. Turn off **Centre on launch** to keep the frame fixed across different letters. Turn off **Full trail** to draw only the latest 256 hops. These choices leave the counts alone. The [opening census](../test_growth.py) and [longer replay checks](check.js) use the actual tagged mail. Only the home lamp belongs to the inhabitant.
 
 ## What we put in
 

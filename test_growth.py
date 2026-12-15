@@ -178,3 +178,27 @@ class LapTests(TestCase):
         length, misses, _, left = follow(p)
         self.assertEqual((length, sum(misses.values()), max(misses), left), (2292, 456, 38, 0))
         self.assertEqual((before, p.digest()), ("388bd5c9",)*2)
+
+    def test_four_junctions_can_hide_a_change_of_route(self):
+        post = Post(16, seed=25)
+        initial = post.routes[:]
+        slots = {tag: i for i, tag in enumerate(post.letters) if tag}
+        visited = {tag: set() for tag in slots}
+        changed = {}
+        for t in range(65):
+            for tag, i in slots.items():
+                if i < PORTS*post.volume:
+                    visited[tag].add(i//PORTS)
+                if t < 64:
+                    if initial[i] != post.routes[i]:
+                        changed.setdefault(tag, t+1)
+                    slots[tag] = post.routes[i]
+            if t < 64:
+                post.step()
+        four = {tag for tag, sites in visited.items() if len(sites) == 4}
+        self.assertEqual(len(four), 14600)
+        self.assertEqual(len(four.intersection(changed)), 437)
+        self.assertIn(17, four)
+        self.assertEqual(changed[17], 40)
+        self.assertNotIn(9980, changed)
+        self.assertEqual(len(visited[22526]), 38)
