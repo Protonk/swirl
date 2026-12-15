@@ -26,15 +26,18 @@ class Room:
         self.first = {address: (0, tag) for tag, address in self.mail.items()}
         self.edits = {}
 
+    def destination(self, sheet, i, j):
+        """Town reached by the short hop from input i to destination j."""
+        return tuple(c + (a-b+self.n)//(2*self.n)
+                     for c, a, b in zip(sheet, self.xyz[i], self.xyz[j]))
+
     def step(self):
         arrivals = defaultdict(list)
         moved = {}
         for tag, (sheet, i) in self.mail.items():
             owner = ORIGIN if self.rule == "shared" else sheet
             j = self.edits.get((owner, i), self.base[i])
-            # Every possible exit leaves the same point. Lift the short hop.
-            new = tuple(c + (a-b+self.n)//(2*self.n)
-                        for c, a, b in zip(sheet, self.xyz[i], self.xyz[j]))
+            new = self.destination(sheet, i, j)
             moved[tag] = new, j
             self.first.setdefault((new, j), (self.time+1, tag))
             if self.rule != "held" and i < PORTS*self.n**3:

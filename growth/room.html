@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Too much room · Swirl</title>
+<link rel="stylesheet" href="room.css">
+</head>
+<body>
+<header>
+ <a class="brand" href="index.html"><svg viewBox="0 0 42 42" aria-hidden="true"><g transform="rotate(-32 21 21)"><ellipse cx="21" cy="21" rx="21" ry="9"/><ellipse cx="21" cy="21" rx="17" ry="14"/><ellipse cx="21" cy="21" rx="7" ry="20"/><circle cx="33" cy="13.6" r="3"/></g></svg>Swirl <span>Growth / 02</span></a>
+ <nav><button id="mailTab" aria-pressed="true">The mail</button><button id="lampTab" aria-pressed="false">The lamps</button></nav>
+ <a href="index.html" class="back">The growing post ↗</a>
+</header>
+<main>
+<section id="mail">
+ <div class="heading">
+  <div><div class="small">Side 4 &nbsp; / &nbsp; Seed 4 &nbsp; / &nbsp; 384 letters</div><h1>Too much room</h1></div>
+  <div class="options">
+    <label>Open at knock <select id="warm" aria-label="Open at knock">
+     <option>0</option><option>64</option><option>79</option><option selected>80</option><option>89</option><option>90</option><option>91</option>
+    </select></label>
+    <div class="seg"><button id="apart" aria-pressed="true">Copies apart</button><button id="fold" aria-pressed="false">Fold by address</button></div>
+  </div>
+ </div>
+ <p>Give every town a copy of the wiring. Put all the letters in one town. How many other letters share a typical letter’s cell?</p>
+ <div id="pair">
+  <article>
+   <div class="stat"><h2>Local switches</h2><div><output id="localK">…</output> <span>neighbours</span></div></div>
+   <canvas id="left" aria-label="Letters in the open post with local exchanges"></canvas>
+   <div class="facts"><span>In town <b id="localHome"></b></span><span>90% radius <b id="localRadius"></b></span><span>Slots visited <b id="localSeen"></b></span></div>
+  </article>
+  <article>
+   <div class="stat"><h2>Exits held fixed</h2><div><output id="heldK">…</output> <span>neighbours</span></div></div>
+   <canvas id="right" aria-label="Letters in a second open post with the exits held fixed"></canvas>
+   <div class="facts"><span>In town <b id="heldHome"></b></span><span>90% radius <b id="heldRadius"></b></span><span>Slots visited <b id="heldSeen"></b></span></div>
+  </article>
+ </div>
+ <div class="under">
+  <div id="legend">Drag to turn both views. Dots grow with the cell count.</div>
+  <button id="zoom">Look near home ＋</button>
+ </div>
+ <article class="chart">
+  <div class="chartTop"><span class="small">Mean neighbours</span><span class="keys"><i></i>Local <i></i>Held</span></div>
+  <canvas id="plot" aria-label="Mean number of neighbours through time. Select a knock by clicking the plot."></canvas>
+  <footer>
+   <button id="play" class="round" title="Play or pause" aria-label="Play">▶</button>
+   <button id="prev" aria-label="Previous knock">−</button>
+   <button id="next" aria-label="Next knock">+</button>
+   <label for="time">Elapsed <output id="knock"></output></label>
+   <input id="time" type="range" min="0" max="4352" value="256" aria-label="Knocks since opening">
+   <select id="speed" aria-label="Knocks per second"><option value="4">4 / s</option><option value="32">32 / s</option><option value="96" selected>96 / s</option><option value="256">256 / s</option></select>
+  </footer>
+ </article>
+ <div class="notes">
+  <p id="lesson"></p>
+  <p><span id="forecast"></span> <button id="packets">See the split at 4,096 ↗</button></p>
+ </div>
+</section>
+<section id="plate" hidden>
+ <div class="heading">
+  <div><div class="small">Open at 80 &nbsp; / &nbsp; 65,536 knocks later</div><h1>Where is the light?</h1></div>
+  <div class="options">
+   <label id="memory">Remember up to <select id="age" aria-label="Maximum age of visit in knocks"></select></label>
+   <div class="seg" id="subject">
+    <button aria-pressed="true">Slot lamps</button><button aria-pressed="false">Cell lamps</button><button aria-pressed="false">Mail now</button>
+   </div>
+  </div>
+ </div>
+ <p>Each visit lights a lamp and resets its clock. Count the same lights in three different amounts of space.</p>
+ <div class="plates">
+  <article><h2>Tube</h2><canvas aria-label="Density in a tube"></canvas><output></output><span></span></article>
+  <article><h2>Slab</h2><canvas aria-label="Density in a slab"></canvas><output></output><span></span></article>
+  <article><h2>Box</h2><canvas aria-label="Density in a box"></canvas><output></output><span></span></article>
+ </div>
+ <article id="rings">
+  <div class="chartTop"><span class="small">Inner radius of shell</span><span id="tally"></span></div>
+  <div id="radii"></div>
+  <p id="reading"></p>
+ </article>
+ <div class="notes">
+  <p>Each ring covers a doubling of radius. Brightness uses the same logarithmic scale throughout. Black means zero or below the display floor. The empty centre excludes radii below eight.</p>
+  <p>These are shell means painted equally in every direction. All the actual lamps fit inside a tube sixteen cells across. Try the last ring, then switch to Mail now.</p>
+ </div>
+</section>
+<div class="end"><a href="ROOM.md">Read the experiment ↗</a><a id="source" href="room-data/releases.csv">Measurements ↓</a></div>
+</main>
+<script src="post.js"></script><script src="room.js"></script><script src="room-data/lamps.js"></script><script src="room-view.js"></script>
+</body>
+</html>

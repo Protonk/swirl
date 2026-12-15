@@ -2,6 +2,8 @@
 
 Take the 384 letters of the side-four post. Give them infinitely many copies of their town in all three directions. There is only one copy of the mail.
 
+[Open the local player](room.html) or run `open growth/room.html` on a Mac. In [the mail](room.html#warm=80&t=2048), try **Fold by address** without advancing the clock. In [the lamps](room.html#lamps), select the outer ring and switch to **Mail now**.
+
 **Which happens first, the first arrival at a new address or the invention of a route to it?**
 
 ## When to open
@@ -70,6 +72,42 @@ Shift the three cuts **before** release by all $4^3$ integer offsets. This chang
 
 That reversal can fail. At the same side and time, the [earlier survey's twelve seeds](survey.py) give it 6 times at opening 0, 11 times at 80 and 12 times at 256. For all 36 pairs the local post is less crowded with copies distinguished. These are finite comparisons. Changing the cut of one world does not supply 64 independent worlds.
 
+## What stays together?
+
+Stop the local post at [4,096 knocks after opening at 80](room.html#warm=80&t=4096). The mail has separated into three groups. A [finite check](packets.py) settles their fate for all later knocks.
+
+| Letters | What repeats |
+|---:|---|
+| 6 | Every 80 knocks the same letters move four cells left. |
+| 317 | These stay forever within a fixed set of 1,942 slots. |
+| 61 | Every 52 knocks the same occupied slots move eight cells right. |
+
+Cover the seals on the right and the pattern repeats after 52 knocks. Uncover them and three pairs have traded places. They are 24 and 273, 87 and 347, 219 and 326. The named letters return to their relative places after 104 knocks.
+
+**Why the check suffices.** Number the opening town zero on the $x$ axis. Take the towns at or below $-32$ for the left group and those at or above $128$ for the right. All remaining towns form the middle. These cuts pass through gaps. They impose no walls.
+
+Start afresh with the actual wiring at 4,096. Follow the middle letters along these frozen exits until every destination is already in the set. This closes after 1,942 slots, with axial cell coordinates from $-43$ through $298$ measured from the middle of town zero. Any trade inside that set merely exchanges two exits into the set. The middle cannot send the first letter out.
+
+On each side, check one block of the length in the table. All the letters stay on their side throughout. At the end translate the entire starting half-space outward by the indicated distance. Compare its occupancy and **every switch** with the starting state after undoing that translation. Only finitely many entries differ from the periodic opening table, so comparing the two lists of exceptions suffices. They agree. The switch rule ignores seals.
+
+The next block therefore repeats on a smaller half-space farther out. At every intermediate knock the letters consult only switches inside that half-space. Neither the middle nor the other group can supply the first interference. This proves the separation and the translated returns by induction.
+
+### Two clocks for expansion
+
+The central motion is a permutation on a finite state space. To reverse a knock, read the occupied destinations through the current wiring. Both exchanged exits have occupied destinations, so this recovers the occupied inputs. Undo each exchange and bring the letters back. This works within the closed set. Its motion is periodic, though we have not computed the period.
+
+Consequently the entire sequence of mean neighbour counts $K$ repeats from knock 4,096 onward. Translations by whole towns preserve each group's counts. The groups never again share a cell. Even the folded counts repeat, since whole-town translations disappear in that reading.
+
+Meanwhile the radius enclosing 90% of the letters obeys
+
+$$
+R_{90}(t+52)=R_{90}(t)+8,\qquad t\ge 4096.
+$$
+
+To check the ordering, give a cell index $d$ if it first enters the centred cube at integer radius $d+1$. In its first block the left group has indices between 198 and 212 and the right between 549 and 638. Each successive block adds 4 on the left or 8 on the right. The right group stays outermost. We need 346 letters. The other two groups supply 323, so the radius follows the 23rd nearest letter on the right.
+
+**A density reading can repeat forever while a radius grows without bound.**
+
 ## A star in the record
 
 BIDDER's [corona](https://github.com/Protonk/BIDDER/blob/46c652004073b6d53fc74ad1e406bb68db220571/experiments/acm-champernowne/base2/art/rle/RLE.md#corona_attempt) gives the long, rare runs an enormous amount of paper. Its [drawing program](https://github.com/Protonk/BIDDER/blob/46c652004073b6d53fc74ad1e406bb68db220571/experiments/acm-champernowne/base2/art/rle/corona_attempt.py#L49-L107) uses angle for monoid, radius for run length and colour for frequency. Here we can put a price on the paper.
@@ -88,7 +126,20 @@ By $t=65{,}536$ both fronts have passed those shells. Over each additional four 
 
 The same marks give a constant, an inverse law and an inverse-square law. In the last two shells, $R=512$ and $1024$, there are 27,136 and 54,272 lit slots. **There is no letter in either shell.**
 
-A round image made by assigning each shell's mean to every angle would put light in directions the letters never took. The two axial paths in each direction, the equal flow of new marks and the differing speeds were supplied by the post. The angular averaging, the space charged for a reading and the lifetime of a light were supplied by us. The inverse square here describes a density of records. No force has been inferred.
+The [three plates](room.html#lamps) assign each shell's mean to every angle. This puts light in directions the letters never took. One ring stands for a doubling of radius. The colour scale is logarithmic, black at or below $10^{-8}$ per cell and brightest at $10^{-1}$ or above. The two axial paths in each direction, the equal flow of new marks and the differing speeds were supplied by the post. The angular averaging, the space charged for a reading and the lifetime of a light were supplied by us. The inverse square here describes a density of records. No force has been inferred.
+
+### The last letter
+
+The two empty shells will **never receive another letter**. For each phase of a travelling group, let $d$ be its cell index, $P$ its period and $a$ its outward advance. After $k$ whole blocks its index is $d+ka$. In that phase the last block below the outer edge of a shell is $\lfloor(2R-1-d)/a\rfloor$. The [check](packets.py) takes the latest such visit over the phases and letters. The middle cannot reach either shell.
+
+| Inner radius | Last knock with mail | Age of that visit at 65,536 |
+|---:|---:|---:|
+| 512 | 20,608 | 44,928 |
+| 1,024 | 41,088 | 24,448 |
+
+Give each lamp a clock. A visit resets its age to zero. Keep it lit through age $A$ inclusive. The [exposures](room-data/exposures.csv) come from recording the last visit to every slot in the long replay, independently of the return check.
+
+At [32,768 knocks of memory](room.html#lamps&age=32768) the nearer shell goes dark and the farther shell still has **16,630 lit slots**. The gap is a property of the exposure. Set the memory to 24,447 and the outer ring goes dark too. Give it one more knock of memory and exactly one light returns.
 
 ## Checks
 
@@ -100,10 +151,13 @@ Run from the repository root. The Python checks use the standard library. The lo
 
 ~~~sh
 python3 -m growth.room
+python3 -m growth.packets
 python3 -m unittest -v test_room
 node growth/room-study.js /tmp/swirl-room
 cmp growth/room-data/releases.csv /tmp/swirl-room/releases.csv
 cmp growth/room-data/shells.csv /tmp/swirl-room/shells.csv
+cmp growth/room-data/exposures.csv /tmp/swirl-room/exposures.csv
+cmp growth/room-data/lamps.js /tmp/swirl-room/lamps.js
 ~~~
 
-The [tests](../test_room.py) also recover the long exposure from the release table alone, advancing only first visitors. The address space in the argument is infinite. The player allocates visited addresses on demand and the survey stops at 65,536. The counts concern a deposited record with no decay. How long must a lamp remember a visit before a traveller mistakes the record for the population?
+The [tests](../test_room.py) also recover the long exposure from the release table alone, advancing only first visitors. The address space in the argument is infinite. The player allocates visited addresses on demand. The motion view runs through 4,352 knocks. The lamp view reads the saved measurements at 65,536.

@@ -12,7 +12,7 @@ Play forward or backward, step with the arrow keys, drag to orbit and scroll to 
 
 [**Who went round?**](LAP.md) gives two proofs, a counterexample in the other direction and a game for two observers.
 
-[**Too much room**](ROOM.md) opens the seams of the post. Count the first visits and the letters still there.
+[**Too much room**](ROOM.md) opens the seams of the post. In the [second player](room.html), count first visits and letters still there. Run `open growth/room.html` on a Mac.
 
 ## Why do I keep seeing a square?
 

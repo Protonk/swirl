@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest import TestCase
 
 from dido import mean_company
+from growth.packets import check_packets
 from growth.room import Room, discoveries, opened
 from growth.winding import winding, ZERO
 
@@ -91,6 +92,21 @@ class RoomTests(TestCase):
             self.assertEqual(int(row["box_volume"]), (4*r)**3-(2*r)**3)
             if r >= 512:
                 self.assertEqual(int(row["letters_now"]), 0)
+
+    def test_travelling_packets(self):
+        self.assertEqual(check_packets(), {-1: (198, 212), 1: (549, 638)})
+
+    def test_last_light(self):
+        with (HERE/"exposures.csv").open() as source:
+            rows = {(int(r["max_age"]), int(r["R"])):
+                    (int(r["lit_slots"]), int(r["lit_cells"])) for r in csv.DictReader(source)}
+        self.assertEqual(len(rows), 80)
+        for r, last in ((512, 20608), (1024, 41088)):
+            self.assertEqual(rows[65536-last-1, r], (0, 0))
+            self.assertEqual(rows[65536-last, r], (1, 1))
+            self.assertEqual(rows[65536, r], (53*r, 53*r//2))
+        self.assertEqual(rows[32768, 512], (0, 0))
+        self.assertEqual(rows[32768, 1024], (16630, 7898))
 
     def test_all_cuts(self):
         with (HERE/"releases.csv").open() as source:
