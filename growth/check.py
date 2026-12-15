@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 
 from .laps import follow, three_points
 from .post import PORTS, Post
+from .room import Room, opened
 from .survey import HERE, build, run
 
 
@@ -50,6 +51,14 @@ def check(exe):
             browser = json.loads(subprocess.check_output(command, text=True))
             assert rows == bulk == browser["rows"], args
             assert browser["fifth"] == fifth, args
+            if mode == "mixed":
+                post80 = opened(4, 4, 80, sigma)
+                for j, rule in enumerate(("local", "held", "shared")):
+                    copy = Room(post80, rule)
+                    for _ in range(96):
+                        copy.step()
+                    addresses = [[*sheet, i] for _, (sheet, i) in sorted(copy.mail.items())]
+                    assert browser["rooms"][j] == [copy.row(), addresses], (sigma, rule)
             assert browser["stamps"] == list(map(list, three_points(sigma)))
             _, misses, horizon, left = follow(post, 16)
             lap = browser["lap"]
@@ -58,6 +67,7 @@ def check(exe):
             assert lap["loss"] == [misses[i] for i in range(1, hops+1)]
             count += len(rows)
     print(count, "rows match across three players, including every box size.")
+    print("All 384 letter addresses match across Python and JS in six open worlds.")
 
 
 if __name__ == "__main__":

@@ -14,6 +14,7 @@ from echo_joins import show_echo_joins
 from eighth_bird import show_birds
 from galaxy import show_galaxy
 from growth.laps import show_post
+from growth.room import show_room
 from growth.winding import show_winding
 from monty import show_monty
 from prime_history import show_primes
@@ -119,3 +120,4 @@ if __name__ == "__main__":
     show_galaxy()
     show_post()
     show_winding()
+    show_room()

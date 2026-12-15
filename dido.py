@@ -337,6 +337,19 @@ def home_gaps(lamp):
             previous = knock
 
 
+def mean_company(counts):
+    """Each reporting cell sends its letter count once, including all waits."""
+    pairs = letters = 0
+    for c in counts:
+        if not isinstance(c, int) or c < 0:
+            raise ValueError("expected nonnegative integer counts")
+        letters += c
+        pairs += c*(c-1)
+    if not letters:
+        raise ValueError("no letter to sample")
+    return Fraction(pairs, letters)
+
+
 def galaxy_turn(first_home, *, strength):
     """0 names ADEA, 1 names AEDA. Which launch site will Alice visit next?
 

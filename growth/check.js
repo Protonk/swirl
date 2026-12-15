@@ -2,6 +2,8 @@
 // The same engine as index.html. Expose it to the optional cross-check.
 const assert=require("node:assert/strict");
 const {World,Visits,ports,testLap,threePoints,windingTrial}=require("./post.js");
+const {Room,release}=require("./room.js");
+const {measure}=require("./room-study.js");
 const [n,seed,ticks,stride,mode,sigma]=process.argv.slice(2);
 if(mode==="mixed") {
   const {wind,rows}=windingTrial();
@@ -64,4 +66,15 @@ for(let t=0;t<ticks;t++) {
 assert.deepEqual(p.letters,tags);
 assert.deepEqual(p.exits,routes);
 const stamps=threePoints(+sigma).map(({t,home,bit,slot})=>[t, home, bit, slot]);
-console.log(JSON.stringify({rows,lap,stamps,fifth:Array.from(visits.first)}));
+const rooms=[];
+if(mode==="mixed") {
+  const map=release(4,4,80,+sigma);
+  for(const rule of ["local","held","shared"]) {
+    const room=new Room(map,rule);
+    for(let i=0;i<96;i++) room.step();
+    const addresses=Array.from(room.slot.slice(1),(i,j)=>
+      [...room.offsets[room.sheet[j+1]].map(x=>x/map.n),i]);
+    rooms.push([measure(room).slice(0,7),addresses]);
+  }
+}
+console.log(JSON.stringify({rows,lap,stamps,fifth:Array.from(visits.first),rooms}));
