@@ -10,8 +10,8 @@ from growth.return_flow import program
 from growth.returns import appointments
 
 
-def circuits(rounds):
-    """Martingale §12d. Trace each wire through the switches, then close."""
+def entrances_at_exits(rounds):
+    """Martingale §12d. Read the entrance labels across the four exits."""
     wires = list(range(4))
     for alice, dido in rounds:
         for _ in range(2):
@@ -21,6 +21,12 @@ def circuits(rounds):
             if dido:
                 wires[1], wires[2] = wires[2], wires[1]
     wires[0], wires[1] = wires[1], wires[0]
+    return wires
+
+
+def circuits(rounds):
+    """The investigator can count all the circuits."""
+    wires = entrances_at_exits(rounds)
     unseen = set(wires)
     count = 0
     while unseen:
@@ -30,6 +36,25 @@ def circuits(rounds):
             unseen.remove(place)
             place = wires[place]
     return count
+
+
+def letter(rounds):
+    """A blank letter leaves the first door. Only the third stamps it."""
+    exits = entrances_at_exits(rounds)
+    door = 0
+    stamped = False
+    for _ in range(4):
+        door = exits.index(door)
+        if door == 0:
+            return stamped
+        if door == 2:
+            stamped = True
+    raise AssertionError("the letter did not come home")
+
+
+def survey(rounds):
+    """Close the paths for one trip after each round, before the next one."""
+    return tuple(letter(rounds[:end]) for end in range(1, len(rounds) + 1))
 
 
 def divisions(rounds):
@@ -89,6 +114,22 @@ class SplitTests(unittest.TestCase):
                 self.assertEqual(program(*counts).receipt.value, mark)
                 self.assertEqual(program(*counts, 2).receipt.value, (mark + centre) / 2)
                 self.assertEqual(circuits(rounds), 1 if centre > mark else 3)
+                self.assertEqual(letter(rounds), centre > mark)
+
+    def test_a_surveyor_builds_from_the_mail(self):
+        for length in range(1, 8):
+            for address in product((False, True), repeat=length):
+                previous = (False,) + address[:-1]
+                copy = [(True, old != new) for old, new in zip(previous, address)]
+                self.assertEqual(survey(copy), address)
+
+    def test_a_visitor_changes_one_order(self):
+        original, copy = [(False, False)], [(True, False)]
+        self.assertEqual(survey(original), survey(copy))
+        for rounds in (original, copy):
+            alice, _ = rounds[0]
+            rounds[0] = alice, True
+        self.assertNotEqual(survey(original), survey(copy))
 
     def test_the_exchange(self):
         old, new = ledger(False), ledger(True)
