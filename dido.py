@@ -325,6 +325,18 @@ def bet_on_pennies(first, third):
     return first % 2 != third % 2
 
 
+def galaxy_turn(first_home, *, strength):
+    """0 names ADEA, 1 names AEDA. Which launch site will Alice visit next?
+
+    The post's rule is public. Only its side of one matters to the decoder.
+    """
+    if not 0 <= strength <= 2 or strength == 1:
+        raise ValueError("need an informative post from the rotation game")
+    if not isinstance(first_home, int) or first_home not in (0, 1):
+        raise ValueError("need a resolved first return")
+    return ("ED" if strength < 1 else "DE")[first_home]
+
+
 def is_zero(value):
     return value == 0
 
