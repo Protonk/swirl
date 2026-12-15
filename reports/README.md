@@ -3,6 +3,7 @@
 For a first game, start at [Take the next deal](../onboarding/README.md). The reports include worked answers.
 
 * [Run a flight](flight/README.md) gives the reader desk, order assignments, optional reminders and scoring procedure.
+* [A letter in each gap](split-01/README.md) asks ten readers of *A Split with a History* to deliver the mail. Five of them beat the bookmaker at the other end of the number.
 * [Alice and Dido retire](retirement-01/README.md) gives fourteen businesses to strangers. One successor earns a bonus by looking at the wrong bulb. A listener who hears only who goes first can locate a door.
 * [The price of an appointment](fable-01/appointment.md) gives the listener one bit about when Fable’s dealer started. Which bit costs as much as the entire clock?
 * [The post that manufactures a penny](fable-01/post.md) asks what the middle of three letters is worth for a bet and for a proof.
