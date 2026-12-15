@@ -5,6 +5,7 @@ Open a title for the full Markdown text. The second column opens the PDF. To loo
 <!-- papers -->
 | Markdown | Reading copy | Opening question |
 |---|---|---|
+| [A Split with a History](a-split-with-a-history/a-split-with-a-history.md) | [PDF](a-split-with-a-history/a-split-with-a-history.pdf) | Will you keep my place? |
 | [Dido Deals](dido-deals/dido-deals.md) | [PDF](dido-deals/dido-deals.pdf) | Can you take Alice’s place without ever seeing a card? |
 | [Gödel and Turing at the Same Bench](godel-and-turing-at-the-same-bench/godel-and-turing-at-the-same-bench.md) | [PDF](godel-and-turing-at-the-same-bench/godel-and-turing-at-the-same-bench.pdf) | Could the machines we build here still be built in a universe where halting was decidable? |
 | [May I Spend the Penny?](may-i-spend-the-penny/may-i-spend-the-penny.md) | [PDF](may-i-spend-the-penny/may-i-spend-the-penny.pdf) | Who tells Dido that she has kept everything the next reader could need? |
