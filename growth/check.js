@@ -4,6 +4,7 @@ const assert=require("node:assert/strict");
 const {World,Visits,ports,testLap,threePoints,windingTrial}=require("./post.js");
 const {Room,release}=require("./room.js");
 const {measure}=require("./room-study.js");
+const {Recorder}=require("./tapes.js");
 const [n,seed,ticks,stride,mode,sigma]=process.argv.slice(2);
 if(mode==="mixed") {
   const {wind,rows}=windingTrial();
@@ -67,14 +68,22 @@ assert.deepEqual(p.letters,tags);
 assert.deepEqual(p.exits,routes);
 const stamps=threePoints(+sigma).map(({t,home,bit,slot})=>[t, home, bit, slot]);
 const rooms=[];
+let strips=[];
 if(mode==="mixed") {
   const map=release(4,4,80,+sigma);
   for(const rule of ["local","held","shared"]) {
     const room=new Room(map,rule);
-    for(let i=0;i<96;i++) room.step();
+    const tape=new Recorder(room);
+    for(let i=0;i<96;i++) tape.step();
     const addresses=Array.from(room.slot.slice(1),(i,j)=>
       [...room.offsets[room.sheet[j+1]].map(x=>x/map.n),i]);
-    rooms.push([measure(room).slice(0,7),addresses]);
+    const reports=tape.rows.map(row=>[row.xyz, tape.flashes(row).map(e=>[e.t,...e.tags])]);
+    rooms.push([measure(room).slice(0,7),addresses,tape.summary(),reports]);
+    if(rule==="local" && +sigma===1) {
+      while(room.time<8192) tape.step();
+      strips=tape.rows.filter(({xyz:[x]})=>(x>=650&&x<674)||(x>=-242&&x< -230))
+        .map(row=>[row.xyz,tape.flashes(row).map(e=>[e.t,...e.tags])]);
+    }
   }
 }
-console.log(JSON.stringify({rows,lap,stamps,fifth:Array.from(visits.first),rooms}));
+console.log(JSON.stringify({rows,lap,stamps,fifth:Array.from(visits.first),rooms,strips}));

@@ -1,5 +1,6 @@
 """What Dido can compute from a public record."""
 
+from collections import Counter
 from fractions import Fraction
 from itertools import accumulate
 from math import cos, gcd, inf, isqrt, radians, sin
@@ -335,6 +336,52 @@ def home_gaps(lamp):
             if previous is not None:
                 yield knock - previous
             previous = knock
+
+
+class Silences(NamedTuple):
+    closed: Counter
+    age: Optional[int]
+
+    def dark(self, memory):
+        """Dark knocks since first contact. A visit resets age to zero."""
+        if not isinstance(memory, int) or memory < 0:
+            raise ValueError("expected a nonnegative lamp memory")
+        tail = max((self.age or 0) - memory, 0)
+        return tail + sum(n * (k - memory) for k, n in self.closed.items() if k > memory)
+
+
+def silences(tape):
+    """One bit per knock. Start counting at the first one, if any."""
+    runs, age = Counter(), None
+    for bit in tape:
+        if bit not in (0, 1):
+            raise ValueError("a junction report must be a bit")
+        if bit:
+            if age:
+                runs[age] += 1
+            age = 0
+        elif age is not None:
+            age += 1
+    return Silences(runs, age)
+
+
+def silence_endings(reports):
+    """A stronger permission. Each tick reports all seals present together."""
+    age = None
+    for t, seals in enumerate(reports):
+        if seals:
+            if age:
+                yield t, age, tuple(seals)
+            age = 0
+        elif age is not None:
+            age += 1
+
+
+def packet_side(at_8, at_26):
+    """Local opening 80, fresh strips only. First contact is knock zero."""
+    if at_8 not in (0, 1) or at_26 not in (0, 1) or at_8 and at_26:
+        raise ValueError("incompatible with either certified packet")
+    return 1 if at_8 or at_26 else -1
 
 
 def mean_company(counts):

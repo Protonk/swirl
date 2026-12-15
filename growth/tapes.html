@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A star of silences · Swirl</title>
+<link rel="stylesheet" href="room.css">
+<link rel="stylesheet" href="tapes.css">
+</head>
+<body>
+<header>
+ <a class="brand" href="index.html"><svg viewBox="0 0 42 42" aria-hidden="true"><g transform="rotate(-32 21 21)"><ellipse cx="21" cy="21" rx="21" ry="9"/><ellipse cx="21" cy="21" rx="17" ry="14"/><ellipse cx="21" cy="21" rx="7" ry="20"/><circle cx="33" cy="13.6" r="3"/></g></svg>Swirl <span>Growth / 03</span></a>
+ <nav aria-label="Experiment"><button data-tab="corona">The corona</button><button data-tab="reader">Two tapes</button><button data-tab="direction">Which way?</button></nav>
+ <a href="room.html" class="back">Too much room ↗</a>
+</header>
+<main>
+<div class="small">Side 4 &nbsp; / &nbsp; Seed 4 &nbsp; / &nbsp; Open at 80</div>
+<p id="loading" role="status">Listening for the first letter…</p>
+<section id="corona" hidden>
+ <div class="heading">
+  <h1>A star of silences</h1>
+  <div class="options">
+   <label>One vote per</label>
+   <div class="seg" id="weight"><button aria-pressed="true">Silence</button><button aria-pressed="false">Quiet knock</button></div>
+  </div>
+ </div>
+ <p>Each junction writes 1 if any letters are present and 0 otherwise. Start counting zeros after the first 1. How much of the silence is still waiting for a letter?</p>
+ <div class="strip">
+  <div class="legends"><button id="done" aria-pressed="true"><i></i>Completed</button><button id="tail" aria-pressed="true"><i></i>Still open</button></div>
+  <div class="options">
+   <label>Angle <select id="order"><option>First arrival</option><option>Position</option><option>Shuffled</option></select></label>
+   <label>Radius <select id="radius"><option>All lengths</option><option>First 32</option><option>First 128</option><option>Linear clock</option></select></label>
+   <label>Knock <select id="stop"><option>128</option><option>512</option><option>2048</option><option>4096</option><option selected>8192</option></select></label>
+  </div>
+ </div>
+ <div class="skies">
+  <article>
+   <div class="stat"><h2>Local switches</h2><div><output id="aShare"></output>still open</div></div>
+   <canvas id="aSky" width="960" height="960" aria-label="Local post. Select an angle to read a junction."></canvas>
+   <div class="facts"><span>Completed <b id="aDone"></b></span><span>Still open <b id="aTail"></b></span></div>
+  </article>
+  <article>
+   <div class="stat"><h2>Exits held fixed</h2><div><output id="bShare"></output>still open</div></div>
+   <canvas id="bSky" width="960" height="960" aria-label="Frozen post. Select an angle to read a junction."></canvas>
+   <div class="facts"><span>Completed <b id="bDone"></b></span><span>Still open <b id="bTail"></b></span></div>
+  </article>
+ </div>
+ <div class="under"><div id="probe"></div><button id="save">Save plate ↓</button></div>
+ <div class="notes">
+  <p id="scale"></p>
+  <p id="explain"></p>
+ </div>
+</section>
+<section id="reader" hidden>
+ <div class="heading">
+  <h1>Who broke the silence?</h1>
+  <select id="example" aria-label="Tapes to compare">
+   <option>Eight cells apart</option><option>Sixteen cells apart</option><option>One place, two posts</option>
+   <option>First different bit</option><option>Last ambiguous pair</option><option id="picked" disabled>From the corona</option>
+  </select>
+ </div>
+ <p id="premise"></p><div id="appointments"></div>
+ <article id="player">
+  <div class="readTop"><div class="small">Since first contact &nbsp; <output id="age"></output></div><button id="reveal" aria-pressed="false">Uncover seals</button></div>
+  <div class="lane" id="lane0"><div class="caption"><h2></h2><span></span></div><div class="bits"></div><div class="receipt"></div></div>
+  <div class="lane" id="lane1"><div class="caption"><h2></h2><span></span></div><div class="bits"></div><div class="receipt"></div></div>
+  <footer>
+   <button id="prev" aria-label="Previous knock">−</button><button id="next" aria-label="Next knock">+</button>
+   <input id="cursor" type="range" min="0" max="600" value="22" aria-label="Knocks since first contact">
+   <button id="diff">Next difference ↗</button>
+  </footer>
+ </article>
+ <p id="verdict"></p>
+ <div class="notes"><p>Each clock starts at zero on the first visit. Several letters arriving together write one bit. Uncovering the seals gives you a second channel with every name present at the selected knock.</p><p id="reason"></p></div>
+</section>
+<section id="direction" hidden>
+ <div class="heading">
+  <h1>Which way?</h1>
+  <div class="seg" id="rule"><button aria-pressed="true">Local switches</button><button aria-pressed="false">Exits held fixed</button></div>
+ </div>
+ <p>A letter just arrived for the first time. Can you tell which group passed your junction? You have a clock, up to three appointments and one bit per appointment.</p>
+ <article class="trial">
+  <div>
+   <div class="small">Listen at these knocks</div>
+   <div id="picks">
+    <input aria-label="First appointment" type="number" min="0" max="600" value="8">
+    <input aria-label="Second appointment" type="number" min="0" max="600" value="26">
+    <input aria-label="Third appointment" type="number" min="0" max="600" placeholder="–">
+   </div>
+   <p>Clear a box to spend one less bit. Count the first contact as zero.</p>
+   <div id="presets"><button>8</button><button>8, 26</button><button>7, 8, 22</button><button>86, 156</button></div>
+  </div>
+  <div>
+   <div class="tableTop"><span>Word heard</span><span>Left · 76</span><span>Right · 60</span></div>
+   <div id="words"></div>
+  </div>
+ </article>
+ <div id="result" role="status"></div>
+ <div class="notes">
+  <p>Each row counts junctions that would give the same answer. A word heard on both sides defeats the schedule. Select a word with at least two witnesses to read their tapes.</p>
+  <p>These two strips cover four cells on the left and eight on the right. With local switches, the binary histories repeat in every succeeding strip. The held comparison uses the same addresses through knock 8,192.</p>
+ </div>
+</section>
+<div class="end"><a href="TAPES.md">Read the experiment ↗</a><a href="tape-data/census.csv">Measurements ↓</a></div>
+</main>
+<script src="post.js"></script><script src="room.js"></script><script src="tapes.js"></script><script src="tape-view.js"></script>
+</body></html>

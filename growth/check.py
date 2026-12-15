@@ -6,8 +6,10 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 from .laps import follow, three_points
+from .packets import packet_blocks
 from .post import PORTS, Post
 from .room import Room, opened
+from .tapes import census, record, strip
 from .survey import HERE, build, run
 
 
@@ -39,6 +41,11 @@ def reference(n, seed, ticks, stride, mode, sigma):
     return post, rows, fifth
 
 
+def decode(reports):
+    return {tuple(xyz): {t: tuple(seals) for t, *seals in visits}
+            for xyz, visits in reports}
+
+
 def check(exe):
     modes = ("mixed", "frozen", "equal", "frozen-equal", "weave", "frozen-weave", "chain")
     count = 0
@@ -55,10 +62,20 @@ def check(exe):
                 post80 = opened(4, 4, 80, sigma)
                 for j, rule in enumerate(("local", "held", "shared")):
                     copy = Room(post80, rule)
-                    for _ in range(96):
-                        copy.step()
+                    histories = record(copy, 96)
                     addresses = [[*sheet, i] for _, (sheet, i) in sorted(copy.mail.items())]
-                    assert browser["rooms"][j] == [copy.row(), addresses], (sigma, rule)
+                    row, actual, summary, reports = browser["rooms"][j]
+                    assert (row, actual) == (copy.row(), addresses), (sigma, rule)
+                    assert summary == census(histories, 96), (sigma, rule)
+                    assert decode(reports) == histories, (sigma, rule)
+                if sigma == 1:
+                    _, blocks = packet_blocks()
+                    predicted = {}
+                    for side, start in [(-1, -234), (1, 650)]:
+                        block = blocks[side]
+                        for j in range(3):
+                            predicted.update(strip(block, start + j*block.shift))
+                    assert decode(browser["strips"]) == predicted
             assert browser["stamps"] == list(map(list, three_points(sigma)))
             _, misses, horizon, left = follow(post, 16)
             lap = browser["lap"]
@@ -68,6 +85,8 @@ def check(exe):
             count += len(rows)
     print(count, "rows match across three players, including every box size.")
     print("All 384 letter addresses match across Python and JS in six open worlds.")
+    print("All junction tapes and seals agree through knock 96 in those worlds.")
+    print("Six complete strips predicted from the packet returns agree with replay through 8,192.")
 
 
 if __name__ == "__main__":
