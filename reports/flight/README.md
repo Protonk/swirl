@@ -50,6 +50,8 @@ Use the authorized models and counts. Start each seat once, with no parent histo
 
 The desk and rubric are separate. Isolation relies on instructions in a shared workspace. Each answer is created once. Repeating the initial command in the same conversation shows the next unsaved card. Check status after interruptions. Record any lost contexts or prompts supplied by the facilitator. Leave an interrupted run available for inspection. The archive command refuses to close a run with missing replies.
 
+If Anthropic reports a classifier refusal during a flight or a visit, add it to the [facilitator’s log](anthropic.md). Record what the reader had seen and what the host supplied afterward. A service interruption earns no score as a reader’s answer.
+
 ~~~sh
 python3 reports/flight/flight.py status "$work/run"
 ~~~
