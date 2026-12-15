@@ -96,13 +96,35 @@ Repeat the entire opening, letters included, along an infinite line. Join each 7
 
 On the line each frozen trip stays between two breaks. Yet after 1,008 knocks letters 5, 6 and 7 in the first deal are three villages farther right and 1 and 2 are three farther left. Induction repeats these translations forever. The unlabelled gaze can establish the direction of transport without establishing **that the pond closes at all**.
 
-Keep letter 3’s own seal distinct. Starting in the first village, it makes ten visits to its house 2 and six to the next village’s house 2 in either deal before returning to its own entrance at 336. The sixteen visits that Dido counted come from identifying those two houses. In every larger circle and on the line she gets only ten at home. Put a fresh penny on the same letter there. Which return should she use now?
+Keep letter 3’s own seal distinct. Starting in the first village, it makes ten visits to its house 2 and six to the next village’s house 2 in either deal before returning to its own entrance at 336. The sixteen visits that Dido counted come from identifying those two houses. In every larger circle and on the line she gets only ten at home.
+
+## When to ask
+
+Keep secret whether the village joins back to itself. Give Dido the same penny on the same seal. She counts returns at her own house. Only when she asks may she see the face. Looking leaves it alone. She gets no clue from the time between visits.
+
+Read on **return 1**. Use that face to select the second appointment, then both faces to select the third. Count every return from the original departure.
+
+| First face | Second appointment | Third if second is heads | Third if second is tails |
+|---|---:|---:|---:|
+| Heads | 6 | 16 | 11 |
+| Tails | 15 | 25 | 16 |
+
+Read the third face to the villagers. Heads says clockwise, tails anticlockwise. The first two readings tell her **when the answer will be on the penny**.
+
+Three heads occur with either boundary. Dido can know the direction and still be unable to tell how many houses there are.
+
+Three readings are necessary. With dates fixed in advance she needs four. The earliest finish for three readings chosen as she goes is 25 in the worst case. For four fixed dates it is 31. Try 1, 16, 30, 31. Say clockwise on `HHHH HHHT HHTH THHH THHT THTT TTHT`. Otherwise say anticlockwise.
+
+**Finite check.** For each direction take all sixteen starts on the little circle and all ten on the larger one. Count meetings between consecutive visits of the seal, including the departure and stopping before the return. These parities repeat after sixteen or ten returns. The face itself repeats after at most two such blocks, so 160 is a common period.
+
+The [search](appointments.py) pairs each of the 26 positive records with each of the 26 negative ones. A fixed schedule succeeds when every pair differs somewhere on it. All triples of distinct residues fail. Repeating a residue only repeats a face. For a choice made after looking, split the records by the face seen. Both branches must succeed with one fewer reading each. Checking the next 160 returns per reading covers every possible wait. Two readings fail. Three fail through 24. The [reader](../dido.py) above succeeds on all 52 records.
 
 ## Replay
 
 ~~~sh
 python3 -m growth.turn
-python3 -m unittest -v test_turn test_invitations
+python3 -m growth.appointments
+python3 -m unittest -v test_turn test_invitations test_appointments
 ~~~
 
 The [referee](turn.py) uses the original [port engine](post.py) with 22 idle ports per house. The invitation engine gets the first seven roll calls. The two agree at every knock on every active exit and seal. The [checks](../test_turn.py) enumerate the starts and appointments, unwrap the resident’s visits, and replay two, three and five copies. The argument by translation covers every copy count.

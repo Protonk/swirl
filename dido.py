@@ -428,6 +428,18 @@ def meeting_penny(reports, returns=16):
     raise ValueError("the penny has yet to return")
 
 
+def ask_the_penny(read):
+    """Ask for three faces on one trip, with no dates or village count.
+
+    read(n) shows the penny on return n after clipping it on heads up.
+    Looking leaves the face unchanged. Zero means heads, one tails.
+    """
+    first = read(1)
+    second = read(15 if first else 6)
+    last = ((16, 11), (25, 16))[first][second]
+    return -1 if read(last) else 1
+
+
 class Silences(NamedTuple):
     closed: Counter
     age: Optional[int]
