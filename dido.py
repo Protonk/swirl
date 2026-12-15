@@ -325,6 +325,18 @@ def bet_on_pennies(first, third):
     return first % 2 != third % 2
 
 
+def home_gaps(lamp):
+    """One bit per knock. Count only gaps bounded by two sightings."""
+    previous = None
+    for knock, here in enumerate(lamp):
+        if here not in (0, 1):
+            raise ValueError("a home report must be a bit")
+        if here:
+            if previous is not None:
+                yield knock - previous
+            previous = knock
+
+
 def galaxy_turn(first_home, *, strength):
     """0 names ADEA, 1 names AEDA. Which launch site will Alice visit next?
 

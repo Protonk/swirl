@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swirl · The growing post</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 1.6 7"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M6 5v14M18 5l-9 7 9 7z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4l13 8-13 8z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-traffic" viewBox="0 0 24 24"><circle cx="5" cy="8" r="2"/><circle cx="17" cy="6" r="2"/><circle cx="11" cy="14" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 8l8-2m-9 4 4 3m3 2 4 2"/></symbol>
+  <symbol id="i-circuits" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(-40 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(40 12 12)"/></symbol>
+  <symbol id="i-rider" viewBox="0 0 24 24"><path d="M4 17l3-10 13-3-3 13-10 3zM7 7l4 6 6 4M11 13l9-9"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  <symbol id="i-centre" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v6m0 8v6M2 12h6m8 0h6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19L19 5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 17v-5m0-4v-.5"/></symbol>
+</svg>
+<header>
+  <div class="brand"><svg viewBox="0 0 42 42" class="mark" aria-hidden="true"><g transform="rotate(-32 21 21)"><ellipse cx="21" cy="21" rx="21" ry="9"/><ellipse cx="21" cy="21" rx="17" ry="14"/><ellipse cx="21" cy="21" rx="7" ry="20"/><circle cx="33" cy="13.6" r="3"/></g></svg>Swirl <span>Growth / 01</span></div>
+  <nav aria-label="View">
+    <button data-view="traffic"><svg><use href="#i-traffic"/></svg>Traffic</button>
+    <button data-view="circuits" aria-pressed="true"><svg><use href="#i-circuits"/></svg>Circuits</button>
+    <button data-view="rider"><svg><use href="#i-rider"/></svg>Inhabitants</button>
+  </nav>
+  <div class="top"><button id="notes"><svg><use href="#i-help"/></svg><span>Field notes</span></button><button id="settings"><svg><use href="#i-settings"/></svg>World</button></div>
+</header>
+<main>
+ <section class="stage" aria-label="Three dimensional post">
+   <canvas id="sky" aria-label="Rotatable projection. Drag to orbit, shift drag to pan, scroll to zoom." tabindex="0"></canvas>
+   <div id="seeking" hidden></div>
+   <div class="viewTitle"><div class="kicker" id="worldName"></div><h1 id="title">The longest circuit</h1></div>
+   <div class="camera">
+    <button id="plus" title="Zoom in" aria-label="Zoom in">+</button><button id="minus" title="Zoom out" aria-label="Zoom out">−</button>
+    <button id="centre" title="Reset camera" aria-label="Reset camera"><svg><use href="#i-centre"/></svg></button>
+    <button id="expand" title="Toggle full view" aria-label="Toggle full view"><svg><use href="#i-expand"/></svg></button>
+   </div>
+   <div class="legend"><i></i><span id="legendA"></span><i></i><span id="legendB"></span></div>
+   <div class="drag">Drag to orbit &nbsp; · &nbsp; Scroll to zoom</div>
+ </section>
+ <section class="rail" aria-label="Measurements">
+   <div class="block first">
+     <div class="eyebrow" id="metric"></div>
+     <div class="headline"><strong id="amount"></strong><span id="unit"></span></div>
+     <p id="explain"></p>
+     <div id="more"></div>
+     <button class="border" id="test">Test a lap <span>↗</span></button>
+   </div>
+   <div class="block" id="scales">
+     <div class="split"><span class="eyebrow">Counting window</span><button class="link" id="what">How to read</button></div>
+     <div id="widths" class="buttons"></div>
+     <div class="split small"><span>Variance / mean</span><span id="fano"></span></div>
+     <div id="chart"></div>
+     <div class="key small"><b></b>This post <b></b>Frozen copy</div>
+     <div class="split small"><label for="retain">Letters observed</label><output id="fraction" for="retain">100%</output></div>
+     <input type="range" min="1" max="100" value="100" id="retain">
+     <p class="fine">Expected over independent loss. Only the chart changes.</p>
+   </div>
+   <div class="block" id="listener" hidden>
+     <div class="eyebrow">At the home gate</div>
+     <div id="tape"></div>
+     <p id="heard"></p>
+     <form id="pickTag" class="split">
+       <label for="letter">Letter</label><input type="number" id="letter" min="1" required>
+       <button class="border" type="submit">Follow</button>
+     </form>
+     <button class="link" id="pointGame">Three points, one clock ↗</button>
+     <button class="link" id="walkGame">A trip the maps miss ↗</button>
+     <div id="alternate" hidden>
+       <h3>Keep alternate trips</h3>
+       <p>On knocks 0–4, 8–12 and so on, the letter goes round a square to the very slot it left. Omit those trips from the drawing. Keep the home lamp running.</p>
+       <button class="border" id="fold">Hide square trips</button>
+     </div>
+   </div>
+   <div id="recipe"><span id="seedLabel"></span><button class="link" id="share">Copy replay link</button></div>
+ </section>
+ <footer>
+  <div class="transport">
+   <button id="reset" title="Rewind to launch" aria-label="Rewind to launch"><svg><use href="#i-home"/></svg></button>
+   <button id="prev" title="One knock back (←)" aria-label="One knock back"><svg><use href="#i-back"/></svg></button>
+   <button id="play" title="Play or pause (space)" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+   <button id="next" title="One knock forward (→)" aria-label="One knock forward"><svg class="flip"><use href="#i-back"/></svg></button>
+  </div>
+  <div class="time"><label for="clock">Knock</label><output for="clock" id="tick">0</output></div>
+  <input type="range" id="clock" value="0" min="0" max="2048" aria-label="Knock">
+  <select id="rate" aria-label="Knocks per second"><option value="-8">−8 / s</option><option value="1">1 / s</option><option value="4">4 / s</option><option value="8" selected>8 / s</option><option value="32">32 / s</option><option value="96">96 / s</option></select>
+ </footer>
+</main>
+<dialog id="setup">
+ <button class="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+ <div class="kicker">Boundary conditions</div><h2>Change the world</h2>
+ <form id="details">
+  <label>Post<select name="mode"><option value="mixed">Mixed · four and six knocks</option><option value="equal">Equal · four knocks</option><option value="chain">Chain · alternate trips</option><option value="frozen">Frozen · no exchanges</option><option value="weave">Weave · one diagonal family</option><option value="frozen-weave">Frozen weave</option><option value="frozen-equal">Frozen equal</option></select></label>
+  <label>Launch switch<select name="sigma"><option value="1">Straight · negative reading</option><option value="-1">Crossed · positive reading</option></select></label>
+  <div class="split controls"><label>Side length<select name="side"><option>4</option><option>8</option><option>16</option><option>32</option></select></label>
+  <label>Seed<input type="number" name="seed" min="0" max="4294967295" required></label></div>
+  <p>Replays to the same knock. The seed places the letters and sets the slow routes. Crossing exchanges one pair of exits at launch.</p>
+  <button type="submit" class="primary">Replay this world</button>
+ </form>
+</dialog>
+<dialog id="triangle">
+ <button class="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+ <div class="kicker">Mixed post &nbsp; / &nbsp; 4³ &nbsp; / &nbsp; Seed 19</div>
+ <h2>Three points, one clock</h2>
+ <p>Alice at A hears letter 224 come home at any entrance. Dido waits at B. C is a mark. One switch differs at launch. On the first trip, did the letter reach B or C first?</p>
+ <div id="plays"></div>
+ <div class="split"><label for="pointTime">Knock <output id="pointTick"></output></label><input id="pointTime" type="range" min="0" max="9" value="8"></div>
+ <div class="choices">
+  <label><input type="checkbox" id="stamp"> Read Dido’s stamp</label>
+  <label><input type="checkbox" id="uncover"> Uncover the trips</label>
+  <label id="latestOnly" hidden><input type="checkbox" id="latest"> Keep only the latest stamp</label>
+ </div>
+ <p id="stampNote" hidden>Dido writes 1 at the entrance from A and 0 at the other entrance. Alice can read the stamp on return. Try keeping only the latest stamp.</p>
+ <p class="fine" id="slotNote">Alice has one clock. Dido needs none.</p>
+</dialog>
+<dialog id="trial">
+ <button class="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+ <div class="kicker" id="trialMeta"></div><h2>Who gets all the way round?</h2>
+ <p id="trialText"></p>
+ <div id="survivors"></div>
+ <p class="fine" id="trialScale"></p>
+ <p>Each starter must follow the frozen route from its own slot, one hop at a time. The copy plays by the current rules. One different turn ends the attempt, even if the letter rejoins later.</p>
+ <button class="primary" id="ride"></button>
+ <h3>Three experiments</h3>
+ <button class="border" id="example">Try the four-letter world ↗</button>
+ <button class="border" id="chain">Load the chain at knock 4 ↗</button>
+ <button class="border" id="walkTrial">A trip the maps miss ↗</button>
+</dialog>
+<dialog id="walk">
+ <button class="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+ <div class="kicker">Mixed post &nbsp; / &nbsp; 4³ &nbsp; / &nbsp; Seed 4</div>
+ <h2>A trip the maps miss</h2>
+ <p>At knock 32 letter 252 leaves home. Follow its height across the seam. One trip all the way down costs four units. The bottom opens onto the top.</p>
+ <svg id="lift" viewBox="0 0 400 165" aria-label="Height from departure, unwrapped"></svg>
+ <div class="split"><label for="walkTime">Knock <output id="walkTick"></output></label><input id="walkTime" type="range" min="32" max="64" value="64"></div>
+ <div id="scores"></div>
+ <p>Freeze a copy at each knock. Every circuit on every map has zero winding. Give the letter a penny, heads up each time it leaves home. Flip it at the seam in either direction. What can Alice tell on its return?</p>
+ <button class="primary" id="ride252">Ride letter 252 →</button>
+</dialog>
+<dialog id="four">
+ <button class="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+ <div class="kicker">One junction &nbsp; / &nbsp; Four letters</div><h2>A lap nobody takes</h2>
+ <p>Roads A and B take four knocks to come back. C and D take six. Watch for the circuit A → D → C → B → A. Each row below follows one letter.</p>
+ <div id="routes"></div>
+ <div class="split"><label for="gateTick">Knock <output id="gateTime"></output></label><input id="gateTick" type="range" min="0" max="22" value="10"></div>
+ <div id="arrivals"></div>
+ <p>At knock 10 the four letters take every required turn between them. By knock 22 even their names are back where they started. Follow letter 1. It never sets foot on D.</p>
+</dialog>
+<dialog id="help">
+ <button class="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+ <div class="kicker">Field notes &nbsp; / &nbsp; 01</div><h2>The growing post</h2>
+ <p>Start with small square circuits, one letter on each. Opposite faces of the world are joined. Each knock moves every letter one slot. At a junction getting exactly two letters, send them on, then exchange their forwarding instructions for the future.</p>
+ <p>Two circuits become one, or one becomes two. The junction does the same work either way.</p>
+ <h3>Three views of the same knock</h3>
+ <p><b>Circuits</b> traces the longest route if all switches were held still now. The curves round the corners. A path leaving one face returns through the other. <b>Traffic</b> counts letters in sliding boxes. Choose a width to change the scale. <b>Inhabitants</b> follows one real letter through the changing routes. Its home gate sees only returns.</p>
+ <h3 id="read">What changes with the window?</h3>
+ <p>Each bar takes every possible origin of a cube of the marked width. A value of 1 means count variance equals the mean. The second bar holds the initial wiring fixed for the whole replay. Dim the observation slider to see how much spread missed letters could add. The mail itself keeps moving.</p>
+ <p>Try equal routes with the straight switch. Watch the wires change. Then count the letters every fourth knock.</p>
+ <h3>Keep alternate trips</h3>
+ <p>In Circuits, choose Test a lap and load the chain. Fifteen letters take all sixty hops between them in four knocks. Test the lap again and ride one letter. Try hiding its square trips.</p>
+ <h3>Three points, one clock</h3>
+ <p>In Inhabitants, try a second experiment. Count a return through any entrance to Alice’s junction. See what Dido can send her on the same letter.</p>
+ <p>The three winding numbers count net trips across the three pairs of opposite faces. Only the investigator sees these numbers. The home lamp can report a return without deciding any of them.</p>
+ <p class="fine">Space plays or pauses. Arrow keys step. Shift and drag to pan. Double click to reset the camera. Escape closes a panel.</p>
+</dialog>
+<script src="post.js"></script><script src="draw.js"></script><script src="view.js"></script>
+</body></html>

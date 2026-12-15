@@ -12,6 +12,8 @@ Alice and Dido live inside the experiment. A clock can tell them when to look. A
 
 [**In plain sight**](figures/in-plain-sight.md) · Take my queen, call my bluff, then split the search with a friend. Four interactive pictures and a print.
 
+[**The growing post**](growth/README.md) · Grow circuits out of four- and six-hop trips. [Open the local player](growth/index.html) and try to follow one letter all the way round.
+
 ## Try it on a million numbers
 
 Keep Alice's tape fixed. Each time Dido gets three letters in a row, she marks the middle one if both neighbours say zero. How many marks would she make if each letter had one chance in ten of arriving?

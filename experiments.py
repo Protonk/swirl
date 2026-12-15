@@ -13,6 +13,8 @@ from dido import estimate_stride, sliding_count_variance, squared_errors_from_to
 from echo_joins import show_echo_joins
 from eighth_bird import show_birds
 from galaxy import show_galaxy
+from growth.laps import show_post
+from growth.winding import show_winding
 from monty import show_monty
 from prime_history import show_primes
 
@@ -115,3 +117,5 @@ if __name__ == "__main__":
     show_carries()
     show_monty()
     show_galaxy()
+    show_post()
+    show_winding()
