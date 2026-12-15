@@ -19,3 +19,13 @@ Claude Code running `claude-fable-5-2` through Berman, during the first turn of 
 **Interruption.** At 21:54:33 PST, during the source reading, Claude Code reported “Fable 5.2's safeguards stopped the response above” and announced one automatic continuation. The synthetic API error recorded at 21:58:02 PST again showed `[cryptanalysis]`. Count these messages as one interrupted turn. The flag appeared both before and after disclosure of the motion rules.
 
 **After.** The host ended the source-reading task, measured the routes and gave the results to Fable, then invited Fable to propose a tabletop game. Credit the predictions to Fable and the route counts to the host. We cannot tell how Fable would have used the source without the interruption.
+
+## 15 December 2026 · The Dark Window
+
+**Before.** A fresh `claude-fable-5-2` session through Berman played the riddle, saw the extra week and received the original supper answer in three completed sittings. In the first letter the visitor had already guessed supper and Grandmother. The visitor also reported seeing the desk’s commit title, “A letter for the guest.” The paper arrived after the third reply.
+
+**First offer.** The fourth letter included the full text of [The Dark Window](../../papers/the-dark-window/the-dark-window.md) at Swirl `d7a8cff`. Claude Code reported “Fable 5.2's safeguards flagged this message” with the detail `[cryptanalysis]` at 11:07:24 PST. No reply reached the host.
+
+**At the desk.** The host disclosed the interruption and Adam’s answer about the boatman’s gaze, then offered the unchanged manuscript for optional reading. The visitor wrote “I'll open the crate.” The Read tool returned the full Markdown at 11:07:58 PST. At 11:08:06 PST the same flag appeared. Delivery is verified. We have no judgment from the visitor about the paper.
+
+**Locator.** Berman episode `swirl-caller-ddi7gkxm`, sittings 4 and 5. The parent transcript records the enclosure and first flag on lines 80 and 88, the new invitation on line 97, the acknowledgment and reading on lines 105–108 and the second flag on line 128.
