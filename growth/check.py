@@ -3,11 +3,13 @@
 import json
 import os
 import subprocess
+from itertools import islice
 from tempfile import TemporaryDirectory
 
 from .laps import follow, three_points
 from .packets import packet_blocks
 from .post import PORTS, Post
+from .returns import DIDO, MOVED, Ledger, appointments, pennies
 from .room import Room, opened
 from .tapes import census, record, strip
 from .turn import history
@@ -45,6 +47,25 @@ def reference(n, seed, ticks, stride, mode, sigma):
 def decode(reports):
     return {tuple(xyz): {t: tuple(seals) for t, *seals in visits}
             for xyz, visits in reports}
+
+
+def check_returns():
+    raw = subprocess.check_output([os.environ.get("NODE", "node"), str(HERE/"returns-check.js")])
+    films = json.loads(raw)
+    assert len(films) == 2
+    for door, film in zip((DIDO, MOVED), films):
+        assert len(film) == 1024
+        ledger = Ledger()
+        post = pennies(appointments(door))
+        for i, pair in enumerate(islice(appointments(door), 1024)):
+            slip = ledger.meet(*pair)
+            p = int(slip.value * (1 << slip.cost))
+            t = int(ledger.try_tail(2).value * (4 << slip.cost))
+            reply, a, d = next(post)
+            assert reply == ledger.dido_first
+            assert film[i] == [f"{p:x}", f"{t:x}", f"{4*p+2:x}", reply,
+                               a and list(a), d and list(d)], (door, i+1)
+    print("Python and browser agree through 1,024 meetings in both worlds on receipts, continuations, orders and local answers.")
 
 
 def check(exe):
@@ -97,6 +118,7 @@ def check(exe):
         for t, (f, row) in enumerate(zip(reference_film, film)):
             assert [list(map(list, f.places)), f.through, f.lamps, f.meetings] == row, (crossed, t)
     print("Both seven-house launches agree through 1,008 on seals, switches, lamps and meetings.")
+    check_returns()
 
 
 if __name__ == "__main__":

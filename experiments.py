@@ -16,6 +16,7 @@ from galaxy import show_galaxy
 from growth.appointments import show_appointments
 from growth.invitations import show_invitations
 from growth.laps import show_post
+from growth.returns import show_returns
 from growth.room import show_room
 from growth.tapes import show_tapes
 from growth.turn import show_turn
@@ -129,3 +130,4 @@ if __name__ == "__main__":
     show_tapes()
     show_turn()
     show_appointments()
+    show_returns()

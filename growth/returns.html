@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two doors, one clock · Swirl</title>
+<link rel="stylesheet" href="room.css">
+<link rel="stylesheet" href="returns.css">
+</head>
+<body>
+<header>
+ <a class="brand" href="index.html"><svg viewBox="0 0 42 42" aria-hidden="true"><g transform="rotate(-32 21 21)"><ellipse cx="21" cy="21" rx="21" ry="9"/><ellipse cx="21" cy="21" rx="17" ry="14"/><ellipse cx="21" cy="21" rx="7" ry="20"/><circle cx="33" cy="13" r="3"/></g></svg>Swirl <span>Growth / 05</span></a>
+ <nav aria-label="View"><button id="seeSlips" aria-pressed="true">The receipt</button><button id="seeDoors" aria-pressed="false">The keepers</button></nav>
+ <a class="back" href="RETURNS.md">Field notes ↗</a>
+</header>
+<main>
+ <div class="heading">
+  <h1>Two doors, one clock</h1>
+  <div class="seg" id="jumps"><button data-n="1">Launch</button><button data-n="598">Meeting 598</button><button data-n="600">Two later</button></div>
+ </div>
+ <p id="lead"></p>
+ <article>
+  <div id="bench">
+   <div id="watch">
+    <svg id="dial" viewBox="-270 -260 540 520" role="img" aria-label="The triangle’s perimeter drawn as a clock"></svg>
+    <div id="hub"><span class="small">Meeting</span><output id="number"></output><span id="position"></span></div>
+    <div id="legend"><span>Eve ↻</span><span>Companion ↺</span></div>
+   </div>
+   <aside>
+    <section id="slips">
+     <h2 id="headline"></h2>
+     <p>Move Dido’s door from 1.750 to 1.751. A final 6 on the receipt gives Alice the next turn. A final A gives it to Dido.</p>
+     <div id="stops"></div>
+     <details><summary>Compare all digits in base sixteen</summary><div id="full"></div></details>
+     <h2>Try the same job on both</h2>
+     <p>Append a list of division counts to each copy. Measure the change from its stopped value.</p>
+     <div class="seg" id="tails" aria-label="Append to each return">
+      <button data-tail="">Stop</button><button data-tail="2">(2)</button><button data-tail="11">(1,1)</button><button data-tail="22">(2,2)</button><button data-tail="112">(1,1,2)</button>
+     </div>
+     <label id="replace"><input type="checkbox" id="rebuild"> Rebuild from the slips. Always choose the increasing rule.</label>
+     <div id="changes"></div>
+     <p id="trial" class="finding" aria-live="polite"></p>
+    </section>
+    <section id="keepers" hidden>
+     <div class="heading"><h2>At the doors</h2><div class="seg" id="world"><button>1.750</button><button>1.751</button></div></div>
+     <p>Each keeper turns a penny for Eve. The first sends the face after the visit and the second sends the face from before. Matching faces give Dido the next turn.</p>
+     <div id="visits"></div>
+     <div id="report"></div>
+     <p class="finding" id="verdict" aria-live="polite"></p>
+    </section>
+   </aside>
+  </div>
+  <footer>
+   <button id="play" class="round" aria-label="Play">▶</button>
+   <button id="prev" aria-label="Previous meeting">←</button><button id="next" aria-label="Next meeting">→</button>
+   <label for="time">Meeting <output id="tick"></output></label>
+   <input type="range" id="time" min="1" max="1024" value="598">
+   <select id="speed" aria-label="Meetings per second"><option value="1">1 / s</option><option value="4">4 / s</option><option value="24">24 / s</option></select>
+  </footer>
+ </article>
+ <div class="end"><span>The arcs show the two journeys round the rim. The threads join earlier departures to their arrivals.</span><a href="RETURNS.md">Rules and proof ↗</a></div>
+</main>
+<script src="returns.js"></script>
+<script src="returns-view.js"></script>
+</body>
+</html>

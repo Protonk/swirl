@@ -440,6 +440,28 @@ def ask_the_penny(read):
     return -1 if read(last) else 1
 
 
+class DoorKeeper:
+    """One penny at a door. Only the preceding exchange can be read on arrival."""
+
+    def __init__(self, is_dido):
+        self.is_dido = is_dido
+        self.face = False
+        self.pending = None
+
+    def visit(self, eve, dido_first):
+        """Return a face to post and a local verdict about the previous trip."""
+        verdict = None
+        if self.pending is not None:
+            end, visitor = self.pending
+            verdict = (end, visitor == dido_first)
+
+        first = self.is_dido == dido_first
+        before = self.face
+        self.face ^= eve
+        self.pending = ("departure" if first else "arrival", eve)
+        return (self.face if first else before), verdict
+
+
 class Silences(NamedTuple):
     closed: Counter
     age: Optional[int]
