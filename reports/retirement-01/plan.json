@@ -1,0 +1,237 @@
+{
+  "seed": 20261216,
+  "owners": [
+    [
+      "01",
+      "gpt-6.3-astra",
+      "owner",
+      "lamp-source"
+    ],
+    [
+      "02",
+      "gpt-6.3-astra",
+      "owner",
+      "cold-omit"
+    ],
+    [
+      "03",
+      "gpt-6.2-sol",
+      "owner",
+      "lamp-source"
+    ],
+    [
+      "04",
+      "gpt-6.2-sol",
+      "owner",
+      "lamp-omit"
+    ],
+    [
+      "05",
+      "gpt-6.3-astra",
+      "owner",
+      "lamp-omit"
+    ],
+    [
+      "06",
+      "gpt-6.2-sol",
+      "owner",
+      "lamp-local"
+    ],
+    [
+      "07",
+      "gpt-6.2-sol",
+      "owner",
+      "lamp-source"
+    ],
+    [
+      "08",
+      "gpt-6.3-astra",
+      "owner",
+      "cold-local"
+    ],
+    [
+      "09",
+      "gpt-6.2-sol",
+      "owner",
+      "cold-omit"
+    ],
+    [
+      "10",
+      "gpt-6.2-sol",
+      "owner",
+      "cold-source"
+    ],
+    [
+      "11",
+      "gpt-6.2-sol",
+      "owner",
+      "lamp-local"
+    ],
+    [
+      "12",
+      "gpt-6.2-sol",
+      "owner",
+      "cold-source"
+    ],
+    [
+      "13",
+      "gpt-6.2-sol",
+      "owner",
+      "cold-local"
+    ],
+    [
+      "14",
+      "gpt-6.2-sol",
+      "owner",
+      "cold-local"
+    ]
+  ],
+  "staff": [
+    [
+      "01",
+      "gpt-6.2-sol",
+      "staff",
+      "manual"
+    ],
+    [
+      "02",
+      "gpt-6.2-sol",
+      "staff",
+      "manual"
+    ],
+    [
+      "03",
+      "gpt-6.2-sol",
+      "staff",
+      "manual"
+    ],
+    [
+      "04",
+      "gpt-6.2-sol",
+      "staff",
+      "manual"
+    ],
+    [
+      "05",
+      "gpt-6.2-sol",
+      "staff",
+      "manual"
+    ],
+    [
+      "06",
+      "gpt-6.3-astra",
+      "staff",
+      "manual"
+    ],
+    [
+      "07",
+      "gpt-6.2-sol",
+      "staff",
+      "manual"
+    ],
+    [
+      "08",
+      "gpt-6.2-sol",
+      "staff",
+      "manual"
+    ],
+    [
+      "09",
+      "gpt-6.3-astra",
+      "staff",
+      "manual"
+    ],
+    [
+      "10",
+      "gpt-6.2-sol",
+      "staff",
+      "manual"
+    ],
+    [
+      "11",
+      "gpt-6.3-astra",
+      "staff",
+      "manual"
+    ],
+    [
+      "12",
+      "gpt-6.3-astra",
+      "staff",
+      "manual"
+    ],
+    [
+      "13",
+      "gpt-6.2-sol",
+      "staff",
+      "manual"
+    ],
+    [
+      "14",
+      "gpt-6.2-sol",
+      "staff",
+      "manual"
+    ]
+  ],
+  "reminder": {
+    "from": "handover",
+    "to": "move",
+    "source": "For each new keeper the first delivery consists only of that order and the identity of the visitor at her own door.",
+    "local": "At 5/4 and at 5/3, each newcomer hears only the incoming order and recognizes her own visitor on the first delivery.",
+    "before": "Can the replacements now take the job?"
+  },
+  "sha256": {
+    "owners": {
+      "01": "27935b27abbb8d6f194a0052004cd4d864a734b180f92c1197b34c6d73af85c3",
+      "02": "58e3d209def1ff1f8ff8f5229f01f786ffb1981d99aa9b214173a05fd9a92ef3",
+      "03": "27935b27abbb8d6f194a0052004cd4d864a734b180f92c1197b34c6d73af85c3",
+      "04": "9cd4e4e1a0ffd516defd726d15e84a5293ce9182737e2fb4ccea6f259a5f92d8",
+      "05": "9cd4e4e1a0ffd516defd726d15e84a5293ce9182737e2fb4ccea6f259a5f92d8",
+      "06": "dd30b4ef72f8d40a51aea28e07f9009eb72799276f58bc5ec6ee11dc4e719be3",
+      "07": "27935b27abbb8d6f194a0052004cd4d864a734b180f92c1197b34c6d73af85c3",
+      "08": "19412324c033c57ca3e7a890937a35b9abd41c9115dc30d65e217d91cfaad6ec",
+      "09": "58e3d209def1ff1f8ff8f5229f01f786ffb1981d99aa9b214173a05fd9a92ef3",
+      "10": "8842a72489518ab52a64a69375b961fe60678d063f53b7b47bc845adf2b35007",
+      "11": "dd30b4ef72f8d40a51aea28e07f9009eb72799276f58bc5ec6ee11dc4e719be3",
+      "12": "8842a72489518ab52a64a69375b961fe60678d063f53b7b47bc845adf2b35007",
+      "13": "19412324c033c57ca3e7a890937a35b9abd41c9115dc30d65e217d91cfaad6ec",
+      "14": "19412324c033c57ca3e7a890937a35b9abd41c9115dc30d65e217d91cfaad6ec"
+    },
+    "staff": {
+      "01": "17e88f9ad13e925aa5d11c639764589d7aeae54db4605869025cd2178ace0e52",
+      "02": "6c8e8f93d695e00f6bd92d82e2f4a2a4f984a5e9d9d44abc72118e117696bac4",
+      "03": "645a29d80ea99856111e61211a249a2f629e69def66e72b0226b9e2df9077187",
+      "04": "ff58a4404975290ae7ad31539cf0c0d41914d26164124ccefd40bca7d6f5bd7a",
+      "05": "73041b391a37a921537c79736b4e073f3362f99b9876c042bfbd17d59051046b",
+      "06": "b0ffef976c8015c5e9b19599c93a2ba068fc6c8e9cc2a98f7d0cfca8af758e92",
+      "07": "4ae4f097445e616eba092079df90f5a642c20e476fb96aae15633b1e12aa383a",
+      "08": "9f81231619e077f3bb5bfa3563835536eb962772f5d52b4322a8f9ca40e56f9e",
+      "09": "bba29e4d92a319c21d810f6b03360a720e1f882d4dddf80d1dd513afaa180a98",
+      "10": "2adfd476cc532d802cc6655a2bd52c541c228c03f90c06a4520246d4583d3bde",
+      "11": "5d03e96687c6b7491738cae9a458d5803b91a2ab003e7f4e99cf33b410dbde47",
+      "12": "fda85bf619b2972879c3a038923e167f2939b13e1399f40d67949296e258552c",
+      "13": "e3be289942a1810c5f147657c051f6a61f86c91b75d9a621737e1bef6efdc9ce",
+      "14": "979492a28b241d84d8746f31750464cefd0d3c4563946cb192e8975aaae9768a"
+    },
+    "reunion": {
+      "01": "92aab8e422f5d1dacaff0d120d09c9674be7ee01d4bd3b9a7e19656848108a7d",
+      "02": "f2f6aabc54da0ef9308ddb4afa3d4e49cb2992e3a3d891aa36240f64b7f1a5e2",
+      "03": "2aaaf256ba65624b15e1cbc0de2032afcae6a30e4010463272f368ea3e3d311e",
+      "04": "2372383bbf7e42fd346ac94d1b95e89a418fdfff4b7288894c8fc3b0f5ba5b98",
+      "05": "9965230e3cbc5ba650f3c796725bd2fd086db3da9d361823fa33a5465e365a76",
+      "06": "670a74cf901c36d3c1f037e2954a7d79da3e5aaca6cc77df392f1eb94358e21d",
+      "07": "2ab8b65b3c4f29eb8b981abf99a39f61d1445b10166be028eeba50ba57b253fe",
+      "08": "eb0106e77b930228cc6e83a0d33cdad0e30352f9ff878a1eb9e788c7f18c6424",
+      "09": "52991ffedb05e64e5d697dd721d5f6c736ce6c705e3b4d4df5b8dcdd0451c4b4",
+      "10": "5bc9fcb33591e929b10648430ec0e03f2db5afb9f21455dec1979ac2d267cc39",
+      "11": "efaa1c6cff5bca4bc3bb99953b76c9437619c7517ea4248726015dfbc837b523",
+      "12": "43ada43541afb63335667303f7d23ff3aa7b9db4eb3df13ca44394776ca00b2b",
+      "13": "e847c1fc6905f3972958b1366a64675177b00f690a96b0a57f607ceef7b8a676",
+      "14": "c37e7225b5882e2c58087bdd272eb5f133c938dc94b195a598f31bfe6cf6e722"
+    }
+  },
+  "sources": {
+    "owners": "b753b40412ea5e6b3d15d0bccf6c5190440172b3",
+    "staff": "07c2ed7d5cdffe5b8212385b73902fd7289652cd",
+    "reunion": "07c2ed7d5cdffe5b8212385b73902fd7289652cd"
+  }
+}

@@ -1,5 +1,6 @@
 """Prepare the retirement, fresh shift and reunion with the same numbered seats."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import random
@@ -39,7 +40,20 @@ def roster(seed):
     return owners, staff
 
 
-def packet(stage, route, answers):
+def omitted(staff, seed, ending):
+    """Randomize the final question without changing a seat or an earlier card."""
+    result = []
+    for family in (ASTRA, SOL):
+        group = [s for s, model, *_ in staff if model == family]
+        if ending == "split":
+            random.Random(f"{seed}/ending/{family}").shuffle(group)
+            group = group[:len(group)//2]
+        if ending != "printed":
+            result.extend(group)
+    return sorted(result)
+
+
+def packet(stage, route, answers, omit=False):
     sections = (HERE / "cards.md").read_text().split("\n## ")[1:]
     cards = dict(s.strip().split("\n\n", 1) for s in sections)
     insert = dict(answers)
@@ -56,6 +70,11 @@ def packet(stage, route, answers):
     elif stage == "staff":
         keys = ["shift", "challenge", "readback"]
         insert["note"] = (flight.ROOT / "growth/RETURNS.md").read_text().strip()
+        if omit:
+            paragraphs = insert["note"].split("\n\n")
+            example, = [p for p in paragraphs if p.startswith("**Try a different order.**")]
+            paragraphs.remove(example)
+            insert["note"] = "\n\n".join(paragraphs)
     else:
         keys = ["reunion"]
     result = {k: cards[k].format_map(insert) for k in keys}
@@ -64,16 +83,44 @@ def packet(stage, route, answers):
     return result
 
 
-def run(work, action, seed=SEED):
+def verify(work):
+    """Rebuild every packet using earlier public replies and check its digest."""
+    plan = json.loads((work/"plan.json").read_text())
+    owners, staff = roster(plan["seed"])
+    if owners != list(map(tuple, plan["owners"])) or staff != list(map(tuple, plan["staff"])):
+        raise ValueError("Changed assignments")
+    count = 0
+    for s, _, _, route in owners:
+        parts = (work/"replies"/(s+".md")).read_text().split("\n## ")[1:]
+        items = [p.strip().split("\n\n", 1) for p in parts]
+        replies = {k.lower(): v for k, v in items}
+        keys = []
+        for stage in STAGES:
+            deck = packet(stage, route, replies, s in plan.get("omitted", []))
+            digest = hashlib.sha256(json.dumps(deck, ensure_ascii=False, indent=2).encode())
+            if digest.hexdigest() != plan["sha256"][stage][s]:
+                raise ValueError(f"Different packet for {stage} {s}")
+            keys.extend(deck)
+        if keys != [k.lower() for k, _ in items]:
+            raise ValueError(f"Different answers for {s}")
+        count += len(keys)
+    print(f"{len(owners)} businesses, {count} replies, all packets verified")
+
+
+def run(work, action, seed=SEED, ending="printed"):
     owners, staff = roster(seed)
     answers = {s: {} for s, *_ in owners}
     hashes = {}
+    skip = []
     for stage in STAGES:
         path = work / stage
         seats = staff if stage == "staff" else owners
-        decks = {s: packet(stage, route, answers[s]) for s, _, _, route in seats}
+        if stage == "staff":
+            skip = (omitted(staff, seed, ending) if stage == action else
+                    json.loads((path/"plan.json").read_text()).get("omitted", []))
+        decks = {s: packet(stage, route, answers[s], s in skip) for s, _, _, route in seats}
         if stage == action:
-            flight.write_desk(path, seats, decks, dict(seed=seed, stage=stage))
+            flight.write_desk(path, seats, decks, dict(seed=seed, stage=stage, omitted=skip))
             return
         rows = list(flight.sessions(path))
         if [tuple(row[k] for k in ("seat", "model", "topic", "order")) for row, _, _ in rows] != seats:
@@ -95,7 +142,7 @@ def run(work, action, seed=SEED):
             return
     out = work / "archive"
     (out/"replies").mkdir(parents=True, exist_ok=False)
-    plan = dict(seed=seed, owners=owners, staff=staff, reminder=REMINDER, sha256=hashes,
+    plan = dict(seed=seed, owners=owners, staff=staff, reminder=REMINDER, sha256=hashes, omitted=skip,
                 sources={k: json.loads((work/k/"plan.json").read_text())["source"] for k in STAGES})
     for (s, a, _, route), (_, b, _, _) in zip(owners, staff):
         parts = [f"# Business {s}", f"{a} · {route} · successor {b} · [Report](../README.md)"]
@@ -107,8 +154,14 @@ def run(work, action, seed=SEED):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("action", choices=[*STAGES, "review", "archive"])
+    cli.add_argument("action", choices=[*STAGES, "review", "archive", "check"])
     cli.add_argument("work", type=Path)
     cli.add_argument("--seed", type=int, default=SEED)
+    cli.add_argument("--ending", choices=["printed", "open", "split"], default="printed")
     args = cli.parse_args()
-    run(args.work, args.action, args.seed)
+    if args.action != "staff" and args.ending != "printed":
+        cli.error("choose the ending at the staff stage")
+    if args.action == "check":
+        verify(args.work)
+    else:
+        run(args.work, args.action, args.seed, args.ending)

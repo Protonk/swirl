@@ -2,7 +2,7 @@
 
 from collections import Counter
 from fractions import Fraction
-from itertools import accumulate
+from itertools import accumulate, groupby
 from math import cos, gcd, inf, isqrt, radians, sin
 from statistics import pvariance
 from typing import NamedTuple, Optional, Tuple
@@ -460,6 +460,75 @@ class DoorKeeper:
         self.face ^= eve
         self.pending = ("departure" if first else "arrival", eve)
         return (self.face if first else before), verdict
+
+
+def meeting_points(n):
+    """First n departures from 1, scaled by the common denominator 2**(2*n)."""
+    p = 1
+    for _ in range(n):
+        yield p << (2*n + 1 - p.bit_length())
+        p *= 3
+
+
+def door_bounds(orders, *, only_sixes=False):
+    """Enclose Dido's label from consecutive orders alone, starting anywhere.
+
+    Alice is at 5/4. Assume the strict triangle, no ties, and the original
+    penny rule. One means Dido first. See reports/retirement-01/address.md.
+    With the extra promise 5/3 < Y <= 1280/729, set only_sixes to use
+    clipped runs as well. Both doors in the player satisfy this promise.
+    """
+    tape = tuple(orders)
+    if not tape or any(bit not in (0, 1) for bit in tape):
+        raise ValueError("supply a nonempty sequence of order bits")
+    if all(tape):
+        if len(tape) > (6 if only_sixes else 11):
+            raise ValueError("too many consecutive Dido orders")
+        return Fraction(1), Fraction(2)
+    if not only_sixes:
+        # Trim Dido runs that might have been clipped at either end.
+        tape = tape[tape.index(0):len(tape)-tape[::-1].index(0)]
+    hits = set()
+    start, direction = 0, True if only_sixes else None
+    for q, g in groupby(tape):
+        length = sum(1 for _ in g)
+        if q and only_sixes:
+            edge = start == 0 or start + length == len(tape)
+            if length > 6 or (length < 6 and not edge):
+                raise ValueError("expected runs of six")
+            # Include the five preceding departures. For an initial partial
+            # run the final Dido tells us exactly where the six began.
+            hits.add(length - 1 if start == 0 else start + 5)
+        elif q:
+            higher = length != 1
+            if length not in (1, 6, 11) or direction not in (None, higher):
+                raise ValueError("incompatible complete runs")
+            direction = higher
+            hits.add(start)
+            if length == 11:
+                hits.add(start + 5)
+        start += length
+
+    # The unknown starting phase rotates this cloud. Scale to one denominator.
+    n = len(tape) + (5 if only_sixes else 0)
+    points = sorted((x, i in hits) for i, x in enumerate(meeting_points(n)))
+    points.extend([(2*x, hit) for x, hit in points])
+    middle = Fraction(5, 3)
+    if not hits:
+        gap = max(Fraction(points[i+1][0], points[i][0]) for i in range(n))
+        return (middle if only_sixes else middle/gap), middle*gap
+
+    # A single interval contains precisely the marked points in cyclic order.
+    starts = [i for i in range(1, n+1) if points[i][1] and not points[i-1][1]]
+    if len(starts) != 1:
+        raise ValueError("marked departures must form one arc")
+    first = starts[0]
+    last = first + len(hits) - 1
+    low = Fraction(points[last][0], points[first][0])
+    high = Fraction(points[last+1][0], points[first-1][0])
+    if direction:
+        return middle*low, middle*high
+    return middle/high, middle/low
 
 
 class Silences(NamedTuple):
