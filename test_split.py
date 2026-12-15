@@ -131,6 +131,25 @@ class SplitTests(unittest.TestCase):
             rounds[0] = alice, True
         self.assertNotEqual(survey(original), survey(copy))
 
+    def test_exchange_the_last_fold_and_the_turn(self):
+        # Dido consents throughout. Test the operation on the switches,
+        # reading the result by post and independently on Landfall's ruler.
+        for length in range(2, 10):
+            for settings in product((False, True), repeat=length):
+                original = [(answer, True) for answer in settings]
+                rounds = original.copy()
+                before = survey(rounds)
+                for expected in (before[:-2] + before[-2:][::-1], before):
+                    if rounds[-1][0]:
+                        rounds[-2] = (not rounds[-2][0], True)
+                    self.assertEqual(survey(rounds), expected)
+                    previous_mark = program(*divisions(rounds[:-1])).receipt.value
+                    mark = program(*divisions(rounds)).receipt.value
+                    continued = program(*divisions(rounds), 2).receipt.value
+                    self.assertEqual(mark > previous_mark, expected[-2])
+                    self.assertEqual(continued > mark, expected[-1])
+                self.assertEqual(rounds, original)
+
     def test_the_exchange(self):
         old, new = ledger(False), ledger(True)
         self.assertEqual(len(old), 8)
