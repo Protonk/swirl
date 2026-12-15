@@ -338,6 +338,22 @@ def home_gaps(lamp):
             previous = knock
 
 
+def pond_steps(sightings, houses=7):
+    """Count advances between the first and last sighting, excluding both tails.
+
+    Look one house clockwise each tick. The dark place stays or takes one step.
+    A one-tick gap gains no ground. Every longer gap gains one whole circuit.
+    """
+    if not isinstance(houses, int) or houses < 2:
+        raise ValueError("expected at least two houses")
+    steps = 0
+    for gap in home_gaps(sightings):
+        if 1 < gap < houses:
+            raise ValueError("too soon for another sighting")
+        steps += gap if gap == 1 else gap - houses
+    return steps
+
+
 class Silences(NamedTuple):
     closed: Counter
     age: Optional[int]
