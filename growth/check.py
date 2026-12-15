@@ -10,6 +10,7 @@ from .packets import packet_blocks
 from .post import PORTS, Post
 from .room import Room, opened
 from .tapes import census, record, strip
+from .turn import history
 from .survey import HERE, build, run
 
 
@@ -87,6 +88,15 @@ def check(exe):
     print("All 384 letter addresses match across Python and JS in six open worlds.")
     print("All junction tapes and seals agree through knock 96 in those worlds.")
     print("Six complete strips predicted from the packet returns agree with replay through 8,192.")
+    raw = subprocess.check_output([os.environ.get("NODE", "node"), str(HERE/"turn-check.js")])
+    films = json.loads(raw)
+    assert len(films) == 2
+    for crossed, film in enumerate(films):
+        reference_film = list(history(bool(crossed)))
+        assert len(film) == len(reference_film)
+        for t, (f, row) in enumerate(zip(reference_film, film)):
+            assert [list(map(list, f.places)), f.through, f.lamps, f.meetings] == row, (crossed, t)
+    print("Both seven-house launches agree through 1,008 on seals, switches, lamps and meetings.")
 
 
 if __name__ == "__main__":

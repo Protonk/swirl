@@ -1,5 +1,7 @@
 # Who taught the pond to turn?
 
+[Open the player](turn.html) · [Ride the boat](turn.html#boat) · [Give Dido the penny](turn.html#penny) · [Let her choose the dates](turn.html#ask)
+
 Set seven letters shuttling back and forth between seven houses. Tonight every letter comes home through its own door. The switches are as we left them. Somebody has been round the pond.
 
 **Which verdict would you trust if every map in the meantime had a break in it?**
@@ -30,6 +32,8 @@ Knocks                        14  48  84  76  50  52  12   0
 ~~~
 
 Hold any one of them. A house sending everybody back cuts the road around the pond. Every frozen circuit has zero winding.
+
+**Find a single break** in the player. In the first deal, stop the switches at knock 104. Letter 6 is at house 5. After 16 more knocks it has made one anticlockwise lap and returned to 5 through the other entrance. After 32 it has undone the lap and recovered its own entrance. The house closed the journey halfway through the circuit.
 
 Let the post work. **In 336 knocks the first deal sends one extra letter clockwise across every road. The second sends one extra letter the other way.** The same anonymous state does the same work again.
 
@@ -128,3 +132,7 @@ python3 -m unittest -v test_turn test_invitations test_appointments
 ~~~
 
 The [referee](turn.py) uses the original [port engine](post.py) with 22 idle ports per house. The invitation engine gets the first seven roll calls. The two agree at every knock on every active exit and seal. The [checks](../test_turn.py) enumerate the starts and appointments, unwrap the resident’s visits, and replay two, three and five copies. The argument by translation covers every copy count.
+
+The browser runs [the invitations directly](turn.js). In the live view each line of the chart starts at that letter’s own opening position. Vertical distances are in village widths. Hold the exits and the chart starts afresh there for up to 96 knocks. Restore the live run to see the original history at the same knock. A line of villages is drawn folded onto the first one. The counter at Dido’s house distinguishes the copies.
+
+With Node available, `node growth/turn-check.js` checks the browser rules and prints both films as JSON. The [cross-check](check.py) compares them with the Python port engine through knock 1,008.

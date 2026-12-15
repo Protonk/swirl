@@ -16,9 +16,9 @@ Play forward or backward, step with the arrow keys, drag to orbit and scroll to 
 
 [**A star of silences**](TAPES.md) gives each junction one bit per knock. Open [the tapes](tapes.html) to build a corona, uncover the seals or try to tell which group passed with two appointments.
 
-[**The invitations**](INVITATIONS.md) lets the travellers build a working copy of their post from seven roll calls.
+[**The invitations**](INVITATIONS.md) give the travellers a way to build a working copy of their post from seven roll calls.
 
-[**Who taught the pond to turn?**](TURN.md) starts every letter shuttling out and back. A current goes round forever although every frozen map has a break.
+In [**Who taught the pond to turn?**](turn.html) start every letter shuttling out and back. A current goes round forever although every frozen map has a break. [The deal and the proof](TURN.md)
 
 ## Why do I keep seeing a square?
 

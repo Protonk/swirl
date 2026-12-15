@@ -4,7 +4,7 @@ from collections import Counter
 from unittest import TestCase
 
 from dido import gaze_candidates, meeting_penny, read_invitations
-from growth.post import PORTS
+from growth.post import PORTS, advance
 from growth.turn import (PERIOD, PHASES, TIMES, Pond, boat, current, history, lamp,
                          laps, neighbours, rider, school)
 
@@ -58,6 +58,28 @@ class TurnTests(TestCase):
             self.assertEqual(sum(len(words[i])*w for i, w in enumerate(turns)), 0)
             for t, frame in enumerate(film):
                 self.assertEqual(frames[PERIOD+t].anonymous(), frame.anonymous())
+
+    def test_one_break_two_returns(self):
+        for crossed, cut, seal, home, turn in ((False,104,6,4,-1), (True,186,5,5,1)):
+            p = Pond(crossed)
+            for _ in range(cut):
+                p.step()
+            self.assertEqual(p.frame().through, 127 - (1 << home))
+            initial = p.letters.index(seal)
+            self.assertEqual(initial // PORTS, home)
+            frozen = [p.frame()]
+            for t in range(32):
+                p.letters, _ = advance(p.routes, p.letters, p.volume, frozen=True)
+                frozen.append(p.frame())
+                if t == 15:
+                    self.assertEqual(p.letters.index(seal), initial ^ 1)
+            distance = 0
+            for f in frozen[1:17]:
+                road, phase = f.places[seal-1]
+                distance += (phase == TIMES[road]) - (phase == 0)
+            self.assertEqual(distance, 7*turn)
+            self.assertEqual(frozen[0], frozen[-1])
+            self.assertEqual(laps(frozen), (0,)*7)
 
     def test_panoramas_and_the_blind_house(self):
         a, b = self.films[1], self.films[-1]

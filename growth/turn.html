@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who taught the pond to turn? · Swirl</title>
+<link rel="stylesheet" href="room.css">
+<link rel="stylesheet" href="turn.css">
+</head>
+<body>
+<header>
+ <a class="brand" href="index.html"><svg viewBox="0 0 42 42" aria-hidden="true"><g transform="rotate(-32 21 21)"><ellipse cx="21" cy="21" rx="21" ry="9"/><ellipse cx="21" cy="21" rx="17" ry="14"/><ellipse cx="21" cy="21" rx="7" ry="20"/><circle cx="33" cy="13" r="3"/></g></svg>Swirl <span>Growth / 04</span></a>
+ <nav aria-label="Observation"><button data-page="current" aria-pressed="true">The current</button><button data-page="boat">The boat</button><button data-page="penny">The penny</button></nav>
+ <a class="back" href="TURN.md">Field notes ↗</a>
+</header>
+<main>
+ <div class="heading">
+  <div><div class="small" id="kicker"></div><h1 id="title"></h1></div>
+  <div class="options">
+   <span>House 3 at launch</span>
+   <div class="seg" id="launch"><button aria-pressed="true">Send back</button><button aria-pressed="false">Let through</button></div>
+  </div>
+ </div>
+ <p id="lead"></p>
+ <article>
+  <div id="deck">
+   <div id="pool">
+    <canvas id="pond" width="1320" height="1320" role="img" aria-label="Seven houses around a pond"></canvas>
+    <div id="info"><div class="small" id="caption"></div><div id="middle"></div><div id="subtitle"></div></div>
+   </div>
+   <aside>
+    <section id="current">
+     <div class="row"><h2>Unroll the road</h2><select id="seal" aria-label="Follow a letter"></select></div>
+     <p>Follow each letter past house 7 into another copy of the village. One band is a full lap.</p>
+     <canvas id="trace" role="img" aria-label="Signed travel of the seven letters in laps"></canvas>
+     <div class="row readout"><span id="journey"></span><span id="flow"></span></div>
+     <div class="row commands"><button id="almost">Find a single break</button><button class="action" id="hold">Hold exits here</button></div>
+     <div class="row stamps"><button data-t="0">Launch</button><button data-t="336">336 knocks</button><button data-t="1008">1,008 knocks</button></div>
+     <p class="finding" id="turnNote"></p>
+    </section>
+    <section id="boat" hidden>
+     <div class="row"><h2>One look per knock</h2></div>
+     <div class="seg" id="schedule"><button aria-pressed="true">Look clockwise</button><button aria-pressed="false">Stay at 2</button></div>
+     <p id="boatSetup"></p>
+     <div id="strips"></div>
+     <div id="poolCount" class="row readout"></div>
+     <div class="row commands"><button id="tie">45 looks</button><button class="action" id="extra">One more look</button></div>
+     <p class="finding" id="boatNote"></p>
+    </section>
+    <section id="penny" hidden>
+     <div class="row">
+      <h2>On letter 3</h2>
+      <label>First visit <select id="visit"></select></label>
+     </div>
+     <div class="seg" id="boundary"><button aria-pressed="true">One village</button><button aria-pressed="false">Villages on a line</button></div>
+     <p id="rules">Dido clips a penny on heads up. Turn it over at every meeting with another letter. Read it before the returning letter leaves.</p>
+     <div class="row" id="wager">
+      <div id="coin"></div>
+      <div class="tally">Meetings <output id="flips"></output></div>
+      <div class="tally">Returns <output id="returns"></output></div>
+     </div>
+     <div id="faces" aria-label="Penny on each return"></div>
+     <div id="decisions" hidden></div>
+     <div class="row commands"><button id="last">Return 16</button><button class="action" id="home">Next return</button></div>
+     <p class="finding" id="pennyNote"></p>
+     <button id="policy">Let Dido choose three readings ↗</button>
+    </section>
+   </aside>
+  </div>
+  <footer>
+   <button id="play" class="round" aria-label="Play" title="Play or pause (space)">▶</button>
+   <button id="prev" aria-label="Previous step">−</button>
+   <button id="next" aria-label="Next step">+</button>
+   <label for="time"><span id="unit">Knock</span> <output id="tick"></output></label>
+   <input type="range" id="time" min="0" value="0" max="1008">
+   <select id="speed" aria-label="Knocks per second"><option>1</option><option>4</option><option>16</option><option>48</option><option>96</option></select>
+  </footer>
+ </article>
+ <div class="row legend"><span id="key"></span><span id="hint"></span></div>
+ <div class="end"><a href="TURN.md">Read the experiment ↗</a><a href="INVITATIONS.md">The invitations ↗</a><a href="tapes.html">The tapes ↗</a></div>
+</main>
+<script src="turn.js"></script>
+<script src="turn-view.js"></script>
+</body>
+</html>
