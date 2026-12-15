@@ -16,6 +16,8 @@ Play forward or backward, step with the arrow keys, drag to orbit and scroll to 
 
 [**A star of silences**](TAPES.md) gives each junction one bit per knock. Open [the tapes](tapes.html) to build a corona, uncover the seals or try to tell which group passed with two appointments.
 
+[**The invitations**](INVITATIONS.md) lets the travellers build a working copy of their post from seven roll calls.
+
 ## Why do I keep seeing a square?
 
 Try [letter 9980](index.html#view=rider&tag=9980). At the opening knock, 64, it has made sixteen laps of one square. Choose **Find fifth junction**. The first exchange happens on knock 2817, when only 9980 and 9884 are present at one junction. They take the old exits. Letter 9980 gets home once more, completing lap 705. It comes back to the exchanged port at 2821, then [arrives at a fifth junction](index.html#view=rider&tag=9980&tick=2822) at 2822. The original player stopped at 2048.

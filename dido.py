@@ -354,6 +354,39 @@ def pond_steps(sightings, houses=7):
     return steps
 
 
+def read_invitations(reports):
+    """One roll call per knock, mapping each seal to its exact entrance or wait.
+
+    Chalk only the opening positions. Each traveller copies its stops up to
+    the first chalk mark it reaches after launch. The mark names its host.
+    Stop as soon as the last guest has found a host.
+    """
+    reports = iter(reports)
+    opening = next(reports, None)
+    if not opening or len(set(opening.values())) != len(opening):
+        raise ValueError("start with distinct occupied slots")
+    chalk = {slot: tag for tag, slot in opening.items()}
+    stops = {tag: [slot] for tag, slot in opening.items()}
+    waiting = set(opening)
+    guests = {}
+    for positions in reports:
+        if positions.keys() != stops.keys() or len(set(positions.values())) != len(stops):
+            raise ValueError("one distinct position per seal")
+        for tag in tuple(waiting):
+            slot = positions[tag]
+            if slot in chalk:
+                host = chalk[slot]
+                if host in guests:
+                    raise ValueError("two guests found the same host")
+                guests[host] = tag
+                waiting.remove(tag)
+            else:
+                stops[tag].append(slot)
+        if not waiting:
+            return {k: tuple(v) for k, v in stops.items()}, guests
+    raise ValueError("a traveller has yet to find a mark")
+
+
 class Silences(NamedTuple):
     closed: Counter
     age: Optional[int]

@@ -13,6 +13,7 @@ from dido import estimate_stride, sliding_count_variance, squared_errors_from_to
 from echo_joins import show_echo_joins
 from eighth_bird import show_birds
 from galaxy import show_galaxy
+from growth.invitations import show_invitations
 from growth.laps import show_post
 from growth.room import show_room
 from growth.tapes import show_tapes
@@ -120,6 +121,7 @@ if __name__ == "__main__":
     show_monty()
     show_galaxy()
     show_post()
+    show_invitations()
     show_winding()
     show_room()
     show_tapes()
