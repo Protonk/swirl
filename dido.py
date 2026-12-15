@@ -387,6 +387,47 @@ def read_invitations(reports):
     raise ValueError("a traveller has yet to find a mark")
 
 
+def gaze_candidates(tapes, looks):
+    """Index cyclic calibration tapes by words. The clock starts at any knock.
+
+    Keys name the reference film and the boat's position at knock zero.
+    The offset tells where the word starts in that tape.
+    """
+    if looks < 1:
+        raise ValueError("take at least one look")
+    index = {}
+    for name, tape in tapes.items():
+        if not tape:
+            raise ValueError("a calibration tape must contain a period")
+        repeated = tape * (1 + (looks + len(tape) - 2) // len(tape))
+        for offset in range(len(tape)):
+            word = repeated[offset:offset+looks]
+            index.setdefault(word, []).append((name, offset))
+    return index
+
+
+def meeting_penny(reports, returns=16):
+    """Each knock on the marked letter supplies (at Dido, meeting).
+
+    Dido clips the penny on before the first departure from her house and
+    reads it before the specified return departs. Only she counts returns.
+    """
+    if returns < 1:
+        raise ValueError("wait for a return")
+    face = None
+    for here, together in reports:
+        if here:
+            if face is None:
+                face = 0
+            else:
+                returns -= 1
+                if not returns:
+                    return face
+        if face is not None and together:
+            face ^= 1
+    raise ValueError("the penny has yet to return")
+
+
 class Silences(NamedTuple):
     closed: Counter
     age: Optional[int]

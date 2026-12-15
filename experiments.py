@@ -17,6 +17,7 @@ from growth.invitations import show_invitations
 from growth.laps import show_post
 from growth.room import show_room
 from growth.tapes import show_tapes
+from growth.turn import show_turn
 from growth.winding import show_winding
 from monty import show_monty
 from prime_history import show_primes
@@ -125,3 +126,4 @@ if __name__ == "__main__":
     show_winding()
     show_room()
     show_tapes()
+    show_turn()
