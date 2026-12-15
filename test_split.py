@@ -120,16 +120,16 @@ class SplitTests(unittest.TestCase):
         for length in range(1, 8):
             for address in product((False, True), repeat=length):
                 previous = (False,) + address[:-1]
-                copy = [(True, old != new) for old, new in zip(previous, address)]
+                copy = [(old != new, True) for old, new in zip(previous, address)]
                 self.assertEqual(survey(copy), address)
 
     def test_a_visitor_changes_one_order(self):
-        original, copy = [(False, False)], [(True, False)]
+        original, copy = [(False, False)], [(False, True)]
         self.assertEqual(survey(original), survey(copy))
         for rounds in (original, copy):
-            alice, _ = rounds[0]
-            rounds[0] = alice, True
-        self.assertNotEqual(survey(original), survey(copy))
+            _, dido = rounds[0]
+            rounds[0] = True, dido
+        self.assertEqual((letter(original), letter(copy)), (False, True))
 
     def test_exchange_the_last_fold_and_the_turn(self):
         # Dido consents throughout. Test the operation on the switches,
