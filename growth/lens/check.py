@@ -33,7 +33,8 @@ def check(toromi):
     formal = toromi/"formal"
     paths = [formal/".lake/build/lib/lean"]
     paths.extend(sorted((formal/".lake/packages").glob("*/.lake/build/lib/lean")))
-    if not (paths[0]/"Toromi/Records.olean").exists():
+    if not all((paths[0]/"Toromi"/(name+".olean")).exists()
+               for name in ("Records", "NextHandoff")):
         raise SystemExit("Build the Toromi library first. See growth/lens/README.md")
     with TemporaryDirectory() as tmp:
         folder = Path(tmp)
@@ -41,12 +42,14 @@ def check(toromi):
         copyfile(formal/"lean-toolchain", folder/"lean-toolchain")
         copyfile(toromi/"rocq/Toromi/Records.v", folder/"Records.v")
         copyfile(HERE/"Focus.lean", folder/"Focus.lean")
+        copyfile(HERE/"Flow.lean", folder/"Flow.lean")
         copyfile(HERE/"Focus.v", folder/"Focus.v")
         write_tape(folder, readings)
         run(["lean", "-o", "Tape.olean", "Tape.lean"], cwd=folder, env=env, check=True)
         run(["lean", "-DwarningAsError=true", "Focus.lean"], cwd=folder, env=env, check=True)
         for file in ("Records.v", "Tape.v", "Focus.v"):
             run(["rocq", "compile", "-Q", ".", "Toromi", file], cwd=folder, check=True)
+        run(["lean", "-DwarningAsError=true", "Flow.lean"], cwd=folder, env=env, check=True)
 
 
 if __name__ == "__main__":

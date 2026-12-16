@@ -66,6 +66,28 @@ Compare the positions of all 384 original letters after each knock through 91. B
 
 **The visitor can bring back the right answer and spoil the forecast.** Even the four silences and the 82 agree. Keep Dido’s clock running and the 82 comes six knocks after her ninth report in the first town, five in the second.
 
+## Two turns on one flow
+
+Can two observers finish sooner by taking turns, even when neither can change the journey?
+
+Launch [Toromi’s doubled shear](https://github.com/Protonk/toromi/blob/d057c9b6ae80e2086d0f9bee5a69ebe109687915/experiments/next-observable/README.md) once. A cosine reading rings the opening bell. From then on watch a sine reading. Take a copy of its value and let the copy fade at the rate it would have under heat alone. Call the excess of the live reading over the copy the gain.
+
+Alice waits for one mark of gain. At that instant Dido takes a copy of the **current** reading and waits for one mark herself. Eve keeps her copy from the opening bell and waits for two marks.
+
+**Dido finishes before Eve.** By then Alice’s mark has aged for exactly Dido’s turn. In Eve’s account the two receipts come to
+
+$$
+A e^{-17k}+A,
+$$
+
+where $A$ is one mark and $k$ is the duration of Dido’s turn. Give Eve the exact total and she can recover $k$. Give her only the two individual receipts and each just says $A$.
+
+Here is what the [Lean check](Flow.lean) has to earn beyond that addition. The cosine at $(2,2,2)$ first reaches $2^{-72}$ at some date $b$ between $2^{-18}$ and $2^{-16}$. Use the sine at $(3,2,2)$ and set $A=2^{-94}$. All three stops exist within $2^{-18}$ of the bell. Eve is short when Dido finishes. She has also been short **at every earlier instant**. This needs checking even with the shortfall in hand.
+
+The certificate at the bell includes a bound on the entire state and two sides of a signed comparison. The first observer passes on the results of [Toromi’s continuation rule](https://github.com/Protonk/toromi/blob/d057c9b6ae80e2086d0f9bee5a69ebe109687915/formal/Toromi/NextHandoff.lean). The mass ceilings go from 16 to 32 to 64. Restarting from each attained state gives the original unforced trajectory throughout each paid interval. Only the comparison copy is reset. The shortfall exceeds $2^{-122}$ in the units of the sine reading. Even an interval of that width enclosing Eve’s gain at Dido’s stop settles which side of two marks she is on.
+
+The stops here grant continuous comparison. The proof supplies no digit expansion of the stopping dates. The post and the flow are separate trials. No letter sets a Fourier coefficient or chooses when the bell rings.
+
 ## Replay
 
 From the Swirl root run
@@ -84,3 +106,5 @@ python3 -m growth.lens.check ../toromi
 ~~~
 
 [The driver](check.py) rechecks the packet return, runs the post, and supplies only 36 elapsed counts and replies to [Lean](Focus.lean) and [Rocq](Focus.v) in a temporary directory. Each makes its own cuts and uses Toromi’s record test to check the ambiguity, both repaired answers and the forecast at every cut. The connection to the post is an integer replay in Python. The kernels take the tape as given.
+
+The same command checks the continuous experiment in Lean alone. `two_turns` gives the ordering, margin and continuation. `read_second` recovers Dido’s interval.
