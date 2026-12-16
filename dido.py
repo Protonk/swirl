@@ -577,6 +577,31 @@ def packet_side(at_8, at_26):
     return 1 if at_8 or at_26 else -1
 
 
+def exposure_penny(bits, *, complete):
+    """Latch the first flash. Only the end signal licenses a negative answer."""
+    for bit in bits:
+        if bit not in (0, 1):
+            raise ValueError("expected a lamp bit")
+        if bit:
+            return True
+    return False if complete else None
+
+
+def paired_windows(flash_dates):
+    """Decode the two starts per flash on the local strips with one shared bell.
+
+    The input is the dates of positive receipts, counted from first contact.
+    This stronger permission costs a clock and a record beyond the penny.
+    """
+    for date in flash_dates:
+        if not isinstance(date, int) or date < 6:
+            raise ValueError("a six-knock receipt needs a closing boundary")
+        start = date - 6
+        even = start + start % 2
+        yield even - 1
+        yield even
+
+
 def mean_company(counts):
     """Each reporting cell sends its letter count once, including all waits."""
     pairs = letters = 0

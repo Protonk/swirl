@@ -83,3 +83,77 @@ button,select{touch-action:manipulation}
  .tableTop,.word{font-size:12px}
  #reveal{padding:8px}
 }
+
+/* One bell. The two instruments use the same six boxes. */
+.settings,.instrument .penny,#dates{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.settings{justify-content:space-between;margin:15px 0}
+.settings label{color:var(--muted);font-size:13px}
+.settings select{margin-left:6px}
+#phase button{font:15px var(--mono);padding:7px 12px}
+.instrument{padding:16px 24px 0}
+.instrument .readTop{padding-bottom:14px}
+#boundary{font-size:24px;vertical-align:middle}
+.exposures,.scores{display:grid;grid-template-columns:1fr 1fr}
+.exposures>div{padding:20px 24px 16px 0;--ink:var(--sea)}
+#opening{padding:20px 0 16px 24px;--ink:var(--gold);border-left:1px solid var(--edge)}
+.cells{display:flex;gap:6px;margin:14px 0 30px}
+.cells span{position:relative;text-align:center;background:#182638;color:#aabdd4;border-radius:5px;flex:1;font:21px/2.55 var(--mono)}
+.cells span.lit{background:var(--ink);color:#0d222d}
+.cells small{position:absolute;inset:calc(100% + 5px) 0 auto;color:var(--muted);font:12px var(--mono)}
+.flash{color:var(--ink)}
+.penny{border-top:1px solid var(--edge);padding:10px 0;color:var(--muted);font-size:14px}
+.penny i{width:16px;height:16px;border-radius:50%;border:1px solid #bd8756}
+.penny span{flex:1}
+.heads i{background:var(--gold);box-shadow:0 0 12px #ffbe6559}
+.heads span{color:var(--paper)}
+.instrument footer{padding:10px 0}
+.instrument footer button:disabled{color:#8291a4;cursor:default}
+#ring{flex:1;min-width:0;accent-color:var(--gold)}
+#findFlash{font:14px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--sea)}
+#findFlash:disabled{color:var(--muted)}
+#audit{margin:6px 0 22px}
+#audit summary{cursor:pointer;color:var(--sea);padding:8px 0;width:fit-content}
+#settle,#dates{font:14px/1.65 var(--mono);color:#dce7ef;margin:8px 0}
+#dates{justify-content:flex-start}
+#dates select{font-size:13px}
+#audit h2{margin:12px 0}
+.scores{gap:24px;margin:12px 0}
+.scores p{font-size:14px;margin:12px 0}
+.scores table{width:100%;border-collapse:collapse;font:13px/1.5 var(--mono)}
+.scores th{color:var(--muted);font:13px -apple-system,BlinkMacSystemFont,sans-serif}
+.scores td,.scores th{padding:8px;text-align:right;border-bottom:1px solid var(--edge)}
+.chosen{color:var(--sea);background:#112e32}
+@media(max-width:1150px){
+ nav{gap:4px}nav button{padding:0 11px}
+}
+@media(max-width:900px){
+ .scores{grid-template-columns:1fr;gap:12px}
+ .settings{justify-content:flex-start}
+ .exposures>div{padding-right:12px}#opening{padding-left:12px}
+}
+@media(max-width:760px){
+ nav{height:45px;width:100%;gap:0}
+ nav button{padding:0 4px}
+ header{padding-top:9px}
+ .instrument{padding:12px 12px 0}
+ .instrument .readTop{flex-wrap:wrap;gap:4px}
+ .instrument .seg button{padding:6px 7px;font-size:12px}
+ .settings{gap:10px}
+ .settings label{display:flex;align-items:center;justify-content:space-between;width:100%}
+ .settings select{max-width:70%;font-size:12px}
+ .settings .options{width:100%;justify-content:space-between}
+ .cells{gap:3px;margin-top:10px}
+ .cells span{font-size:15px}.cells small{font-size:10px}
+ .exposures>div{padding:12px 6px 10px 0}
+ #opening{padding:12px 0 10px 6px}
+ .exposures .caption{display:block}
+ .exposures .caption span,.exposures .receipt{font-size:11px}
+ .instrument footer{gap:4px}
+ .scores td,.scores th{padding:6px 4px;font-size:12px}
+ #dates,#settle,#findFlash{font-size:12px}
+}
+@media(max-width:360px){
+ nav button{font-size:12px;padding:0 2px}
+ .end{font-size:11px}
+ .end a{white-space:normal}
+}

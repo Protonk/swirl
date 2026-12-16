@@ -4,6 +4,8 @@ A letter arrives at your junction for the first time. Start a clock. **Can you t
 
 [Try the appointments](tapes.html#direction) before reading the answer. On a Mac, run `open growth/tapes.html` from the root and choose **Which way?** The [corona](tapes.html) and [two tapes](tapes.html#reader) use the same mail. Everything runs offline.
 
+What if it takes six knocks to get a reply? [One bell, two observers](EXPOSURES.md) puts a second listener at the same junction. [Try the bell](tapes.html#bell).
+
 ## The deal
 
 Use the [open post](ROOM.md), side four, seed four, straight launch. Open at 80 and call that knock $t=0$. Compare local switches with the same exits held fixed at opening. Neither post reads the tapes.

@@ -18,8 +18,8 @@ def junctions(room):
     return {xyz: tuple(sorted(tags)) for xyz, tags in now.items()}
 
 
-def record(room, stop):
-    """Keep the nonzero knocks. Times include the opening and the stop."""
+def record(room, stop, *, only=None):
+    """Keep nonzero knocks at the requested junctions, from opening through stop."""
     if room.time or stop < 0:
         raise ValueError("record from opening through a nonnegative knock")
     histories = defaultdict(dict)
@@ -27,7 +27,8 @@ def record(room, stop):
         if t:
             room.step()
         for xyz, seals in junctions(room).items():
-            histories[xyz][t] = seals
+            if only is None or xyz in only:
+                histories[xyz][t] = seals
     return dict(histories)
 
 

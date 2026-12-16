@@ -10,7 +10,7 @@
 <body>
 <header>
  <a class="brand" href="index.html"><svg viewBox="0 0 42 42" aria-hidden="true"><g transform="rotate(-32 21 21)"><ellipse cx="21" cy="21" rx="21" ry="9"/><ellipse cx="21" cy="21" rx="17" ry="14"/><ellipse cx="21" cy="21" rx="7" ry="20"/><circle cx="33" cy="13.6" r="3"/></g></svg>Swirl <span>Growth / 03</span></a>
- <nav aria-label="Experiment"><button data-tab="corona">The corona</button><button data-tab="reader">Two tapes</button><button data-tab="direction">Which way?</button></nav>
+ <nav aria-label="Experiment"><button data-tab="corona">The corona</button><button data-tab="reader">Two tapes</button><button data-tab="direction">Which way?</button><button data-tab="bell">One bell</button></nav>
  <a href="room.html" class="back">Too much room ↗</a>
 </header>
 <main>
@@ -101,7 +101,64 @@
   <p>These two strips cover four cells on the left and eight on the right. With local switches, the binary histories repeat in every succeeding strip. The held comparison uses the same addresses through knock 8,192.</p>
  </div>
 </section>
-<div class="end"><a href="TAPES.md">Read the experiment ↗</a><a href="turn.html">The pond ↗</a><a href="tape-data/census.csv">Measurements ↓</a></div>
+<section id="bell" hidden>
+ <div class="heading">
+  <h1>One bell, two observers</h1>
+  <div class="seg" id="wiring"><button aria-pressed="true">Local switches</button><button aria-pressed="false">Exits held fixed</button></div>
+ </div>
+ <p>A bell rings every four knocks. Alice closes a reading. Dido starts one. A lamp flashes for mail on at least three of six knocks. Could both lamps stay dark for the whole run and miss such a window?</p>
+ <div class="settings">
+  <label>Junction <select id="junction"></select></label>
+  <div class="options">Bell phase <div class="seg" id="phase" role="group" aria-label="Bell phase"><button aria-pressed="true">0</button><button aria-pressed="false">1</button><button aria-pressed="false">2</button><button aria-pressed="false">3</button></div></div>
+  <label>Dido opens <select id="delay">
+   <option>At the bell</option><option>1 knock later</option><option>2 later · report together</option><option>3 knocks later</option>
+  </select></label>
+ </div>
+ <article class="instrument">
+  <div class="readTop">
+   <div class="small">Bell <output id="boundary"></output></div>
+   <div class="seg" id="moment"><button aria-pressed="true">At the bell</button><button aria-pressed="false">After Dido reports</button></div>
+  </div>
+  <div class="exposures">
+   <div id="closing"><div class="caption"><h2>Alice</h2><span></span></div><div class="cells"></div><div class="receipt"></div></div>
+   <div id="opening"><div class="caption"><h2>Dido</h2><span></span></div><div class="cells"></div><div class="receipt"></div></div>
+  </div>
+  <div class="penny" role="status"><i></i><span id="latched"></span></div>
+  <footer>
+   <button id="earlier" aria-label="Previous bell">−</button><button id="later" aria-label="Next bell">+</button>
+   <input id="ring" type="range" aria-label="Choose a bell">
+   <button id="findFlash">Next flash ↗</button>
+  </footer>
+ </article>
+ <div class="notes">
+  <p>Knock 0 brings the first letter. Phase 0 rings before knocks 0, 4, 8 and so on. Phase 1 shifts the bell one knock later. You can inspect the boxes as they fill. Each observer gets one bit when all six are in.</p>
+  <p id="bellGuide"></p>
+ </div>
+ <details id="audit">
+  <summary>Check the whole run</summary>
+  <div id="settle"></div>
+  <div class="options" id="dates"></div>
+  <div class="scores">
+   <section>
+    <h2>At this junction</h2>
+    <table>
+     <thead><tr><th>Phase</th><th>Alice flashes</th><th>Dido flashes</th><th>Penny</th></tr></thead>
+     <tbody id="pairs"></tbody>
+    </table>
+    <p>Try changing Dido’s delay. Her four lists of dates change places. Alice’s stay put. A dash means 129 dark replies.</p>
+   </section>
+   <section>
+   <h2>All four phases at 136 junctions</h2>
+   <table>
+    <thead><tr><th>Dido waits</th><th>Flashes</th><th>Missed trials</th><th>Wrong counts</th></tr></thead>
+    <tbody id="scores"></tbody>
+   </table>
+   <p id="price"></p>
+   </section>
+  </div>
+ </details>
+</section>
+<div class="end"><a id="experiment" href="TAPES.md">Read the experiment ↗</a><a href="turn.html">The pond ↗</a><a href="tape-data/census.csv">Measurements ↓</a></div>
 </main>
-<script src="post.js"></script><script src="room.js"></script><script src="tapes.js"></script><script src="tape-view.js"></script>
+<script src="post.js"></script><script src="room.js"></script><script src="tapes.js"></script><script src="exposures.js"></script><script src="tape-view.js"></script><script src="bell-view.js"></script>
 </body></html>

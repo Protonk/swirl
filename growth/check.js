@@ -5,6 +5,7 @@ const {World,Visits,ports,testLap,threePoints,windingTrial}=require("./post.js")
 const {Room,release}=require("./room.js");
 const {measure}=require("./room-study.js");
 const {Recorder}=require("./tapes.js");
+const Exposures=require("./exposures.js");
 const [n,seed,ticks,stride,mode,sigma]=process.argv.slice(2);
 if(mode==="mixed") {
   const {wind,rows}=windingTrial();
@@ -69,6 +70,7 @@ assert.deepEqual(p.exits,routes);
 const stamps=threePoints(+sigma).map(({t,home,bit,slot})=>[t, home, bit, slot]);
 const rooms=[];
 let strips=[];
+const exposures={};
 if(mode==="mixed") {
   const map=release(4,4,80,+sigma);
   for(const rule of ["local","held","shared"]) {
@@ -79,11 +81,24 @@ if(mode==="mixed") {
       [...room.offsets[room.sheet[j+1]].map(x=>x/map.n),i]);
     const reports=tape.rows.map(row=>[row.xyz, tape.flashes(row).map(e=>[e.t,...e.tags])]);
     rooms.push([measure(room).slice(0,7),addresses,tape.summary(),reports]);
-    if(rule==="local" && +sigma===1) {
+    if(rule!=="shared" && +sigma===1) {
       while(room.time<8192) tape.step();
-      strips=tape.rows.filter(({xyz:[x]})=>(x>=650&&x<674)||(x>=-242&&x< -230))
+      if(rule==="local") strips=tape.rows.filter(({xyz:[x]})=>(x>=650&&x<674)||(x>=-242&&x< -230))
         .map(row=>[row.xyz,tape.flashes(row).map(e=>[e.t,...e.tags])]);
+      const samples=tape.rows.filter(({xyz:[x]})=>(x>=650&&x<658)||(x>=-234&&x< -230));
+      const read=row=>Exposures.measure(new Set(tape.flashes(row).map(e=>e.t-row.first)),
+                                         room.time-row.first+1);
+      const group=samples.map(read), phases=[0,1,2,3];
+      const scores=phases.map(d=>Exposures.census(group,d));
+      if(rule==="local") {
+        const near=tape.rows.find(r=>String(r.xyz)==="-24,3,0");
+        samples.push(near);
+        group.push(read(near));
+      }
+      const trials=group.map((r,i)=>[samples[i].xyz,r.good,
+        phases.map(f=>Exposures.watch(r,f,0))]);
+      exposures[rule]={scores,trials};
     }
   }
 }
-console.log(JSON.stringify({rows,lap,stamps,fifth:Array.from(visits.first),rooms,strips}));
+console.log(JSON.stringify({rows,lap,stamps,fifth:Array.from(visits.first),rooms,strips,exposures}));

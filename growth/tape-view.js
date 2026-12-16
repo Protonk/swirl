@@ -24,7 +24,8 @@ function replay() {
 function navigate() {
   if(!$("loading").hidden) return;
   const wanted=location.hash.slice(1);
-  active=["reader","direction"].includes(wanted)?wanted:"corona";
+  active=["reader","direction","bell"].includes(wanted)?wanted:"corona";
+  $("experiment").href=active==="bell"?"EXPOSURES.md":"TAPES.md";
   for(const b of document.querySelectorAll("[data-tab]")) {
     const visible=b.dataset.tab===active;
     b.setAttribute("aria-pressed",visible);
@@ -33,6 +34,7 @@ function navigate() {
   if(active==="corona") sky();
   if(active==="reader") read();
   if(active==="direction") decide();
+  if(active==="bell") bellView();
   window.scrollTo(0,0);
 }
 for(const b of document.querySelectorAll("[data-tab]")) b.onclick=()=>{ location.hash=b.dataset.tab; };
@@ -40,9 +42,11 @@ window.onhashchange=navigate;
 
 function segments(id,act) {
   const buttons=Array.from($(id).children);
-  buttons.forEach((b,j)=>b.onclick=()=>{
+  const choose=j=>{
     buttons.forEach((v,i)=>v.setAttribute("aria-pressed",i===j));act(j);
-  });
+  };
+  buttons.forEach((b,j)=>b.onclick=()=>choose(j));
+  return choose;
 }
 segments("weight",j=>{weight=j;sky();});
 segments("rule",j=>{control=j;decide();});
@@ -299,11 +303,14 @@ window.onresize=()=>{if(active==="reader") seek(+$("cursor").value);};
 
 const picks=Array.from($("picks").children);
 const families=[];
-function decide() {
-  if(!families[control]) {
-    families[control]=[[-234,-230],[650,658]].map(([lo,hi])=>
-      pair[control].rows.filter(({xyz:[x]})=>lo<=x&&x<hi).sort(place).map(r=>station(control,r.xyz)));
+function strips(post) {
+  if(!families[post]) {
+    families[post]=[[-234,-230],[650,658]].map(([lo,hi])=>
+      pair[post].rows.filter(({xyz:[x]})=>lo<=x&&x<hi).sort(place).map(r=>station(post,r.xyz)));
   }
+  return families[post];
+}
+function decide() {
   const times=picks.filter(b=>b.value!=="").map(b=>Number(b.value));
   $("words").replaceChildren();
   if(!times.length || picks.some(b=>!b.validity.valid) || new Set(times).size!==times.length) {
@@ -311,7 +318,7 @@ function decide() {
     return;
   }
   const groups=new Map();
-  families[control].forEach((family,j)=>{
+  strips(control).forEach((family,j)=>{
     for(const s of family) {
       const word=times.map(t=>+s.hits.has(t)).join("");
       if(!groups.has(word)) groups.set(word,[[],[]]);

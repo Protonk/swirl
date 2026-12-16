@@ -6,6 +6,7 @@ import subprocess
 from itertools import islice
 from tempfile import TemporaryDirectory
 
+from .exposures import NEAR, census as exposure_census, controls, fresh, listen, tape, windows
 from .laps import follow, three_points
 from .packets import packet_blocks
 from .post import PORTS, Post
@@ -47,6 +48,30 @@ def reference(n, seed, ticks, stride, mode, sigma):
 def decode(reports):
     return {tuple(xyz): {t: tuple(seals) for t, *seals in visits}
             for xyz, visits in reports}
+
+
+def check_exposures(browser, blocks):
+    local = fresh(blocks)
+    near, held = controls(local)
+    for rule, rows in (("local", local), ("held", held)):
+        for d in range(4):
+            bins, flashes, missed, wrong = exposure_census(rows, d)
+            assert browser[rule]["scores"][d] == dict(
+                bins=[bins[a, b] for a in (0, 1) for b in (0, 1)],
+                flashes=flashes, missed=missed, wrong=wrong)
+        if rule == "local":
+            rows[NEAR] = near
+        trials = browser[rule]["trials"]
+        assert {tuple(p) for p, _, _ in trials} == rows.keys()
+        for xyz, good, clocks in trials:
+            hits = rows[tuple(xyz)]
+            assert good == [s for s, bit in enumerate(windows(tape(hits))) if bit]
+            for phase in range(4):
+                reports = list(listen(tape(hits), phase))
+                for who in ("Alice", "Dido"):
+                    assert clocks[phase][who.lower()] == [
+                        r.date for r in reports if r.observer == who and r.bit]
+    print("Six-knock windows and flash dates agree across both strips, plus the nearby miss.")
 
 
 def check_returns():
@@ -98,6 +123,7 @@ def check(exe):
                         for j in range(3):
                             predicted.update(strip(block, start + j*block.shift))
                     assert decode(browser["strips"]) == predicted
+                    check_exposures(browser["exposures"], blocks)
             assert browser["stamps"] == list(map(list, three_points(sigma)))
             _, misses, horizon, left = follow(post, 16)
             lap = browser["lap"]

@@ -16,6 +16,8 @@ Play forward or backward, step with the arrow keys, drag to orbit and scroll to 
 
 [**A star of silences**](TAPES.md) gives each junction one bit per knock. Open [the tapes](tapes.html) to build a corona, uncover the seals or try to tell which group passed with two appointments.
 
+[**One bell, two observers**](EXPOSURES.md) takes six knocks to read the mail. [Ring every four](tapes.html#bell). Alice finishes a reading when Dido begins one. Try making them report together.
+
 [**The invitations**](INVITATIONS.md) give the travellers a way to build a working copy of their post from seven roll calls.
 
 In [**Who taught the pond to turn?**](turn.html) start every letter shuttling out and back. A current goes round forever although every frozen map has a break. [The deal and the proof](TURN.md)
