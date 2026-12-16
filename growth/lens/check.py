@@ -41,7 +41,7 @@ def check(toromi):
         env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, [folder]+paths)))
         copyfile(formal/"lean-toolchain", folder/"lean-toolchain")
         copyfile(toromi/"rocq/Toromi/Records.v", folder/"Records.v")
-        for file in ("Focus.lean", "Focus.v", "Last.lean", "Flow.lean", "Ticks.lean"):
+        for file in ("Focus.lean", "Focus.v", "Last.lean", "Relay.lean", "Flow.lean", "Ticks.lean"):
             copyfile(HERE/file, folder/file)
         write_tape(folder, readings)
 
@@ -55,6 +55,7 @@ def check(toromi):
         for file in ("Records.v", "Tape.v", "Focus.v"):
             run(["rocq", "compile", "-Q", ".", "Toromi", file], cwd=folder, check=True)
         lean("Last")
+        lean("Relay")
         lean("Flow", export=True)
         lean("Ticks")
 

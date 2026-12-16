@@ -54,5 +54,31 @@ theorem one_behind (t : ℕ) (x : ℕ → X) (start : Last p t (x 0))
       exact next p ih
   exact ⟨trace n,fun _ h => (fixed p (trace n) h).trans (walk n).symm⟩
 
+/- Start dates afresh at the bell. Every exit carries the label of
+   the input it belonged to then. Each trade moves the label with it. -/
+def ribbon : ℕ → X → X
+  | 0 => id
+  | t+1 => fun x => ribbon t (p.trade t x)
+
+theorem labelled (t : ℕ) (x : X) : p.road t x = p.road 0 (ribbon p t x) := by
+  induction t generalizing x with
+  | zero => rfl
+  | succ t ih =>
+    rw [p.exchange, ih, ribbon]
+
+/-- Each delivery takes the next step on the road at the bell. The
+    passenger, the boarding input and the waiting time may all change.
+    This theorem assumes the seats have been found. -/
+theorem delivered (note lap seat : ℕ → X) (time : ℕ → ℕ)
+    (choose : ∀ i, ribbon p (time i) (seat i) = note i)
+    (ride : ∀ i, note (i+1) = p.road (time i) (seat i))
+    (start : note 0 = lap 0)
+    (mapStep : ∀ i, lap (i+1) = p.road 0 (lap i)) (n : ℕ) :
+    note n = lap n := by
+  induction n with
+  | zero => exact start
+  | succ i ih => rw [ride, labelled, choose, ih, mapStep]
+
 #print axioms one_behind
+#print axioms delivered
 end Swirl.Street

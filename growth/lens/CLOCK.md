@@ -82,6 +82,8 @@ On a second lap put zero at home and leave the reading at each stop. The [replay
 
 The investigator supplies a simultaneous bell, local memory for the marks and the permutation of labels at every desk, permission to pass and hold a note, and room to count to the first mark. The second lap additionally needs a place to write at each stop. No traveller collects the forwarding tables. The names in the code let the investigator follow a passenger through a step.
 
+Two Lean checks separate the questions. [Delivery](Last.lean) assumes each carrier is found and proves that the note follows the road at the bell. [The receipt](Relay.lean) assumes one complete middle circle with the two indicated trades, in either order of the marks along the road. It proves that the hands that work are exactly the divisors of the number returned. The invitation argument supplies a carrier. Python checks the appointments and the paint on the actual post.
+
 ### Try other appointments
 
 On the straight launch the [test](../../tests/test_relay.py) tries all 37 callers who trade twice in succession with first knock 0 through 127. Four second partners also traded last time, fifteen notes encountered other trades, and thirteen came home without both marks. None of these earns a verdict. The five completed receipts give hands of sizes 2, 2, 6, 2 and 6. At knock 72, through 1325, the middle circle has 138 places.
@@ -105,4 +107,5 @@ The second desk needs the exception for two squares. These arithmetic consequenc
 python3 -m growth.lens.faces
 python3 -m growth.lens.relay
 python3 -m unittest -v tests.test_faces tests.test_relay
+python3 -m growth.lens.check ../toromi
 ~~~
