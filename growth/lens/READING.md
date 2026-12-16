@@ -56,6 +56,8 @@ Eve leaves the last occupied station with a companion in the first post and alon
 
 The hidden question concerns the boundary of the written word. A person told where to look could settle it by counting residents before launch.
 
+[**One knock behind**](SURGERY.md) follows a stranger along the road Eve and the others have cut and rejoined.
+
 ## Why the small check suffices
 
 Use the [translated return](../ROOM.md#what-stays-together) at 4,096. The [check](street.py) follows the actual opening roads, including waits, across two kinds of station. A station is a stretch of road and a side circuit. Some stops lie in the neighbouring town. The section beginning at 668 in town $x$ ends just before 668 in $x+1$.

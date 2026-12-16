@@ -708,6 +708,26 @@ def exit_forecast(tape, heard, *, direct, spare=False):
     return next_delays(tape, heard, other=direct != spare)
 
 
+class CompanionHand:
+    """Anna sets zero at her first 668. Read there before advancing.
+
+    A caller supplies one tick per junction, or one per knock including
+    waits. The hand has no station counter or access to Eve's company.
+    """
+
+    def __init__(self, *, waits=False):
+        self.places, self.present = (13, 6) if waits else (3, 1)
+        self.face = 0
+
+    def tick(self):
+        self.face = (self.face + 1) % self.places
+
+    def read(self):
+        if self.face not in (0, self.present):
+            raise ValueError("off the calibrated street")
+        return self.face == self.present
+
+
 class WatchHand:
     """One travelling seal. Fit a penny at a meeting or a return to launch."""
 

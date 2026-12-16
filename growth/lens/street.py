@@ -10,7 +10,7 @@ from .passages import checkpoint
 WEST = 130
 STEP = 26
 LAG = 6
-READER, COMPANION, RESIDENT = 385, 386, 387
+READER, COMPANION, ANNA, RESIDENT = 385, 386, 387, 388
 PHASES = (0, 2, 4, None)  # None leaves the circuit empty
 
 
@@ -107,10 +107,8 @@ def company(room, seal):
                for k, (h, j) in room.mail.items())
 
 
-def station(start, x, phase, follower, *, fresh=False):
-    """Isolate one vacated section. Give it only the incoming calls at 0 and 6.
-    Catch everything at the eastern boundary. Check the entire state left behind.
-    """
+def local_post(start, x, phase, fresh=False):
+    """One vacated section and a single entrance on the west."""
     main, side = road(start, x), orbit(start, x)
     places = set(main+side)
     room = copy(start)
@@ -118,23 +116,44 @@ def station(start, x, phase, follower, *, fresh=False):
     room.edits = {} if fresh else {a: start.edits[a] for a in places if a in start.edits}
     if phase is not None:
         room.mail[RESIDENT] = resident(room, x, phase)
-    expected = road(room, x, live=True)
+    return room
+
+
+def frames(room, x, follower, *, anna=None, through=STEP+2*LAG):
+    """Yield the live room before each departure. Capture the eastern exits."""
+    places = set(road(room, x) + orbit(room, x))
     finish = entrance(x+1)
-    exits, heard, calls = [], [], []
-
-    def state():
-        return (room.mail.copy(), {a: room.edits.get(a, room.base[a[1]]) for a in places})
-
-    for t in range(STEP+2*LAG+1):
+    for t in range(through+1):
+        if t == anna:
+            assert entrance(x) not in room.mail.values()
+            room.mail[ANNA] = entrance(x)
         if t == LAG and follower:
             assert entrance(x) not in room.mail.values()
             room.mail[COMPANION] = entrance(x)
+        exits = []
         for seal, a in list(room.mail.items()):
             if a == finish:
                 exits.append((t, seal))
                 del room.mail[seal]
             else:
                 assert a in places
+        yield t, exits
+        if t < through:
+            room.step()
+
+
+def state(room):
+    """All occupied slots and every exception to the common opening map."""
+    return room.mail.copy(), {a: j for a, j in room.edits.items() if j != room.base[a[1]]}
+
+
+def station(start, x, phase, follower, *, fresh=False):
+    """Catch everything at the eastern boundary. Check the state left behind."""
+    room = local_post(start, x, phase, fresh)
+    expected = road(room, x, live=True)
+    exits, heard, calls = [], [], []
+    for t, departures in frames(room, x, follower):
+        exits.extend(departures)
         if t < STEP:
             assert room.mail[READER] == expected[t]
             bit = company(room, READER)
@@ -143,11 +162,9 @@ def station(start, x, phase, follower, *, fresh=False):
                 if bit:
                     heard.append(t)
         if t == STEP+LAG:
-            settled = state()
+            settled = state(room)
         if t == STEP+2*LAG:
-            assert state() == settled
-            break
-        room.step()
+            assert state(room) == settled
 
     assert exits[0] == (STEP, READER) and len(calls) == 18
     assert len(exits) == 1 or (len(exits) == 2 and exits[1][0] == STEP+LAG)
@@ -161,10 +178,13 @@ def transitions(start, *, fresh=False):
             for x in (WEST, WEST+1) for phase in PHASES for carry in (False, True)}
 
 
-def launch(start, phases):
+def launch(start, phases, *, anna=False):
     """Place all mail at the packet cut. No later intervention or change to a road."""
     room = deepcopy(start)
     room.mail[READER] = entrance(WEST)
+    if anna:
+        # The last input of the preceding station leads into 668 one knock later.
+        room.mail[ANNA] = road(start, WEST-1, live=True)[-1]
     for j, phase in enumerate(phases):
         if phase is not None:
             room.mail[RESIDENT+j] = resident(room, WEST+j, phase, j*STEP)

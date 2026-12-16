@@ -4,10 +4,13 @@ from copy import deepcopy
 from unittest import TestCase
 
 from growth.lens.passages import run
-from growth.lens.street import (COMPANION, LAG, PHASES, READER, RESIDENT, STEP,
+from growth.lens.street import (ANNA, COMPANION, LAG, PHASES, READER, RESIDENT, STEP,
                                 WEST, certify_street, checkpoint, company,
                                 entrance, launch, transitions)
+from growth.lens.surgery import inspect
 from growth.packets import packet_blocks
+from growth.post import PORTS
+from swirl.dido import CompanionHand
 
 
 class StreetTests(TestCase):
@@ -56,12 +59,51 @@ class StreetTests(TestCase):
                 self.assertEqual(blank.left+1, filled.left)
         self.assertEqual(self.rows[0, 4, False].following, RESIDENT)
 
+    def test_the_final_road_charges_six_places_per_companion(self):
+        for (odd, phase, carry), row in self.rows.items():
+            trace = inspect(self.start, WEST+odd, phase, carry)
+            after = int(row.following is not None)
+            length = STEP + LAG*(after-carry)
+            self.assertEqual(trace.final.lengths(), (length, (LAG,)*(1+carry-after)))
+            calls = sum(i < PORTS*self.start.n**3 for _,i in trace.walked)
+            self.assertEqual(calls, 18+4*(after-carry))
+            self.assertEqual(trace.arrival-STEP, 1+LAG*after)
+            self.assertEqual(trace.walked, trace.final.through)
+            self.assertEqual(sum(1 if c.action == "join" else -1 for c in trace.cuts),
+                             after-carry)
+
+    def test_same_company_different_surgery(self):
+        self.assertEqual(self.rows[0,4,False].calls, self.rows[0,4,True].calls)
+        a, b = (inspect(self.start, WEST, 4, bit) for bit in (False, True))
+        self.assertEqual([cut.knock for cut in a.cuts], [4,7,13])
+        self.assertEqual([cut.knock for cut in b.cuts], [4,7,10,19])
+        # A transient twelve-place circle cannot be priced as a single six.
+        other = inspect(self.start, WEST+1, 0, True)
+        self.assertIn((20, (12,)), [cut.lengths for cut in other.cuts])
+
+    def test_one_behind_the_wrong_letter(self):
+        early = inspect(self.start, WEST+1, 4, True, lag=1)
+        self.assertTrue(early.trapped)
+        self.assertIsNone(early.arrival)
+        self.assertEqual(early.walked[-6:], early.walked[-12:-6])
+        self.assertIn(set(early.walked[-6:]), [set(c) for c in early.final.circles])
+
+    def test_smallest_hands_with_no_station_count(self):
+        for waits, whole, shift in ((False, 18, 4), (True, 26, 6)):
+            size = CompanionHand(waits=waits).places
+            for n in range(1, size+1):
+                yes = {(whole*k+shift) % n for k in range(1,n+1)}
+                no = {whole*k % n for k in range(1,n+1)}
+                self.assertEqual(yes.isdisjoint(no), n == size)
+
     def test_whole_post(self):
         # Exercise every row on the same street, including a final vacant section.
         word = (0, 2, 4, 0, 0, 2, 2, 0, 4, 4, 2, 4, 4, 2, 4, None,
                 4, 0, None, None, None)
         room = launch(self.start, word)
+        with_anna = launch(self.start, word, anna=True)
         control = deepcopy(self.start)
+        visits, knocks = CompanionHand(), CompanionHand(waits=True)
         carry = None
         covered = set()
         for j, phase in enumerate(word):
@@ -71,6 +113,18 @@ class StreetTests(TestCase):
             heard, calls = [], []
             for t in range(STEP):
                 self.assertTrue(all(room.mail[k] == a for k, a in control.mail.items()))
+                self.assertTrue(all(with_anna.mail[k] == a for k,a in room.mail.items()))
+                self.assertEqual(with_anna.edits, room.edits)
+                self.assertFalse(company(with_anna, ANNA))
+                slot = with_anna.mail[ANNA][1]
+                if slot == 668:
+                    self.assertEqual((visits.read(), knocks.read()), (key[2], key[2]))
+                if t == 1+LAG*(carry is not None):
+                    self.assertEqual(with_anna.mail[ANNA], entrance(WEST+j))
+                if j or t:  # launch at 1045 one step before the first 668
+                    knocks.tick()
+                    if slot < PORTS*room.n**3:
+                        visits.tick()
                 if t in (0, LAG):
                     entering = [k for k,a in room.mail.items() if a == entrance(WEST+j)]
                     expected = [READER] if t == 0 else [] if carry is None else [carry]
@@ -81,6 +135,7 @@ class StreetTests(TestCase):
                     if bit:
                         heard.append(t)
                 room.step()
+                with_anna.step()
                 control.step()
             self.assertEqual(tuple(calls), row.calls)
             self.assertEqual(tuple(heard), row.company)
