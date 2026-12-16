@@ -668,6 +668,22 @@ class PegMail:
             raise ValueError("expected a peg, a meeting or Dido's door")
 
 
+class WatchHand:
+    """One travelling seal. A penny, when fitted, counts company on arrival."""
+
+    def __init__(self, penny=False):
+        self.face = False if penny else None
+
+    def cross(self, company):
+        # The same flip undoes this arrival when leaving in reverse.
+        if self.face is not None and company:
+            self.face = not self.face
+
+    def accepts(self, face_at_mark):
+        """Called locally at a coincidence. No dates or path lengths."""
+        return self.face == face_at_mark
+
+
 def street_age(calls):
     """Date waking on the sixteen streets of growth/WHEN.md.
 

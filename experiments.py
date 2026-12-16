@@ -14,6 +14,7 @@ from growth.returns import show_returns
 from growth.room import show_room
 from growth.tapes import show_tapes
 from growth.turn import show_turn
+from growth.watch import show_watch
 from growth.winding import show_winding
 from swirl.cards import changes, count_laws, fair_windows, first_total_collision, paired_windows
 from swirl.carries import show_carries
@@ -124,3 +125,4 @@ if __name__ == "__main__":
     show_appointments()
     show_returns()
     show_peg()
+    show_watch()
