@@ -668,6 +668,33 @@ class PegMail:
             raise ValueError("expected a peg, a meeting or Dido's door")
 
 
+class EntranceClock:
+    """After the marked arrival, did the next nonempty knock skip this input?"""
+
+    def __init__(self, now):
+        self.start = now
+        self.other = self.decided = None
+
+    def hear(self, now, here):
+        if self.decided is None:
+            self.other = not here
+            self.decided = now
+
+
+def next_delays(tape, heard, other=None):
+    """All next answers on a public cycle with an unknown starting phase.
+
+    A witness, when requested, answers only at the last entrance heard.
+    No consistent phase gives the empty set. A singleton licenses a forecast.
+    """
+    if not tape or not heard:
+        raise ValueError("supply a calibration and at least one report")
+    n = len(tape)
+    return {tape[(i+1) % n][0] for i, (_, flag) in enumerate(tape)
+            if (other is None or flag == other)
+            and all(tape[(i-j) % n][0] == d for j, d in enumerate(reversed(heard)))}
+
+
 class WatchHand:
     """One travelling seal. Fit a penny at a meeting or a return to launch."""
 

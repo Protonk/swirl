@@ -1,0 +1,75 @@
+"""One call per occupied entrance of the rider, independent of the private waits."""
+
+from collections import Counter
+from copy import deepcopy
+from unittest import TestCase
+
+from growth.lens.passages import (CALIBRATE, PERIOD, TRIAL, census, checkpoint,
+                                  formations, period, run, table)
+from swirl.dido import EntranceClock, next_delays
+
+
+class LensTests(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.room = checkpoint()
+        cls.records = run(deepcopy(cls.room), TRIAL+3*PERIOD)
+        cls.tape = table(cls.records)
+
+    def test_which_pairs_can_substitute_time_for_place(self):
+        pairs = formations(deepcopy(self.room))
+        self.assertEqual(len(pairs), 13)
+        self.assertEqual(pairs[40, 197], (8, 52, 104))
+        self.assertEqual({p: v for p, v in pairs.items() if v[2] != 104}, {
+            (293, 359): (44, 286, 48), (359, 277): (12, 78, 48), (359, 306): (20, 130, 48)})
+
+    def test_local_clocks_against_arrival_history(self):
+        # Reconstruct the observation independently from all the visits at
+        # the two entrances. Include simultaneous calls through other inputs.
+        room = deepcopy(self.room)
+        seen = []
+        for _ in range(TRIAL+3*PERIOD-room.time):
+            seen.append(dict((a, k) for k, a in room.mail.items() if k != 0))
+            room.step()
+        for r in self.records:
+            town, slot = r.address
+            visit = r.knock-self.room.time
+            self.assertEqual(seen[visit][r.address], 277)
+            previous = next(t for t in range(visit-1, -1, -1)
+                            if seen[t].get(r.address) == 359)
+            self.assertEqual(visit-previous, r.delay)
+            first = next(t for t in range(previous+1, visit+1)
+                         if any(h == town and i//24 == slot//24 for h, i in seen[t]))
+            self.assertEqual((first+self.room.time, r.address not in seen[first]),
+                             (r.decided, r.other))
+
+    def test_every_start_on_fresh_mail(self):
+        self.assertEqual(len(self.tape), 36)
+        self.assertEqual(Counter(d for d, _ in self.tape),
+                         {66: 1, 70: 1, 74: 7, 78: 18, 82: 7, 86: 1, 90: 1})
+        for t in range(CALIBRATE, TRIAL+3*PERIOD, PERIOD):
+            self.assertEqual(tuple(r.public() for r in period(self.records, t)), self.tape)
+        self.assertEqual([len(census(self.tape, n)) for n in range(1, 11)],
+                         [7, 11, 15, 19, 23, 27, 31, 33, 35, 36])
+        later = [r for r in self.records if r.knock >= TRIAL]
+        for i in range(36):
+            nine = [r.delay for r in later[i:i+9]]
+            self.assertEqual(next_delays(self.tape, nine, later[i+8].other),
+                             {later[i+9].delay})
+        self.assertEqual(next_delays(self.tape, [78]*9), {66, 74})
+        self.assertEqual(next_delays(self.tape, [78]*10), set())
+
+    def test_who_knew_before_waking(self):
+        for start, answer, first in ((4308, 74, True), (4334, 66, False)):
+            window = [r for r in self.records if r.knock >= start][:10]
+            self.assertEqual([r.delay for r in window], [78]*9+[answer])
+            self.assertEqual([r.knock-start for r in window[:9]], [0,2,3,5,6,7,9,10,11])
+            last = window[8]
+            self.assertEqual((last.decided, last.other), (start-63, first))
+            self.assertEqual((last.address[1], last.knock-last.decided), (668, 74))
+
+    def test_only_the_first_nonempty_knock_counts(self):
+        clock = EntranceClock(12)
+        clock.hear(14, True)
+        clock.hear(18, False)
+        self.assertEqual((clock.decided, clock.other), (14, False))
