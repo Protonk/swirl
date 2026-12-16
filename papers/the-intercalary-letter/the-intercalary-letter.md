@@ -12,26 +12,28 @@ He had to change the date to keep the appointment.
 
 ## A place for a correction
 
-Gauss gives a table for Juno. A hand going round at a uniform rate reads $x$, the mean anomaly. Add the signed correction $X$ to get the true anomaly in the same reckoning. The table gives $X$ at every tenth degree of $x$. Gauss divides the circle into six interlaced sets of six readings. He fits each set, then follows how the coefficients of the fits change as he shifts the starting place.[^gauss]
+Gauss calculated a table for Juno. A hand going round at a uniform rate reads $x$, the mean anomaly counted from aphelion. Add the signed correction $X$ to get the true anomaly in the same reckoning. Gauss gives $X$ at every tenth degree of $x$. He divides the circle into six interlaced sets of six readings. He fits each set, then follows how the coefficients of the fits change as he shifts the starting place.[^gauss]
 
-Try two smaller tables. Start both at zero. Take every third reading for one and every second for the other. For $n$ readings fit the first $n/2-1$ sines. At $x=110^\circ$, has Juno passed $80^\circ40'$?
+Try two smaller tables. Start both at zero. Take every third reading for one and every second for the other. For $n$ readings fit the first $n/2-1$ sines to $X$. At $x=110^\circ$, has Juno passed $80^\circ40'$?
 
 | Readings | Corrected angle | Passed? |
 | --- | ---: | :---: |
 | Twelve | $80^\circ40'24.21''$ | Yes |
 | Eighteen | $80^\circ39'24.64''$ | No |
 
-Neither table saw the answer, even by reflection at $250^\circ$. Uncover Gauss’s entry.
+Gauss puts $110^\circ$ and $250^\circ$ on the same line. One correction serves for both, with opposite signs. Neither table saw that line. Uncover it.
 
 $$
 110^\circ - 29^\circ20'33.68'' = 80^\circ39'26.32''.
 $$
 
-Move our mark back one minute of arc. Both tables will do.
+Six lines escape both tables. Eighteen comes closer on every one of them.
+
+Move the mark back to $80^\circ39'25''$. Neither table changes its answer. Now Twelve is right.
 
 [^king]: [L. W. King, *The Letters and Inscriptions of Hammurabi*, III, letter IV, pp. 12–13][king]. The day of the month stays the same.
 
-[^gauss]: [C. F. Gauss, *Theoria interpolationis methodo nova tractata*, §§25–27, 41, especially pp. 325–326][gauss]. The smaller tables and the mark are ours. With angles in radians the coefficient of $\sin kx$ is $(2/n)\sum_j X_j\sin(kx_j)$ over the retained readings.
+[^gauss]: [C. F. Gauss, *Theoria interpolationis methodo nova tractata*, *Werke* III (1866), §§25–27, 39–41][gauss]. The coefficient of $\sin kx$ is $(2/n)\sum_j X_j\sin(kx_j)$ over the retained readings (§39, case 1, p. 323). The trial and the marks are ours. Fable noticed two signs on p. 326. In column $\gamma'$ the entries for *quinta* and *sexta* should be positive. Reflection reverses $X$ and preserves $\cos x$. The column must sum to zero. As printed it sums to $-870.448''$.
 
 <!-- page break -->
 
@@ -49,7 +51,7 @@ To post on the *first* visit, all she needs is the letter itself. If she still h
 
 Use the circle of [*Two doors, one clock*][doors]. Its circumference is $\log 2$. Mark distance $\log z$ from the start in Eve’s direction with the label $z$. The travellers’ lap times are $\log(4/3)$ for Eve and $\log(3/2)$ for her companion. Their ratio puts one or two visits of Eve between successive visits of her companion.
 
-Between reunions the travellers cover one circumference between them. Eve’s share is $\log(3/2)$. Start at 1. Multiply by $3/2$ at each meeting and halve any result of 2 or more.
+Between reunions the travellers cover one circumference between them. Their distances are in the inverse ratio of their lap times. Since the lap times add to $\log 2$, Eve’s share is $\log(3/2)$. Start at 1. Multiply by $3/2$ at each meeting and halve any result of 2 or more.
 
 Dido knows all this. Her door is somewhere from $1.750$ to $1.751$ inclusive. Exclude doors where the travellers meet. Between meetings exactly one traveller passes her door. Write E for Eve and C for her companion.
 
@@ -66,19 +68,21 @@ $$
 
 The two records agree through visit 597. On that visit the first Dido must keep the letter. The second must let it go.
 
-We can settle which year had the extra visit by waiting for the year to end. The letter must leave before then.
+By the time you give Dido the next letter she can always tell you whether she posted this one on time.
 
 <!-- page break -->
 
 ## Buy an almanac
 
-Before the travellers leave, let someone who knows the door send Dido a fixed number of bits. The almanac is public. Charge for the message selecting a row.
+Before the travellers leave, let someone who knows the door exactly send Dido a fixed number of bits. The almanac is public. Charge only for the message selecting a row.
 
-To keep the promise through visit $N$, mark every meeting inside the permitted stretch through meeting $N+1$. With $m$ marks there are $m+1$ intervals. Print the callers through visit $N+1$ for one door in each. Every door in that interval gets the same callers, since the ends of the travellers’ arcs are the meeting points.
+To keep the promise through visit $N$, mark every meeting inside the permitted stretch through meeting $N+1$. No mark repeats, since no positive power of three is a power of two. With $m$ marks there are $m+1$ intervals. Print the callers through visit $N+1$ for one door in each. Every door in that interval gets the same callers, since the ends of the travellers’ arcs are the meeting points.
 
 All the rows are needed. Take two intervals and the first meeting that separates them. On that trip Eve reaches one door and her companion the other. The previous caller was the same at both. It had to be Eve, since her companion never calls twice running. One Dido had to send the letter then and the other had to keep it.
 
 The price is $\lceil\log_2(m+1)\rceil$ bits.
+
+Through visit 597 the whole message says which side of $t$ she lives on.
 
 | Through visit | Rows | Bits | Binary places of $z$ |
 | ---: | ---: | ---: | ---: |
@@ -107,4 +111,4 @@ For each permitted door a finite reading settles the promise at visit 597. No fi
 [gauss]: https://gdz.sub.uni-goettingen.de/download/pdf/PPN235999628/LOG_0039.pdf#page=62
 [doors]: https://github.com/Protonk/swirl/blob/a127af8fd861260deee2dbbf756b859414f220e2/growth/RETURNS.md#who-gets-the-next-turn
 [replay]: https://github.com/Protonk/swirl/blob/0c633d3051742dd4841464607f9da1bb5e811066/growth/intercalary.py
-[tests]: https://github.com/Protonk/swirl/blob/0c633d3051742dd4841464607f9da1bb5e811066/tests/test_intercalary.py
+[tests]: https://github.com/Protonk/swirl/blob/5e81857c89b06058bc40ad77c6486ade5517bbda/tests/test_intercalary.py
