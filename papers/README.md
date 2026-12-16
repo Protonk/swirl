@@ -39,10 +39,16 @@ python3 papers/paper.py build a-second-bell
 python3 papers/paper.py check
 ~~~
 
-The build writes the PDF beside the manuscript and refreshes the table here. Omit the name to rebuild all the tiny papers. Read the pages, then commit the paper directory and this index together. The offline check verifies the catalogue and the presence of each PDF. It does not run TeX.
+A named build writes the PDF beside the manuscript and refreshes the table here. Read the pages, then commit the paper directory and this index together. The offline check verifies the catalogue, the briefing order and the presence of every PDF. It runs without TeX.
 
 Print a companion independently with `python3 papers/paper.py briefings just-the-way-it-is`. Its `briefings/README.md` table sets the page order. The offline check compares that table with the manuscript headings and the set of available sheets.
 
+## Print and verify the collection
+
+Run `python3 papers/paper.py build` without a name to print **all** manuscripts and companions, including the illustrated edition. All typesetting finishes before the first published file changes.
+
+Run `python3 papers/paper.py verify` for a fresh comparison without changing any files. Give it a title or slug to limit printing to one book and its companion. It compares PDF bytes, so use the same printing tools and fonts as the original build. For books with briefing sheets it also uses Poppler's `pdfinfo` to check both printed page counts against the table.
+
 Discovery and scaffolding use Python 3.9 or later. Printing adds Pandoc, XeLaTeX and DejaVu Sans Mono (all four faces available to TeX by filename). SVG figures use `rsvg-convert`. The [print builder](reading_copy.py) is an unmodified copy of [Landfall's standalone builder](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/reading_copy.py). The command prefers the system tools. On a Mac it also looks for MacTeX or TinyTeX, including a local installation in `.tools` here or in the adjacent Martingale checkout, and can use the fonts shipped with SageMath. A sibling checkout is optional.
 
-The earlier illustrated *Penny For Your Thoughts?* keeps its [TeX source](penny-for-your-thoughts/penny-for-your-thoughts.tex). Its Markdown reading copy describes the drawings in text. Rebuild that PDF separately with `python3 papers/penny-for-your-thoughts/build.py`, ReportLab and pdfLaTeX.
+The earlier illustrated *Penny For Your Thoughts?* keeps its [TeX source](penny-for-your-thoughts/penny-for-your-thoughts.tex). Its Markdown reading copy describes the drawings in text. Use `python3 papers/paper.py build penny-for-your-thoughts` to print it alone. Both this build and a full printing need pdfLaTeX and a Python interpreter with ReportLab.

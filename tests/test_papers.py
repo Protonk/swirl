@@ -3,6 +3,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from papers import paper
 
@@ -67,7 +68,7 @@ class PaperTests(unittest.TestCase):
 
     def test_companion_follows_the_book_and_detects_a_stale_table(self):
         source = paper.new(self.root, "Time")
-        source.write_text("# Time\n\n<!-- page break -->\n\n## An eclipse\n")
+        source.write_text("# Time\n\n> How late?\n\n<!-- page break -->\n\n## An eclipse\n")
         folder = source.parent / "briefings"
         folder.mkdir()
         first, second = folder / "z.md", folder / "a.md"
@@ -77,8 +78,47 @@ class PaperTests(unittest.TestCase):
         rows = "| 1 | Time | [Clocks](z.md) |\n| 2 | An eclipse | [Shadows](a.md) |\n"
         index.write_text(rows)
         self.assertEqual(paper.page_order(source), [first, second])
+        book, packet = paper.editions([source])
+        self.assertEqual(packet.output, folder / "briefings.pdf")
+        self.assertEqual(paper.briefing_text(source), "## Clocks\n\n<!-- page break -->\n\n## Shadows")
+        book.output.touch()
+        self.index.write_text(paper.catalogue(self.root))
+        with self.assertRaisesRegex(ValueError, "missing PDF"):
+            paper.check(self.root, [book, packet])
+        packet.output.touch()
+        with patch.object(paper, "render", return_value=b""), \
+             patch.object(paper.subprocess, "run", return_value=paper.subprocess.CompletedProcess(
+                 [], 0, stdout="Pages: 3")):
+            with self.assertRaisesRegex(ValueError, "expected 2 printed pages"):
+                paper.verify([book, packet])
         for broken in (rows.replace("eclipse", "echo"), rows.replace("a.md", "z.md"),
                        rows.replace("| 2 ", "| 3 "), rows.replace("z.md", "gone.md")):
             index.write_text(broken)
             with self.assertRaises(ValueError):
                 paper.page_order(source)
+
+    def test_print_plan_includes_the_illustrated_edition(self):
+        one = paper.new(self.root, "One")
+        penny = paper.new(self.root, "Penny For Your Thoughts?")
+        penny.with_suffix(".tex").touch()
+        with self.assertRaisesRegex(ValueError, "build.py"):
+            list(paper.editions([penny]))
+        (penny.parent / "build.py").touch()
+        targets = list(paper.editions(paper.manuscripts(self.root)))
+        self.assertEqual([(e.kind, e.source) for e in targets],
+                         [("paper", one), ("illustrated", penny)])
+
+    def test_failed_build_and_fresh_comparison_leave_the_book_alone(self):
+        sources = [paper.new(self.root, name) for name in ("One", "Two")]
+        targets = list(paper.editions(sources))
+        for e in targets:
+            e.output.write_bytes(b"old")
+        saved = self.index.read_bytes()
+        with patch.object(paper, "render", side_effect=[b"new", ValueError("missing font")]):
+            with self.assertRaisesRegex(ValueError, "missing font"):
+                paper.build(self.root, targets)
+        with patch.object(paper, "render", side_effect=[b"old", b"new"]):
+            with self.assertRaisesRegex(ValueError, "two.pdf"):
+                paper.verify(targets)
+        self.assertEqual([e.output.read_bytes() for e in targets], [b"old", b"old"])
+        self.assertEqual(self.index.read_bytes(), saved)

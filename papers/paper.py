@@ -5,13 +5,17 @@ import os
 from pathlib import Path
 import re
 from shutil import which
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
+from typing import NamedTuple
 import unicodedata
 
 
 ROOT = Path(__file__).resolve().parent
 START = "<!-- papers -->"
 END = "<!-- /papers -->"
+ILLUSTRATED = "penny-for-your-thoughts"
 
 
 def slug(text):
@@ -26,6 +30,27 @@ def manuscripts(root):
 def briefings(source):
     folder = source.parent / "briefings"
     return sorted(p for p in folder.glob("*.md") if p.name != "README.md")
+
+
+class Edition(NamedTuple):
+    source: Path
+    kind: str
+    output: Path
+
+
+def editions(sources):
+    """All print targets, including the companion even if its sheets went missing."""
+    for source in sources:
+        kind = "illustrated" if source.stem == ILLUSTRATED else "paper"
+        if kind == "illustrated":
+            for path in (source.with_suffix(".tex"), source.parent / "build.py"):
+                if not path.is_file():
+                    raise ValueError(f"missing illustrated source {path}")
+        yield Edition(source, kind, source.with_suffix(".pdf"))
+        folder = source.parent / "briefings"
+        if folder.is_dir():
+            page_order(source)
+            yield Edition(source, "briefings", folder / "briefings.pdf")
 
 
 def page_order(source):
@@ -44,7 +69,7 @@ def page_order(source):
     return sheets
 
 
-def print_briefings(source):
+def briefing_text(source):
     sheets = page_order(source)
     # Keep every sheet on equal terms, without a separate title page.
     parts = []
@@ -53,11 +78,7 @@ def print_briefings(source):
         if not text.startswith("# "):
             raise ValueError(f"missing briefing title in {path}")
         parts.append("#" + text)
-    with TemporaryDirectory() as directory:
-        packet = Path(directory) / "briefings.md"
-        packet.write_text("\n\n<!-- page break -->\n\n".join(parts), encoding="utf-8")
-        output = source.parent / "briefings" / "briefings.pdf"
-        return build(packet, output)
+    return "\n\n<!-- page break -->\n\n".join(parts)
 
 
 def new(root, title):
@@ -107,17 +128,21 @@ def catalogue(root):
     return "\n".join((prefix + START, *rows, END + suffix))
 
 
-def print_tools():
+def print_tools(engine="xelatex"):
     """Prefer PATH. Also recognize MacTeX and local TinyTeX installations."""
-    if not which("xelatex"):
+    if not which(engine):
         folders = [Path("/Library/TeX/texbin")]
         for base in (Path.home() / "Library", ROOT.parent / ".tools",
                      ROOT.parents[1] / "Martingale/.tools"):
             folders.extend(base.glob("TinyTeX/bin/*"))
         for folder in folders:
-            if (folder / "xelatex").is_file():
-                os.environ["PATH"] += os.pathsep + str(folder)
+            if (folder / engine).is_file():
+                os.environ["PATH"] = str(folder) + os.pathsep + os.environ["PATH"]
                 break
+    if engine == "pdflatex":
+        if not which(engine):
+            raise ValueError("the illustrated paper needs pdfLaTeX, see papers/README.md")
+        return
     if not which("xelatex") or not which("pandoc"):
         raise ValueError("printing needs Pandoc and XeLaTeX, see papers/README.md")
     if not os.environ.get("OSFONTDIR"):
@@ -133,14 +158,70 @@ def print_tools():
                 break
 
 
-def build(source, output=None):
-    from reading_copy import render_paper
+def render(edition):
+    """Produce a candidate without touching any published files."""
+    source = edition.source
+    if edition.kind == "illustrated":
+        print_tools("pdflatex")
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "illustrated.pdf"
+            result = subprocess.run([sys.executable, str(source.parent / "build.py"),
+                                     "--output", str(output)], capture_output=True)
+            if result.returncode:
+                detail = (result.stdout[-1200:] + result.stderr).decode(errors="replace")
+                raise ValueError(f"illustrated paper needs ReportLab and pdfLaTeX\n{detail}")
+            return output.read_bytes()
 
-    data = render_paper(source)
-    output = output or source.with_suffix(".pdf")
-    if not output.exists() or output.read_bytes() != data:
-        output.write_bytes(data)
-    return output
+    print_tools()
+    if __package__:
+        from .reading_copy import render_paper
+    else:
+        from reading_copy import render_paper
+    if edition.kind == "briefings":
+        with TemporaryDirectory() as directory:
+            packet = Path(directory) / "briefings.md"
+            packet.write_text(briefing_text(source), encoding="utf-8")
+            return render_paper(packet)
+    return render_paper(source)
+
+
+def check(root, targets):
+    for edition in targets:
+        if not edition.output.is_file():
+            raise ValueError(f"missing PDF {edition.output}")
+    if (root / "README.md").read_text(encoding="utf-8") != catalogue(root):
+        raise ValueError("catalogue out of date, run python3 papers/paper.py build")
+
+
+def verify(targets):
+    changed = []
+    for edition in targets:
+        if render(edition) != edition.output.read_bytes():
+            changed.append(str(edition.output))
+        if edition.kind == "briefings":
+            expected = len(page_order(edition.source))
+            for path in (edition.source.with_suffix(".pdf"), edition.output):
+                info = subprocess.run(["pdfinfo", str(path)], capture_output=True, text=True,
+                                      env=dict(os.environ, LC_ALL="C"))
+                pages = re.search(r"^Pages:\s+(\d+)", info.stdout, re.MULTILINE)
+                if info.returncode or not pages or int(pages[1]) != expected:
+                    raise ValueError(f"expected {expected} printed pages in {path}")
+    if changed:
+        raise ValueError("fresh printing differs from:\n" + "\n".join(changed))
+
+
+def build(root, targets):
+    # Finish all the typesetting before replacing any published edition.
+    catalogue(root)  # Validate the source headings and index markers first.
+    outputs = [(edition.output, render(edition)) for edition in targets]
+    for path, data in outputs:
+        if not path.exists() or path.read_bytes() != data:
+            path.write_bytes(data)
+        print(path)
+    index = root / "README.md"
+    text = catalogue(root)
+    if index.read_text(encoding="utf-8") != text:
+        index.write_text(text, encoding="utf-8")
 
 
 def main():
@@ -153,6 +234,8 @@ def main():
     actions.add_parser("briefings", help="print a paper’s companion separately").add_argument(
         "name", help="directory name or paper title")
     actions.add_parser("check", help="check the catalogue, briefing order and PDF presence without TeX")
+    actions.add_parser("verify", help="reprint in isolation and compare the PDFs").add_argument(
+        "name", nargs="?", help="directory name or paper title")
     args = parser.parse_args()
     try:
         if args.action == "new":
@@ -166,37 +249,26 @@ def main():
                 print(f"{title}\n  {source}")
             return 0 if results else 1
         sources = manuscripts(ROOT)
-        index = ROOT / "README.md"
-        if args.action == "check":
-            if index.read_text(encoding="utf-8") != catalogue(ROOT):
-                parser.error("catalogue out of date, run python3 papers/paper.py build")
-            for source in sources:
-                if not source.with_suffix(".pdf").is_file():
-                    parser.error(f"missing PDF for {source.name}")
-                if briefings(source):
-                    page_order(source)
-                    if not (source.parent / "briefings" / "briefings.pdf").is_file():
-                        parser.error(f"missing companion PDF for {source.name}")
-            print(len(sources), "manuscripts with PDFs and a current catalogue")
-            return
-        if args.name:
+        if getattr(args, "name", None):
             sources = [s for s in sources if s.stem == slug(args.name)]
             if not sources:
                 parser.error(f"unknown paper {args.name!r}")
-        if args.action == "briefings":
-            if not briefings(sources[0]):
-                parser.error(f"no briefings for {args.name!r}")
-            print_tools()
-            print(print_briefings(sources[0]))
+        targets = list(editions(sources))
+        if args.action in ("check", "verify"):
+            check(ROOT, targets)
+            if args.action == "verify":
+                verify(targets)
+                print(len(targets), "PDFs match a fresh printing")
+            else:
+                print(len(sources), "manuscripts,", len(targets), "PDFs and a current catalogue")
             return
-        # The illustrated edition has its own TeX master and drawing program.
-        sources = [s for s in sources if not s.with_suffix(".tex").exists()]
-        if not sources:
-            parser.error("see papers/README.md for the illustrated edition's build")
-        print_tools()
-        for source in sources:
-            print(build(source), flush=True)
-        index.write_text(catalogue(ROOT), encoding="utf-8")
+        if args.action == "briefings":
+            targets = [e for e in targets if e.kind == "briefings"]
+            if not targets:
+                parser.error(f"no briefings for {args.name!r}")
+        elif args.name:
+            targets = [e for e in targets if e.kind != "briefings"]
+        build(ROOT, targets)
     except (OSError, ValueError) as error:
         parser.error(str(error))
 

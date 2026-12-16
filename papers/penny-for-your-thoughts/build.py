@@ -1,5 +1,6 @@
 """Draw the three plates, then typeset Penny For Your Thoughts? with pdfLaTeX."""
 
+import argparse
 import os
 from pathlib import Path
 from shutil import copyfile
@@ -117,6 +118,9 @@ def mail(path):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=HOME / (PAPER + ".pdf"))
+    args = parser.parse_args()
     fonts = Path(reportlab.__file__).parent / "fonts"
     for name, font in (("Type", "Vera.ttf"), ("Strong", "VeraBd.ttf")):
         pdfmetrics.registerFont(TTFont(name, str(fonts / font)))
@@ -133,7 +137,7 @@ def main():
         for log_line in (work / (PAPER + ".log")).read_text().splitlines():
             if log_line.startswith(warnings):
                 raise ValueError(log_line)
-        copyfile(work / (PAPER + ".pdf"), HOME / (PAPER + ".pdf"))
+        copyfile(work / (PAPER + ".pdf"), args.output)
 
 
 if __name__ == "__main__":
