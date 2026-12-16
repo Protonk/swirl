@@ -18,6 +18,8 @@ Play forward or backward, step with the arrow keys, drag to orbit and scroll to 
 
 [**One bell, two observers**](EXPOSURES.md) takes six knocks to read the mail. [Ring every four](tapes.html#bell). Alice finishes a reading when Dido begins one. Try making them report together.
 
+In [**Meet me at the bell**](reunion.html), let Dido wait to speak. Assemble a portrait from pairs of dates. Try the centre at 258 knocks, then at 260. [The receiver’s clock and the reversible penny](REUNION.md)
+
 [**The invitations**](INVITATIONS.md) give the travellers a way to build a working copy of their post from seven roll calls.
 
 In [**Who taught the pond to turn?**](turn.html) start every letter shuttling out and back. A current goes round forever although every frozen map has a break. [The deal and the proof](TURN.md)

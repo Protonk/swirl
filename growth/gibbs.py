@@ -85,14 +85,15 @@ bend = ceil(46*D, 80*H**2)
 angle = divide(times(pi, 2), R)
 
 
-def trig(first):
+def trig(first, step=angle):
     """Cosine (0) or sine (1) of one grid step. Enclose the alternating tail."""
-    t = one if first == 0 else angle
+    assert 0 <= step[0] <= step[1] <= D
+    t = one if first == 0 else step
     total = zero
     for k in range(8):
         total = add(total, t) if k % 2 == 0 else sub(total, t)
         m = first+2*k
-        t = divide(mul(mul(t, angle), angle), (m+1)*(m+2))
+        t = divide(mul(mul(t, step), step), (m+1)*(m+2))
     return total[0], total[1]+t[1]
 
 

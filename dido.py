@@ -587,6 +587,32 @@ def exposure_penny(bits, *, complete):
     return False if complete else None
 
 
+# The date is local to the first letter. A fixed delay on Dido's wire
+# lets her recover the old date from the meeting clock.
+TURN_GATE = tuple(t not in (7, 8, 9, 10) for t in range(12))
+
+
+def turn_penny(flash_dates, *, heads=False, gate=TURN_GATE):
+    """Return the current face. Only the end of the trial licenses a verdict."""
+    if not gate or any(bit not in (0, 1) for bit in gate):
+        raise ValueError("give one bit per place on the clock")
+    for date in flash_dates:
+        if not isinstance(date, int) or date < 6:
+            raise ValueError("expected a completed six-knock reading")
+        if gate[date % len(gate)]:
+            heads = not heads
+    return heads
+
+
+def tell_friend(flash_dates, *, second=False, shared=False):
+    """One fixed message from one's own complete tape on the two local strips."""
+    dates = set(flash_dates)
+    if shared:  # Both have the correct existence verdict already.
+        return (bool(dates.intersection((35, 36, 65, 66))),)
+    first = (bool(dates),)
+    return first + (bool(dates.intersection((47, 48))),) if second else first
+
+
 def paired_windows(flash_dates):
     """Decode the two starts per flash on the local strips with one shared bell.
 

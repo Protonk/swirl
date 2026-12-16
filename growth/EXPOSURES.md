@@ -73,6 +73,8 @@ The column of 460s understates the agreement. At each junction put Alice's four 
 
 **Give somebody both envelopes. They cannot tell which row we ran.** To tell what the penny did, keep track of which tapes belonged together.
 
+[Meet me at the bell](reunion.html) lets Dido delay delivery of a finished bit. [The field notes](REUNION.md) follow the difference all the way to a second receiver.
+
 ## Two ways to lose the result
 
 **Hold the exits fixed at opening.** Keep the same addresses and 521 knocks from each first arrival. The first arrival dates [agree](ROOM.md#the-first-letter). With zero delay the penny still gives every verdict correctly. Doubling the number of flashes gives 20 wrong counts. And all 15 junctions that qualify are now on the left. In the local post all eight were on the right. This comparison covers the two recorded strips only.

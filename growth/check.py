@@ -1,11 +1,13 @@
 """Optional cross-check of the Python, browser and bulk players. Needs node and rustc."""
 
+import hashlib
 import json
 import os
 import subprocess
 from itertools import islice
 from tempfile import TemporaryDirectory
 
+from . import reunion
 from .exposures import NEAR, census as exposure_census, controls, fresh, listen, tape, windows
 from .laps import follow, three_points
 from .packets import packet_blocks
@@ -54,6 +56,7 @@ def check_exposures(browser, blocks):
     local = fresh(blocks)
     near, held = controls(local)
     for rule, rows in (("local", local), ("held", held)):
+        assert browser[rule]["penny"] == [reunion.scores(rows, m) for m in reunion.MODES]
         for d in range(4):
             bins, flashes, missed, wrong = exposure_census(rows, d)
             assert browser[rule]["scores"][d] == dict(
@@ -72,6 +75,27 @@ def check_exposures(browser, blocks):
                     assert clocks[phase][who.lower()] == [
                         r.date for r in reports if r.observer == who and r.bit]
     print("Six-knock windows and flash dates agree across both strips, plus the nearby miss.")
+    check_reunion(browser)
+
+
+def check_reunion(browser):
+    sky = reunion.observe()
+    assert browser["sky"] == [[list(p), reunion.qualifying(sky[p])] for p in sorted(sky)]
+    records = {m: reunion.reports(sky, m) for m in reunion.MODES}
+    records["exchange"] = reunion.reports(sky, exchange=True)
+    assert len(browser["plates"]) == 96
+    for name, wait, dial, bits, timed, n, audit, expected in browser["plates"]:
+        mode = "apart" if name == "exchange" else name
+        pairs = reunion.pairs(records[name], mode, wait)
+        assert n == sum(pairs.values())
+        assert audit == list(reunion.audit(pairs, dial, bits, mode, wait, timed))
+        digest = hashlib.sha256()
+        for a, d in reunion.calendar(mode, wait):
+            x, y = reunion.pixel((a, d), dial, bits)
+            sent = reunion.dispatched((a, d), mode) if timed else 0
+            digest.update(f"{a},{d},{x},{y},{sent}\n".encode())
+        assert digest.hexdigest() == expected, (name, wait, dial, bits)
+    print("All complete junctions agree. Browser and interval cells match on 96 trials.")
 
 
 def check_returns():

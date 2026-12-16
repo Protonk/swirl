@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meet me at the bell · Swirl</title>
+<link rel="stylesheet" href="room.css">
+<link rel="stylesheet" href="reunion.css">
+</head>
+<body>
+<header>
+ <a class="brand" href="index.html"><svg viewBox="0 0 42 42" aria-hidden="true"><g transform="rotate(-32 21 21)"><ellipse cx="21" cy="21" rx="21" ry="9"/><ellipse cx="21" cy="21" rx="17" ry="14"/><ellipse cx="21" cy="21" rx="7" ry="20"/><circle cx="33" cy="13" r="3"/></g></svg>Swirl <span>Growth / 06</span></a>
+ <nav aria-label="Experiment"><button id="portrait" aria-pressed="true">The portrait</button><button id="pennyTab" aria-pressed="false">The penny</button></nav>
+ <a class="back" href="REUNION.md">Field notes ↗</a>
+</header>
+<main>
+ <div class="heading">
+  <h1>Meet me at the bell</h1>
+  <div class="seg" id="modes" role="group" aria-label="When to meet">
+   <button aria-pressed="true">Take turns</button><button>Hold the bit</button><button>Redate it</button><button>Look together</button>
+  </div>
+ </div>
+ <p id="lead" aria-live="polite"></p>
+ <p id="loading" role="status">Opening the post…</p>
+ <noscript>Enable JavaScript to replay the post. The field notes include the measurements.</noscript>
+ <section id="camera" hidden>
+  <article class="bench">
+   <div id="frame">
+    <canvas width="640" height="640" id="sky" role="img" aria-label="Midpoints of the paired dates"></canvas>
+    <div class="caption"><span class="small" id="scale"></span><span id="pixels"></span></div>
+    <div class="bar">
+     <button id="zoom" aria-pressed="false">Inspect centre ×240</button>
+     <label><input type="checkbox" id="glow" checked> Glow</label>
+    </div>
+   </div>
+   <aside>
+    <h2>A portrait in dates</h2>
+    <p>At each junction pair their first flashes, then their second, and so on. Put the two starting dates on a dial. Send the point halfway between them.</p>
+    <label class="line" for="wait">Let a flash wait <output id="patience"></output></label>
+    <input type="range" min="0" max="516" step="2" value="516" id="wait">
+    <div id="deadlines" aria-label="Waiting time in knocks" role="group">
+     <button>0</button><button>2</button><button>258</button><button>260</button><button>516</button>
+    </div>
+    <div class="line">
+     <span>Places on the dial</span>
+     <div class="seg" id="dial" role="group" aria-label="Dial size"><button aria-pressed="true">516</button><button>517</button></div>
+    </div>
+    <label class="line" for="bits">Bits per coordinate <output id="precision"></output></label>
+    <input type="range" min="5" max="16" step="1" value="12" id="bits">
+    <div id="meter" class="line"></div>
+    <label id="wire"><input type="checkbox" id="timed"> Let the receiver hear when each point was sent</label>
+    <div class="readout" aria-live="polite">
+     <span class="small">Pairs the receiver can name</span>
+     <div id="count"></div>
+     <p id="finding"></p>
+    </div>
+    <div class="line"><button id="ask" aria-pressed="false"></button><span id="price"></span></div>
+   </aside>
+  </article>
+  <div class="under">
+   <span id="input"></span>
+   <label id="control"><input type="checkbox" id="exchange"> Exchange Dido’s tapes between addresses</label>
+  </div>
+  <div class="notes">
+   <section>
+    <h2 id="inspect"></h2>
+    <p id="detail"></p>
+    <table>
+     <thead><tr><th>Cell (x, y)</th><th>Sent</th><th>Choices</th><th>Alice</th><th>Dido</th></tr></thead>
+     <tbody id="witness"></tbody>
+    </table>
+    <p id="caption"></p>
+    <p id="clock"></p>
+   </section>
+   <section>
+    <h2>What did we buy?</h2>
+    <p id="budget"></p>
+    <p id="limits"></p>
+    <p>The dial supplies the circle. A pair falls deep inside when its dates lie far apart around the dial. Glow spreads the ink for display. Magnification enlarges only what arrived.</p>
+    <p>Each junction contributes 521 knocks from its first letter. A flash means mail in at least three of six knocks. The two readers get 129 looks apiece. The deadline runs between deliveries. A flash that expires still has its place in the count.</p>
+   </section>
+  </div>
+ </section>
+ <section id="coin" hidden>
+  <article class="bench">
+   <div id="case">
+    <div class="small">Junction (650, 0, −2) · Phase 0</div>
+    <h2>Two flashes, one penny</h2>
+    <p>Mail on three of six knocks earns a flash. These are the only two flashes here. The dots show the mail the lamps saw.</p>
+    <div id="timing"></div>
+    <p id="example"></p>
+    <div id="replay">
+     <div id="face"></div>
+     <div><span class="small" id="stage"></span><div id="trace"></div></div>
+    </div>
+    <div class="line">
+     <button id="undo">← Undo</button>
+     <button id="flip">Start on heads</button>
+     <button id="step">Apply →</button>
+    </div>
+   </div>
+   <aside>
+    <h2>When to turn</h2>
+    <p>Read the date of each flash on a twelve-place clock. Turn the penny over at the bright places. At the end, a change of face means there was a half-full window somewhere.</p>
+    <div id="gate" role="group" aria-label="Turn at these residues modulo twelve"></div>
+    <div class="line"><button id="restore">Restore the rule</button><button id="every">Turn on every flash</button></div>
+    <div class="readout" aria-live="polite">
+     <span class="small">Right answers on two travelling strips</span>
+     <div id="score"></div>
+     <p id="errors"></p>
+    </div>
+    <label><input id="held" type="checkbox"> Hold the exits fixed for the strip test</label>
+   </aside>
+  </article>
+  <div class="notes">
+   <section>
+    <h2>What did the clock remember?</h2>
+    <p id="pennyLesson"></p>
+    <p>Undo uses the same rule on the same flash. Try starting on the other face. To undo the whole run someone has to supply the replies again.</p>
+   </section>
+   <section>
+    <h2>To tell a friend everything</h2>
+    <p>Give them the original schedules on the two local strips. Hide the address. Each knows the bell phase and their own 129 replies. How many bits must each send so both can recover both tapes?</p>
+    <table><thead><tr><th>Bits sent</th><th>Phase 0</th><th>1</th><th>2</th><th>3</th></tr></thead>
+     <tbody><tr><td>Alice</td><td>2</td><td>1</td><td>1</td><td>2</td></tr>
+      <tr><td>Dido</td><td>1</td><td>2</td><td>2</td><td>1</td></tr></tbody>
+    </table>
+    <p>Give them the correct verdict first. Now each needs just one bit at every phase. <a href="REUNION.md#to-tell-a-friend-everything">The two messages ↗</a></p>
+   </section>
+  </div>
+ </section>
+ <div class="end"><a href="tapes.html#bell">← One bell, two observers</a><a href="REUNION.md">Rules and measurements ↗</a></div>
+</main>
+<script src="post.js"></script><script src="room.js"></script><script src="tapes.js"></script>
+<script src="exposures.js"></script><script src="reunion.js"></script><script src="reunion-view.js"></script>
+</body>
+</html>
