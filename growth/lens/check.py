@@ -41,15 +41,20 @@ def check(toromi):
         env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, [folder]+paths)))
         copyfile(formal/"lean-toolchain", folder/"lean-toolchain")
         copyfile(toromi/"rocq/Toromi/Records.v", folder/"Records.v")
-        copyfile(HERE/"Focus.lean", folder/"Focus.lean")
-        copyfile(HERE/"Flow.lean", folder/"Flow.lean")
-        copyfile(HERE/"Focus.v", folder/"Focus.v")
+        for file in ("Focus.lean", "Focus.v", "Flow.lean", "Ticks.lean"):
+            copyfile(HERE/file, folder/file)
         write_tape(folder, readings)
-        run(["lean", "-o", "Tape.olean", "Tape.lean"], cwd=folder, env=env, check=True)
-        run(["lean", "-DwarningAsError=true", "Focus.lean"], cwd=folder, env=env, check=True)
+        def lean(module, *, export=False):
+            out = ["-o", module+".olean"] if export else []
+            run(["lean", "-DwarningAsError=true", *out, module+".lean"],
+                cwd=folder, env=env, check=True)
+
+        lean("Tape", export=True)
+        lean("Focus")
         for file in ("Records.v", "Tape.v", "Focus.v"):
             run(["rocq", "compile", "-Q", ".", "Toromi", file], cwd=folder, check=True)
-        run(["lean", "-DwarningAsError=true", "Flow.lean"], cwd=folder, env=env, check=True)
+        lean("Flow", export=True)
+        lean("Ticks")
 
 
 if __name__ == "__main__":

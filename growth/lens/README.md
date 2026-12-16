@@ -88,6 +88,30 @@ The certificate at the bell includes a bound on the entire state and two sides o
 
 The stops here grant continuous comparison. The proof supplies no digit expansion of the stopping dates. The post and the flow are separate trials. No letter sets a Fourier coefficient or chooses when the bell rings.
 
+## Let the observers be late
+
+Give each observer a clock that ticks every $2^{-62}$ time units. At a tick, allow one answer.
+
+* Below the requested gain, say **no**.
+* Above it by more than $2^{-126}$, say **yes**.
+* In between, including both ends, answer either way.
+
+Stop on the first yes. Dido starts at the tick when Alice stops. Eve’s clock keeps going. All three can decide by comparing the lower endpoint of a rational enclosure of width $2^{-126}$ with their target. The allowance is one part in $2^{32}$ of a single mark.
+
+The [finite check in Lean](Ticks.lean) works for **every** choice in that overlap, even if the observers disagree. Dido still finishes before Eve. At that tick Eve is short by more than $2^{-123}$. The exact recovery of Dido’s duration from the total used two exact receipts.
+
+Here is the price of this particular schedule. The gain is zero at the start. Each observer can ask up to $2^{44}$ more times, always moving forward. The signed upper comparison bounds the incoming rate by $2^{-60}/6$. On the tick after a no, the overshoot can therefore be at most
+
+$$
+2^{-126} + 2^{-62}(2^{-60}/6) < 2^{-124}.
+$$
+
+Even both overshoots together take less than half the guaranteed shortfall. A separate comparison checks that a full payment to Eve could never have slipped back below two marks during the trial.
+
+The opening bell can be late too. Any start in $[2^{-18},2^{-16}]$ works. For example, look at the cosine at $2^{-17}$ and $2^{-16}$. Ring at the first look that certifies at least half the old threshold. At the second look the cosine is at least the whole threshold, by the lower bound $t^4/256$. An enclosure half a threshold wide suffices.
+
+These are bounds on a schedule given the enclosures. Producing that many narrow enclosures of the gain, including the fading reference, is a different cost. The proof never asks for a reading from a future tick to decide what to do now.
+
 ## Replay
 
 From the Swirl root run
@@ -107,4 +131,4 @@ python3 -m growth.lens.check ../toromi
 
 [The driver](check.py) rechecks the packet return, runs the post, and supplies only 36 elapsed counts and replies to [Lean](Focus.lean) and [Rocq](Focus.v) in a temporary directory. Each makes its own cuts and uses Toromi’s record test to check the ambiguity, both repaired answers and the forecast at every cut. The connection to the post is an integer replay in Python. The kernels take the tape as given.
 
-The same command checks the continuous experiment in Lean alone. `two_turns` gives the ordering, margin and continuation. `read_second` recovers Dido’s interval.
+The same command checks both flow experiments in Lean alone. `two_turns` gives the ordering, margin and continuation. `read_second` recovers Dido’s interval. `from_bounds` and `sampled` check the rational comparison and the schedule.

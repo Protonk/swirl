@@ -54,6 +54,10 @@ structure Ticket (t mass : ℝ) : Prop where
   ceiling : NextReceiver.weakPair (NextData.signedW true) (DoubledShear.u t).val ≤
     (NextData.beta true : ℝ)*t^4 + 642*t^5
 
+theorem initial_ticket {b : ℝ} (hb : b ∈ Icc 0 endTime) : Ticket b 16 := by
+  have orig := NextHandoff.original hb
+  exact ⟨hb.1,orig.old,orig.receipt,sub_le_iff_le_add'.mp (abs_le.mp (orig.bands true)).2⟩
+
 theorem start_watch :
     ∃ b, First cosine bell b ∧ span < b ∧ b ≤ tau/2 ∧ Ticket b 16 := by
   have h0 : 0 ≤ tau/2 := by norm_num [tau]
@@ -65,17 +69,16 @@ theorem start_watch :
     exact u.trans_lt (by norm_num [bell,tau])
   have high : bell ≤ cosine (tau/2) := (NextHandoff.original ⟨h0,stop⟩).old.signed.1
   obtain ⟨b, hit, hb⟩ := first_hit h0 c low high
-  have orig := NextHandoff.original ⟨hit.1.le,hb.trans stop⟩
-  refine ⟨b,hit,?_,hb,⟨hit.1.le,orig.old,orig.receipt,
-    sub_le_iff_le_add'.mp (abs_le.mp (orig.bands true)).2⟩⟩
+  have orig := initial_ticket ⟨hit.1.le,hb.trans stop⟩
+  refine ⟨b,hit,?_,hb,orig⟩
   by_contra! early
   have max := pow_le_pow_left₀ hit.1.le early 4
   have high' : bell ≤ 3*b^4/32 := hit.2.1 ▸ orig.old.signed.2
   norm_num [span,bell,tau] at max high'
   linarith
 
-private theorem span_pos : 0 < span := by norm_num [span,tau]
-private theorem mark_pos : 0 < mark := by norm_num [mark,span,tau]
+theorem span_pos : 0 < span := by norm_num [span,tau]
+theorem mark_pos : 0 < mark := by norm_num [mark,span,tau]
 
 /-- The upper half of the extra comparison lets us price a stop. -/
 private theorem speed_limit {b mass : ℝ} (p : Ticket b mass) (bt : b ≤ tau) :
@@ -101,9 +104,12 @@ structure Window (b mass : ℝ) : Prop where
     PeriodicIVP.flow.value (DoubledShear.u b) r = DoubledShear.u (b+r)
   next : ∀ r ∈ Icc 0 span, Ticket (b+r) (2*mass)
   cont : ContinuousOn (gain b) (Icc 0 span)
-  enough : 2*mark ≤ gain b span
+  more : 9/4*mark ≤ gain b span
 
-private theorem window {b mass : ℝ} (p : Ticket b mass) (m0 : 0 < mass)
+theorem Window.enough {b mass : ℝ} (w : Window b mass) : 2*mark ≤ gain b span :=
+  le_trans (by linarith only [mark_pos]) w.more
+
+theorem window {b mass : ℝ} (p : Ticket b mass) (m0 : 0 < mass)
     (long : span ≤ b) (stop : b+span ≤ tau) (cap : span ≤ 1/(64*mass^2)) : Window b mass := by
   have h0 := span_pos.le
   have bound := stop.trans (show tau ≤ endTime by norm_num [endTime,duration,tau])
@@ -139,10 +145,9 @@ private theorem window {b mass : ℝ} (p : Ticket b mass) (m0 : 0 < mass)
 open MeasureTheory
 
 /-- The full nonlinear input has a ceiling. Integrate with the opposite
-    test direction to get a lower bound on elapsed time, in rational units. -/
-private theorem cost {b mass h : ℝ} (w : Window b mass) (stop : b+span ≤ tau)
-    (hs : h ∈ Icc 0 span) (heard : gain b h = mark) :
-    6 / (2:ℝ)^34 ≤ h := by
+    test direction to bound the gain in terms of elapsed time. -/
+theorem maximum_gain {b mass h : ℝ} (w : Window b mass) (stop : b+span ≤ tau)
+    (hs : h ∈ Icc 0 span) : gain b h ≤ h * (tau^4/6) := by
   let v := DoubledShear.u b
   let limit := tau^4/6
   have life : before (PeriodicIVP.flow.limit v) h := fun i hi => hs.2.trans_lt (w.alive i hi)
@@ -165,10 +170,14 @@ private theorem cost {b mass h : ℝ} (w : Window b mass) (stop : b+span ≤ tau
     have u : Real.exp (-(h-r)*17) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith only [hr.2])
     simpa using mul_le_mul_of_nonpos_right u (show -limit ≤ 0 by dsimp [limit]; simp; positivity)
   rw [intervalIntegral.integral_const,sub_zero,smul_eq_mul] at lo
-  have price : mark ≤ h * limit := by
-    unfold gain sine at heard
-    linarith only [heard,lo.trans cmp]
-  norm_num [mark,span,limit,tau] at price ⊢
+  change gain b h ≤ h * limit
+  unfold gain sine
+  linarith only [lo.trans cmp]
+
+theorem cost {b mass h : ℝ} (w : Window b mass) (stop : b+span ≤ tau)
+    (hs : h ∈ Icc 0 span) (heard : mark ≤ gain b h) : 6 / (2:ℝ)^34 ≤ h := by
+  have price := heard.trans (maximum_gain w stop hs)
+  norm_num [mark,span,tau] at price ⊢
   linarith
 
 /-- Move the earlier gain to the later date before adding. -/
@@ -183,16 +192,18 @@ theorem read_second {b h k : ℝ} (one : gain b h = mark) (two : gain (b+h) k = 
   rw [join,one,two,add_sub_cancel_right,mul_div_cancel_right₀ _ mark_pos.ne',Real.log_exp]
   ring
 
+theorem fade {k : ℝ} (paid : 6 / (2:ℝ)^34 ≤ k) :
+    Real.exp (-17*k) < 1 - 1/(2:ℝ)^28 := by
+  rw [neg_mul,Real.exp_neg,inv_lt_comm₀ (Real.exp_pos _) (by norm_num)]
+  refine lt_of_lt_of_le ?_ (Real.add_one_le_exp _)
+  norm_num at paid ⊢
+  linarith only [paid]
+
 private theorem shortfall {b h k : ℝ} (a : First (gain b) mark h)
     (c : First (gain (b+h)) mark k) (paid : 6 / (2:ℝ)^34 ≤ k) :
     gain b (h+k) + 1 / (2:ℝ)^122 < 2*mark := by
-  have disc : Real.exp (-17*k) < 1 - 1/(2:ℝ)^28 := by
-    rw [neg_mul,Real.exp_neg,inv_lt_comm₀ (Real.exp_pos _) (by norm_num)]
-    refine lt_of_lt_of_le ?_ (Real.add_one_le_exp _)
-    norm_num at paid ⊢
-    linarith only [paid]
   rw [join,a.2.1,c.2.1]
-  have lt := mul_lt_mul_of_pos_right disc mark_pos
+  have lt := mul_lt_mul_of_pos_right (fade paid) mark_pos
   norm_num [mark,span,tau] at lt ⊢
   linarith only [lt]
 
@@ -241,7 +252,7 @@ theorem two_turns :
   obtain ⟨k,c,hk⟩ := first_hit span_pos.le w'.cont ((zero (b+h)).trans_lt mark_pos)
     (le_trans (by linarith only [mark_pos] : mark ≤ 2*mark) w'.enough)
   have ek : k ∈ Icc 0 span := ⟨c.1.le,hk⟩
-  have gap := shortfall a c (cost w' stop' ek c.2.1)
+  have gap := shortfall a c (cost w' stop' ek c.2.1.ge)
   refine ⟨b,h,k,d,start,⟨long,hb⟩,a,c,full,order a c full gap,hd,gap,?_,?_⟩
   · rw [w.same h eh,w'.same k ek]
   · simpa only [show 2*(2*(16:ℝ)) = 64 by norm_num] using w'.next k ek
