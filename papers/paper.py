@@ -49,7 +49,6 @@ def editions(sources):
         yield Edition(source, kind, source.with_suffix(".pdf"))
         folder = source.parent / "briefings"
         if folder.is_dir():
-            page_order(source)
             yield Edition(source, "briefings", folder / "briefings.pdf")
 
 
@@ -187,6 +186,8 @@ def render(edition):
 
 def check(root, targets):
     for edition in targets:
+        if edition.kind == "briefings":
+            page_order(edition.source)
         if not edition.output.is_file():
             raise ValueError(f"missing PDF {edition.output}")
     if (root / "README.md").read_text(encoding="utf-8") != catalogue(root):

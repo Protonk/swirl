@@ -96,6 +96,11 @@ class PaperTests(unittest.TestCase):
             index.write_text(broken)
             with self.assertRaises(ValueError):
                 paper.page_order(source)
+            # A draft can be printed alone while its companion is being revised.
+            self.assertEqual(list(paper.editions([source])), [book, packet])
+            paper.check(self.root, [book])
+            with self.assertRaises(ValueError):
+                paper.check(self.root, [book, packet])
 
     def test_print_plan_includes_the_illustrated_edition(self):
         one = paper.new(self.root, "One")
