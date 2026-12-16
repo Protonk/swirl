@@ -628,6 +628,18 @@ def paired_windows(flash_dates):
         yield even
 
 
+def intercalary_letters(almanac, ticket):
+    """The launch ticket selects a public forecast through the extra visit.
+
+    Number calls from one. Consult the selected row, never a future caller.
+    Each one in the result commits one letter to Eve at that visit.
+    """
+    if not 0 <= ticket < len(almanac):
+        raise ValueError("unknown calendar")
+    row = almanac[ticket]
+    return bytes(eve and not following for eve, following in zip(row, row[1:]))
+
+
 def street_age(calls):
     """Date waking on the sixteen streets of growth/WHEN.md.
 
