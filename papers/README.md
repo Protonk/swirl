@@ -1,6 +1,6 @@
 # Swirl papers
 
-Open a title for the full Markdown text. The second column opens the PDF. To look for an argument, try `python3 papers/paper.py find penny`. Supply several words to require all of them, or leave them out for a list of paths.
+Open a title for the full Markdown text. The second column links to the PDF and any companion briefings. To look for an argument in either collection, try `python3 papers/paper.py find penny`. Supply several words to require all of them, or leave them out for a list of paths.
 
 <!-- papers -->
 | Markdown | Reading copy | Opening question |
@@ -8,7 +8,7 @@ Open a title for the full Markdown text. The second column opens the PDF. To loo
 | [A Split with a History](a-split-with-a-history/a-split-with-a-history.md) | [PDF](a-split-with-a-history/a-split-with-a-history.pdf) | Will you keep my place? |
 | [Dido Deals](dido-deals/dido-deals.md) | [PDF](dido-deals/dido-deals.pdf) | Can you take Alice’s place without ever seeing a card? |
 | [Gödel and Turing at the Same Bench](godel-and-turing-at-the-same-bench/godel-and-turing-at-the-same-bench.md) | [PDF](godel-and-turing-at-the-same-bench/godel-and-turing-at-the-same-bench.pdf) | Could the machines we build here still be built in a universe where halting was decidable? |
-| [Just The Way It Is](just-the-way-it-is/just-the-way-it-is.md) | [PDF](just-the-way-it-is/just-the-way-it-is.pdf) | How long ago were the first three minutes? |
+| [Just The Way It Is](just-the-way-it-is/just-the-way-it-is.md) | [PDF](just-the-way-it-is/just-the-way-it-is.pdf) · [Briefings](just-the-way-it-is/briefings/README.md) | How long ago were the first three minutes? |
 | [May I Spend the Penny?](may-i-spend-the-penny/may-i-spend-the-penny.md) | [PDF](may-i-spend-the-penny/may-i-spend-the-penny.pdf) | Who tells Dido that she has kept everything the next reader could need? |
 | [One Bit Is All You Need](one-bit-is-all-you-need/one-bit-is-all-you-need.md) | [PDF](one-bit-is-all-you-need/one-bit-is-all-you-need.pdf) | Can an inhabitant of a galaxy tell another inhabitant which way their galaxy is rotating? |
 | [Penny For Your Thoughts?](penny-for-your-thoughts/penny-for-your-thoughts.md) | [PDF](penny-for-your-thoughts/penny-for-your-thoughts.pdf) | Alice reads a clock twice without letting any time go by. Can Dido tell? |
@@ -40,6 +40,8 @@ python3 papers/paper.py check
 ~~~
 
 The build writes the PDF beside the manuscript and refreshes the table here. Omit the name to rebuild all the tiny papers. Read the pages, then commit the paper directory and this index together. The offline check verifies the catalogue and the presence of each PDF. It does not run TeX.
+
+Print a companion independently with `python3 papers/paper.py briefings just-the-way-it-is`. Its `briefings/README.md` table sets the page order. The offline check compares that table with the manuscript headings and the set of available sheets.
 
 Discovery and scaffolding use Python 3.9 or later. Printing adds Pandoc, XeLaTeX and DejaVu Sans Mono (all four faces available to TeX by filename). SVG figures use `rsvg-convert`. The [print builder](reading_copy.py) is an unmodified copy of [Landfall's standalone builder](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/reading_copy.py). The command prefers the system tools. On a Mac it also looks for MacTeX or TinyTeX, including a local installation in `.tools` here or in the adjacent Martingale checkout, and can use the fonts shipped with SageMath. A sibling checkout is optional.
 

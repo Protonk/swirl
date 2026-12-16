@@ -52,3 +52,33 @@ class PaperTests(unittest.TestCase):
                 self.assertNotIn("$", text.splitlines())
                 self.assertEqual(text.splitlines().count("$$") % 2, 0)
                 self.assertNotIn("{{title}}", text)
+
+    def test_briefings_are_searchable_without_becoming_papers(self):
+        manuscript = paper.new(self.root, "An Orbit")
+        folder = manuscript.parent / "briefings"
+        folder.mkdir()
+        (folder / "README.md").write_text("# Catalogue of astrometry\n")
+        sheet = folder / "distance.md"
+        sheet.write_text("# Measuring light\n\nAstrometry and parallaxes.\n")
+        self.assertEqual(list(paper.find(self.root, "astrometry")),
+                         [(sheet, "Measuring light (briefing)")])
+        self.assertEqual(paper.manuscripts(self.root), [manuscript])
+        self.assertIn("[Briefings](an-orbit/briefings/README.md)", paper.catalogue(self.root))
+
+    def test_companion_follows_the_book_and_detects_a_stale_table(self):
+        source = paper.new(self.root, "Time")
+        source.write_text("# Time\n\n<!-- page break -->\n\n## An eclipse\n")
+        folder = source.parent / "briefings"
+        folder.mkdir()
+        first, second = folder / "z.md", folder / "a.md"
+        first.write_text("# Clocks\n")
+        second.write_text("# Shadows\n")
+        index = folder / "README.md"
+        rows = "| 1 | Time | [Clocks](z.md) |\n| 2 | An eclipse | [Shadows](a.md) |\n"
+        index.write_text(rows)
+        self.assertEqual(paper.page_order(source), [first, second])
+        for broken in (rows.replace("eclipse", "echo"), rows.replace("a.md", "z.md"),
+                       rows.replace("| 2 ", "| 3 "), rows.replace("z.md", "gone.md")):
+            index.write_text(broken)
+            with self.assertRaises(ValueError):
+                paper.page_order(source)
