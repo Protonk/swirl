@@ -749,6 +749,35 @@ class PreviousKnock:
         return None if old is None else (6 if old else 2)
 
 
+class CircuitHand:
+    """One click per delivered hop. Only the marks at the arrivals are public.
+
+    Count up to the first partner. Thereafter keep the current hand size
+    and face, with two receipts for the two different partners.
+    """
+
+    def __init__(self):
+        self.places = self.face = 0
+        self.owed = {"before", "after"}
+
+    def tick(self, mark):
+        self.face += 1
+        if self.places:
+            self.face %= self.places
+        if mark is None:
+            return None
+        if mark == "home":
+            if self.owed:
+                raise ValueError("missing a partner on the lap")
+        elif mark in self.owed:
+            self.owed.remove(mark)
+        else:
+            raise ValueError("another exchange or a repeated mark")
+        self.places = gcd(self.places, self.face)
+        self.face = 0
+        return self.places if mark == "home" else None
+
+
 class CompanyReader:
     """One bit on reaching a junction. Silence during waits conveys nothing.
 
