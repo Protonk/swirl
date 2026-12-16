@@ -728,6 +728,14 @@ class CompanionHand:
         return self.face == self.present
 
 
+def penny_relay(door, flash, traveller=None):
+    """Flip a stationary penny on a flash. Show it to a caller, if any.
+    The caller flips their own penny when the stationary one shows tails.
+    """
+    door ^= flash
+    return door, None if traveller is None else traveller ^ door
+
+
 class CompanyReader:
     """One bit on reaching a junction. Silence during waits conveys nothing.
 

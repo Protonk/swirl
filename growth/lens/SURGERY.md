@@ -67,8 +67,39 @@ Include every private wait and the count is $26n+6q$. Now the smallest hand has 
 
 Anna can tell whether the two travellers are together at any boundary. She still needs to know which boundary to call the end.
 
+## Does the surgeon know?
+
+Go back to the [closed post](../README.md#what-we-put-in), side four, seed 149. Allow either launch. The entire difference at the opening is the exchange of the exits at 1200 and 1201.
+
+On knock 38 letters 371 and 64 arrive together at junction 18 through 439 and 443. They leave for 474 and 462 respectively. The junction exchanges the exits.
+
+Give the junction an archive of all twenty-four entrances, the names of every caller and the settings of every exit at every knock since launch. Give each letter its itinerary, including private waits, and the same full view of each junction **at the time of its visit**. Let the three compare everything they have.
+
+Their records agree between the two launches.
+
+| Launch | Circuits at the two inputs before the exchange | After |
+|---|---|---|
+| Straight | 34 and 94 | 128 |
+| Crossed | 208 | 38 and 170 |
+
+No other exchange touches these circuits on this knock. The [replay](../../tests/test_surgery.py) checks this before counting the circuits again. I found the pair by searching small posts.
+
+The junction has just performed the operation. All three together cannot tell whether they joined two circles or split one.
+
+The first difference reaches the junction at 44. At entrance 449 the name is 209 or 222. Cover the names and the first difference comes at 64.
+
+### What happened while you were away?
+
+Give entrance 70 a penny. Flip it whenever a letter comes through. Let 64 carry another penny, heads up. On coming through 55, at the same junction as 70, flip the travelling penny if the stationary one shows tails.
+
+Letter 64 calls at 21 and 33. Between the two calls somebody uses 70 at 23 and 29 in one post, at 23, 27 and 31 in the other. The two readings cancel the starting face of the stationary penny.
+
+At 38 the traveller arrives at 443. Heads for a join. Tails for a split.
+
+This [arrangement](../../swirl/dido.py) was chosen for these two openings. It needs no clock. It gives the traveller one thing missing from both complete diaries. Somebody else kept watch between visits.
+
 ~~~sh
 python3 -m growth.lens.surgery
-python3 -m unittest -v tests.test_street
+python3 -m unittest -v tests.test_street tests.test_surgery
 python3 -m growth.lens.check ../toromi
 ~~~
