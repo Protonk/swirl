@@ -1,30 +1,49 @@
 # Just The Way It Is
 
-**Abstract.** Twenty hours and twenty minutes at the Keck telescope went into one of the measurements we use to describe the first three minutes of the universe.
+**The first three minutes, plus or minus a few trillion.**
 
 > How long ago were the first three minutes?
 
-About seven thousand two hundred and fifty-seven trillion minutes ago, give or take twelve trillion.[^date]
+About 7,257 trillion minutes ago, give or take twelve trillion.
 
-We’re on firmer ground with the last fifty minutes at the telescope. They began in Hawaii on March 31, 2016, at thirteen minutes and 54.37 seconds past four in the morning and ended, as nearly as I can make out, two minutes after the beginning of astronomical twilight.[^dawn]
+Excuse me?! In what universe can you tell me what was going on three minutes after it began and be out twelve trillion minutes on *when* it began? This one, I guess.
 
-I came by the time of day because I was missing ten minutes. The astronomers give the last night four hours in their table. In their account of that night they say they took three exposures of an hour each and one of fifty minutes. The Keck Observatory lets you look these things up. It was the last one that was short.[^cloud]
+We know some things about those three minutes to a gnat’s ass. For twenty hours and twenty minutes the Keck telescope collected light from one quasar. From the colours a cloud took out of that light, and with six other clouds to go by, we can tell you how much deuterium those minutes left us. For every hundred million atoms of ordinary hydrogen, 2,527 of the heavy kind, give or take thirty.[^cloud]
 
-In all twelve exposures, taken over a period of seventeen years, the telescope was pointed at a single quasar, the exceptionally bright centre of a distant galaxy. What interested Ryan Cooke, Max Pettini and Charles Steidel was a little of the light that failed to arrive.
+The microwave glow that got loose [about 380,000 years later](https://science.nasa.gov/mission/webb/big-bang-q-and-a/) is now at −270.4 °C or −454.8 °F. We can [map differences](https://science.nasa.gov/mission/wmap/wmap-overview/) of 0.0001 °C. [xkcd](https://xkcd.com/54/) put its [spectrum](https://science.nasa.gov/mission/cobe/science/) on a [T-shirt](https://www.explainxkcd.com/wiki/index.php/Science#T-shirt_explanation).
 
-On its way here the light had passed through a cloud of gas. The hydrogen in the cloud had taken out some very particular colours. Heavy hydrogen, deuterium, takes out very nearly the same colours, and in eight places the astronomers could make out the work of the heavier atom.
+All right. Here’s the age of the universe in years.
 
-The cloud had about a six-hundredth of the abundance of oxygen we find in the sun. This recommended it. Stars make oxygen and use up deuterium. The less business this gas had done with stars, the better.
+13,797 million years, give or take 23 million.\
+13,246 million years, give or take 170 million.
 
-With six other clouds to go by, the astronomers could give the original abundance of deuterium to about one per cent. Twenty-five atoms for every million atoms of ordinary hydrogen.
+Yeah. We went and measured it twice.[^date]
 
-It’s one of the things we know to considerable precision about those three minutes, whenever they were.
+And yet it moves! The two ages are 551 million years apart. Take the full 23 million off the older universe and give the younger one its 170 million. We still have 358 million years to account for.
 
-[^date]: M. Boylan-Kolchin and D. Weisz, [*Uncertain Times*][ages], first paragraph of the abstract. I used the age inferred from the Planck observations with the standard expansion history and 525,960 minutes to the year.
+Where did it go? Let’s agree for the sake of argument that it’s not in the Cepheids. (Don’t know what those are? That’s ok, the difference isn’t there!)[^rung]
 
-[^dawn]: At the [observatory][kecksite], about 5:02 a.m. by the US Naval Observatory’s [solar][sun] and [sidereal][sidereal] calculations and [definition of twilight][twilight]. The reason for shortening the exposure is unknown to me.
+If I ask you how long a [ladder][ladder] is and you tell me in exquisite detail how well you know the position of one of the rungs, I’m in a fix. For all I know you’ve just told me how long the ladder is and I’m too dumb to see it. So I shut up.
 
-[^cloud]: R. Cooke, M. Pettini and C. Steidel, [*One Percent Determination of the Primordial Deuterium Abundance*][cooke], abstract, §2.1 and Table 1. The text names the night of March 30. The table and [Keck archive][archive] give March 31 Universal Time. The last four entries total 13,800 seconds.
+Do I have to catch you in a mistake about a single star before I’m entitled to ask you again?
+
+I believe you about the rung. Take me the rest of the way.
+
+People do work of staggering beauty to narrow the gap, all the while asking “Is this computer lying to me?” “Could my detector be broken?” “How will my PhD student get a job?”
+
+Everyone is doing their level best and the disagreement persists.
+
+Take these anomalies as invitations to enter the world of physics as a peer. You and I are apes with access to computers. Somewhere along the line, it was decided that all the cool shit about space would be left to engineers and the rest of us would contend with wonder as light pollution dimmed the stars.
+
+Ok. Game on.
+
+I wonder why THE FUCK we don’t know when those three minutes are.
+
+[^cloud]: R. Cooke, M. Pettini and C. Steidel, [abstract, §2.1 and Table 1][cooke]. I used the exposure times in the text.
+
+[^date]: Two inferences. Both use the Planck observations. See Boylan-Kolchin and Weisz, [Table 1](https://arxiv.org/pdf/2103.15825#page=3). The first assumes the standard expansion history. The second allows extra energy early on to ease a disagreement over today’s expansion rate. Each margin is one standard deviation within its history. I used 525,960 minutes per year.
+
+[^rung]: I’m conceding a whole rung of the distance ladder. [Riess et al.](https://arxiv.org/abs/2401.04773) tested whether light from neighbouring stars threw Hubble’s distances off by more the farther away the Cepheids were. Webb and Hubble agreed on the mean distances.
 
 <!-- page break -->
 
