@@ -57,9 +57,9 @@ def fresh(blocks):
 def controls(addresses):
     """Replay only as far as needed. Require actual follow-up on the controls."""
     post = opened(4, 4, 80)
-    nearby = record(Room(post), 409 + LENGTH - 1, only={NEAR})[NEAR]
+    nearby = record(Room(post, track_first=False), 409 + LENGTH - 1, only={NEAR})[NEAR]
     assert min(nearby) == 409
-    held = record(Room(post, "held"), 4653 + LENGTH - 1, only=addresses)
+    held = record(Room(post, "held", track_first=False), 4653 + LENGTH - 1, only=addresses)
     assert max(min(held[p]) for p in addresses) == 4653
     return frozenset(relative(nearby)), {p: frozenset(relative(held[p])) for p in addresses}
 

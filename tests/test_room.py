@@ -15,6 +15,23 @@ HERE = Path(__file__).resolve().parents[1] / "growth/room-data"
 
 
 class RoomTests(TestCase):
+    def test_the_ledger_is_optional_for_the_post(self):
+        post = opened(4, 4, 80)
+        for rule in ("local", "held", "shared"):
+            full = Room(post, rule)
+            bare = Room(post, rule, track_first=False)
+            for _ in range(96):
+                full.step()
+                bare.step()
+                self.assertEqual((bare.mail, bare.edits), (full.mail, full.edits))
+            self.assertIsNone(bare.first)
+            self.assertEqual(bare.cells(), full.cells())
+            self.assertEqual(len(bare.mail), 384)
+            if rule == "local":
+                self.assertEqual(len(full.first), 3159)
+            with self.assertRaisesRegex(ValueError, "requires first arrivals"):
+                bare.row()
+
     def test_receipts(self):
         self.assertEqual(mean_company([0, 3, 1, 0]), Fraction(3, 2))
         for bad in ([], [0], [-1, 3]):

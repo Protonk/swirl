@@ -13,9 +13,10 @@ class Room:
 
     Local copies own their exits. In 'shared' the sheet is only a record of
     travel and all copies consult the same junction. 'held' allows no swaps.
+    Turn off track_first for observers who only need the passing mail.
     """
 
-    def __init__(self, post, rule="local"):
+    def __init__(self, post, rule="local", *, track_first=True):
         if rule not in ("local", "held", "shared"):
             raise ValueError("unknown forwarding rule")
         self.n, self.rule = post.n, rule
@@ -23,7 +24,9 @@ class Room:
         self.xyz = post.xyz
         self.time = 0
         self.mail = {tag: (ORIGIN, i) for i, tag in enumerate(post.letters) if tag}
-        self.first = {address: (0, tag) for tag, address in self.mail.items()}
+        self.first = None
+        if track_first:
+            self.first = {address: (0, tag) for tag, address in self.mail.items()}
         self.edits = {}
 
     def destination(self, sheet, i, j):
@@ -39,7 +42,8 @@ class Room:
             j = self.edits.get((owner, i), self.base[i])
             new = self.destination(sheet, i, j)
             moved[tag] = new, j
-            self.first.setdefault((new, j), (self.time+1, tag))
+            if self.first is not None:
+                self.first.setdefault(moved[tag], (self.time+1, tag))
             if self.rule != "held" and i < PORTS*self.n**3:
                 arrivals[owner, i//PORTS].append((i, j))
         for (owner, _), pair in arrivals.items():
@@ -55,6 +59,8 @@ class Room:
                        for sheet, i in self.mail.values())
 
     def row(self):
+        if self.first is None:
+            raise ValueError("this report requires first arrivals from release")
         counts = self.cells()
         folded = Counter()
         shells = Counter()

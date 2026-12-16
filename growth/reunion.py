@@ -71,7 +71,7 @@ def messages(pairs, sender, shared=False):
 
 def observe(stop=STOP):
     """Independent replay. Store only occupied knocks in each first exposure run."""
-    room = Room(opened(4, 4, 80))
+    room = Room(opened(4, 4, 80), track_first=False)
     first, rows = {}, defaultdict(list)
     for t in range(stop+1):
         if t:

@@ -119,7 +119,7 @@ def show_tapes():
     print("\nA star of silences. One bit per junction per knock, open at 80.")
     post = opened(4, 4, 80)
     for rule in ("local", "held"):
-        rows = record(Room(post, rule), 96)
+        rows = record(Room(post, rule, track_first=False), 96)
         print(" ", rule, census(rows, 96))
         print("  Through knock 5 at (-1,-3,-2)", report(rows[-1, -3, -2], 5))
     _, blocks = packet_blocks()
