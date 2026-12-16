@@ -4,7 +4,8 @@ import hashlib
 import json
 import os
 import subprocess
-from itertools import islice
+from itertools import islice, product
+from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from . import reunion
@@ -16,7 +17,7 @@ from .returns import DIDO, MOVED, Ledger, appointments, pennies
 from .room import Room, opened
 from .tapes import census, record, strip
 from .turn import history
-from .survey import HERE, build, run
+from .survey import HERE, build, compare_state, read_state, run
 
 
 def reference(n, seed, ticks, stride, mode, sigma):
@@ -117,45 +118,65 @@ def check_returns():
     print("Python and browser agree through 1,024 meetings in both worlds on receipts, continuations, orders and local answers.")
 
 
+def check_observers(browser, sigma):
+    assert browser["stamps"] == list(map(list, three_points(sigma)))
+    post80 = opened(4, 4, 80, sigma)
+    for j, rule in enumerate(("local", "held", "shared")):
+        copy = Room(post80, rule)
+        histories = record(copy, 96)
+        addresses = [[*sheet, i] for _, (sheet, i) in sorted(copy.mail.items())]
+        row, actual, summary, reports = browser["rooms"][j]
+        assert (row, actual) == (copy.row(), addresses), (sigma, rule)
+        assert summary == census(histories, 96), (sigma, rule)
+        assert decode(reports) == histories, (sigma, rule)
+    if sigma == 1:
+        _, blocks = packet_blocks()
+        predicted = {}
+        for side, start in [(-1, -234), (1, 650)]:
+            block = blocks[side]
+            for j in range(3):
+                predicted.update(strip(block, start + j*block.shift))
+        assert decode(browser["strips"]) == predicted
+        check_exposures(browser["exposures"], blocks)
+
+
+def check_post(exe, side, mode, seed, sigma):
+    args = (side, seed, 29, 4, mode, sigma)
+    post, rows, fifth = reference(*args)
+    with TemporaryDirectory() as folder:
+        path = Path(folder)/"post.bin"
+        bulk = run(exe, *args, rewind=True, state=path)
+        native = read_state(path, len(post.routes))
+    command = [os.environ.get("NODE", "node"), str(HERE/"check.js"), *map(str, args)]
+    browser = json.loads(subprocess.check_output(command, text=True))
+    compare_state((args, "Rust"), post, *native)
+    compare_state((args, "JS"), post, browser["state"]["exits"], browser["state"]["tags"])
+    assert rows == [list(row.values()) for row in bulk] == browser["rows"], args
+    assert browser["fifth"] == fifth, args
+    if side == 4 and mode == "mixed" and seed == 25:
+        check_observers(browser, sigma)
+    _, misses, horizon, left = follow(post, 16)
+    lap = browser["lap"]
+    hops = horizon if left else max(misses, default=0)
+    assert (lap["remaining"], lap["hops"]) == (left, hops)
+    assert lap["loss"] == [misses[i] for i in range(1, hops+1)]
+    return len(rows), (post.routes, post.letters)
+
+
 def check(exe):
     modes = ("mixed", "frozen", "equal", "frozen-equal", "weave", "frozen-weave", "chain")
-    count = 0
-    for mode in modes:
-        for sigma, seed in ((1, 25), (-1, 0xffffffff)):
-            args = (4, seed, 29, 4, mode, sigma)
-            post, rows, fifth = reference(*args)
-            bulk = [list(row.values()) for row in run(exe, *args, rewind=True)]
-            command = [os.environ.get("NODE", "node"), str(HERE/"check.js"), *map(str, args)]
-            browser = json.loads(subprocess.check_output(command, text=True))
-            assert rows == bulk == browser["rows"], args
-            assert browser["fifth"] == fifth, args
-            if mode == "mixed":
-                post80 = opened(4, 4, 80, sigma)
-                for j, rule in enumerate(("local", "held", "shared")):
-                    copy = Room(post80, rule)
-                    histories = record(copy, 96)
-                    addresses = [[*sheet, i] for _, (sheet, i) in sorted(copy.mail.items())]
-                    row, actual, summary, reports = browser["rooms"][j]
-                    assert (row, actual) == (copy.row(), addresses), (sigma, rule)
-                    assert summary == census(histories, 96), (sigma, rule)
-                    assert decode(reports) == histories, (sigma, rule)
-                if sigma == 1:
-                    _, blocks = packet_blocks()
-                    predicted = {}
-                    for side, start in [(-1, -234), (1, 650)]:
-                        block = blocks[side]
-                        for j in range(3):
-                            predicted.update(strip(block, start + j*block.shift))
-                    assert decode(browser["strips"]) == predicted
-                    check_exposures(browser["exposures"], blocks)
-            assert browser["stamps"] == list(map(list, three_points(sigma)))
-            _, misses, horizon, left = follow(post, 16)
-            lap = browser["lap"]
-            hops = horizon if left else max(misses, default=0)
-            assert (lap["remaining"], lap["hops"]) == (left, hops)
-            assert lap["loss"] == [misses[i] for i in range(1, hops+1)]
-            count += len(rows)
+    count = states = 0
+    for side, mode, seed in product((3, 4), modes, (25, 0xffffffff)):
+        if side % 2 and mode == "chain":
+            continue
+        a, straight = check_post(exe, side, mode, seed, 1)
+        b, crossed = check_post(exe, side, mode, seed, -1)
+        # Distinct launches under the same reversible rule cannot merge.
+        assert straight != crossed, (side, mode, seed)
+        count += a+b
+        states += 2
     print(count, "rows match across three players, including every box size.")
+    print("Every exit and tagged slot agrees at the final knock in", states, "runs.")
     print("All 384 letter addresses match across Python and JS in six open worlds.")
     print("All junction tapes and seals agree through knock 96 in those worlds.")
     print("Six complete strips predicted from the packet returns agree with replay through 8,192.")
@@ -172,5 +193,7 @@ def check(exe):
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("growth.check needs assertions enabled")
     with TemporaryDirectory() as folder:
         check(build(folder))

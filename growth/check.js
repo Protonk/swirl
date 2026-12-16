@@ -9,7 +9,9 @@ const Exposures=require("./exposures.js");
 const Reunion=require("./reunion.js");
 const {createHash}=require("node:crypto");
 const [n,seed,ticks,stride,mode,sigma]=process.argv.slice(2);
-if(mode==="mixed") {
+// These observer studies have their own seeds. Repeat them once per sign.
+const observers=+n===4 && mode==="mixed" && +seed===25;
+if(observers) {
   const {wind,rows}=windingTrial();
   assert.deepEqual(wind,[0,0,-1]);
   assert.deepEqual(rows[64],{t:64,circuits:21512,wound:0,height:-4,i:1414,report:1});
@@ -61,6 +63,9 @@ for(let t=0;t<=ticks;t++){
     rows.push([t,digest,p.length,count,longest,w,peak,ssd].map(String));
   }
 }
+// Leave out unused capacity and keep the forward state before the rewind.
+const state={exits:Array.from(p.exits.subarray(0,p.length)),
+             tags:Array.from(p.letters.subarray(0,p.length))};
 const {start,longest}=p.inspect();
 const lap=testLap(p,p.order.subarray(start,start+longest),16);
 for(let t=0;t<ticks;t++) {
@@ -69,11 +74,11 @@ for(let t=0;t<ticks;t++) {
 }
 assert.deepEqual(p.letters,tags);
 assert.deepEqual(p.exits,routes);
-const stamps=threePoints(+sigma).map(({t,home,bit,slot})=>[t, home, bit, slot]);
+const stamps=observers && threePoints(+sigma).map(({t,home,bit,slot})=>[t, home, bit, slot]);
 const rooms=[];
 let strips=[];
 const exposures={};
-if(mode==="mixed") {
+if(observers) {
   const map=release(4,4,80,+sigma);
   for(const rule of ["local","held","shared"]) {
     const room=new Room(map,rule);
@@ -132,4 +137,4 @@ if(mode==="mixed") {
     }
   }
 }
-console.log(JSON.stringify({rows,lap,stamps,fifth:Array.from(visits.first),rooms,strips,exposures}));
+console.log(JSON.stringify({rows,state,lap,stamps,fifth:Array.from(visits.first),rooms,strips,exposures}));

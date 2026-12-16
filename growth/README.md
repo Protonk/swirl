@@ -107,7 +107,7 @@ python3 experiments.py
 python3 -m unittest -v
 ~~~
 
-[post.py](post.py) is the direct integer referee. [post.js](post.js) and [native.rs](native.rs) use flat integer arrays for exits, tags and a second tag buffer. Each gate writes a disjoint block of exits. The browser uses a perspective projection on a canvas. Only the renderer interpolates corners. The native program needs a Rust compiler, with no crates. For example, on macOS or Linux run
+[post.py](post.py) is the direct integer referee. The pond uses the same `advance` operation. The [open Room](room.py) keeps track of which sheet owns an exit. [post.js](post.js) and [post.rs](post.rs) independently implement the closed post with flat integer arrays. Each gate writes a disjoint block of exits. The browser uses a perspective projection on a canvas. Only the renderer interpolates corners. The [native driver](native.rs) handles measurement and replay. It needs a Rust compiler, with no crates. For example, on macOS or Linux run
 
 ~~~sh
 rustc --edition=2021 -O growth/native.rs -o /tmp/swirl-post
@@ -118,6 +118,8 @@ cmp growth/observations.csv /tmp/swirl-observations.csv
 
 The arguments are side, seed, total knocks, reporting interval, post, switch and optional full rewind. The bulk output includes the integer sum of squared deviations at each width. [survey.py](survey.py) fixes the seeds and schedule. Each CSV row includes the final checksum at 2048, the mean longest share, the largest single-cell count across the sampled knocks and the mean $F_w$ values.
 
-With Node and Rust available, `python3 -m growth.check` compares 378 rows from all three players on side 4. Set `NODE` to the Node executable if needed. This compares checksums of all routes and tags, cycle counts, lengths, box maxima and squared errors. The native and browser rewind checks compare the full arrays to launch. The checksum is a replay aid. The proofs in [Who went round?](LAP.md) use the actual permutations.
+Append `state PATH` after the switch or optional `rewind` to save the final **forward** state to a new file. Read the slot count from the CSV. The file holds one exit per slot followed by one letter tag per slot, both in slot order as little-endian unsigned 32-bit integers. Zero in the second array means vacant. [read_state](survey.py) checks the length and reads both arrays.
+
+With Node and Rust available, `python3 -m growth.check` compares the three players on sides 3 and 4. Set `NODE` to the Node executable if needed. Try both launch choices for each of two seeds in all seven modes, omitting the chain on the odd grid. These 52 runs compare 1,188 rows of checksums, cycle counts, lengths, box maxima and squared errors. At knock 29 compare **every exit and every tag** against Python. The native and browser players also rewind both arrays to launch. The proofs in [Who went round?](LAP.md) use the actual permutations.
 
 **Try a change.** Keep the opening letter and the launch switch fixed. Let Alice recognize her whole junction instead of her own entrance. Which of the trips she now calls closed still brings the penny home?
