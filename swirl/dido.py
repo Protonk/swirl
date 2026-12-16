@@ -736,6 +736,19 @@ def penny_relay(door, flash, traveller=None):
     return door, None if traveller is None else traveller ^ door
 
 
+class PreviousKnock:
+    """Entrance 990 reads 997's previous occupancy, then refresh the lamp.
+    The face counts are calibrated on the two usual launches of seed 149.
+    """
+
+    def __init__(self):
+        self.lit = None
+
+    def read(self, occupied):
+        old, self.lit = self.lit, occupied
+        return None if old is None else (6 if old else 2)
+
+
 class CompanyReader:
     """One bit on reaching a junction. Silence during waits conveys nothing.
 

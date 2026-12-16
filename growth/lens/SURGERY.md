@@ -98,6 +98,8 @@ At 38 the traveller arrives at 443. Heads for a join. Tails for a split.
 
 This [arrangement](../../swirl/dido.py) was chosen for these two openings. It needs no clock. It gives the traveller one thing missing from both complete diaries. Somebody else kept watch between visits.
 
+Eleven knocks later a letter takes part in two successive exchanges. [Which clock survives?](CLOCK.md)
+
 ~~~sh
 python3 -m growth.lens.surgery
 python3 -m unittest -v tests.test_street tests.test_surgery
