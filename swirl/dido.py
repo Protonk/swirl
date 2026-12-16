@@ -695,6 +695,19 @@ def next_delays(tape, heard, other=None):
             and all(tape[(i-j) % n][0] == d for j, d in enumerate(reversed(heard)))}
 
 
+def exit_forecast(tape, heard, *, direct, spare=False):
+    """Try the calibrated forecast. Consult one exit only to settle a tie.
+
+    On the rider's own exit a direct road stands for 'other'. On the
+    visiting letter's input the convention is reversed. Neither convention
+    guarantees the old forecast survives a change of traffic.
+    """
+    answers = next_delays(tape, heard)
+    if len(answers) <= 1:
+        return answers
+    return next_delays(tape, heard, other=direct != spare)
+
+
 class WatchHand:
     """One travelling seal. Fit a penny at a meeting or a return to launch."""
 

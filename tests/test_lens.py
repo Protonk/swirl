@@ -4,9 +4,10 @@ from collections import Counter
 from copy import deepcopy
 from unittest import TestCase
 
+from growth.lens.gates import trials
 from growth.lens.passages import (CALIBRATE, PERIOD, TRIAL, census, checkpoint,
                                   formations, period, run, table)
-from swirl.dido import EntranceClock, next_delays
+from swirl.dido import EntranceClock, exit_forecast, next_delays
 
 
 class LensTests(TestCase):
@@ -56,6 +57,8 @@ class LensTests(TestCase):
             nine = [r.delay for r in later[i:i+9]]
             self.assertEqual(next_delays(self.tape, nine, later[i+8].other),
                              {later[i+9].delay})
+            self.assertEqual(exit_forecast(self.tape, nine, direct=later[i+8].direct),
+                             {later[i+9].delay})
         self.assertEqual(next_delays(self.tape, [78]*9), {66, 74})
         self.assertEqual(next_delays(self.tape, [78]*10), set())
 
@@ -73,3 +76,23 @@ class LensTests(TestCase):
         clock.hear(14, True)
         clock.hear(18, False)
         self.assertEqual((clock.decided, clock.other), (14, False))
+
+    def test_a_true_reply_can_spoil_the_forecast(self):
+        runs = {(r.wake, r.port): r for r in trials(self.room)}
+        for wake, other, expected in ((4308, True, 74), (4334, False, 66)):
+            original, via665, via648 = (runs[wake, i] for i in (None, 665, 648))
+            self.assertEqual(original.exits, (not other, not other, other))
+            self.assertEqual(via665.exits, (False, False, not other))
+            self.assertEqual(via648.exits, (True, True, not other))
+            for r in (original, via665, via648):
+                self.assertEqual(r.appointments[:9],
+                                 tuple((n, 78) for n in (0,2,3,5,6,7,9,10,11)))
+                self.assertEqual((r.other, r.forecast), (other, expected))
+            self.assertEqual(original.appointments[9][1], expected)
+            self.assertEqual(via665.appointments[:10], original.appointments[:10])
+            self.assertEqual([d for _, d in via648.appointments[9:14]], [None]*4+[82])
+            self.assertEqual(via648.appointments[13][0] - via648.appointments[8][0],
+                             6 if other else 5)
+            self.assertEqual((via665.first_change, via648.first_change), (11, 11))
+            self.assertEqual((via665.pair_change, via648.pair_change),
+                             (91 if other else 81, 79))

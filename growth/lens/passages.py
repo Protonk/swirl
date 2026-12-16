@@ -22,6 +22,7 @@ class Report(NamedTuple):
     delay: int
     other: bool
     decided: int
+    direct: bool
 
     def public(self):
         return self.delay, self.other
@@ -42,6 +43,11 @@ def entrances(room):
         if slot < PORTS * room.n**3:
             gates[sheet, slot//PORTS][slot] = seal
     return gates
+
+
+def direct(room, town, slot):
+    """Inspect just this exit, before departure. Does it skip the private wait?"""
+    return room.edits.get((town, slot), room.base[slot]) < PORTS * room.n**3
 
 
 class Readers:
@@ -66,7 +72,7 @@ class Readers:
                 if seal == RIDER and slot in clocks:
                     clock = clocks[slot]
                     result = Report(now, (gate[0], slot), now-clock.start,
-                                    clock.other, clock.decided)
+                                    clock.other, clock.decided, direct(room, gate[0], slot))
         return result
 
 

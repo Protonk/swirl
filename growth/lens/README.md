@@ -45,6 +45,27 @@ After 359 passes, mark the first subsequent knock with any mail at the junction.
 
 The answer was available 63 knocks before Dido woke. Her request at the ninth stop comes 74 knocks after the junction would have had to keep it. One bit is the size of the reply. The passive experiment supplies the watches, the ability to recognize both seals, and a pending question at each marked entrance.
 
+## Send someone to find out
+
+First give Dido permission to look down her own road before she leaves. Does she go straight to another house, or must she wait on the way? In the two disputed cases, straight means yes. Try the nine readings alone and use the road only to break a tie. This works at all 36 starts on the untouched post.
+
+There is a catch. Call the passage of 359 at entrance 668 time zero. The roads **already differed at zero**. They still differed at four when the disputed visit took place. In both towns the two entrances traded exits at sixteen. By the time Dido arrived at 78 the sign was right. Someone who knew which entrance would matter could have made the forecast at zero by reading the sign backwards. Dido was asleep.
+
+Now [introduce one letter](gates.py) at time one, before the visit. The referee books the junction, supplies seal 385 and puts it one town ahead on entrance 211 or 577. Each choice takes three knocks to get there. All subsequent motion and switching obey the ordinary post. Run each choice from the same checkpoint in each town. The appointment costs us advance knowledge of where to send someone.
+
+At four the visitor arrives through 665 or 648. Its input has the same setting in both towns. There is one other arrival. The two trade exits after leaving. From here on the other mail can use and change the switch. At 78 read the visitor’s input just before departure. On either route a **wait** means yes. The visitor itself has moved on.
+
+| Wake | What Dido hears through nine | Answer on either spare input | Old forecast | Following calls via 665 | Following calls via 648 |
+|---:|---|---|---:|---|---|
+| 4,308 | Nine 78s | Yes | 74 | 74 | — — — — 82 |
+| 4,334 | Nine 78s | No | 66 | 66 | — — — — 82 |
+
+Each dash is a visit to an entrance where the watch has yet to see 359 since installation at 4,096. Private waits are still omitted.
+
+Compare the positions of all 384 original letters after each knock through 91. Both interventions first move someone off course at eleven. With 665 the two travellers themselves keep their old paths through the tenth report. The first deviation of either comes at 91 or 81 respectively. With 648 it comes at 79 in both towns.
+
+**The visitor can bring back the right answer and spoil the forecast.** Even the four silences and the 82 agree. Keep Dido’s clock running and the 82 comes six knocks after her ninth report in the first town, five in the second.
+
 ## Replay
 
 From the Swirl root run
