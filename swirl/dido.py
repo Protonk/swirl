@@ -669,14 +669,17 @@ class PegMail:
 
 
 class WatchHand:
-    """One travelling seal. A penny, when fitted, counts company on arrival."""
+    """One travelling seal. Fit a penny at a meeting or a return to launch."""
 
-    def __init__(self, penny=False):
-        self.face = False if penny else None
+    def __init__(self, penny=None):
+        if penny not in (None, "company", "home"):
+            raise ValueError("choose no penny, company, or home")
+        self.penny = penny
+        self.face = None if penny is None else False
 
-    def cross(self, company):
+    def cross(self, *, company, home):
         # The same flip undoes this arrival when leaving in reverse.
-        if self.face is not None and company:
+        if (self.penny == "company" and company) or (self.penny == "home" and home):
             self.face = not self.face
 
     def accepts(self, face_at_mark):

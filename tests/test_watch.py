@@ -5,7 +5,7 @@ from unittest import TestCase
 
 from growth.peg import DIDO, MOVED, Stop, repeat_interval
 from growth.turn import Pond
-from growth.watch import DELAY, MODES, PULSE, census, delayed, plant, rehearsal, run
+from growth.watch import DELAY, MODES, PULSE, census, chase, delayed, plant, rehearsal, run
 
 
 SPAN = Q(9, 8)
@@ -28,11 +28,20 @@ class WatchTests(TestCase):
             self.assertEqual(early.duration, SPAN/PULSE**10)
             self.assertEqual(len(early.reply), 2)
             self.assertEqual(plant(DIDO, early).mistake, Stop(4, "post", "keep"))
-            r = rehearsal(mode, penny=True)
+            r = rehearsal(mode, penny="company")
             self.assertEqual(r.contacts, 2)
             self.assertEqual(r.reply, r.outward if mode == "fresh" else r.outward[::-1])
             self.assertEqual(r.duration, SPAN)
             self.assertTrue(plant(DIDO, r).verified)
+
+    def test_one_mark_for_two_distinct_intervals(self):
+        short = SPAN/PULSE**10
+        a, b = (run(t, "fresh") for t in (short, SPAN))
+        self.assertNotEqual(a.outward, b.outward)
+        self.assertEqual((a.outward[-1], a.partial), (b.outward[-1], b.partial))
+        self.assertEqual((a.duration, b.duration), (short, short))
+        for cut in (short, SPAN):
+            self.assertEqual(run(cut, "fresh", penny="home").duration, cut)
 
     def test_the_entrance_has_a_past(self):
         # One uniform pulse per knock, reflecting opening. The fresh copy
@@ -47,7 +56,7 @@ class WatchTests(TestCase):
 
     def test_cut_inside_a_dwell(self):
         for mode in MODES:
-            opts = dict(penny=mode != "live")
+            opts = dict(penny=None if mode == "live" else "company")
             x, y = SPAN, SPAN*DELAY
             self.assertTrue(PULSE**11 < x < y < PULSE**13)
             exact = [run(t, mode, **opts) for t in (x, y)]
@@ -80,7 +89,7 @@ class WatchTests(TestCase):
         for crossed, seal, period, visits in ((True, 4, 2088, 105),
                                               (False, 7, 4848, 162),
                                               (True, 7, 4848, 196)):
-            r = rehearsal("live", penny=True, crossed=crossed, seal=seal)
+            r = rehearsal("live", penny="company", crossed=crossed, seal=seal)
             self.assertEqual((r.outcome, len(r.reply)-1, r.contacts), ("cycle", period, visits))
             self.assertIsNone(plant(DIDO, r))
             p = Pond(crossed)
@@ -106,7 +115,7 @@ class WatchTests(TestCase):
             self.assertEqual((p.routes, p.letters), before)
 
     def test_cutoff_is_not_a_cycle_and_an_occupied_start_stays_occupied(self):
-        short = rehearsal("live", penny=True, limit=2087)
+        short = rehearsal("live", penny="company", limit=2087)
         busy = rehearsal("live", seal=2)
         self.assertEqual((short.outcome, busy.outcome), ("limit", "occupied"))
         for r in (short, busy):
@@ -117,9 +126,54 @@ class WatchTests(TestCase):
             run(1.125, "fresh")
 
     def test_both_openings_and_every_seal(self):
-        for mode in ("fresh", "undo"):
-            self.assertEqual(census(mode, False), {"exact": 5, "wrong": 9})
-            self.assertEqual(census(mode, True), {"exact": 8, "wrong": 6})
-        self.assertEqual(census("live", False), {"exact": 5, "wrong": 8, "occupied": 1})
-        self.assertEqual(census("live", True),
+        for mode in ("fresh", "undo", "chase"):
+            self.assertEqual(census(mode, None), {"exact": 5, "wrong": 9})
+            n = 6 if mode == "chase" else 8
+            self.assertEqual(census(mode, "company"), {"exact": n, "wrong": 14-n})
+            self.assertEqual(census(mode, "home"), {"exact": 14})
+        self.assertEqual(census("live", None), {"exact": 5, "wrong": 8, "occupied": 1})
+        self.assertEqual(census("live", "company"),
                          {"exact": 2, "wrong": 8, "cycle": 3, "occupied": 1})
+        self.assertEqual(census("live", "home"), {"exact": 10, "wrong": 3, "occupied": 1})
+
+    def test_a_running_hand_can_be_caught_twice(self):
+        early = chase(SPAN)
+        self.assertEqual(early.duration, SPAN/PULSE**10)
+        self.assertEqual(plant(DIDO, early).mistake, Stop(4, "post", "keep"))
+        for cut in (SPAN, SPAN*DELAY):
+            c = chase(cut, penny="company")
+            self.assertEqual(c.matches, (
+                (6, 2, (3, 2), (True, False), cut/PULSE**10),
+                (9, 9, (2, 3), (False, False), cut)))
+        # The homeward flip on the boundary is already visible at contact.
+        self.assertEqual(chase(PULSE**10, penny="home").matches, (
+            (4, 0, (3, 0), (True, False), 1),
+            (8, 8, (3, 0), (False, False), PULSE**10)))
+
+    def test_range_of_the_home_penny(self):
+        # Independent certificate for every real cut below 20 pulses.
+        # Collect slot entrances before 40 directly from the pond. For a
+        # repeat at u < t, the earliest cut spoiling the chase is t-u/2.
+        least = []
+        for crossed in (False, True):
+            for seal in range(1, 8):
+                p = Pond(crossed)
+                home = slot = p.positions()[seal]
+                t = flips = 0
+                previous = {}
+                while t < 40:
+                    key = (slot, flips % 2)
+                    if key in previous:
+                        # Only the latest repeat can minimize 2t-u.
+                        least.append(2*t-previous[key])
+                    previous[key] = t
+                    t += p.place[slot][1]+1
+                    p.step()
+                    slot = p.positions()[seal]
+                    flips += (slot == home)
+        self.assertEqual(min(least), 40)
+        for cut, expected in ((PULSE**20/DELAY, PULSE**20/DELAY),
+                              (PULSE**20, 1), (PULSE**20*DELAY, DELAY)):
+            for mode in ("fresh", "undo"):
+                self.assertEqual(run(cut, mode, penny="home").duration, expected)
+            self.assertEqual(chase(cut, penny="home").duration, expected)
