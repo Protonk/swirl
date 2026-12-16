@@ -628,6 +628,28 @@ def paired_windows(flash_dates):
         yield even
 
 
+def street_age(calls):
+    """Date waking on the sixteen streets of growth/WHEN.md.
+
+    One reading per audible appointment, starting with the lone caller
+    who wakes us. There are no empty appointments up to the verdict in
+    this deal. A hand with three positions advances once per appointment.
+    """
+    hand = singles = 0
+    for count in calls:
+        if count not in (1, 2) or (not singles and count != 1):
+            raise ValueError("start with the waking caller, then give ones or twos")
+        if count == 1:
+            singles += 1
+            if singles == 11:
+                even = hand
+            if singles == 47:
+                odd = (hand + even - 1) % 3
+                return 1416 + 8*(even + odd)
+        hand = (hand + 1) % 3
+    return None
+
+
 def mean_company(counts):
     """Each reporting cell sends its letter count once, including all waits."""
     pairs = letters = 0
