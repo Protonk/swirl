@@ -15,6 +15,7 @@ Open a title for the full Markdown text. The second column links to the PDF and 
 | [The Address of a Zero](the-address-of-a-zero/the-address-of-a-zero.md) | [PDF](the-address-of-a-zero/the-address-of-a-zero.pdf) | Which finite word gives the printer away? |
 | [The Dark Window](the-dark-window/the-dark-window.md) | [PDF](the-dark-window/the-dark-window.pdf) | What is going round the pond? |
 | [The First Free Choice](the-first-free-choice/the-first-free-choice.md) | [PDF](the-first-free-choice/the-first-free-choice.pdf) | The lamp says `01`. Can you deal the cards that made it say so? |
+| [The Intercalary Letter](the-intercalary-letter/the-intercalary-letter.md) | [PDF](the-intercalary-letter/the-intercalary-letter.pdf) | What does it cost to keep a promise about calendars? |
 | [The Middle Payment](the-middle-payment/the-middle-payment.md) | [PDF](the-middle-payment/the-middle-payment.pdf) | If the observation is over, what can we still be waiting for? |
 | [The Two Children of 342](the-two-children-of-342/the-two-children-of-342.md) | [PDF](the-two-children-of-342/the-two-children-of-342.pdf) | If you could identify every parameter, would the experiment have just one explanation? |
 | [Three Minutes Exactly](three-minutes-exactly/three-minutes-exactly.md) | [PDF](three-minutes-exactly/three-minutes-exactly.pdf) | What would a star look like in a universe where P = NP? |
