@@ -10,8 +10,6 @@ Excuse me?! In what universe can you tell me what was going on three minutes aft
 
 We know some things about those three minutes to a gnat’s ass. For twenty hours and twenty minutes the Keck telescope collected light from one quasar. From the colours a cloud took out of that light, and with six other clouds to go by, we can tell you how much deuterium those minutes left us. For every hundred million atoms of ordinary hydrogen, 2,527 of the heavy kind, give or take thirty.[^cloud]
 
-The microwave glow that got loose [about 380,000 years later](https://science.nasa.gov/mission/webb/big-bang-q-and-a/) is now at −270.4 °C or −454.8 °F. We can [map differences](https://science.nasa.gov/mission/wmap/wmap-overview/) of 0.0001 °C. [xkcd](https://xkcd.com/54/) put its [spectrum](https://science.nasa.gov/mission/cobe/science/) on a [T-shirt](https://www.explainxkcd.com/wiki/index.php/Science#T-shirt_explanation).
-
 All right. Here’s the age of the universe in years.
 
 13,797 million years, give or take 23 million.\
@@ -23,15 +21,19 @@ And yet it moves! The two ages are 551 million years apart. Take the full 23 mil
 
 Where did it go? Let’s agree for the sake of argument that it’s not in the Cepheids. (Don’t know what those are? That’s ok, the difference isn’t there!)[^rung]
 
-If I ask you how long a [ladder][ladder] is and you tell me in exquisite detail how well you know the position of one of the rungs, I’m in a fix. For all I know you’ve just told me how long the ladder is and I’m too dumb to see it. So I shut up.
+I ask how long a [ladder][ladder] is. You tell me in exquisite detail where one rung is. I’m in a fix. For all I know you’ve just told me how long the ladder is and I’m too dumb to see it. So I shut up.
 
 Do I have to catch you in a mistake about a single star before I’m entitled to ask you again?
 
 I believe you about the rung. Take me the rest of the way.
 
-People do work of staggering beauty to narrow the gap, all the while asking “Is this computer lying to me?” “Could my detector be broken?” “How will my PhD student get a job?”
+The [next rung](https://science.nasa.gov/blogs/webb/2023/09/12/webb-confirms-accuracy-of-universes-expansion-rate-measured-by-hubble-deepens-mystery-of-hubble-constant-tension/) is made of exploding stars. We use distances from Cepheids to learn how bright one kind of explosion is. Then we run the arithmetic backwards, well beyond the last visible Cepheid.
 
-Everyone is doing their level best and the disagreement persists.
+There are exploding stars in that 13,246.
+
+There’s good money in simulating exploding stars. In 2002 the US Department of Energy gave the University of Chicago’s Flash Center [a $22 million contract](https://chronicle.uchicago.edu/021121/flash.shtml). How far could we trust a computer about an explosion? Our nuclear weapons were getting older.
+
+[Robert Rosner](https://chronicle.uchicago.edu/010104/simulation.shtml), who ran the place, went on to help set the [Doomsday Clock](https://thebulletin.org/wp-content/uploads/2016/01/2016-doomsday-clock-statement-final5.pdf#page=3). The night we finished those twenty hours and twenty minutes at Keck, it stood at three minutes to midnight.
 
 Take these anomalies as invitations to enter the world of physics as a peer. You and I are apes with access to computers. Somewhere along the line, it was decided that all the cool shit about space would be left to engineers and the rest of us would contend with wonder as light pollution dimmed the stars.
 
@@ -41,9 +43,9 @@ I wonder why THE FUCK we don’t know when those three minutes are.
 
 [^cloud]: R. Cooke, M. Pettini and C. Steidel, [abstract, §2.1 and Table 1][cooke]. I used the exposure times in the text.
 
-[^date]: Two inferences. Both use the Planck observations. See Boylan-Kolchin and Weisz, [Table 1](https://arxiv.org/pdf/2103.15825#page=3). The first assumes the standard expansion history. The second allows extra energy early on to ease a disagreement over today’s expansion rate. Each margin is one standard deviation within its history. I used 525,960 minutes per year.
+[^date]: Boylan-Kolchin and Weisz, [Table 1](https://arxiv.org/pdf/2103.15825#page=3) and [p. 4](https://arxiv.org/pdf/2103.15825#page=4). Both ages are inferred from Planck data. The first assumes the standard expansion history. The second allows extra energy early on and uses additional observations, including supernovae. Each margin is one standard deviation within its history. I used 525,960 minutes per year.
 
-[^rung]: I’m conceding a whole rung of the distance ladder. [Riess et al.](https://arxiv.org/abs/2401.04773) tested whether light from neighbouring stars threw Hubble’s distances off by more the farther away the Cepheids were. Webb and Hubble agreed on the mean distances.
+[^rung]: [Riess et al.](https://arxiv.org/abs/2401.04773) used Webb to separate stars that ran together for Hubble. The mean distances agreed.
 
 <!-- page break -->
 
