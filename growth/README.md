@@ -34,6 +34,8 @@ In [**Two letters for a watch**](WATCH.md) the companion has to place the peg. A
 
 In [**When to stop focusing**](lens/README.md) two letters travel together. Dido rides one and asks each entrance how long ago the other passed.
 
+In [**Six knocks behind**](lens/READING.md) the old mail prepares a road for a reader. A second letter carries the result.
+
 ## Why do I keep seeing a square?
 
 Try [letter 9980](index.html#view=rider&tag=9980). At the opening knock, 64, it has made sixteen laps of one square. Choose **Find fifth junction**. The first exchange happens on knock 2817, when only 9980 and 9884 are present at one junction. They take the old exits. Letter 9980 gets home once more, completing lap 705. It comes back to the exchanged port at 2821, then [arrives at a fifth junction](index.html#view=rider&tag=9980&tick=2822) at 2822. The original player stopped at 2048.

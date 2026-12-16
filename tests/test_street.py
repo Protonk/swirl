@@ -1,0 +1,89 @@
+"""Check the small station against the full moving post, with no cut at the exit."""
+
+from copy import deepcopy
+from unittest import TestCase
+
+from growth.lens.passages import run
+from growth.lens.street import (COMPANION, LAG, PHASES, READER, RESIDENT, STEP,
+                                WEST, certify_street, checkpoint, company,
+                                entrance, launch, transitions)
+from growth.packets import packet_blocks
+
+
+class StreetTests(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.start = checkpoint()
+        cls.rows = transitions(cls.start)
+
+    def test_preparation_by_the_previous_mail(self):
+        _, blocks = packet_blocks()
+        self.assertEqual((blocks[1].period, blocks[1].shift), (2*STEP, 8))
+        certify_street(self.start)
+        fresh = transitions(self.start, fresh=True)
+        for (odd, phase, carry), result in self.rows.items():
+            with self.subTest(odd=odd, phase=phase, carry=carry):
+                self.assertEqual(fresh[odd, phase, carry], self.rows[1, phase, carry])
+                if phase is None or (odd, phase) in ((0,2), (1,4)):
+                    expected = None
+                elif carry:
+                    expected = COMPANION
+                else:
+                    expected = RESIDENT if (odd, phase) == (0,4) else None
+                self.assertEqual(result.following, expected)
+                self.assertEqual(result.left, int(phase is not None)+carry-int(expected is not None))
+
+    def test_the_old_question_changes_before_the_reader_comes(self):
+        # The only resident is in town 150. The reader gets there at 4616.
+        ref = run(deepcopy(self.start), 4348)
+        for phase, expected in zip(PHASES, ((4268,True), (4270,True), (4271,False), (4271,False))):
+            records = run(launch(self.start, [None]*20 + [phase]), 4348)
+            self.assertEqual([(r.knock,r.address,r.delay,r.direct) for r in records],
+                             [(r.knock,r.address,r.delay,r.direct) for r in ref])
+            ninth, tenth = records[-2:]
+            self.assertEqual((ninth.knock, ninth.decided, ninth.other), (4345,*expected))
+            self.assertEqual(tenth.delay, 66)
+
+    def test_empty_and_occupied_can_sound_the_same_forever(self):
+        for odd, phase in ((0, 2), (1, 4)):
+            for incoming in (False, True):
+                blank = self.rows[odd, None, incoming]
+                filled = self.rows[odd, phase, incoming]
+                self.assertEqual(blank.company, filled.company)
+                self.assertEqual(blank.calls, filled.calls)
+                self.assertIsNone(blank.following)
+                self.assertIsNone(filled.following)
+                self.assertEqual(blank.left+1, filled.left)
+        self.assertEqual(self.rows[0, 4, False].following, RESIDENT)
+
+    def test_whole_post(self):
+        # Exercise every row on the same street, including a final vacant section.
+        word = (0, 2, 4, 0, 0, 2, 2, 0, 4, 4, 2, 4, 4, 2, 4, None,
+                4, 0, None, None, None)
+        room = launch(self.start, word)
+        control = deepcopy(self.start)
+        carry = None
+        covered = set()
+        for j, phase in enumerate(word):
+            key = (j%2, phase, carry is not None)
+            covered.add(key)
+            row = self.rows[key]
+            heard, calls = [], []
+            for t in range(STEP):
+                self.assertTrue(all(room.mail[k] == a for k, a in control.mail.items()))
+                if t in (0, LAG):
+                    entering = [k for k,a in room.mail.items() if a == entrance(WEST+j)]
+                    expected = [READER] if t == 0 else [] if carry is None else [carry]
+                    self.assertEqual(entering, expected)
+                bit = company(room, READER)
+                if bit is not None:
+                    calls.append(bit)
+                    if bit:
+                        heard.append(t)
+                room.step()
+                control.step()
+            self.assertEqual(tuple(calls), row.calls)
+            self.assertEqual(tuple(heard), row.company)
+            if row.following != COMPANION:
+                carry = RESIDENT+j if row.following == RESIDENT else None
+        self.assertEqual(covered, set(self.rows))
