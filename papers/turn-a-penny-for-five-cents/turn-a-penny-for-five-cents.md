@@ -63,8 +63,8 @@ Keep the row of $m+1$ on $w$. Allow Alice to change **even the wording of the qu
 Read $w$ just before the last move in a cheapest replay. Zero means some input passes, one means none can. Start at $p=0$, $xy=10$.
 
 ~~~text
-python3 grains.py --table 0001
-python3 grains.py --table 0000
+python3 -m swirl.grains --table 0001
+python3 -m swirl.grains --table 0000
 ~~~
 
 Same 269 grains. Same wires. The turn costs nine and then thirty-one. The [finite check](https://github.com/Protonk/swirl/blob/88ea8c25e718c9436658816e2f97a76601b6387a/test_grains.py#L72-L96) compares all 64 starting columns with all 64 endings, including changes to the question.

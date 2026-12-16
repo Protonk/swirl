@@ -5,8 +5,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from dido import FlockSetup
-from flock import coordinates
+from swirl.dido import FlockSetup
+from swirl.flock import coordinates
 
 
 def diagram():

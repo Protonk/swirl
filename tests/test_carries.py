@@ -4,8 +4,8 @@ from fractions import Fraction
 from itertools import islice
 import unittest
 
-from carries import address, columns, price, replay
-from dido import canonical_units, corrected_sum, decimal_sum
+from swirl.carries import address, columns, price, replay
+from swirl.dido import canonical_units, corrected_sum, decimal_sum
 
 
 class CarryTests(unittest.TestCase):

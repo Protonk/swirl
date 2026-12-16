@@ -6,8 +6,8 @@ from math import exp, floor, log1p, log2
 from random import Random
 from typing import NamedTuple
 
-from dido import delayed_echo_score, echo_spread, extreme_joins, first_echo_gap, penny_bound
-from dido import shared_stride_range, sliding_count_variance, third_echo_score
+from .dido import delayed_echo_score, echo_spread, extreme_joins, first_echo_gap, penny_bound
+from .dido import shared_stride_range, sliding_count_variance, third_echo_score
 
 
 class Join(NamedTuple):

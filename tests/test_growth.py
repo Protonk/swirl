@@ -4,7 +4,7 @@ from copy import deepcopy
 from itertools import permutations
 from unittest import TestCase
 
-from dido import home_gaps
+from swirl.dido import home_gaps
 from growth.laps import (LENGTHS, MAP, follow, gate_step, home_lamp, journey,
                          omit_squares, period, streaks, three_points)
 from growth.launch import crossed, signed_interval

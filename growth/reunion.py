@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 from itertools import product
 
-from dido import TURN_GATE, tell_friend, turn_penny
+from swirl.dido import TURN_GATE, tell_friend, turn_penny
 from . import gibbs
 from .exposures import LENGTH, PERIOD, STARTS, WIDTH, fresh, listen, tape, windows
 from .packets import packet_blocks

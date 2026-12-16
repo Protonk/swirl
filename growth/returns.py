@@ -4,7 +4,7 @@ import argparse
 from fractions import Fraction as Q
 from itertools import islice
 
-from dido import DoorKeeper
+from swirl.dido import DoorKeeper
 from .return_flow import EMPTY, Action, digit, join, program, toromi_join
 
 ALICE, DIDO, MOVED = Q(5, 4), Q(7, 4), Q(1751, 1000)

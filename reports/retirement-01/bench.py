@@ -8,8 +8,8 @@ import sys
 
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from clocks import walk
-from dido import door_bounds, meeting_points
+from swirl.clocks import walk
+from swirl.dido import door_bounds, meeting_points
 from growth.returns import ALICE, DIDO, MOVED, appointments, pennies
 
 BALANCE = Q(5, 3)

@@ -3,9 +3,9 @@ import unittest
 from fractions import Fraction
 from random import Random
 
-from dido import FlockSetup, excludes_seven, heading_counts, signed_travel
-from eighth_bird import CLOSED, OPEN, collision, late_crossing
-from flock import Bird, DT, FORWARD, SPEED, coordinates, moved, partner_law, release, run
+from swirl.dido import FlockSetup, excludes_seven, heading_counts, signed_travel
+from swirl.eighth_bird import CLOSED, OPEN, collision, late_crossing
+from swirl.flock import Bird, DT, FORWARD, SPEED, coordinates, moved, partner_law, release, run
 
 
 class GeometryTests(unittest.TestCase):

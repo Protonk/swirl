@@ -9,9 +9,9 @@ from fractions import Fraction as Q
 from itertools import product
 from math import floor, prod
 
-from clocks import rounded_span_law
-from dido import bet_on_pennies
-from echo_joins import switch_chance
+from .clocks import rounded_span_law
+from .dido import bet_on_pennies
+from .echo_joins import switch_chance
 
 
 def log_bounds(z):

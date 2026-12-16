@@ -121,7 +121,7 @@ Three readings are necessary. With dates fixed in advance she needs four. The ea
 
 **Finite check.** For each direction take all sixteen starts on the little circle and all ten on the larger one. Count meetings between consecutive visits of the seal, including the departure and stopping before the return. These parities repeat after sixteen or ten returns. The face itself repeats after at most two such blocks, so 160 is a common period.
 
-The [search](appointments.py) pairs each of the 26 positive records with each of the 26 negative ones. A fixed schedule succeeds when every pair differs somewhere on it. All triples of distinct residues fail. Repeating a residue only repeats a face. For a choice made after looking, split the records by the face seen. Both branches must succeed with one fewer reading each. Checking the next 160 returns per reading covers every possible wait. Two readings fail. Three fail through 24. The [reader](../dido.py) above succeeds on all 52 records.
+The [search](appointments.py) pairs each of the 26 positive records with each of the 26 negative ones. A fixed schedule succeeds when every pair differs somewhere on it. All triples of distinct residues fail. Repeating a residue only repeats a face. For a choice made after looking, split the records by the face seen. Both branches must succeed with one fewer reading each. Checking the next 160 returns per reading covers every possible wait. Two readings fail. Three fail through 24. The [reader](../swirl/dido.py) above succeeds on all 52 records.
 
 ## Replay
 

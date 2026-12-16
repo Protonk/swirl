@@ -3,7 +3,7 @@
 from collections import Counter, deque
 from typing import NamedTuple
 
-from dido import exposure_penny
+from swirl.dido import exposure_penny
 from .packets import packet_blocks
 from .room import Room, opened
 from .tapes import record, relative, strip

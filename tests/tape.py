@@ -5,7 +5,7 @@ from fractions import Fraction as Q
 from itertools import product
 from math import floor
 
-from echo_joins import switch_chance
+from swirl.echo_joins import switch_chance
 
 
 def pairs(u, p, face):

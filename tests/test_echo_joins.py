@@ -8,12 +8,12 @@ from math import floor, log2
 from random import Random
 from unittest.mock import Mock
 
-import zero_post
-from clocks import rounded_span_law
-from dido import delayed_echo_score, echo_spread, extreme_joins, first_echo_gap
-from dido import penny_bound, shared_stride_range, third_echo_score
-from echo_joins import Join, deliver, joins, receiver, reports
-from experiments import variance
+from swirl import zero_post
+from swirl.clocks import rounded_span_law
+from swirl.dido import delayed_echo_score, echo_spread, extreme_joins, first_echo_gap
+from swirl.dido import penny_bound, shared_stride_range, third_echo_score
+from swirl.echo_joins import Join, deliver, joins, receiver, reports
+from swirl.laws import variance
 from tests.tape import tape_law
 
 

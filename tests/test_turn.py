@@ -3,7 +3,7 @@
 from collections import Counter
 from unittest import TestCase
 
-from dido import gaze_candidates, meeting_penny, read_invitations
+from swirl.dido import gaze_candidates, meeting_penny, read_invitations
 from growth.post import PORTS, advance
 from growth.turn import (PERIOD, PHASES, TIMES, Pond, boat, current, history, lamp,
                          laps, neighbours, rider, school)

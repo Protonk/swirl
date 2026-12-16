@@ -52,7 +52,7 @@ Take an even knock $e$. The windows beginning at $e-1$ and $e$ contain the same 
 
 Alice reads one start in four. Dido reads the start two places farther round that clock, since six leaves two on division by four. Between them they read every other start. **Exactly one of each agreeing pair reaches the observers.**
 
-The penny settles existence. Give them a counter and twice the number of flashes counts every qualifying window. Give them dates and they can [name the starts](../dido.py) as well. Subtract six from the date of a flash. If the start is odd, include its successor. If even, include its predecessor. The receipt at 58 recovers a reading that would have finished at 57.
+The penny settles existence. Give them a counter and twice the number of flashes counts every qualifying window. Give them dates and they can [name the starts](../swirl/dido.py) as well. Subtract six from the date of a flash. If the start is odd, include its successor. If even, include its predecessor. The receipt at 58 recovers a reading that would have finished at 57.
 
 The last occupied knock in these strips is 514. Even allowing a start before first contact adds no positive window. Here the finite trial settles the question for the entire passage.
 

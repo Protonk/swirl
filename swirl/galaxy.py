@@ -12,7 +12,7 @@ from math import asin, cos, pi, sin, sqrt
 from random import Random
 from typing import NamedTuple
 
-from dido import galaxy_turn
+from .dido import galaxy_turn
 
 
 NAMES = "ADE"

@@ -14,7 +14,7 @@ For the second pass I kept the record fixed, changed one operation at a time, th
 
 **[Three Minutes Exactly](../../papers/three-minutes-exactly/three-minutes-exactly.md).** The original offered as many exterior readings as Dido liked. The calculation bisects twice to hit compactness 0.15. Reading back 0.15 is a check on the fit. The two printed central densities are rounded independently.
 
-Hold those two inputs fixed. [The second integration](surfaces.py) advances $w=\sqrt q$ by midpoint steps and interpolates to the surface. [The original](../../condensate.py) advances enthalpy by fourth-order Runge–Kutta and bisects the last step. From [the scaled equations](../../reading/README.md#10-two-stars), $dw/dx=(1+4w)(dh/dx)/2$. Both methods use the same equilibrium model.
+Hold those two inputs fixed. [The second integration](surfaces.py) advances $w=\sqrt q$ by midpoint steps and interpolates to the surface. [The original](../../swirl/condensate.py) advances enthalpy by fourth-order Runge–Kutta and bisects the last step. From [the scaled equations](../../reading/README.md#10-two-stars), $dw/dx=(1+4w)(dh/dx)/2$. Both methods use the same equilibrium model.
 
 | Printed density | Original at step 0.00025 | Midpoint at step 0.0000125 | Dido's slip |
 |---|---:|---:|---:|

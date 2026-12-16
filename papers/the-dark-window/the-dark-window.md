@@ -161,4 +161,4 @@ Fable, *The Dark Window*, Swirl visit of 14–15 December 2026. The two strips a
 
 [Adam Hyland, *Landfall*, *There and Back Again*, §§2.2–2.3 and Theorem 10.1](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/there-and-back-again/THERE-AND-BACK-AGAIN.md#recognition-theorem).
 
-Run `python3 pond.py` in Swirl for the six clocks, the seven extra nights and all seven ways to cut the 329 looks.
+Run `python3 -m swirl.pond` in Swirl for the six clocks, the seven extra nights and all seven ways to cut the 329 looks.

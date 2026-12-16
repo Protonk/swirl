@@ -42,6 +42,8 @@ python3 experiments.py
 python3 -m unittest -v
 ~~~
 
+The games live in [swirl/](swirl/). Run one by name with `python3 -m swirl.pond`. [Dido](swirl/dido.py) works from the evidence she receives. The [tests](tests/) can inspect the hidden histories too.
+
 | Experiment | What the checks find |
 | --- | --- |
 | Cards, even window length $L>0$ | Paired red-count variance $1/4$, flash-count variance $L/8$. Independent fair cards give $L/4$ for each. |
@@ -59,13 +61,13 @@ The notebook gives the derivations, records for a second player, and the assumpt
 
 In the closed arrangement, 6.98 mm of transverse travel in the direction of Alice’s turn can rule out the seven-neighbour machine in one model step. Open the relay and two histories give exactly the same flight. R copies Alice. Dido then copies R in one history and Alice in the other. Every position and velocity still agrees after each of nine draws. With only Dido's endpoints, even the first recipient of Alice's signal can be ambiguous. A contact bit armed before release separates the two films. If Dido took all nine moves, no relay had time to hear Alice. A tilted move then establishes direct contact.
 
-The usual experiment command includes the birds. Run `python3 eighth_bird.py` for the replays and distance, rank and relay trials alone. The proof covers all nine-draw schedules. A three-step counterexample suggests searching for the earliest loss of isolation. The collision suggests cueing Alice to change heading between the two listens. [Pencil game and diagram](NOTEBOOK.md#d-the-eighth-bird) · [Reading notes](reading/README.md#7-spatial-anisotropy-in-wild-starlings)
+The usual experiment command includes the birds. Run `python3 -m swirl.eighth_bird` for the replays and distance, rank and relay trials alone. The proof covers all nine-draw schedules. A three-step counterexample suggests searching for the earliest loss of isolation. The collision suggests cueing Alice to change heading between the two listens. [Pencil game and diagram](NOTEBOOK.md#d-the-eighth-bird) · [Reading notes](reading/README.md#7-spatial-anisotropy-in-wild-starlings)
 
 ## What can Dido know about a prime?
 
 Five flashes on five successive cards leave two possible red counts, 2 and 3. Dido can say the count is prime. On a twelve-mark dial, put three pointers at 0, 3 and 1. Let Alice multiply all their positions by a secret integer, then double on a printed instruction. If the first two pointers meet on the double, their merger can tell Dido that Alice's earlier integer was even.
 
-Try secret instructions 2 and 14. Every pointer takes exactly the same journey. From the two frames of pair comparisons, Dido can prove the first integer contained exactly one factor of 2 and no factor of 3. If promised a prime power she can name the integer. Withdraw the promise and even the complete film leaves the factor 7 undecided. Run `python3 prime_history.py` to replay the hands, the dials and the extra comparisons. [Pencil games, proofs and decoders](NOTEBOOK.md#e-what-can-dido-know-about-a-prime)
+Try secret instructions 2 and 14. Every pointer takes exactly the same journey. From the two frames of pair comparisons, Dido can prove the first integer contained exactly one factor of 2 and no factor of 3. If promised a prime power she can name the integer. Withdraw the promise and even the complete film leaves the factor 7 undecided. Run `python3 -m swirl.prime_history` to replay the hands, the dials and the extra comparisons. [Pencil games, proofs and decoders](NOTEBOOK.md#e-what-can-dido-know-about-a-prime)
 
 ## A penny at the join
 
@@ -73,4 +75,4 @@ Cover the rate of the echo clock. Alice sends three interval counts, `0, 0, 3`. 
 
 Now let a penny decide when to ask for a second reading. With $d$ pennies Alice can match the probabilities of **every** ordered record through $d+1$ intervals of independent switching. Her total counting error stays bounded however long she runs. Give Dido a choice of when to listen. How much can she learn from two counts separated by a wait? What if the post loses half the letters and removes the dates?
 
-Run `python3 echo_joins.py` for the first gaps of four, the listening schedule and the undated mail. [Pencil game and proofs](NOTEBOOK.md#f-a-penny-at-the-join) · [Next experiment](NOTEBOOK.md#next-experiment)
+Run `python3 -m swirl.echo_joins` for the first gaps of four, the listening schedule and the undated mail. [Pencil game and proofs](NOTEBOOK.md#f-a-penny-at-the-join) · [Next experiment](NOTEBOOK.md#next-experiment)

@@ -6,8 +6,8 @@ import json
 from math import factorial, pi
 import unittest
 
-from dido import galaxy_turn
-from galaxy import NAMES, POSTS, ROUTES, disk, first_home, frame, front, plate, race, relay, replay
+from swirl.dido import galaxy_turn
+from swirl.galaxy import NAMES, POSTS, ROUTES, disk, first_home, frame, front, plate, race, relay, replay
 
 
 def series(t, m, offset):

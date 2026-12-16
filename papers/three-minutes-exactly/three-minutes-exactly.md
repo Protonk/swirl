@@ -65,4 +65,4 @@ Choose any 180 bits for the first strip. Copy the word and its complement altern
 
 P. H. Chavanis and T. Harko, [*Bose-Einstein Condensate general relativistic stars*](https://arxiv.org/pdf/1108.3986v1#page=12), equations (50)–(54), (61)–(64), (84)–(90) and Figs. 7 and 9. For the growing mode see [Kokkotas and Ruoff, §2](https://www.aanda.org/articles/aa/pdf/2001/05/aa10245.pdf#page=3).
 
-[Swirl’s calculation](https://github.com/Protonk/swirl/blob/88ea8c25e718c9436658816e2f97a76601b6387a/reading/README.md#10-two-stars) uses radial steps 0.001 and 0.0005. Run `python3 condensate.py` for the equilibria and `python3 grains.py 010` for the row. The contact rule is our addition to the game.
+[Swirl’s calculation](https://github.com/Protonk/swirl/blob/88ea8c25e718c9436658816e2f97a76601b6387a/reading/README.md#10-two-stars) uses radial steps 0.001 and 0.0005. Run `python3 -m swirl.condensate` for the equilibria and `python3 -m swirl.grains 010` for the row. The contact rule is our addition to the game.

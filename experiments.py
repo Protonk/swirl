@@ -1,18 +1,9 @@
 """Run the finite experiments from the root with python3 experiments.py."""
 
-from collections import Counter
 from fractions import Fraction
 from math import floor, log2
 from random import Random
 
-from cards import changes, count_laws, fair_windows, first_total_collision, paired_windows
-from carries import show_carries
-from clocks import bent, dial_lap, disk_ratio, independent_counts, payment, rounded_span_law
-from clocks import shared_counts, walk
-from dido import estimate_stride, sliding_count_variance, squared_errors_from_total, squared_red_error
-from echo_joins import show_echo_joins
-from eighth_bird import show_birds
-from galaxy import show_galaxy
 from growth.appointments import show_appointments
 from growth.exposures import show_exposures
 from growth.invitations import show_invitations
@@ -23,21 +14,17 @@ from growth.room import show_room
 from growth.tapes import show_tapes
 from growth.turn import show_turn
 from growth.winding import show_winding
-from monty import show_monty
-from prime_history import show_primes
-
-
-def variance(law):
-    mean = sum(value * mass for value, mass in law.items())
-    return sum((value - mean)**2 * mass for value, mass in law.items())
-
-
-def convolve(left, right):
-    result = Counter()
-    for a, p in left.items():
-        for b, q in right.items():
-            result[a + b] += p * q
-    return result
+from swirl.cards import changes, count_laws, fair_windows, first_total_collision, paired_windows
+from swirl.carries import show_carries
+from swirl.clocks import bent, dial_lap, disk_ratio, independent_counts, payment, rounded_span_law
+from swirl.clocks import shared_counts, walk
+from swirl.dido import estimate_stride, sliding_count_variance, squared_errors_from_total, squared_red_error
+from swirl.echo_joins import show_echo_joins
+from swirl.eighth_bird import show_birds
+from swirl.galaxy import show_galaxy
+from swirl.laws import convolve, variance
+from swirl.monty import show_monty
+from swirl.prime_history import show_primes
 
 
 def show_dial():

@@ -50,7 +50,7 @@ Open at knock 64. Sharing first changes a first-arrival record at $t=6$. At $t=9
 
 ## How crowded is it?
 
-Open at 80. In every occupied unit cell, ask for one report of the number $c$ of letters present. A wait counts in the half-open cell containing its midpoint. Pick a letter uniformly and count the other letters sharing its cell. [Dido's mean](../dido.py) from the reports is
+Open at 80. In every occupied unit cell, ask for one report of the number $c$ of letters present. A wait counts in the half-open cell containing its midpoint. Pick a letter uniformly and count the other letters sharing its cell. [Dido's mean](../swirl/dido.py) from the reports is
 
 $$
 K=\frac{\sum c(c-1)}{\sum c}.

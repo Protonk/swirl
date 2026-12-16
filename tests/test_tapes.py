@@ -6,7 +6,7 @@ from itertools import combinations, product
 from pathlib import Path
 from unittest import TestCase
 
-from dido import packet_side, silence_endings, silences
+from swirl.dido import packet_side, silence_endings, silences
 from growth.packets import packet_blocks
 from growth.room import Room, opened
 from growth.tapes import answers, census, record, relative, report, strip, strip_counts, witnesses

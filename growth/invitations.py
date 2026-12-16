@@ -1,6 +1,6 @@
 """A closed post made out of stops and invitations. No exit table during play."""
 
-from dido import read_invitations
+from swirl.dido import read_invitations
 from .post import PORTS, Post
 
 

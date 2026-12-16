@@ -65,7 +65,7 @@ Across all 60 pairs of junctions, 30 see a change of names and 212 silences clos
 
 [BIDDER's corona](https://github.com/Protonk/BIDDER/blob/46c652004073b6d53fc74ad1e406bb68db220571/experiments/acm-champernowne/base2/art/rle/corona_attempt.py#L34-L107) puts a binary stream at each angle. Its radius is the length of a run of zeros. We can build that record with a lamp.
 
-Let $H(k)$ count completed silences of length $k$ on one tape and let $a$ be its current age. Each visit lights the lamp through age $A$ inclusive. [Dido](../dido.py) counts dark knocks since first contact.
+Let $H(k)$ count completed silences of length $k$ on one tape and let $a$ be its current age. Each visit lights the lamp through age $A$ inclusive. [Dido](../swirl/dido.py) counts dark knocks since first contact.
 
 $$
 D(A)=\sum_{k\ge1} H(k)\max(k-A,0)+\max(a-A,0).

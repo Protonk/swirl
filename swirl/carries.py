@@ -2,7 +2,7 @@
 
 from itertools import count, islice
 
-from dido import canonical_units, corrected_sum, decimal_sum
+from .dido import canonical_units, corrected_sum, decimal_sum
 
 
 def columns(signals):

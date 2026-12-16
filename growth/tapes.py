@@ -2,7 +2,7 @@
 
 from collections import Counter, defaultdict
 
-from dido import silence_endings, silences
+from swirl.dido import silence_endings, silences
 from .packets import START, packet_blocks
 from .post import PORTS
 from .room import Room, opened

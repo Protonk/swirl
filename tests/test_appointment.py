@@ -5,8 +5,8 @@ from collections import Counter
 from fractions import Fraction
 from itertools import product
 
-from cards import changes
-from dido import sticky_deal
+from swirl.cards import changes
+from swirl.dido import sticky_deal
 
 
 class AppointmentTests(unittest.TestCase):

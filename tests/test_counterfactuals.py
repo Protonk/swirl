@@ -5,10 +5,10 @@ from collections import Counter
 from fractions import Fraction
 from itertools import product
 
-from cards import changes, fair_windows, paired_windows
-from condensate import matched_pair, surface
-from counterfactuals import checked_departures, closing_bit, coefficient, swap_positions
-from dido import redeal
+from swirl.cards import changes, fair_windows, paired_windows
+from swirl.condensate import matched_pair, surface
+from swirl.counterfactuals import checked_departures, closing_bit, coefficient, swap_positions
+from swirl.dido import redeal
 
 
 def deal_law(deal, n):

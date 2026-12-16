@@ -5,7 +5,7 @@ from fractions import Fraction
 from itertools import product
 from unittest import TestCase
 
-from dido import exposure_penny, paired_windows
+from swirl.dido import exposure_penny, paired_windows
 from growth.exposures import (LENGTH, STARTS, Receipt, census, controls, fresh,
                               listen, tape, windows)
 from growth.gibbs import covers, lap, verdict

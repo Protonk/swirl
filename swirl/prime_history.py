@@ -6,9 +6,9 @@ from itertools import product
 from math import gcd
 from typing import NamedTuple, Tuple
 
-from cards import changes
-from dido import DialFilm, card_arithmetic, final_lamp_reading, prime_power_base
-from dido import product_answers, red_counts, red_counts_from_total
+from .cards import changes
+from .dido import DialFilm, card_arithmetic, final_lamp_reading, prime_power_base
+from .dido import product_answers, red_counts, red_counts_from_total
 
 
 class Dial(NamedTuple):

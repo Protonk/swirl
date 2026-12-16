@@ -2,7 +2,7 @@
 
 from collections import Counter, defaultdict
 
-from dido import mean_company
+from swirl.dido import mean_company
 from .post import PORTS, Post
 
 ORIGIN = (0, 0, 0)

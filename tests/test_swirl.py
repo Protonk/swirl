@@ -5,11 +5,11 @@ from fractions import Fraction
 from itertools import product
 from unittest.mock import Mock
 
-from cards import changes, count_laws, fair_windows, first_total_collision, paired_windows
-from clocks import bent, dial_lap, disk_ratio, independent_counts, payment, rounded_span_law
-from clocks import shared_counts, walk
-from dido import estimate_stride, sliding_count_variance, squared_errors_from_total, squared_red_error
-from experiments import convolve, variance
+from swirl.cards import changes, count_laws, fair_windows, first_total_collision, paired_windows
+from swirl.clocks import bent, dial_lap, disk_ratio, independent_counts, payment, rounded_span_law
+from swirl.clocks import shared_counts, walk
+from swirl.dido import estimate_stride, sliding_count_variance, squared_errors_from_total, squared_red_error
+from swirl.laws import convolve, variance
 
 
 class CoveredDialTests(unittest.TestCase):

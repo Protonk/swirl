@@ -4,7 +4,7 @@ from fractions import Fraction as Q
 from itertools import islice, product
 from unittest import TestCase
 
-from clocks import walk
+from swirl.clocks import walk
 from growth.return_flow import EMPTY, Receipt, digit, join, program
 from growth.returns import (ALICE, DIDO, MOVED, Ledger, appointments, change,
                             last_digit, pennies, trace)

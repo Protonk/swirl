@@ -24,7 +24,7 @@ The worked answers are papers. Read the Markdown here or find the [print copies]
 3. **Suppose a machine could always be detected by counting words in its output.** Give Dido the binary spellings of `2, 6, 10, 14, …` run together. Which word will expose the machine? What would have to go wrong with Copeland–Erdős? [The address of a zero](../papers/the-address-of-a-zero/the-address-of-a-zero.md)
 4. **Suppose every machine could find out whether any machine would stop. Could we still build the machines we build here?** Let the answer operate a switch. Then try making a machine that issues only correct certificates, using integers for everything, including its own address. [Gödel and Turing at the same bench](../papers/godel-and-turing-at-the-same-bench/godel-and-turing-at-the-same-bench.md) · [What can one bit from outside do?](../papers/whose-turn-is-it/whose-turn-is-it.md)
 
-Run `python3 counterfactuals.py` from the Swirl root for the investigator's reveal. [The grain checks](../tests/test_grains.py) try every start on rows and rings of 1–6 grains for 1–4 knocks with at most 12 starting bits, every push word on the rows and all $2^{19}$ one-knock settings of each penny apparatus.
+Run `python3 -m swirl.counterfactuals` from the Swirl root for the investigator's reveal. [The grain checks](../tests/test_grains.py) try every start on rows and rings of 1–6 grains for 1–4 knocks with at most 12 starting bits, every push word on the rows and all $2^{19}$ one-knock settings of each penny apparatus.
 
 [The other finite checks](../tests/test_counterfactuals.py) follow both deals through every possible generation starting with 2–12 reports and try both penny faces for every first halt through 64 pairs, including silence through the bound. They compare BIDDER's three rows through height six, exchange siblings at depths 1–8 and test both controllers on every positive integer split of 28 and 29. The proofs in the answers cover the infinite questions.
 
@@ -32,13 +32,13 @@ Run `python3 counterfactuals.py` from the Swirl root for the investigator's reve
 
 Print the same integers $2,6,10,14,\ldots$ in decimal. At each knock give Dido a digit and its nine's complement. The two printers agree to make nine, except that the second may pay one less **once**, at the end of 10, 30, 50, … . No last opportunity is announced.
 
-Dido must issue the exact sum from left to right, units digit first. Each digit must eventually be issued and the ink is permanent. Would you take the job? Try changing just one convention about how a decimal may end. [Turn the page](../papers/who-carries-the-one/who-carries-the-one.md) · [Replay the columns](../carries.py)
+Dido must issue the exact sum from left to right, units digit first. Each digit must eventually be issued and the ink is permanent. Would you take the job? Try changing just one convention about how a decimal may end. [Turn the page](../papers/who-carries-the-one/who-carries-the-one.md) · [Replay the columns](../swirl/carries.py)
 
 ## What time is the goat?
 
 Alice runs a game show. Dido has replaced its clock. The waiting times have the same distribution. Each door opens as often as before. Anyone who always switches still wins with probability two thirds. Alice refuses to pay.
 
-You get one question before you rule. Save it. Now let the show charge one penny to switch for a dollar prize. Door C opens on the first knock. Would you spend the penny? [Visit three studios](../papers/what-time-is-the-goat/what-time-is-the-goat.md) · [Run the clocks](../monty.py)
+You get one question before you rule. Save it. Now let the show charge one penny to switch for a dollar prize. Door C opens on the first knock. Would you spend the penny? [Visit three studios](../papers/what-time-is-the-goat/what-time-is-the-goat.md) · [Run the clocks](../swirl/monty.py)
 
 ## Leave somebody a turn
 

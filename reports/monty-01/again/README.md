@@ -17,7 +17,7 @@ Six builders each submitted three finite clocks. The first two orders came in op
 
 The first line of each submission is a table. Read `send` in the order of the 18 possible draws of prize, probe and ticket. Alice sends its digit **before** she learns which studio the customer wants. Dido sees that symbol and the door to open. At the requested studio the corresponding entry gives how many faces of an independent fair die cause a delay. Without the die only 0 and 6 are allowed.
 
-[The interpreter](../../../monty.py) reads the tables as data. [Dido](../../../dido.py) gets the decoder only. For each studio we compare counts through the offer, counts including the prize, and knock by knock against the sealed draws. We run every draw on every die face, even for deterministic rules. All six builders gave the following results, in either issue order.
+[The interpreter](../../../swirl/monty.py) reads the tables as data. [Dido](../../../swirl/dido.py) gets the decoder only. For each studio we compare counts through the offer, counts including the prize, and knock by knock against the sealed draws. We run every draw on every die face, even for deterministic rules. All six builders gave the following results, in either issue order.
 
 | Order | Symbols | Correct door and knock law | Correct law including prize | Different knocks out of 108 in One, Two, Three |
 | --- | ---: | --- | --- | --- |

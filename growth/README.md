@@ -8,7 +8,7 @@ Play forward or backward, step with the arrow keys, drag to orbit and scroll to 
 
 * **Circuits** holds the current exits fixed and draws a longest circuit. Gold points are its present letters. The curves round the corners. A break at the edge of the picture continues on the opposite face. Choose **Test a lap** before pressing play.
 * **Traffic** counts letters at the same knock. Change the counting window while the post stands still. A bright region in the wiring need not be crowded with mail.
-* **Inhabitants** follows an actual letter. The investigator can see its trail, including the last completed trip's winding. A lamp at one slot can only recognize that letter's seal there. [Dido](../dido.py) counts the gaps between flashes. Try **Three points, one clock** to change what counts as home.
+* **Inhabitants** follows an actual letter. The investigator can see its trail, including the last completed trip's winding. A lamp at one slot can only recognize that letter's seal there. [Dido](../swirl/dido.py) counts the gaps between flashes. Try **Three points, one clock** to change what counts as home.
 
 [**Who went round?**](LAP.md) gives two proofs, a counterexample in the other direction and a game for two observers.
 

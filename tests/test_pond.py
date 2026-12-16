@@ -5,8 +5,8 @@ from collections import Counter
 from itertools import combinations, product
 from math import gcd
 
-from dido import pond_steps
-from pond import GIFT, ORDER, WINTER, clocks, lines, observations, supper, watch
+from swirl.dido import pond_steps
+from swirl.pond import GIFT, ORDER, WINTER, clocks, lines, observations, supper, watch
 
 
 class PondTests(unittest.TestCase):

@@ -2,7 +2,7 @@
 
 A stranger can hear who goes first. The stranger cannot see either penny, a visitor, a receipt or a clock reading. Nobody says when the business opened. Can the stranger locate Dido?
 
-[Play the retirement](cards.md#handover) · [Run the checks](bench.py) · [Give the orders to Dido](../../dido.py)
+[Play the retirement](cards.md#handover) · [Run the checks](bench.py) · [Give the orders to Dido](../../swirl/dido.py)
 
 ## An exception at one door
 
@@ -61,7 +61,7 @@ Thus the lengths of complete Dido runs are **1, 6 or 11**. Six marks one visit t
 
 Give the stranger any consecutive clip. Trim Dido runs at its two edges. A clip entirely of Dido gives only a trivial bound in our instrument. In what remains mark the exceptional departures by the rule above. Their interval is $K$ or $J$, of length $|w-s|$. A complete run tells us which side.
 
-Lay out successive powers of $3/2$ from 1, halving into $[1,2)$, one point per retained announcement. The missing start rotates the whole set. In cyclic order the marked points lie together. Their first-to-last span bounds the interval below. The span between the unmarked neighbours just outside bounds it above. With no marks the largest gap bounds either possible interval. All these spans are logs of rational ratios. Since $Y=(5/3)2^{w-s}$, [the reader](../../dido.py) can report rational endpoints with no logarithms. The maximum gap tends to zero by density. Hence an undated stream determines the door to arbitrary precision.
+Lay out successive powers of $3/2$ from 1, halving into $[1,2)$, one point per retained announcement. The missing start rotates the whole set. In cyclic order the marked points lie together. Their first-to-last span bounds the interval below. The span between the unmarked neighbours just outside bounds it above. With no marks the largest gap bounds either possible interval. All these spans are logs of rational ratios. Since $Y=(5/3)2^{w-s}$, [the reader](../../swirl/dido.py) can report rational endpoints with no logarithms. The maximum gap tends to zero by density. Hence an undated stream determines the door to arbitrary precision.
 
 Here is a replay. Throw away the first 97 orders issued after launch and listen to the next 4,096. The reader receives just those bits. Bounds rounded outwards.
 
@@ -100,7 +100,7 @@ Lay out those $n+5$ points in cyclic order as above. All lengths in the next two
 * **Same date.** The intervals start at the same place. Agreement requires a gap wide enough to hide the difference $v-u$. For $n=8{,}281$ every gap is too small.
 * **Independent dates.** Each interval may slide separately. The marked points must form the same consecutive block on the circle. An empty block needs a gap wider than $v$. Otherwise its first-to-last span must be less than $u$, and the span between its two outside neighbours must exceed $v$. For each possible first point take the longest block fitting the short interval. Shortening that block can only bring the outside neighbours closer. For $n=11{,}358$ no block works.
 
-[The scan](bench.py) uses integer comparisons. A span is less than $u$ exactly when the ratio of its end labels, doubling the second across the seam, is less than $21/20$. For $v$ the ratio is $5253/5000$. We check 8,286 gaps in the first test and 11,363 possible first points in the second. In [the reader](../../dido.py), `door_bounds(orders, only_sixes=True)` uses the promise to recover the extra five departures. Both addresses lie strictly inside the bounds for the long common clip. The next announcement excludes one of them.
+[The scan](bench.py) uses integer comparisons. A span is less than $u$ exactly when the ratio of its end labels, doubling the second across the seam, is less than $21/20$. For $v$ the ratio is $5253/5000$. We check 8,286 gaps in the first test and 11,363 possible first points in the second. In [the reader](../../swirl/dido.py), `door_bounds(orders, only_sixes=True)` uses the promise to recover the extra five departures. Both addresses lie strictly inside the bounds for the long common clip. The next announcement excludes one of them.
 
 ## The invoice
 

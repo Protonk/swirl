@@ -3,7 +3,7 @@
 from collections import Counter
 from itertools import combinations
 
-from dido import pond_steps
+from .dido import pond_steps
 
 
 WINTER = "1 - 3 4 5 6 7 1 - 3 4 5 6 7 1 - 3 45 6 7 1".split()

@@ -6,7 +6,7 @@ from fractions import Fraction
 from pathlib import Path
 from unittest import TestCase
 
-from dido import mean_company
+from swirl.dido import mean_company
 from growth.packets import check_packets
 from growth.room import Room, discoveries, opened
 from growth.winding import winding, ZERO

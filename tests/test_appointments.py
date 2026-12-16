@@ -2,7 +2,7 @@
 
 from unittest import TestCase
 
-from dido import meeting_penny
+from swirl.dido import meeting_penny
 from growth.appointments import adaptive, fixed, play, words
 from growth.turn import PERIOD, history, rider
 

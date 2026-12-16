@@ -8,7 +8,7 @@ roads are zero based here, seals are one based.
 from collections import Counter
 from typing import NamedTuple
 
-from dido import gaze_candidates, meeting_penny, read_invitations
+from swirl.dido import gaze_candidates, meeting_penny, read_invitations
 from .invitations import Invitations
 from .post import PORTS, advance
 

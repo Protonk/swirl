@@ -49,4 +49,4 @@ Cover the program again. Let Dido correct the units digit once, but make her wri
 
 ## Sources
 
-[Copeland and Erdős, *Note on Normal Numbers*, pp. 857–860](https://users.renyi.hu/~p_erdos/1946-01.pdf). The count eventually exceeds $X^{1-\epsilon}$ for every $\epsilon>0$. [The Address of a Zero](../the-address-of-a-zero/the-address-of-a-zero.md) gives the binary printer. Run `python3 carries.py` for the two decimal orders. The finite tests check every first signal through check 64 and silence through that bound.
+[Copeland and Erdős, *Note on Normal Numbers*, pp. 857–860](https://users.renyi.hu/~p_erdos/1946-01.pdf). The count eventually exceeds $X^{1-\epsilon}$ for every $\epsilon>0$. [The Address of a Zero](../the-address-of-a-zero/the-address-of-a-zero.md) gives the binary printer. Run `python3 -m swirl.carries` for the two decimal orders. The finite tests check every first signal through check 64 and silence through that bound.

@@ -3,11 +3,11 @@
 from fractions import Fraction
 from math import comb, prod
 
-from cards import changes, fair_windows
-from clocks import walk
-from dido import redeal
-from grains import show_grains
-from prime_history import factors
+from .cards import changes, fair_windows
+from .clocks import walk
+from .dido import redeal
+from .grains import show_grains
+from .prime_history import factors
 
 
 def coefficient(k, height):

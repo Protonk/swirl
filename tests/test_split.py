@@ -5,7 +5,7 @@ from fractions import Fraction
 from itertools import combinations, product
 import unittest
 
-from dido import DoorKeeper
+from swirl.dido import DoorKeeper
 from growth.return_flow import program
 from growth.returns import appointments
 

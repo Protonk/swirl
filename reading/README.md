@@ -97,7 +97,7 @@ Pierre-Henri Chavanis and Tiberiu Harko, *Bose-Einstein Condensate general relat
 
 **Swirl calculation.** Give Dido only the radius and the static vacuum metric outside the star. Equation (54) makes this a measurement of radius and mass. Can two equilibria give the same readings? Let Alice choose different material constants $K=2\pi a\hbar^2/m^3$ for the two interiors.
 
-Run `python3 condensate.py`. In units $R_*=\sqrt{K/(2\pi G)}$ and $M_*=c^2R_*/G$ from (61)–(64), write $x=r/R_*$ and $z=M(r)/M_*$. Put $y=K\rho/c^2$ and $q=KP/c^4$. Equation (84) gives $y=w+3w^2$ and $q=w^2$ for $w\ge0$. Use enthalpy $h=\int_0^q dq/(y+q)=\tfrac12\log(1+4w)$. Hydrostatic balance and mass continuity (50)–(51) become
+Run `python3 -m swirl.condensate`. In units $R_*=\sqrt{K/(2\pi G)}$ and $M_*=c^2R_*/G$ from (61)–(64), write $x=r/R_*$ and $z=M(r)/M_*$. Put $y=K\rho/c^2$ and $q=KP/c^4$. Equation (84) gives $y=w+3w^2$ and $q=w^2$ for $w\ge0$. Use enthalpy $h=\int_0^q dq/(y+q)=\tfrac12\log(1+4w)$. Hydrostatic balance and mass continuity (50)–(51) become
 
 $$
 \frac{dz}{dx}=2x^2 y,\qquad
@@ -111,4 +111,4 @@ Start with $y(0)=\sigma$. The leading central terms are $z=2\sigma x^3/3$ and $h
 | A | 0.300808 | 2.035384 | 0.305308 | Stable |
 | B | 17.0365 | 1.227625 | 0.184144 | Unstable |
 
-Choose $K_B/K_A=(x_A/x_B)^2\simeq2.748912$ to match radii. Equal compactness then matches the masses to numerical precision. The [integrator](../condensate.py) computes static profiles only. The [checks](../tests/test_counterfactuals.py) include both brackets and the paper's first peak. These are model equilibria. The [three-minute game](../papers/three-minutes-exactly/three-minutes-exactly.md) takes only the doubling of a growing contribution from the stellar example.
+Choose $K_B/K_A=(x_A/x_B)^2\simeq2.748912$ to match radii. Equal compactness then matches the masses to numerical precision. The [integrator](../swirl/condensate.py) computes static profiles only. The [checks](../tests/test_counterfactuals.py) include both brackets and the paper's first peak. These are model equilibria. The [three-minute game](../papers/three-minutes-exactly/three-minutes-exactly.md) takes only the doubling of a growing contribution from the stellar example.

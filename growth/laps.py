@@ -3,7 +3,7 @@
 from collections import Counter
 from copy import deepcopy
 
-from dido import home_gaps
+from swirl.dido import home_gaps
 from .post import Post
 
 LENGTHS = (4, 4, 6, 6)

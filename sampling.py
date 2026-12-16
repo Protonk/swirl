@@ -8,7 +8,7 @@ from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 from typing import NamedTuple, Union
 
-from dido import is_zero
+from swirl.dido import is_zero
 
 Number = Union[float, Fraction]
 
@@ -143,8 +143,8 @@ def main(argv=None):
             with source as stream:
                 readings = sweep(_numbers(stream, args.column), args.keep, exact=args.exact)
         else:
-            from echo_joins import clock_mark_rate, clock_return_probability
-            from echo_joins import half_clock, max_contrast_keep
+            from swirl.echo_joins import clock_mark_rate, clock_return_probability
+            from swirl.echo_joins import half_clock, max_contrast_keep
             if args.column is not None:
                 parser.error("--column requires --input")
             d = None if args.clock == "free" else int(args.clock)

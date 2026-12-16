@@ -81,4 +81,4 @@ Letter 1 won. With coasting mail Dido says “Alice visits me first.” With dou
 
 ## Sources and replay
 
-For the opposite circuits of a Sagnac interferometer see [Rizzi and Ruggiero, §1.1](https://arxiv.org/pdf/gr-qc/0305046#page=2). The exchange and post are rules of this game. [Run the race](https://github.com/Protonk/swirl/blob/b0d1bad40a784b1095d21fd98ce5ceae18c2d10f/GALAXY.md) with `python3 galaxy.py`. [The checks](https://github.com/Protonk/swirl/blob/b0d1bad40a784b1095d21fd98ce5ceae18c2d10f/test_galaxy.py) bound the six entries by rational arithmetic and play both turns at every hundredth from zero through two.
+For the opposite circuits of a Sagnac interferometer see [Rizzi and Ruggiero, §1.1](https://arxiv.org/pdf/gr-qc/0305046#page=2). The exchange and post are rules of this game. [Run the race](https://github.com/Protonk/swirl/blob/b0d1bad40a784b1095d21fd98ce5ceae18c2d10f/GALAXY.md) with `python3 -m swirl.galaxy`. [The checks](https://github.com/Protonk/swirl/blob/b0d1bad40a784b1095d21fd98ce5ceae18c2d10f/test_galaxy.py) bound the six entries by rational arithmetic and play both turns at every hundredth from zero through two.

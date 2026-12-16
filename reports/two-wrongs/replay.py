@@ -8,10 +8,10 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-import cards
-from counterfactuals import closing_bit
-from dido import redeal
-import monty
+from swirl import cards
+from swirl.counterfactuals import closing_bit
+from swirl.dido import redeal
+from swirl import monty
 
 
 def pegs():

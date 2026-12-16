@@ -4,7 +4,7 @@ from fractions import Fraction
 from math import cos, fsum, hypot, radians, sin, sqrt
 from typing import Dict, NamedTuple, Optional, Tuple
 
-from dido import BirdRecord, FlockSetup, Point
+from .dido import BirdRecord, FlockSetup, Point
 
 
 DT = 0.025

@@ -72,7 +72,7 @@ Each seat was a fresh `gpt-6.2-sol` conversation. Isolation relied on instructio
 The [roster](roster.csv) records the seed's assignment and prompt hashes. [Plan](plan.json), [builder return](again/plan.json) and [reader return](quotes/plan.json) name the three source revisions. The final desk can recreate all three. Follow the [invitation](protocol.md#repeat) for the first round. Keep the same seed and use `prepare "$work/again" --visit return` and `prepare "$work/quotes" --visit quotes` with the same dealer. Resume each seat in the roster of its visit. Archive to `"$work/record/again"` and `"$work/record/quotes"` respectively. The bench accepts that parent record folder as an argument.
 
 ~~~sh
-python3 monty.py
+python3 -m swirl.monty
 python3 reports/monty-01/deal.py check reports/monty-01
 python3 reports/monty-01/deal.py check reports/monty-01/again
 python3 reports/monty-01/deal.py check reports/monty-01/quotes

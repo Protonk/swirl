@@ -4,12 +4,12 @@ from fractions import Fraction
 from itertools import product
 from math import gcd, inf
 
-from cards import changes, fair_windows, paired_windows
-from dido import DialFilm, card_arithmetic, final_lamp_reading, product_answers, red_counts
-from dido import red_counts_from_total
-from prime_history import Dial, NEW_DEPARTURE, PARITY_LAMP, SEVEN, TWELVE
-from prime_history import bounded_histories, calibrate_after_silence, factors, insert_pointer_after_doubles
-from prime_history import replay, seven_exponent_law
+from swirl.cards import changes, fair_windows, paired_windows
+from swirl.dido import DialFilm, card_arithmetic, final_lamp_reading, product_answers, red_counts
+from swirl.dido import red_counts_from_total
+from swirl.prime_history import Dial, NEW_DEPARTURE, PARITY_LAMP, SEVEN, TWELVE
+from swirl.prime_history import bounded_histories, calibrate_after_silence, factors, insert_pointer_after_doubles
+from swirl.prime_history import replay, seven_exponent_law
 
 
 class RedArithmeticTests(unittest.TestCase):

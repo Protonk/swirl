@@ -3,8 +3,8 @@
 import unittest
 from itertools import product
 
-from grains import chain, first_loss, moved, penny_contacts, row_starts, settings
-from grains import sample_contacts, sample_settings
+from swirl.grains import chain, first_loss, moved, penny_contacts, row_starts, settings
+from swirl.grains import sample_contacts, sample_settings
 
 
 class GrainTests(unittest.TestCase):

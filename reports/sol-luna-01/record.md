@@ -36,7 +36,7 @@ S means supported, I incomplete, X contradicted, O omitted. The four vote column
 
 ## The ring
 
-We checked all $8^6$ preparations with original marks (2,5,2,5,2,5). Discard starts that lose on either of the first two knocks, using the simultaneous move in [first_loss](../../grains.py#L14-L46). Let each remaining high bit be the last digit of its start. Each grain falls if its bit equals the bit sent by its predecessor.
+We checked all $8^6$ preparations with original marks (2,5,2,5,2,5). Discard starts that lose on either of the first two knocks, using the simultaneous move in [first_loss](../../swirl/grains.py#L14-L46). Let each remaining high bit be the last digit of its start. Each grain falls if its bit equals the bit sent by its predecessor.
 
 | Third-move order | Operation before counting falls | Qualifying starts, cap 1 | Minimum price | Qualifying starts, cap 2 | Minimum price |
 | --- | --- | ---: | ---: | ---: | ---: |

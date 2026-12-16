@@ -8,7 +8,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[1])]
 from deal import verify
-from monty import audit_table, deterministic_clock, joint, original, pair_checks
+from swirl.monty import audit_table, deterministic_clock, joint, original, pair_checks
 
 
 def marks(values):

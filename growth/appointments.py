@@ -2,7 +2,7 @@
 
 from math import gcd
 
-from dido import ask_the_penny
+from swirl.dido import ask_the_penny
 from .turn import PERIOD, history, rider
 
 

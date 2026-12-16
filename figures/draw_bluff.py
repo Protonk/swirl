@@ -8,7 +8,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import monty
+from swirl import monty
 
 PAGE = ROOT / "figures/bluff.html"
 MARK = '<script type="application/json" id="evidence">'

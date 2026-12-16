@@ -86,4 +86,4 @@ Could she do it with three messages? At a fixed door, Three keeps the messages f
 
 ## Sources
 
-[Richard Gill, *The Monty Hall Problem is not a Probability Puzzle*, propositions 1–3](https://pub.math.leidenuniv.nl/~gillrd/essential_MHP.html) gives the classical distinction and reproduces the question from Marilyn vos Savant's column. The clocks are ours. Run `python3 monty.py` and `python3 reports/monty-01/bench.py` for the 18 draws, [submitted clocks](../../reports/monty-01/again/README.md) and 15 pairings.
+[Richard Gill, *The Monty Hall Problem is not a Probability Puzzle*, propositions 1–3](https://pub.math.leidenuniv.nl/~gillrd/essential_MHP.html) gives the classical distinction and reproduces the question from Marilyn vos Savant's column. The clocks are ours. Run `python3 -m swirl.monty` and `python3 reports/monty-01/bench.py` for the 18 draws, [submitted clocks](../../reports/monty-01/again/README.md) and 15 pairings.

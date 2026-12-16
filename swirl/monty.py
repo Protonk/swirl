@@ -4,7 +4,7 @@ from collections import Counter
 from fractions import Fraction
 from itertools import combinations, product
 
-from dido import penny_clock, replacement_knock, replay_knock, table_knock
+from .dido import penny_clock, replacement_knock, replay_knock, table_knock
 
 
 DRAWS = tuple(product("ABC", "BC", range(3)))

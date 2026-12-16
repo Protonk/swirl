@@ -4,8 +4,8 @@ import argparse
 from math import prod
 from random import Random
 
-from dido import FlockSetup, excludes_seven, heading_counts, signed_travel
-from flock import partner_law, release, run
+from .dido import FlockSetup, excludes_seven, heading_counts, signed_travel
+from .flock import partner_law, release, run
 
 
 CLOSED = FlockSetup()

@@ -3,7 +3,7 @@
 from collections import Counter
 from unittest import TestCase
 
-from dido import TURN_GATE, turn_penny
+from swirl.dido import TURN_GATE, turn_penny
 from growth.exposures import controls, fresh
 from growth.packets import packet_blocks
 from growth.reunion import (BITS, MODES, audit, calendar, deliveries, dispatched, gates,

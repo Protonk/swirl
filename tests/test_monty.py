@@ -9,8 +9,8 @@ import runpy
 from tempfile import TemporaryDirectory
 import unittest
 
-from dido import replacement_knock, replay_knock
-from monty import (DRAWS, audit, audit_table, deterministic_clock, die_film,
+from swirl.dido import replacement_knock, replay_knock
+from swirl.monty import (DRAWS, audit, audit_table, deterministic_clock, die_film,
                    film, intended, joint, net, original, pair_checks, private_penny,
                    seal, switch_rate, through_offer, wins)
 from reports.flight import flight, play

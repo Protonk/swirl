@@ -9,9 +9,9 @@ from itertools import compress, product
 from random import Random
 from unittest.mock import patch
 
-from dido import marked_triples
-from echo_joins import clock_mark_rate, clock_return_probability
-from echo_joins import half_clock, joins, max_contrast_keep, reports
+from swirl.dido import marked_triples
+from swirl.echo_joins import clock_mark_rate, clock_return_probability
+from swirl.echo_joins import half_clock, joins, max_contrast_keep, reports
 from sampling import main, sweep
 from tests.tape import tape_law
 

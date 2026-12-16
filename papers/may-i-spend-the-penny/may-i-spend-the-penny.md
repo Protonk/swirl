@@ -55,4 +55,4 @@ The unbounded computation came in with the program on the slip. Eve still takes 
 
 [Landfall, *There and Back Again*, §§10.1–10.4](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/there-and-back-again/THERE-AND-BACK-AGAIN.md#L412-L474). The recognition theorem is formalized there. The schedule reduction here is a paper argument.
 
-Run `python3 counterfactuals.py` in Swirl for the two schedules. [The finite check](https://github.com/Protonk/swirl/blob/88ea8c25e718c9436658816e2f97a76601b6387a/test_counterfactuals.py#L69-L86) tries both faces for every first halt through 64 pairs, including silence through the bound.
+Run `python3 -m swirl.counterfactuals` in Swirl for the two schedules. [The finite check](https://github.com/Protonk/swirl/blob/88ea8c25e718c9436658816e2f97a76601b6387a/test_counterfactuals.py#L69-L86) tries both faces for every first halt through 64 pairs, including silence through the bound.

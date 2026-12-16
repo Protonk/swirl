@@ -75,4 +75,4 @@ $$
 
 With independent cards, fixing the first two hidden cards makes each output recover one fresh card in order. With the pairing fixed, the two-step difference is the same on both cards of an output pair. It is the difference between successive independent pair orientations. Given the first orientation, the successive differences recover all later orientations in order. Thus the differences are independent fair bits. The parity term puts the opposite colours back into each pair, including the correct offset for a partial first pair.
 
-I also checked the entire output law by offset for each input length of 2 through 12 reports using [the two enumerators](../../cards.py). The reader [preferred the paper's rule](replies/02.md#read) because it dispenses with remembering the last flash.
+I also checked the entire output law by offset for each input length of 2 through 12 reports using [the two enumerators](../../swirl/cards.py). The reader [preferred the paper's rule](replies/02.md#read) because it dispenses with remembering the last flash.

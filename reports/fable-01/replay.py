@@ -8,8 +8,8 @@ from statistics import mean, pstdev
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from dido import third_echo_score
-from echo_joins import joins, reports
+from swirl.dido import third_echo_score
+from swirl.echo_joins import joins, reports
 
 
 STRIDE = log2(5 / 2)

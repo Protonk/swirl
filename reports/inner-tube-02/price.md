@@ -28,6 +28,6 @@ For K = 14, the first seven disputed places are the unit and six fractional digi
 
 Dido can use the promise before she reaches the deadline. It changes what she should write at time zero.
 
-Run `python3 carries.py` for both bills. [Dido](../../dido.py) receives the columns and the promise. [The experiment](../../carries.py) keeps the signal and counts edits. [The finite check](../../tests/test_carries.py) tries each of the first 16 checks as the last one, with each earlier or equal signal and silence. The argument above covers arbitrary K at an eligible column.
+Run `python3 -m swirl.carries` for both bills. [Dido](../../swirl/dido.py) receives the columns and the promise. [The experiment](../../swirl/carries.py) keeps the signal and counts edits. [The finite check](../../tests/test_carries.py) tries each of the first 16 checks as the last one, with each earlier or equal signal and silence. The argument above covers arbitrary K at an eligible column.
 
 [12](replies/12.md#repair) offers the next turn. Make Dido book the appointment for a correction before seeing any columns. Can the price stay the same?

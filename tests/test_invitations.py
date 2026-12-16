@@ -5,7 +5,7 @@ from copy import deepcopy
 from itertools import permutations
 from unittest import TestCase
 
-from dido import read_invitations
+from swirl.dido import read_invitations
 from growth.invitations import Invitations, agrees, learn
 from growth.post import PORTS, Post, advance
 

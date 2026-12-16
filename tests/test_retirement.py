@@ -10,7 +10,7 @@ import runpy
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
-from dido import door_bounds
+from swirl.dido import door_bounds
 from growth.returns import DIDO, MOVED, appointments, pennies
 from reports.flight import flight, play
 
