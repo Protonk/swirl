@@ -5,7 +5,7 @@ from typing import NamedTuple, Optional
 
 from ..packets import START
 from ..post import PORTS
-from .passages import checkpoint
+from .passages import LEADER, checkpoint
 
 WEST = 130
 STEP = 26
@@ -79,7 +79,10 @@ def certify_street(start):
     for (s, i), j in room.edits.items():
         if s[0] >= WEST and (s[1:], i) in inputs:
             assert j == room.base[i]
+    appointments = []
     for t in range(2*STEP):
+        if room.mail[LEADER][1] == 668:
+            appointments.append((t, room.mail[LEADER]))
         for town, i in room.mail.values():
             if town[0] < 128:
                 continue
@@ -89,6 +92,7 @@ def certify_street(start):
             if i < PORTS*room.n**3 and key in parity:
                 assert t % 2 != parity[key]
         room.step()
+    assert appointments == [(15, entrance(144)), (15+STEP, entrance(145))]
 
 
 def resident(room, x, phase, age=0):

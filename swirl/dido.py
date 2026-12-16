@@ -728,6 +728,26 @@ class CompanionHand:
         return self.face == self.present
 
 
+class CompanyReader:
+    """One bit on reaching a junction. Silence during waits conveys nothing.
+
+    The lamp is on when somebody else is there. Recognize punctuation in
+    the last eight visits, then take the next bit as the answer.
+    """
+
+    def __init__(self):
+        self.recent = ()
+        self.answer = None
+
+    def visit(self, together):
+        if self.answer is None:
+            if self.recent == (0, 0, 1, 0, 0, 0, 0, 1):
+                self.answer = bool(together)
+            else:
+                self.recent = self.recent[-7:] + (int(together),)
+        return self.answer
+
+
 class WatchHand:
     """One travelling seal. Fit a penny at a meeting or a return to launch."""
 

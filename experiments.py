@@ -8,6 +8,7 @@ from growth.appointments import show_appointments
 from growth.exposures import show_exposures
 from growth.invitations import show_invitations
 from growth.laps import show_post
+from growth.lens.message import show_message
 from growth.lens.passages import show_lens
 from growth.peg import show_peg
 from growth.reunion import show_reunion
@@ -128,3 +129,4 @@ if __name__ == "__main__":
     show_peg()
     show_watch()
     show_lens()
+    show_message("101", "010")

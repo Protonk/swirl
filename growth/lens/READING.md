@@ -56,6 +56,30 @@ Eve leaves the last occupied station with a companion in the first post and alon
 
 The hidden question concerns the boundary of the written word. A person told where to look could settle it by counting residents before launch.
 
+## Let the writers pay for the full stop
+
+Alice has the even towns. Dido has the odd ones. Each knows how many rounds they have agreed to play. Neither needs the other’s votes. A zero leaves the company alone. A one from Alice invites, a one from Dido seats. Both write a zero with date 0 and a one with date 4.
+
+The last person to vote one gets her way. Dido has the later town in each round. If neither ever votes one, Eve travels alone.
+
+Give the writers two more towns. Alice writes date 0 and Dido writes date 2. Both keep the company as it stands.
+
+Tell Eve only whether she has company on reaching each junction. Count a meeting with two others just once. Give her no dates, town names or count of rounds.
+
+**Listen for `00100001`. Take the next call as the answer.**
+
+The first zero is Alice’s last call. Dido supplies the next seven. On the eighth visit in Dido’s town Eve has company precisely if a companion is following her. The [check](message.py) tries every pair of the sixteen rows, including neighbours that could never occur. A signal and its answer span at most two rows. The reader first answers at that visit in an odd town on date 2 and nowhere else. The last seven calls alone, `0100001`, also occur on visits three through nine of an ordinary even town on date 0.
+
+Alice writes `101` and Dido writes `010`. On visit 134 Eve hears yes. Let Dido change her last vote. On visit 134 Eve hears no.
+
+## Who dates the residents?
+
+Move the first round to town 150. Let twenty empty stations go by. At each assigned junction wait for the old letter 359 to enter through 668. Release a resident through 665 at that same junction **one, three or five knocks later** for date 0, 2 or 4.
+
+The [street check](street.py) sees 359 at 668 in towns 144 and 145 at 4,111 and 4,137. The [translated return](../packets.py) preserves this seal. In every later town 359 is 349 knocks ahead of Eve. That is 58 circuits and one knock. A resident released one knock after 359 comes round to 665 just as Eve arrives at 668.
+
+The writers still supply the residents, the stations and the ability to recognize 359 and count a short wait. The old mail supplies a local occasion to start counting. Eve hears the two answers on visit 494.
+
 [**One knock behind**](SURGERY.md) follows a stranger along the road Eve and the others have cut and rejoined.
 
 ## Why the small check suffices
@@ -71,5 +95,6 @@ The [whole-post replay](../../tests/test_street.py) also runs a single word thro
 
 ~~~sh
 python3 -m growth.lens.street
+python3 -m growth.lens.message 101 010
 python3 -m unittest -v tests.test_street
 ~~~

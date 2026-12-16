@@ -1,16 +1,18 @@
 """Check the small station against the full moving post, with no cut at the exit."""
 
 from copy import deepcopy
+from itertools import product
 from unittest import TestCase
 
-from growth.lens.passages import run
+from growth.lens.message import Result, check_marker, live_message, play, program
+from growth.lens.passages import LEADER, run
 from growth.lens.street import (ANNA, COMPANION, LAG, PHASES, READER, RESIDENT, STEP,
                                 WEST, certify_street, checkpoint, company,
                                 entrance, launch, transitions)
 from growth.lens.surgery import inspect
 from growth.packets import packet_blocks
 from growth.post import PORTS
-from swirl.dido import CompanionHand
+from swirl.dido import CompanyReader, CompanionHand
 
 
 class StreetTests(TestCase):
@@ -22,6 +24,7 @@ class StreetTests(TestCase):
     def test_preparation_by_the_previous_mail(self):
         _, blocks = packet_blocks()
         self.assertEqual((blocks[1].period, blocks[1].shift), (2*STEP, 8))
+        self.assertEqual(blocks[1].permutation[LEADER], LEADER)
         certify_street(self.start)
         fresh = transitions(self.start, fresh=True)
         for (odd, phase, carry), result in self.rows.items():
@@ -95,6 +98,26 @@ class StreetTests(TestCase):
                 yes = {(whole*k+shift) % n for k in range(1,n+1)}
                 no = {whole*k % n for k in range(1,n+1)}
                 self.assertEqual(yes.isdisjoint(no), n == size)
+
+    def test_the_end_is_a_visit(self):
+        check_marker(self.rows)
+        for n in range(7):
+            words = [''.join(bits) for bits in product('01', repeat=n)]
+            for alice, dido in product(words, repeat=2):
+                # Dido has the later station if they both vote in a round.
+                expected = alice.rfind('1') > dido.rfind('1')
+                reader = CompanyReader()
+                answers = [reader.visit(call)
+                           for row in play(self.rows, program(alice, dido))
+                           for call in row.calls]
+                self.assertEqual(answers, [None]*(36*n+25) + [expected]*11)
+
+    def test_writers_can_take_their_dates_from_the_old_mail(self):
+        for alice, dido, expected in (("101", "010", True), ("101", "101", False)):
+            word = program(alice, dido)
+            self.assertEqual(live_message(self.start, word), Result(expected, 134, 192))
+            self.assertEqual(live_message(self.start, word, local=True),
+                             Result(expected, 494, 712))
 
     def test_whole_post(self):
         # Exercise every row on the same street, including a final vacant section.
