@@ -76,6 +76,8 @@ Dido hears lone callers at 0, 8, 12, 16 and 24. From then on she hears two at ev
 
 This last deal grants an infinite supply of occupied squares. For any specified finite watch, enough extra squares put the new end out of reach for that watch.
 
+[Anna can still get through](CALENDARS.md). She has to keep the right letter.
+
 ## Check the street
 
 [The short run](chronology.py) follows the missing places. A full street has one seat per square at every diagonal visit. Two arrivals swap the future exits and still fill both next seats. Either kind of shortage skips exactly one swap. At a terminal corner there is one road and no swap. Between diagonal visits each square has a side corner to itself.

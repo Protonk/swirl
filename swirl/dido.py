@@ -650,6 +650,43 @@ def street_age(calls):
     return None
 
 
+def anna_date(wait):
+    """In the sisters' deal, elapsed knocks from waking to Anna's short call."""
+    if not isinstance(wait, int) or wait <= 0 or wait % 4:
+        raise ValueError("expected whole appointments after waking")
+    return (3336 - wait) // 2
+
+
+def echo_date(dates, *, site=240, restored=False):
+    """Local dates of shortages, starting at waking, after any replacement.
+
+    A burst begins after more than 200 quiet knocks. The two westward
+    journeys run from burst 2 to 3 and 8 to 9. See growth/CALENDARS.md
+    for the two separate calibrations.
+    """
+    if restored and site != 240:
+        raise ValueError("the replacement trial is calibrated at corner 240")
+    bursts = []
+    previous = None
+    for t in dates:
+        if not isinstance(t, int) or t % 4:
+            raise ValueError("expected whole appointments")
+        if (previous is None and t != 0) or (previous is not None and t <= previous):
+            raise ValueError("give increasing appointment dates starting at zero")
+        if previous is None or t - previous > 200:
+            bursts.append(t)
+        previous = t
+        if len(bursts) == 9:
+            half = (bursts[2] - bursts[1] + bursts[8] - bursts[7]) // 2
+            return 4426 - half if restored else half - (1546 + 6*(site - 240))
+    return None
+
+
+def corrected_date(anna, wall):
+    """Either the agreed street or one extra exchange at 98..101 on knock 800."""
+    return anna + (anna - wall)
+
+
 def mean_company(counts):
     """Each reporting cell sends its letter count once, including all waits."""
     pairs = letters = 0
