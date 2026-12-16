@@ -1,4 +1,4 @@
-"""Replays for A Split with a History. Run python3 -m unittest -v test_split."""
+"""Replays for A Split with a History. Run python3 -m unittest -v tests.test_split."""
 
 from collections import Counter
 from fractions import Fraction

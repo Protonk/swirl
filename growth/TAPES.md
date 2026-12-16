@@ -14,7 +14,7 @@ Each physical junction in each town writes one bit before the letters depart. Wr
 
 A **completed silence** is a positive run of zeros between ones. The **open silence** is the positive age of the last 1 at the cut. It might end next knock. A separate permission lets a junction read all the seals that arrive together when a silence ends. The investigator can also compare the complete traffic.
 
-At $(-1,-3,-2)$ both histories begin `010101`. Both letters breaking the first silence bear seal 80. The second silence ends with 82 locally and 9 with the exits held. Through knock 5 every binary tape in the two posts still agrees. At knock 6 one of the first disagreements occurs at $(2,0,-3)$. One observer closes a three-knock silence. The other counts a fourth zero. [Finite check](../test_tapes.py)
+At $(-1,-3,-2)$ both histories begin `010101`. Both letters breaking the first silence bear seal 80. The second silence ends with 82 locally and 9 with the exits held. Through knock 5 every binary tape in the two posts still agrees. At knock 6 one of the first disagreements occurs at $(2,0,-3)$. One observer closes a three-knock silence. The other counts a fourth zero. [Finite check](../tests/test_tapes.py)
 
 ## Two appointments
 
@@ -33,7 +33,7 @@ Ask at 8 and 26. A single flash means right. No flash means left. Come back at 8
 These appointments were found by searching the tapes. Here is the price for fixed appointments.
 
 * No single knock suffices, however long the wait. At zero both groups always flash. At every positive knock at least one junction in each group is quiet.
-* No two distinct appointments through 25 suffice. The [test](../test_tapes.py) compares all 300 positive pairs. Knock zero contributes no distinction.
+* No two distinct appointments through 25 suffice. The [test](../tests/test_tapes.py) compares all 300 positive pairs. Knock zero contributes no distinction.
 * Even the entire record through 21 can fail. $(-233,3,0)$ and $(657,0,5)$ both flash only at 0 and 18 in that interval. Only the latter flashes at 22.
 
 ### Why two strips suffice
@@ -131,7 +131,7 @@ In the census, `ones` counts occupied junction-knocks, `closed` and `open` count
 
 ~~~sh
 python3 -m growth.tapes
-python3 -m unittest -v test_tapes
+python3 -m unittest -v tests.test_tapes
 node growth/tape-study.js /tmp/swirl-tapes
 cmp growth/tape-data/census.csv /tmp/swirl-tapes/census.csv
 cmp growth/tape-data/completed.csv /tmp/swirl-tapes/completed.csv

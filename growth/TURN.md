@@ -128,10 +128,10 @@ The [search](appointments.py) pairs each of the 26 positive records with each of
 ~~~sh
 python3 -m growth.turn
 python3 -m growth.appointments
-python3 -m unittest -v test_turn test_invitations test_appointments
+python3 -m unittest -v tests.test_turn tests.test_invitations tests.test_appointments
 ~~~
 
-The [referee](turn.py) uses the original [port engine](post.py) with 22 idle ports per house. The invitation engine gets the first seven roll calls. The two agree at every knock on every active exit and seal. The [checks](../test_turn.py) enumerate the starts and appointments, unwrap the resident’s visits, and replay two, three and five copies. The argument by translation covers every copy count.
+The [referee](turn.py) uses the original [port engine](post.py) with 22 idle ports per house. The invitation engine gets the first seven roll calls. The two agree at every knock on every active exit and seal. The [checks](../tests/test_turn.py) enumerate the starts and appointments, unwrap the resident’s visits, and replay two, three and five copies. The argument by translation covers every copy count.
 
 The browser runs [the invitations directly](turn.js). In the live view each line of the chart starts at that letter’s own opening position. Vertical distances are in village widths. Hold the exits and the chart starts afresh there for up to 96 knocks. Restore the live run to see the original history at the same knock. A line of villages is drawn folded onto the first one. The counter at Dido’s house distinguishes the copies.
 

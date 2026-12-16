@@ -11,7 +11,7 @@ from growth.packets import packet_blocks
 from growth.room import Room, opened
 from growth.tapes import answers, census, record, relative, report, strip, strip_counts, witnesses
 
-DATA = Path(__file__).parent/"growth"/"tape-data"
+DATA = Path(__file__).resolve().parents[1] / "growth/tape-data"
 
 
 class TapeTests(TestCase):

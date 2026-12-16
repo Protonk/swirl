@@ -77,5 +77,5 @@ python3 reports/monty-01/deal.py check reports/monty-01
 python3 reports/monty-01/deal.py check reports/monty-01/again
 python3 reports/monty-01/deal.py check reports/monty-01/quotes
 python3 reports/monty-01/bench.py
-python3 -m unittest -v test_monty
+python3 -m unittest -v tests.test_monty
 ~~~

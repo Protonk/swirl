@@ -34,6 +34,6 @@ All twelve readers gave a working fee schedule. [09](replies/09.md#fee) makes ea
 | 1, 3 | [01](replies/01.md), [02](replies/02.md), [04](replies/04.md), [06](replies/06.md), [07](replies/07.md), [09](replies/09.md), [14](replies/14.md), [15](replies/15.md), [17](replies/17.md), [18](replies/18.md) | 2/3 |
 | 3, 1 | [11](replies/11.md), [12](replies/12.md) | 2/3 |
 
-The [finite check](../../../test_monty.py) tries all positive die counts consistent with the late rate, all 16 deterministic rules and all 16 dollar fee schedules. Randomized rules mix those actions at each record. The best expected value is attained by choosing a best action separately on each record.
+The [finite check](../../../tests/test_monty.py) tries all positive die counts consistent with the late rate, all 16 deterministic rules and all 16 dollar fee schedules. Randomized rules mix those actions at each record. The best expected value is attained by choosing a best action separately on each record.
 
 One question for the next accountant. If the customer can set those fees but can see only the best expected winnings, can they recover the four record frequencies?

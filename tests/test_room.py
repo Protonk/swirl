@@ -11,7 +11,7 @@ from growth.packets import check_packets
 from growth.room import Room, discoveries, opened
 from growth.winding import winding, ZERO
 
-HERE = Path(__file__).parent/"growth"/"room-data"
+HERE = Path(__file__).resolve().parents[1] / "growth/room-data"
 
 
 class RoomTests(TestCase):

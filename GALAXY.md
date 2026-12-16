@@ -4,7 +4,7 @@ Run from the repository root with the standard library.
 
 ~~~sh
 python3 galaxy.py
-python3 -m unittest -v test_galaxy
+python3 -m unittest -v tests.test_galaxy
 python3 galaxy.py --json --turn D --strength 0 --pairs 500 --seed 25
 ~~~
 

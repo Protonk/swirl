@@ -133,7 +133,7 @@ Did you flash at 35, 36, 65 or 66?
 
 ~~~sh
 python3 -m growth.reunion
-python3 -m unittest -v test_reunion
+python3 -m unittest -v tests.test_reunion
 python3 -m growth.check
 ~~~
 

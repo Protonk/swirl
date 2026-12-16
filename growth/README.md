@@ -42,7 +42,7 @@ The **4 or fewer** and **5 or more** buttons count the whole population from lau
 
 By knock 64, 437 of the letters with four junctions have already taken a different exit from the one on their launch map. Watch [letter 17 reverse at hop 40](index.html#view=rider&tag=17&tick=40). The same square can hide a change of order. For a longer journey at the opening knock, [letter 22526](index.html#view=rider&tag=22526) has visited 38 junctions.
 
-The arrow points along the last hop. Each segment is drawn once at its most recent age. Turn off **Centre on launch** to keep the frame fixed across different letters. Turn off **Full trail** to draw only the latest 256 hops. These choices leave the counts alone. The [opening census](../test_growth.py) and [longer replay checks](check.js) use the actual tagged mail. Only the home lamp belongs to the inhabitant.
+The arrow points along the last hop. Each segment is drawn once at its most recent age. Turn off **Centre on launch** to keep the frame fixed across different letters. Turn off **Full trail** to draw only the latest 256 hops. These choices leave the counts alone. The [opening census](../tests/test_growth.py) and [longer replay checks](check.js) use the actual tagged mail. Only the home lamp belongs to the inhabitant.
 
 ## What we put in
 

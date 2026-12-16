@@ -45,9 +45,9 @@ Fable first measured the time since the previous use of an entrance by anyone an
 
 ~~~sh
 python3 -m growth.invitations
-python3 -m unittest -v test_invitations
+python3 -m unittest -v tests.test_invitations
 ~~~
 
 On side 16, seed 25, the longest circuit has 2,292 stops at knock 64. [The reader](../dido.py) gets the roll calls through 70. At 128 the two posts agree on all 24,576 seals and 122,460 exits. The longest circuit now has 20,702 stops.
 
-The [checks](../test_invitations.py) also start with every permutation and every nonempty placement on four entrances. They compare the entire occupied part of the table, forward and backward. The seven roll calls are a sufficient allowance in the mixed straight post. Give a junction a single lamp for all its entrances and the chalk instructions already ask for something it cannot do.
+The [checks](../tests/test_invitations.py) also start with every permutation and every nonempty placement on four entrances. They compare the entire occupied part of the table, forward and backward. The seven roll calls are a sufficient allowance in the mixed straight post. Give a junction a single lamp for all its entrances and the chalk instructions already ask for something it cannot do.

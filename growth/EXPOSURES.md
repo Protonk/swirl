@@ -46,7 +46,7 @@ Changing the phase exchanges their difficulties. The first junction lights for s
 
 ## Why a flash is worth two
 
-A fact about the mail does some work here. On the right every occupied knock is even on the local clock. On the left no six consecutive knocks qualify. These are [finite checks](../test_exposures.py) of every junction in the two strips. The [translated returns](ROOM.md#what-stays-together) repeat their tapes farther out.
+A fact about the mail does some work here. On the right every occupied knock is even on the local clock. On the left no six consecutive knocks qualify. These are [finite checks](../tests/test_exposures.py) of every junction in the two strips. The [translated returns](ROOM.md#what-stays-together) repeat their tapes farther out.
 
 Take an even knock $e$. The windows beginning at $e-1$ and $e$ contain the same three even places, $e,e+2,e+4$. They agree. The two unpaired starts at the edges of our record, 0 and 515, are quiet in both strips.
 
@@ -114,7 +114,7 @@ The dial and the post share one timing fact. The exposure takes an odd number of
 ~~~sh
 python3 -m growth.exposures
 python3 -m growth.gibbs
-python3 -m unittest -v test_exposures
+python3 -m unittest -v tests.test_exposures
 ~~~
 
 The [Python referee](exposures.py) accepts one occupancy bit at a time. The [browser](exposures.js) counts directly on the [recorded mail](tapes.js). With Node and Rust installed, `python3 -m growth.check` compares their qualifying windows, receipt dates at zero delay and scores at all four delays.

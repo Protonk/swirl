@@ -56,6 +56,6 @@ Give the penny to Dido alone. Send two flags, whether A holds the prize and whet
 
 Even a **shared** fair penny cannot get the alphabet down to three. Fix a door. Three messages and two faces give only six combinations at Dido. Each combination fixes the three answers. Off A we need four combinations to exhibit all four pairs for One and Two. On A we need at least three more. With only two combinations on A we would have exactly one per face. Two could then wait with probability zero, one half or one, never one third. Three's answer keeps the groups disjoint. Seven required combinations cannot fit in six.
 
-Run `python3 reports/monty-01/bench.py` for the tables and all fifteen pairings. Run `python3 -m unittest -v test_monty` for the counts at both doors and the private penny. These last experiments use the public submissions after the builders finished.
+Run `python3 reports/monty-01/bench.py` for the tables and all fifteen pairings. Run `python3 -m unittest -v tests.test_monty` for the counts at both doors and the private penny. These last experiments use the public submissions after the builders finished.
 
 What if the penny is shared once for the season and the customer can keep two consecutive shows?

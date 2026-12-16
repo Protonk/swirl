@@ -1,6 +1,5 @@
 """How many times must Dido read the same penny if she does not know the seam?"""
 
-from itertools import combinations
 from math import gcd
 
 from dido import ask_the_penny

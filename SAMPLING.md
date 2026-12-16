@@ -134,4 +134,4 @@ $$
 
 At the peak only the tail survives. Replacing $|r_k-S|$ by one bounds it by $T-(Nq-2)$. If $L$ letters arrive, there are $\max(0,L-2)$ triples, so this bound is exactly $2\Pr(L=0)+\Pr(L=1)=2z^N+Nqz^{N-1}$. The usual correction of order $1/N$ to the rate has disappeared. The tape itself can still fluctuate, and for a short tape the cutoff matters. Try twenty pennies and `--length 40 --keep peak 1/20`.
 
-[The checks](test_sampling.py) compare every binary tape through length seven with every delivery mask at $q=0,1/3,1/2,1$. They also enumerate the original tosses and faces at lengths 3–5 for the free clock and one to three pennies, and recover the paper's three half-delivery fractions.
+[The checks](tests/test_sampling.py) compare every binary tape through length seven with every delivery mask at $q=0,1/3,1/2,1$. They also enumerate the original tosses and faces at lengths 3–5 for the free clock and one to three pennies, and recover the paper's three half-delivery fractions.

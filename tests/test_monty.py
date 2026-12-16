@@ -16,7 +16,7 @@ from monty import (DRAWS, audit, audit_table, deterministic_clock, die_film,
 from reports.flight import flight, play
 
 
-HERE = Path(__file__).resolve().parent / "reports/monty-01"
+HERE = Path(__file__).resolve().parents[1] / "reports/monty-01"
 RECORDS = tuple(product("BC", (1, 2)))
 POLICIES = [dict(zip(RECORDS, bits)) for bits in product((False, True), repeat=4)]
 

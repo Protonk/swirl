@@ -30,7 +30,7 @@ On knock 10 the four letters take **all four turns of A → D → C → B → A 
 
 Let the junction work. On knock 22 the exits, roads, waits and **names** are back at launch. Read down the first column of journeys. Letter 1 never takes D. Letters 2, 3 and 4 respectively miss C, B and A. No letter ever travels that circuit, even if we let it omit parts of its diary. The longest consecutive run for each is two correct turns, including across the join from 20 to 0.
 
-The table comes from [laps.py](laps.py). The [test](../test_growth.py) also runs it through the general post. Give the junction twenty unused ports and implement each road's wait with private slots. Every labelled state agrees.
+The table comes from [laps.py](laps.py). The [test](../tests/test_growth.py) also runs it through the general post. Give the junction twenty unused ports and implement each road's wait with private slots. Every labelled state agrees.
 
 ## A circuit as long as you like
 
@@ -92,5 +92,5 @@ Run the finite checks from the repository root.
 ~~~sh
 python3 -m growth.laps
 python3 -m growth.winding
-python3 -m unittest -v test_growth
+python3 -m unittest -v tests.test_growth
 ~~~

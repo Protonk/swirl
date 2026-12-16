@@ -152,7 +152,7 @@ Run from the repository root. The Python checks use the standard library. The lo
 ~~~sh
 python3 -m growth.room
 python3 -m growth.packets
-python3 -m unittest -v test_room
+python3 -m unittest -v tests.test_room
 node growth/room-study.js /tmp/swirl-room
 cmp growth/room-data/releases.csv /tmp/swirl-room/releases.csv
 cmp growth/room-data/shells.csv /tmp/swirl-room/shells.csv
@@ -160,4 +160,4 @@ cmp growth/room-data/exposures.csv /tmp/swirl-room/exposures.csv
 cmp growth/room-data/lamps.js /tmp/swirl-room/lamps.js
 ~~~
 
-The [tests](../test_room.py) also recover the long exposure from the release table alone, advancing only first visitors. The address space in the argument is infinite. The player allocates visited addresses on demand. The motion view runs through 4,352 knocks. The lamp view reads the saved measurements at 65,536.
+The [tests](../tests/test_room.py) also recover the long exposure from the release table alone, advancing only first visitors. The address space in the argument is infinite. The player allocates visited addresses on demand. The motion view runs through 4,352 knocks. The lamp view reads the saved measurements at 65,536.

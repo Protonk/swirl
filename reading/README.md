@@ -111,4 +111,4 @@ Start with $y(0)=\sigma$. The leading central terms are $z=2\sigma x^3/3$ and $h
 | A | 0.300808 | 2.035384 | 0.305308 | Stable |
 | B | 17.0365 | 1.227625 | 0.184144 | Unstable |
 
-Choose $K_B/K_A=(x_A/x_B)^2\simeq2.748912$ to match radii. Equal compactness then matches the masses to numerical precision. The [integrator](../condensate.py) computes static profiles only. The [checks](../test_counterfactuals.py) include both brackets and the paper's first peak. These are model equilibria. The [three-minute game](../papers/three-minutes-exactly/three-minutes-exactly.md) takes only the doubling of a growing contribution from the stellar example.
+Choose $K_B/K_A=(x_A/x_B)^2\simeq2.748912$ to match radii. Equal compactness then matches the masses to numerical precision. The [integrator](../condensate.py) computes static profiles only. The [checks](../tests/test_counterfactuals.py) include both brackets and the paper's first peak. These are model equilibria. The [three-minute game](../papers/three-minutes-exactly/three-minutes-exactly.md) takes only the doubling of a growing contribution from the stellar example.

@@ -71,14 +71,14 @@ Every player who worked the retirement then wrote a manual and a private predict
 
 We used 12 Astra and 20 Sol agents. Four Astra and ten Sol owned the shops. Another four Astra and ten Sol took them over. Eight exchanges crossed models, six went from Sol to Sol. The four Astra reviewers and critics had no shops. Each new participant entered without parent history. Separation in a shared workspace depended on instructions. All fourteen owners returned. No missing turns.
 
-[Terms and predictions before issue](protocol.md) · [Cards](cards.md) · [Assignments and digests](plan.json) · [Desk](deal.py) · [Tests](../../test_retirement.py)
+[Terms and predictions before issue](protocol.md) · [Cards](cards.md) · [Assignments and digests](plan.json) · [Desk](deal.py) · [Tests](../../tests/test_retirement.py)
 
 From the Swirl root, check the 42 packets against the archived assignments, the replies passed forward and the source readings. There are 168 saved replies. The digests cover the issued packets. The seed controls assignments, never a reader’s answer.
 
 ~~~sh
 python3 reports/retirement-01/deal.py check reports/retirement-01
 python3 reports/retirement-01/bench.py
-python3 -m unittest -v test_retirement
+python3 -m unittest -v tests.test_retirement
 ~~~
 
 To run another visit use the [one-card desk instructions](../flight/README.md#seat-the-readers). Stop after preparing each stage and seat its numbered players before preparing the next. Keep the owners’ conversations for reunion. Use a new conversation for every staff seat. Keep the two review files at the facilitator’s desk.

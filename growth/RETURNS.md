@@ -110,10 +110,10 @@ From the Swirl root, use Python alone.
 python3 -m growth.returns
 python3 -m growth.returns --door 1751/1000 --meetings 600 --last 5
 python3 -m growth.returns --door 1751/1000 --meetings 600 --last 5 --rebuild-at 598
-python3 -m unittest -v test_returns
+python3 -m unittest -v tests.test_returns
 ~~~
 
-[Tests](../test_returns.py) compare all 16,129 ordered pairs of nonempty histories of cost at most seven per history with direct substitution. They try all 4,096 visitor tapes of six trips and check two local answers against the rim through 1,024 visits at four placements. With Node and Rust, `python3 -m growth.check` includes both browser worlds through 1,024 meetings.
+[Tests](../tests/test_returns.py) compare all 16,129 ordered pairs of nonempty histories of cost at most seven per history with direct substitution. They try all 4,096 visitor tapes of six trips and check two local answers against the rim through 1,024 visits at four placements. With Node and Rust, `python3 -m growth.check` includes both browser worlds through 1,024 meetings.
 
 For [Toromi at d057c9b][toromi] use the sibling checkout and its built Lean library. The first command runs both 600-meeting calculations using the full Fourier routine at every join.
 
