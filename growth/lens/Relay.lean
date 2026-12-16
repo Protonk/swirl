@@ -111,3 +111,65 @@ theorem certificate {a b c : ℕ} (s : Lap X (a+b+c)) (ha : 0 < a) (hb : 0 < b)
 
 #print axioms certificate
 end Swirl.Relay
+
+namespace Swirl.History
+open Swirl.Relay
+
+/- Work on a closed set of slots with moving mail. Several disjoint pairs
+   may trade at once. Every change requires two occupied inputs. -/
+structure Mail (X I : Type) where
+  road : ℕ → X → X
+  seat : ℕ → I → X
+  trade : ℕ → X → X
+  move : ∀ t i, seat (t+1) i = road t (seat t i)
+  change : ∀ t x, road (t+1) x = road t (trade t x)
+  staffed : ∀ t x, trade t x = x ∨
+    ∃ i j, seat t i = x ∧ seat t j = trade t x
+
+variable {X I : Type} {d : ℕ} (p : Mail X I) (f : X → ZMod d)
+
+def Traded (n : ℕ) (i j : I) : Prop :=
+  ∃ t < n, p.trade t (p.seat t i) = p.seat t j
+
+private theorem carried (k : ℕ) (valid : ∀ t < k, Advances f (p.road t)) (i : I) :
+    f (p.seat k i) = f (p.seat 0 i) + k := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [p.move, valid k (by omega), ih (fun t ht => valid t (by omega)),
+        Nat.cast_succ, add_assoc]
+
+/-- Given a colouring of the opening roads, its survival through n departures
+    depends only on which pairs traded. -/
+theorem undated (n : ℕ) :
+    (∀ t ≤ n, Advances f (p.road t)) ↔
+    Advances f (p.road 0) ∧
+      ∀ i j, Traded p n i j → f (p.seat 0 i) = f (p.seat 0 j) := by
+  constructor
+  · intro good
+    refine ⟨good 0 (by omega), ?_⟩
+    rintro i j ⟨t, ht, pair⟩
+    have h := good (t+1) ht (p.seat t i)
+    rw [p.change, pair, good t ht.le] at h
+    have same := (add_right_cancel h).symm
+    have walk := carried p f t (fun s hs => good s (by omega))
+    rw [walk, walk] at same
+    exact add_right_cancel same
+  · rintro ⟨start, met⟩
+    intro t
+    induction t using Nat.strong_induction_on with
+    | h t ih =>
+      intro ht
+      cases t with
+      | zero => exact start
+      | succ k =>
+        intro x
+        rw [p.change, ih k (by omega) (by omega)]
+        rcases p.staffed k x with quiet | ⟨i,j,hi,hj⟩
+        · rw [quiet]
+        have walk := carried p f k (fun s hs => ih s (by omega) (by omega))
+        have same := met i j ⟨k,ht,by rw [hi, hj]⟩
+        rw [← hj, ← hi, walk, walk, same]
+
+#print axioms undated
+end Swirl.History

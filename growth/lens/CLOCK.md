@@ -103,6 +103,8 @@ Both cases below occur on side four, straight seed 25, knock 61.
 
 The second desk needs the exception for two squares. These arithmetic consequences use the December 14, 2026 preprint. The [Lean guide](https://github.com/openai/math/blob/main/lean/docs/385.md) describes a separate proof of Beal. The post checks use integer counts and exact fractions.
 
+At 58 a six-position hand works at the next join. [Can Dido keep the one she already has?](HISTORY.md)
+
 ~~~sh
 python3 -m growth.lens.faces
 python3 -m growth.lens.relay

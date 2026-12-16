@@ -778,6 +778,39 @@ class CircuitHand:
         return self.places if mark == "home" else None
 
 
+def common_hand(invitations, trades, root):
+    """Which hand works on the history connected to one letter?
+
+    Guests report only (host, hops). The undated pairs actually exchanged
+    exits. Return the hand size and the opening face of each connected seal.
+    """
+    if {y for y, _ in invitations.values()} != set(invitations):
+        raise ValueError("each host must have one guest")
+    constraints = {}
+    for guest, (host, gap) in invitations.items():
+        if gap <= 0:
+            raise ValueError("the first return must take a positive number of hops")
+        constraints[guest] = [(host, gap)]
+    for a, b in trades:
+        constraints[a].append((b, 0))
+        constraints[b].append((a, 0))
+    # Each invitation lies on a directed cycle. Its reverse can therefore
+    # be reached too. Keep the first total and charge subsequent differences.
+    distance = {root: 0}
+    pending = [root]
+    size = 0
+    while pending:
+        x = pending.pop()
+        for y, step in constraints[x]:
+            proposed = distance[x] + step
+            if y in distance:
+                size = gcd(size, proposed - distance[y])
+            else:
+                distance[y] = proposed
+                pending.append(y)
+    return size, {k: v % size for k, v in distance.items()}
+
+
 class CompanyReader:
     """One bit on reaching a junction. Silence during waits conveys nothing.
 
