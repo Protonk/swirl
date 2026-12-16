@@ -1,6 +1,6 @@
 from fractions import Fraction as Q
 from itertools import combinations, islice
-from math import cos, fsum, prod, radians, sin
+from math import atan2, cos, degrees, fsum, prod, radians, remainder, sin, sqrt
 from unittest import TestCase
 
 from growth.intercalary import almanac, corrected, cuts, juno_grid, odd_fit, prices
@@ -28,15 +28,54 @@ class JunoTests(TestCase):
                    64.848, -18.655, 5.491, -1.643, .494, -.149, .052,
                    -.017, .006, -.004, .003]
         coefs = odd_fit(grid)
+        # The largest discrepancy is below .0021" (term 14). A .01" tolerance
+        # lets the last three printed terms change sign together.
         for k, c in enumerate(printed):
-            self.assertAlmostEqual(coefs[k], c, delta=.01)
-        self.assertLess(abs(coefs[16]), .01)
+            self.assertAlmostEqual(coefs[k], c, delta=.0025)
+        self.assertLess(abs(coefs[16]), .0005)
+
+    def test_count_from_aphelion(self):
+        # Recover the mean anomaly from the table's corrected angle. Both
+        # angles start at aphelion, so Kepler's equation has a plus sign.
+        e = .254236  # Werke III, p. 325
+        for x, y in juno_grid(36).items():
+            f = radians(x + y/3600)
+            u = atan2(sqrt(1 - e*e)*sin(f), cos(f) - e)
+            error = remainder(degrees(u + e*sin(u)) - x, 360)
+            self.assertLess(abs(3600*error), .04)
+
+    def test_two_signs_on_page_326(self):
+        # The first cosine coefficient on each of Gauss's six interlaced
+        # sets. Reflection reverses X and leaves cos(x) alone. Fable spotted
+        # that the last two signs in the printed gamma-prime column violate it.
+        grid = juno_grid(36)
+        column = [fsum(grid[x]*cos(radians(x)) for x in range(a, 360, 60))/3
+                  for a in range(0, 60, 10)]
+        printed = [0, -217.757, -217.467, 0, -217.467, -217.757]
+        for i, value in enumerate(column):
+            expected = printed[i] if i < 4 else -printed[i]
+            self.assertAlmostEqual(value, expected, places=3)
+
+        # The next display has no constant and two sines in gamma-prime.
+        self.assertAlmostEqual(fsum(printed), -870.448)
+        self.assertAlmostEqual(fsum(column), 0)
+        full = odd_fit(grid)
+
+        def projection(values, k):
+            return fsum(v*sin(radians(k*10*i)) for i, v in enumerate(values))/3
+
+        for k, expected in ((6, -251.277), (12, -.167)):
+            self.assertAlmostEqual(projection(printed, k), 0)
+            self.assertAlmostEqual(projection(column, k), expected, places=3)
+            # Multiplication by cos(x) puts this into harmonics k-1 and k+1.
+            self.assertAlmostEqual(projection(column, k), full[k-2] + full[k])
 
     def test_hide_both_copies_of_the_answer(self):
         for n, minutes, seconds in ((12, 40, 24.207), (18, 39, 24.644)):
             grid = juno_grid(n)
             self.assertTrue({110, 250}.isdisjoint(grid))
             coefs = odd_fit(grid)
+            self.assertEqual(len(coefs), n//2-1)
             for x, correction in grid.items():
                 self.assertAlmostEqual(corrected(coefs, x) - 3600*x, correction, places=7)
             # Independently fit sin(x) times a polynomial in cos(x), using
@@ -50,6 +89,27 @@ class JunoTests(TestCase):
             self.assertAlmostEqual(angle, 110*3600 + sin(radians(110))*p, places=7)
             self.assertAlmostEqual(angle, 80*3600 + minutes*60 + seconds, places=3)
         self.assertEqual(110*3600 + juno_grid(36)[110], 80*3600 + 39*60 + 26.32)
+
+    def test_move_only_the_mark(self):
+        a, b = juno_grid(12), juno_grid(18)
+        twelve, eighteen = odd_fit(a), odd_fit(b)
+        table = juno_grid(36)
+        # Each row of the printed table gives a pair of reflected values.
+        unseen = [x for x in range(10, 180, 10)
+                  if {x, 360-x}.isdisjoint(a) and {x, 360-x}.isdisjoint(b)]
+        self.assertEqual(unseen, [10, 50, 70, 110, 130, 170])
+        for x in unseen:
+            target = x*3600 + table[x]
+            self.assertLess(abs(corrected(eighteen, x) - target),
+                            abs(corrected(twelve, x) - target))
+        angles = (corrected(twelve, 110), corrected(eighteen, 110),
+                  110*3600 + table[110])
+        # Moving every reading by up to .005" changes each coefficient by
+        # at most .01". The larger fit uses eight sines.
+        for mark, passed in ((80*3600 + 40*60, [True, False, False]),
+                             (80*3600 + 39*60 + 25, [True, False, True])):
+            self.assertEqual([a > mark for a in angles], passed)
+            self.assertGreater(min(abs(a-mark) for a in angles), .08)
 
 
 class PromiseTests(TestCase):
