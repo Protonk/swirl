@@ -640,6 +640,34 @@ def intercalary_letters(almanac, ticket):
     return bytes(eve and not following for eve, following in zip(row, row[1:]))
 
 
+def pegs_bracket(lap):
+    """Order of the four flags on a forward lap from Dido's door."""
+    if len(lap) != 4 or set(lap) != {"peg", "near", "peg return", "near return"}:
+        raise ValueError("expected two pegs and their two returns")
+    return (lap.index("peg") < lap.index("near") and
+            lap.index("near return") < lap.index("peg return"))
+
+
+class PegMail:
+    """Eve carries keep/post. A second, nearer peg enables a third reply."""
+
+    def __init__(self):
+        self.answer = "keep"  # the joint departure
+
+    def contact(self, event):
+        if event == "door":
+            return self.answer
+        if event == "peg":
+            self.answer = "post"
+        elif event == "meeting":
+            self.answer = "keep"
+        elif event == "near":
+            if self.answer == "keep":  # met between the two pegs
+                self.answer = "ask"
+        else:
+            raise ValueError("expected a peg, a meeting or Dido's door")
+
+
 def street_age(calls):
     """Date waking on the sixteen streets of growth/WHEN.md.
 

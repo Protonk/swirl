@@ -28,6 +28,8 @@ In [**Two doors, one clock**](returns.html) move Dido’s door. The two worlds i
 
 In [**How old was the street?**](WHEN.md) Dido wakes on the fifth visit by a lone letter. Give her a hand with three positions. Then take away the far end of the road.
 
+In [**Eve carries the calendar**](PEG.md) Dido must post a letter on Eve’s last visit of the year. Take away the almanac. Give Eve a peg and a penny.
+
 ## Why do I keep seeing a square?
 
 Try [letter 9980](index.html#view=rider&tag=9980). At the opening knock, 64, it has made sixteen laps of one square. Choose **Find fifth junction**. The first exchange happens on knock 2817, when only 9980 and 9884 are present at one junction. They take the old exits. Letter 9980 gets home once more, completing lap 705. It comes back to the exchanged port at 2821, then [arrives at a fifth junction](index.html#view=rider&tag=9980&tick=2822) at 2822. The original player stopped at 2048.
