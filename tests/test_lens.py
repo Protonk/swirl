@@ -4,7 +4,7 @@ from collections import Counter
 from copy import deepcopy
 from unittest import TestCase
 
-from growth.lens.gates import trials
+from growth.lens.gates import Change, trials
 from growth.lens.passages import (CALIBRATE, PERIOD, TRIAL, census, checkpoint,
                                   formations, period, run, table)
 from swirl.dido import EntranceClock, exit_forecast, next_delays
@@ -16,6 +16,7 @@ class LensTests(TestCase):
         cls.room = checkpoint()
         cls.records = run(deepcopy(cls.room), TRIAL+3*PERIOD)
         cls.tape = table(cls.records)
+        cls.visits = {(r.wake, r.port): r for r in trials(cls.room)}
 
     def test_which_pairs_can_substitute_time_for_place(self):
         pairs = formations(deepcopy(self.room))
@@ -78,9 +79,8 @@ class LensTests(TestCase):
         self.assertEqual((clock.decided, clock.other), (14, False))
 
     def test_a_true_reply_can_spoil_the_forecast(self):
-        runs = {(r.wake, r.port): r for r in trials(self.room)}
         for wake, other, expected in ((4308, True, 74), (4334, False, 66)):
-            original, via665, via648 = (runs[wake, i] for i in (None, 665, 648))
+            original, via665, via648 = (self.visits[wake, i] for i in (None, 665, 648))
             self.assertEqual(original.exits, (not other, not other, other))
             self.assertEqual(via665.exits, (False, False, not other))
             self.assertEqual(via648.exits, (True, True, not other))
@@ -96,3 +96,17 @@ class LensTests(TestCase):
             self.assertEqual((via665.first_change, via648.first_change), (11, 11))
             self.assertEqual((via665.pair_change, via648.pair_change),
                              (91 if other else 81, 79))
+
+    def test_at_eleven_only_one_intervention_still_marks_the_disputed_input(self):
+        for wake, used, displaced in ((4308, 669, 237), (4334, 668, 142)):
+            for port, road in ((665, 1592), (648, 577)):
+                visit = self.visits[wake, port]
+                four, five, eleven = visit.changes
+                self.assertEqual(four, Change((), ((0,0,0,port),), ()))
+                self.assertEqual(five.exits, (((0,0,0,port), 284), ((0,0,0,used), road)))
+                self.assertEqual(visit.diverted, (displaced,))
+                if port == 648:
+                    self.assertEqual(eleven.exits, five.exits)
+                else:
+                    self.assertEqual(eleven, Change(
+                        (((1,0,0,211), 107), ((1,0,0,215), 1593)), ((0,0,0,1592),), ()))

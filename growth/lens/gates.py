@@ -13,6 +13,12 @@ from .passages import CALIBRATE, LEADER, PERIOD, RIDER, Readers, checkpoint, dir
 ROADS = {665: 211, 648: 577}
 
 
+class Change(NamedTuple):
+    exits: tuple        # (relative address, new road)
+    added: tuple        # occupancy differences, ignoring names
+    missing: tuple
+
+
 class Trial(NamedTuple):
     wake: int
     port: Optional[int]
@@ -22,13 +28,34 @@ class Trial(NamedTuple):
     forecast: int
     first_change: Optional[int]   # knock since T, among all original letters
     pair_change: Optional[int]    # same, restricting to the two travellers
+    diverted: tuple               # seals at the first change
+    changes: tuple                # whole-post differences at 4, 5 and 11
+
+
+def differences(room, baseline, town):
+    """Compare against the untouched run, relative to the booked town."""
+    def relative(address):
+        sheet, slot = address
+        return tuple(a-b for a, b in zip(sheet, town)) + (slot,)
+
+    # Outside the two finite edit tables the release roads agree.
+    changed = []
+    for a in room.edits.keys() | baseline.edits.keys():
+        road = room.edits.get(a, room.base[a[1]])
+        if road != baseline.edits.get(a, baseline.base[a[1]]):
+            changed.append((relative(a), road))
+    new, old = set(room.mail.values()), set(baseline.mail.values())
+    assert len(new) == len(room.mail) and len(old) == len(baseline.mail)
+    return Change(tuple(sorted(changed)), tuple(sorted(map(relative, new-old))),
+                  tuple(sorted(map(relative, old-new))))
 
 
 def visit(start, tape, passage, port):
     """Replay 91 knocks beyond the passage. Compare with untouched traffic."""
     room = deepcopy(start)
     readers = Readers()
-    calls, exits = [], []
+    calls, exits, changes = [], [], []
+    diverted = ()
     first = pair = None
     wake = passage + 67
     while room.time <= passage + 91:
@@ -43,14 +70,18 @@ def visit(start, tape, passage, port):
             assert launch not in room.mail.values() and 385 not in room.mail
             room.mail[385] = launch
         if age >= 0:
-            if first is None and any(room.mail[k] != a for k, a in baseline.mail.items()):
-                first = age
+            if first is None:
+                diverted = tuple(k for k, a in baseline.mail.items() if room.mail[k] != a)
+                if diverted:
+                    first = age
             if pair is None and any(room.mail[k] != baseline.mail[k] for k in (LEADER, RIDER)):
                 pair = age
             if age == 4 and port is not None:
                 assert room.mail[385] == (town, port)
             if age in (0, 4, 78):
                 exits.append(direct(room, town, slot if port is None else port))
+            if age in (4, 5, 11):
+                changes.append(differences(room, baseline, town))
             baseline.step()
 
         report = readers.observe(room)
@@ -63,7 +94,8 @@ def visit(start, tape, passage, port):
             forecast, = exit_forecast(tape, heard, direct=exits[-1],
                                       spare=port is not None)
         room.step()
-    return Trial(wake, port, tuple(calls), tuple(exits), other, forecast, first, pair)
+    return Trial(wake, port, tuple(calls), tuple(exits), other, forecast, first, pair,
+                 diverted, tuple(changes))
 
 
 def trials(start):

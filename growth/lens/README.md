@@ -66,6 +66,21 @@ Compare the positions of all 384 original letters after each knock through 91. B
 
 **The visitor can bring back the right answer and spoil the forecast.** Even the four silences and the 82 agree. Keep Dido’s clock running and the 82 comes six knocks after her ninth report in the first town, five in the second.
 
+### Where was the answer at eleven?
+
+For each run subtract the untouched post **in that town**. Compare every switch and every occupied slot. Leave the names off the letters.
+
+At five both routes have written the answer in the same way. The visiting input now leads to 284. Its old road has moved to 669 in the first town, 668 in the second. **Which input got the road** tells us where the other letter arrived at four.
+
+At eleven the experiment through 648 still shows both changes. Through 665 the entire junction agrees with the untouched post. Here is the complete difference for that route, the same in both towns.
+
+* One extra place is occupied, the wait at 1592. Every previously occupied place is still occupied.
+* One town ahead, 211 leads to 107 and 215 to 1593.
+
+Put the names back. The first displaced letter is 237 in one town, 142 in the other. The switches never consult those names.
+
+So the two interventions that preserve the forecast leave identical changes at eleven. The two underlying posts remain different. At 78 the visitor’s input tells the truth in each. It would be quite a leap to say the visitor carried the answer for 74 knocks.
+
 ## Two turns on one flow
 
 Can two observers finish sooner by taking turns, even when neither can change the journey?

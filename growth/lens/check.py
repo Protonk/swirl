@@ -44,6 +44,7 @@ def check(toromi):
         for file in ("Focus.lean", "Focus.v", "Flow.lean", "Ticks.lean"):
             copyfile(HERE/file, folder/file)
         write_tape(folder, readings)
+
         def lean(module, *, export=False):
             out = ["-o", module+".olean"] if export else []
             run(["lean", "-DwarningAsError=true", *out, module+".lean"],
