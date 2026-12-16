@@ -122,4 +122,6 @@ Append `state PATH` after the switch or optional `rewind` to save the final **fo
 
 With Node and Rust available, `python3 -m growth.check` compares the three players on sides 3 and 4. Set `NODE` to the Node executable if needed. Try both launch choices for each of two seeds in all seven modes, omitting the chain on the odd grid. These 52 runs compare 1,188 rows of checksums, cycle counts, lengths, box maxima and squared errors. At knock 29 compare **every exit and every tag** against Python. The native and browser players also rewind both arrays to launch. The proofs in [Who went round?](LAP.md) use the actual permutations.
 
+Run `python3 -m growth.endurance` with Rust to send [a billion letter-hops on each of two posts](../tests/README.md#longer-runs). Add `--browser` to repeat both journeys in Node and compare every final address and letter.
+
 **Try a change.** Keep the opening letter and the launch switch fixed. Let Alice recognize her whole junction instead of her own entrance. Which of the trips she now calls closed still brings the penny home?

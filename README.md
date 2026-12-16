@@ -42,7 +42,7 @@ python3 experiments.py
 python3 -m unittest -v
 ~~~
 
-The games live in [swirl/](swirl/). Run one by name with `python3 -m swirl.pond`. [Dido](swirl/dido.py) works from the evidence she receives. The [tests](tests/) can inspect the hidden histories too.
+The games live in [swirl/](swirl/). Run one by name with `python3 -m swirl.pond`. [Dido](swirl/dido.py) works from the evidence she receives. The [tests](tests/README.md) can inspect the hidden histories too.
 
 | Experiment | What the checks find |
 | --- | --- |

@@ -33,7 +33,13 @@ class PostTests(TestCase):
                 letters = [(i+1) if mask & (1 << i) else 0 for i in range(PORTS)]
                 old = routes.copy()
                 moved, changes = advance(routes, letters, 1)
-                self.assertEqual(changes, bin(mask).count('1') == 2)
+                hits = [i for i, tag in enumerate(letters) if tag]
+                expected = old.copy()
+                if len(hits) == 2:
+                    i, j = hits
+                    expected[i], expected[j] = old[j], old[i]
+                self.assertEqual(changes, len(hits) == 2)
+                self.assertEqual(routes, expected)
                 self.assertEqual([moved[j] for j in old], letters)
                 self.assertEqual(advance(routes, moved, 1, reverse=True), (letters, changes))
                 self.assertEqual(routes, old)
@@ -51,6 +57,20 @@ class PostTests(TestCase):
             self.assertEqual(forward[::-1], [p.step(True) for _ in forward])
             self.assertEqual((p.routes, p.letters), before)
             self.assertEqual(p.tick, 0)
+
+    def test_an_exchange_joins_or_splits_one_cycle(self):
+        for p in (Post(3), Post(4, sigma=-1), Post(5, weave=True), Post(4, frozen=True)):
+            initial = sum(p.cycles().values())
+            total = 0
+            for _ in range(32):
+                # Count eligible pairs independently, ignoring private waits.
+                pairs = sum(sum(map(bool, p.letters[i:i+PORTS])) == 2
+                            for i in range(0, p.volume*PORTS, PORTS))
+                total += 0 if p.frozen else pairs
+                p.step()
+                delta = sum(p.cycles().values()) - initial
+                self.assertLessEqual(abs(delta), total)
+                self.assertEqual(delta % 2, total % 2)
 
     def test_observers(self):
         self.assertEqual(list(home_gaps([0, 1, 0, 1, 1, 0])), [2, 1])

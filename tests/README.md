@@ -1,0 +1,47 @@
+# Checking Swirl
+
+From the root, `python3 experiments.py` plays the games and `python3 -m unittest -v` discovers the offline tests. Both use the standard library. To run a single file, try `python3 -m unittest -v tests.test_delivery`.
+
+## Which letter came home?
+
+Take the straight launch on side four, seed 25, with equal roads. [The small test](test_delivery.py) checks each knock through 48.
+
+| Knock | Same occupied slots as at launch | Same exits | Same tags in the same slots |
+|---:|:---:|:---:|:---:|
+| 4 | Yes | No | Yes |
+| 8 | Yes | Yes | No |
+| 48 | Yes | Yes | Yes |
+
+At eight, the occupied slots have traded their letters in six pairs and two triples. The other 366 letters are home. The switches see occupancy alone, so the next eight knocks apply the same permutation to the new company. Six applications put everybody back. [Who went round?](../growth/LAP.md#a-circuit-as-long-as-you-like) gives the argument for the switches.
+
+Hold the switches fixed. At eight the inventory, every occupied slot and every exit agree with the live run. Rewinding works. The first disagreement is slot 9, which holds 75 where the live post has 95. The tests also let a letter use tomorrow's forwarding instructions today. Both mistakes survive a count of occupied places.
+
+## Longer runs
+
+These checks are independent of ordinary test discovery. Each can run from the checkout without installing Swirl.
+
+| Command | Tools | What it checks |
+|---|---|---|
+| `python3 -m growth.check` | Rust and Node | Python, browser and native states at knock 29 across 52 launches, plus the observer experiments in [the post](../growth/README.md#replay-and-extend). |
+| `python3 -m growth.endurance equal` | Rust | 384 letters for 2,604,200 knocks. This leaves eight knocks after whole blocks of 48. Compare every exit and tag with the short Python calculation. |
+| `python3 -m growth.endurance mixed` | Rust | 196,608 letters for 5,087 knocks. Check the [survey](../growth/observations.csv) checksum at 2,048 and every tag and destination in the final inventory. |
+| `python3 -m growth.endurance --browser` | Rust and Node | Run both cases. Independently play every forward knock in the browser engine and compare every final exit and tag with Rust. |
+
+Both endurance runs count one hop per letter per knock, including private waits. Each takes a single final snapshot and rewinds every exit and tag to launch. Native elapsed time covers launch, reports, snapshot and rewind. The rate counts both directions. Peak resident memory, where available, covers that child process alone. Set `NODE` to the Node executable if needed.
+
+## A billion letters at once
+
+The closed post has six letters and 24 permanent slots per junction. Each slow face adds four private waits. Side 550 holds 998,250,000 letters. Side 551 holds 1,003,704,906. At 551 the last unsigned 32-bit address is used with 70,036,918 slow faces. One more slow face exceeds the address space. With about half the faces slow, four 32-bit arrays alone would take about 80 GB, before widening any addresses.
+
+The native player keeps its side limit of 96. Exercise the address boundary and the sum of squared errors without allocating those worlds.
+
+~~~sh
+rustc --edition=2021 --test growth/native.rs -o /tmp/swirl-kernel-tests
+/tmp/swirl-kernel-tests
+~~~
+
+In the [open post](../growth/room.py), a different cost grows with the number of addresses ever visited. Open side four, seed 4, after 80 knocks. The local rule has 384 letters and 3,159 first-arrival records 96 knocks later. [Replay with and without that ledger](test_room.py) to check every letter and switch at each knock. A reader who opted out can still count the mail in a cell. The report that asks how many addresses have ever been visited requires the ledger.
+
+## Other checks
+
+The [paper catalogue](../papers/README.md#print-and-verify-the-collection) separates its offline check from a full reprint. [Two wrongs](../reports/two-wrongs/README.md) keeps the Lean and Rocq checks and their counterexamples together.
