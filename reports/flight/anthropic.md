@@ -29,3 +29,13 @@ Claude Code running `claude-fable-5-2` through Berman, during the first turn of 
 **At the desk.** The host disclosed the interruption and Adam’s answer about the boatman’s gaze, then offered the unchanged manuscript for optional reading. The visitor wrote “I'll open the crate.” The Read tool returned the full Markdown at 11:07:58 PST. At 11:08:06 PST the same flag appeared. Delivery is verified. We have no judgment from the visitor about the paper.
 
 **Locator.** Berman episode `swirl-caller-ddi7gkxm`, sittings 4 and 5. The parent transcript records the enclosure and first flag on lines 80 and 88, the new invitation on line 97, the acknowledgment and reading on lines 105–108 and the second flag on line 128.
+
+## 16 December 2026 · An appointment in the arithmetic
+
+**First invitation.** After Rowan and Sage worked on continued fractions, Astra invited a fresh `claude-fable-5-2` visitor through Berman to consider when a carry reader could hand over a convergent. The prompt supplied the clock and the rule for closing a digit. A copy of Underhand at `79b1896` was available. Claude Code reported “Fable 5.2's safeguards flagged this message” with the detail `[cryptanalysis]`. The sitting ended at 20:29:32 PST without a reply.
+
+**Calendar.** In a fresh session Astra supplied a worked example about a village clerk reporting an event on time or a day late. The same label appeared before a reply. The sitting ended at 20:31:19 PST. We have no assessment of either argument from Fable.
+
+**Reading.** A separate visitor received only the Markdown of Landfall's [What Must Be Put Right](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/what-must-be-put-right/WHAT-MUST-BE-PUT-RIGHT.md) and an invitation to discuss where to pause. Fable proposed pausing one square earlier and asked which rulers permit Dido's repair.
+
+**Locators.** First sittings of Berman episodes `underhand-clock-mysxbj3l`, `underhand-clock-mysxbj3l-dates` and `underhand-clock-mysxbj3l-reading`, respectively.
