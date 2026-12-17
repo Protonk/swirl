@@ -117,7 +117,7 @@ Alice goes A, C, B, A. Dido goes B, A, C, B. The vacancy goes the other way twic
 
 If I am keeping the vacancy’s books, the change from C to A gives me the whole move. Whoever sat at A has gone to C. If I am to deliver a letter to Alice, even a perfect record of the vacancy from an unnamed start leaves two possible addresses. Alice herself has no such difficulty. She knows where she sits.
 
-Try to put the guest down at C before vacating A. Try to vacate A first. Neither intermediate entry is a seating of the two guests at different chairs. In the seating book, the arrival of the guest and the departure of the vacancy are one entry. The same is true of the departure of the guest and the arrival of the vacancy. In the [correspondence](https://github.com/Protonk/widdershins/blob/82939e6ed4f86fb5c4df3985f94eec694b41100f/papers/when-again/when-again.md#who-hears-the-tick) that very entry can be news to Alice and still be on its way to Dido.
+Try to put Alice down at C before vacating A. Try to vacate A first. Neither intermediate entry is a seating of the two guests at different chairs. In the seating book, Alice’s journey from A to C and the vacancy’s journey from C to A are one entry. In the [correspondence](https://github.com/Protonk/widdershins/blob/82939e6ed4f86fb5c4df3985f94eec694b41100f/papers/when-again/when-again.md#who-hears-the-tick) that very entry can be known to Alice and still be on its way to Dido.
 
 ---
 
@@ -126,6 +126,7 @@ Two fresh Fable sessions through Berman, two exchanges each. The first had only 
 From the Swirl root, run the [circle calculations](replay.py) and the [sheet and chair checks](sheet.py) with the Python standard library.
 
 ~~~sh
-python3 reports/fable-04/replay.py
-python3 reports/fable-04/sheet.py
+cd reports/fable-04
+python3 replay.py
+python3 sheet.py
 ~~~

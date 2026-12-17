@@ -108,10 +108,10 @@ $$
 
 At an agreement, either their difference or their sum is a multiple of $2\pi$. The sum increases strictly. Neither sum nor difference has range as large as one turn, since $0\le X\le 1/8$ and $0\le Y\le17/128$ by (3) of the paper. At most one agreement can use the sum. Thus four agreements give three places at which the difference has the very same value. Rolle’s theorem between those places gives two agreements of slope, which again forces identical slopes. It did not require the first or last of the four to be among them.
 
-For failure with three, use the two histories with the same endpoints just constructed. Choose any one interior $X_*$ and set **both** initial angles to
+For failure with three, use the two histories with the same endpoints just constructed. Choose any one interior $X_m$ and set **both** initial angles to
 
 $$
--c\bigl(Y_A(X_*)+Y_B(X_*)\bigr).
+-c\bigl(Y_A(X_m)+Y_B(X_m)\bigr).
 $$
 
 The first and last arguments agree. At the middle they are negatives. The three colour readings therefore agree exactly. A fourth, taken anywhere else inside, must separate this pair.

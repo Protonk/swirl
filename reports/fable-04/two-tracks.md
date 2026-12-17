@@ -34,7 +34,7 @@ Take two candidate arcs $d>d'$ with difference $h$. The least possible largest d
 
 The paper’s single track, observed at the opening speed, half speed and quarter speed, has separation $2k$, where $k$ is the difference of the two later arcs. The visitor did the following example by hand. I adapted [the paper’s rational enclosures](https://github.com/Protonk/underhand/blob/ea88601050862f68efe8dd3471f743a9293a657c/clients/shear/check.py) with 360 binary fractional places. For the two choices of the second sign, no further terms, and starting speed $1/32$, the differences are
 
-| Journey | Difference in radians |
+| Arc | Difference (rad) |
 | --- | ---: |
 | First | 0.00000825906868848028 |
 | Second | 0.000000516191372269091 |
