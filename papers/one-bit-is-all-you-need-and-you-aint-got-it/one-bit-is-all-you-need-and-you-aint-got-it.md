@@ -13,8 +13,10 @@ In the particular case which we shall discuss we can answer this question exactl
 Take periods $2\pi$ in $x,y,z$, viscosity unity, and velocity $(0,u,0)$, where
 
 $$
-u(x,t)=\sum_{n=1,2,4,\ldots}\sigma_n 2^{-n} e^{-n^2(t+T)}\sin nx,
-\qquad \sigma_n=\pm1,\quad T>0.                         \tag{1}
+\begin{array}{c}
+\displaystyle u(x,t)=\sum_{n=1,2,4,\ldots}\sigma_n 2^{-n} e^{-n^2(t+T)}\sin nx,\cr
+\sigma_n=\pm1,\quad T>0.\quad (1)
+\end{array}
 $$
 
 Here and below $n$ runs through the powers of 2, beginning with 1. The pressure is constant and there is no impressed force. The divergence and the term $u\thinspace \partial u/\partial y$ vanish, and the Navier–Stokes equations reduce to $u_t=u_{xx}$.[^ns] We confine ourselves throughout to shears of this kind.
@@ -50,9 +52,10 @@ It is much simpler to divide the circle into three parts, and to do it once.
 In a plane $z=\mathrm{constant}$ take the two circles $x=\eta\thinspace 2\pi/3$, where $\eta=\pm1$ and $y$ runs from $0$ to $2\pi$. Since $2^k\equiv(-1)^k\pmod 3$, we have, on writing $c=\sqrt3/2$ and $q=e^{-(t+T)}$,
 
 $$
-u=\eta\sigma_1 F(q),\qquad
-F(q)=c\sum_{n=1,2,4,\ldots}\epsilon_n 2^{-n}q^{n^2},
-\qquad \epsilon_{2^k}=(-1)^k\sigma_1\sigma_{2^k}.       \tag{2}
+\begin{array}{c}
+u=\eta\sigma_1 F(q),\quad F(q)=\displaystyle c\sum_{n=1,2,4,\ldots}\epsilon_n 2^{-n}q^{n^2},\cr
+\epsilon_{2^k}=(-1)^k\sigma_1\sigma_{2^k}.\quad (2)
+\end{array}
 $$
 
 In particular $\epsilon_1=1$. We admit also every finite initial sum containing the first term. There are no omissions before the last term. We use only $0<q\leq1$, even for a polynomial.
@@ -60,7 +63,7 @@ In particular $\epsilon_1=1$. We admit also every finite initial sum containing 
 The sum of the weights $2^{-n}$ after the first is less than $1/3$, as we see by including 2 and all the multiples of 4. Hence $F(q)>cq/6>q/8$. The two circles turn equally and in opposite senses. Neither reverses. When their common speed is at most $1/32$ we must have $q<1/4$. For $0<q\leq1/4$ both $F'(q)$ and $F(q)/q$ lie between
 
 $$
-\frac{15c}{32}\quad\text{and}\quad\frac{17c}{32}.       \tag{3}
+\frac{15c}{32}\quad\text{and}\quad\frac{17c}{32}.\quad (3)
 $$
 
 Indeed $n^2q^{n^2-1}\leq1/16$ for $n\geq2$, and the sum of the weights after the first is less than $1/2$. The same bounds apply to every partial sum.
@@ -85,7 +88,7 @@ $$
 The two roots $r,s$ are uniquely determined in $(0,1/4)$, and are algebraic if $a$ is rational. Write $p=N^2$ and $M=c\thinspace 2^{-N}s^p$. Thus $M$ is the modulus of the first neglected term at the calculated beginning of the journey. We shall prove that, if there is a further term,
 
 $$
-\frac14 M < \epsilon_N\lbrace D(P)-D(F)\rbrace<2M.                         \tag{4}
+\frac14 M < \epsilon_N\lbrace D(P)-D(F)\rbrace<2M.\quad (4)
 $$
 
 Add to the first term a second which increases the speed at every date. The journey is shortened. If we correct the integrand alone we get the wrong sign. We have prescribed the speeds at the ends of the journey and must correct the limits also.
@@ -93,10 +96,12 @@ Add to the first term a second which increases the speed at every date. The jour
 Write $H=F-P$ and let $F(S)=a$, $F(R)=a/2$. Then
 
 $$
-D(P)-D(F)=
-\int_S^s F(q)\thinspace \frac{dq}{q}
--\int_R^r F(q)\thinspace \frac{dq}{q}
--\int_r^s H(q)\thinspace \frac{dq}{q}.                                \tag{5}
+\begin{array}{r}
+\displaystyle D(P)-D(F)=
+\int_S^s F(q)\thinspace \frac{dq}{q}\cr
+\displaystyle -\int_R^r F(q)\thinspace \frac{dq}{q}
+-\int_r^s H(q)\thinspace \frac{dq}{q}.\quad (5)
+\end{array}
 $$
 
 The first integral is the important one. By Cauchy’s mean value theorem it is
@@ -150,7 +155,7 @@ An error less than $M/8$ will do. If the reported distance differs from $D(P)$ b
 Thus the least number $b_N$ of binary places sufficient for the decision is
 
 $$
-b_N=N^2\log_2(1/s)+N+O(1),                                  \tag{6}
+b_N=N^2\log_2(1/s)+N+O(1),\quad (6)
 $$
 
 where the constant is absolute. All the quantities required to price the next sign are known *before the sign is known*.
@@ -216,7 +221,7 @@ $$
 For a displacement of less than half a turn we get two strips of disagreement, one at either end. The advancing circle gains $2d$ on the other, then $2e$. Our readings are
 
 $$
-B(\theta),\qquad B(\theta+2d),\qquad B(\theta+2d+2e).           \tag{7}
+B(\theta),\quad B(\theta+2d),\quad B(\theta+2d+2e).\quad (7)
 $$
 
 Take two different values $d,d'$ and start both experiments at $\theta=-(d+d')$. The second arguments are $d-d'$ and $d'-d$. The first two readings agree. We may take the second terms of (2) of opposite signs.
@@ -230,8 +235,8 @@ $$
 Between consecutive multiples of $\pi$ the graph of $B$ is straight, with slope $2$ or $-2$. Since $2(d+e)<\pi$, we have
 
 $$
-l\le d,\qquad m\le e,\qquad
-\text{at least one equality}.                                  \tag{8}
+l\le d,\quad m\le e,\quad
+\text{at least one equality}.\quad (8)
 $$
 
 It might seem necessary to discover which of the two readings of the arc we can trust. There is no need to do so.
