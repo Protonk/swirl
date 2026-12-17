@@ -17,7 +17,7 @@ u(x,t)=\sum_{n=1,2,4,\ldots}\sigma_n 2^{-n} e^{-n^2(t+T)}\sin nx,
 \qquad \sigma_n=\pm1,\quad T>0.                         \tag{1}
 $$
 
-Here and below $n$ runs through the powers of 2, beginning with 1. The pressure is constant and there is no impressed force. The divergence and the term $u\,\partial u/\partial y$ vanish, and the Navier–Stokes equations reduce to $u_t=u_{xx}$.[^ns] We confine ourselves throughout to shears of this kind.
+Here and below $n$ runs through the powers of 2, beginning with 1. The pressure is constant and there is no impressed force. The divergence and the term $u\thinspace \partial u/\partial y$ vanish, and the Navier–Stokes equations reduce to $u_t=u_{xx}$.[^ns] We confine ourselves throughout to shears of this kind.
 
 At $t=-T$ the series and all its derivatives converge absolutely, since any fixed power of $n$ may be inserted in $\sum 2^{-n}$. At $t=-T-h$, where $h>0$, the moduli of the Fourier coefficients would have to be $2^{-n}e^{hn^2}$, by the differential equation for each coefficient. They do not even tend to zero. Thus the greatest possible age of the motion at $t=0$ is $T$. There is nothing singular about the velocity at its earliest date.
 
@@ -47,7 +47,7 @@ All the later terms still vanish. Subtract the terms already known from the velo
 
 It is much simpler to divide the circle into three parts, and to do it once.
 
-In a plane $z=\mathrm{constant}$ take the two circles $x=\eta\,2\pi/3$, where $\eta=\pm1$ and $y$ runs from $0$ to $2\pi$. Since $2^k\equiv(-1)^k\pmod 3$, we have, on writing $c=\sqrt3/2$ and $q=e^{-(t+T)}$,
+In a plane $z=\mathrm{constant}$ take the two circles $x=\eta\thinspace 2\pi/3$, where $\eta=\pm1$ and $y$ runs from $0$ to $2\pi$. Since $2^k\equiv(-1)^k\pmod 3$, we have, on writing $c=\sqrt3/2$ and $q=e^{-(t+T)}$,
 
 $$
 u=\eta\sigma_1 F(q),\qquad
@@ -67,7 +67,7 @@ Indeed $n^2q^{n^2-1}\leq1/16$ for $n\geq2$, and the sum of the weights after the
 
 Let $0<a\leq 1/32$. The speed takes each of the values $a$ and $a/2$ just once. Write $D_a$, or $D$, for the length of arc described by either circle in the interval. We shall suppose the two speeds prescribed exactly, in the units of (1). The first harmonic falls to $1/e$ of its value in unit time. We require neither date.
 
-**Theorem 1.** *For given $a$ the distance alone determines all the $\epsilon_n$, including the place, if any, at which the series stops.*
+**Theorem 1.** *For given* $a$ *the distance alone determines all the* $\epsilon_n$, *including the place, if any, at which the series stops.*
 
 There is a difficulty about the measurement of $D$ which we shall consider in §6. It will be as well to see first what can be done with it.
 
@@ -78,14 +78,14 @@ There is a difficulty about the measurement of $D$ which we shall consider in §
 Suppose that the terms preceding $N=2^k$, $k\geq1$, have been found, and let their sum in (2) be $P$. Calculate the distance on the supposition that $P$ is the whole series. If $P(s)=a$ and $P(r)=a/2$, then, since $dq/dt=-q$, this distance is
 
 $$
-D(P)=\int_r^s P(q)\,\frac{dq}{q}
-=c\sum_{n<N}\frac{\epsilon_n}{n^2 2^n}(s^{n^2}-r^{n^2}).
+D(P)=\int_r^s P(q)\thinspace \frac{dq}{q}
+=c\sum_{n < N}\frac{\epsilon_n}{n^2 2^n}(s^{n^2}-r^{n^2}).
 $$
 
-The two roots $r,s$ are uniquely determined in $(0,1/4)$, and are algebraic if $a$ is rational. Write $p=N^2$ and $M=c\,2^{-N}s^p$. Thus $M$ is the modulus of the first neglected term at the calculated beginning of the journey. We shall prove that, if there is a further term,
+The two roots $r,s$ are uniquely determined in $(0,1/4)$, and are algebraic if $a$ is rational. Write $p=N^2$ and $M=c\thinspace 2^{-N}s^p$. Thus $M$ is the modulus of the first neglected term at the calculated beginning of the journey. We shall prove that, if there is a further term,
 
 $$
-\frac14 M < \epsilon_N\{D(P)-D(F)\}<2M.                         \tag{4}
+\frac14 M < \epsilon_N\lbrace D(P)-D(F)\rbrace<2M.                         \tag{4}
 $$
 
 Add to the first term a second which increases the speed at every date. The journey is shortened. If we correct the integrand alone we get the wrong sign. We have prescribed the speeds at the ends of the journey and must correct the limits also.
@@ -94,15 +94,15 @@ Write $H=F-P$ and let $F(S)=a$, $F(R)=a/2$. Then
 
 $$
 D(P)-D(F)=
-\int_S^s F(q)\,\frac{dq}{q}
--\int_R^r F(q)\,\frac{dq}{q}
--\int_r^s H(q)\,\frac{dq}{q}.                                \tag{5}
+\int_S^s F(q)\thinspace \frac{dq}{q}
+-\int_R^r F(q)\thinspace \frac{dq}{q}
+-\int_r^s H(q)\thinspace \frac{dq}{q}.                                \tag{5}
 $$
 
 The first integral is the important one. By Cauchy’s mean value theorem it is
 
 $$
-\frac{F(\xi)}{\xi F'(\xi)}\{F(s)-F(S)\}
+\frac{F(\xi)}{\xi F'(\xi)}\lbrace F(s)-F(S)\rbrace
 =\frac{F(\xi)}{\xi F'(\xi)}H(s)
 $$
 
@@ -155,7 +155,7 @@ $$
 
 where the constant is absolute. All the quantities required to price the next sign are known *before the sign is known*.
 
-[^figures]: One may bisect $[0,1/4]$ 320 times for each root, comparing squares to remove $\sqrt3$. Bound each power in the formula of §3 by its two end values, retaining the common factor $c$ until after subtraction. The entries are rounded to seven significant figures.
+[^figures]: One may bisect the interval [0, ¼] 320 times for each root, comparing squares to remove the square root of 3. Bound each power in the formula of §3 by its two end values, retaining the common factor *c* until after subtraction. The entries are rounded to seven significant figures.
 
 <!-- page break -->
 
@@ -205,7 +205,7 @@ Colour half of each circle black and the remainder white. Begin each black semic
 
 At the three prescribed speeds $a,a/2,a/4$ take the total lengths $L_0,L_1,L_2$ on which the colours disagree. Compare equal ordinates. We may displace the origin on either circle by any amount, provided we keep the displacement and the common sense of reckoning throughout. We keep no account of where the black begins or which circle is which.
 
-**Theorem 2.** *These three lengths determine everything determined by $D_a$. The first two do not.*
+**Theorem 2.** *These three lengths determine everything determined by* $D_a$. *The first two do not.*
 
 Write $d=D_a$, $e=D_{a/2}$. For the calculation let $\theta$ be the difference at speed $a$ of the ordinates at which the black begins, taking the advancing circle first. The length of disagreement is
 
@@ -222,10 +222,13 @@ $$
 Take two different values $d,d'$ and start both experiments at $\theta=-(d+d')$. The second arguments are $d-d'$ and $d'-d$. The first two readings agree. We may take the second terms of (2) of opposite signs.
 
 Put
+
 $$
 l=\tfrac14|L_1-L_0|,\qquad m=\tfrac14|L_2-L_1|.
 $$
+
 Between consecutive multiples of $\pi$ the graph of $B$ is straight, with slope $2$ or $-2$. Since $2(d+e)<\pi$, we have
+
 $$
 l\le d,\qquad m\le e,\qquad
 \text{at least one equality}.                                  \tag{8}
@@ -242,33 +245,35 @@ Of two proposed accounts of (7) one would therefore give both arcs longer than t
 ## 8. The price of the third reading
 
 We can carry out the calculation of §4 with one slight alteration. At each stage compare with the polynomial $P$ by forming
+
 $$
-\max\{l-D_a(P),\,m-D_{a/2}(P)\}.
+\max\lbrace l-D_a(P),\thinspace m-D_{a/2}(P)\rbrace.
 $$
+
 By (8) its sign is the sign of $d-D_a(P)$, including zero. We can even interchange black and white on either circle throughout the experiment. The two differences of lengths then change sign. Their absolute values are unaltered.
 
-How nearly can two different motions agree at all three readings? Write their arcs as $d,e$ and $d',e'$, with $d>d'$ and therefore $e>e'$. Put
-$$
-h=d-d',\qquad k=e-e'.
-$$
+How nearly can two different motions agree at all three readings? Write their arcs as $d,e$ and $d',e'$, with $d>d'$ and therefore $e>e'$. Put $h=d-d'$, $k=e-e'$.
 
 If the first difference in the series occurs at $N$, put $p=N^2$ and use $r,s$ for their common polynomial as in §3. Applying (4) at the two speeds, and adding the errors on opposite sides of the polynomial when necessary, we have
+
 $$
-0<k/h<8(r/s)^p\le 8(17/30)^4<1.
+0 < k/h < 8(r/s)^p\le 8(17/30)^4<1.
 $$
 
-**Theorem 3.** *The least possible value of the greatest of the three discrepancies in length is $2k$.* Each motion may have its own original disposition of the colours.
+**Theorem 3.** *The least possible value of the greatest of the three discrepancies in length is* $2k$. Each motion may have its own original disposition of the colours.
 
 For in the interval in which the longer motion gives equality in (8), the absolute changes of length differ by at least $4k$. At one end or the other the lengths must differ by at least $2k$.
 
 To attain the bound put $v=h+k/2$ and start the two motions at $-v$ and $v$ respectively. The first readings agree. All four subsequent arguments of $B$ lie between $0$ and $\pi$, since $v<3d/2$ and the arcs are less than $17c/128$. The differences of the next two readings, with their signs, are
+
 $$
 4h-4v=-2k,\qquad 4h+4k-4v=2k.
 $$
 
 Thus an error of $k$ in each length will admit a common report. Take the means. Any smaller allowance separates the two motions.
 
-For a given initial polynomial and proposed term $N$ put $M'=c\,2^{-N}r^{N^2}$. By (4) on the later journey, $k>M'/4$ if the answers at $N$ differ. An error less than $M'/4$ in each length alters the maximum above by less than $M'/8$. Compare the altered maximum with $\pm M'/8$. Between these limits we stop. Outside them we have the sign of the discrepancy, by (4). An error of $2M'$ always admits a common report for the polynomial and any single extension. The number of binary places required is therefore
+For a given initial polynomial and proposed term $N$ put $M'=c\thinspace 2^{-N}r^{N^2}$. By (4) on the later journey, $k>M'/4$ if the answers at $N$ differ. An error less than $M'/4$ in each length alters the maximum above by less than $M'/8$. Compare the altered maximum with $\pm M'/8$. Between these limits we stop. Outside them we have the sign of the discrepancy, by (4). An error of $2M'$ always admits a common report for the polynomial and any single extension. The number of binary places required is therefore
+
 $$
 N^2\log_2(1/r)+N+O(1).
 $$
@@ -287,30 +292,36 @@ Let the positive sense of $y$ be given. Ask for an account of the motion of the 
 
 We had called one of the circles the first before the motion was given. We wanted to know whether we meant the same one.
 
-Indeed, if the advancing circle is $x=\eta\,2\pi/3$, then
+Indeed, if the advancing circle is $x=\eta\thinspace 2\pi/3$, then
+
 $$
 \eta\sigma_1=1,\qquad
 \sigma_1\sigma_{2^k}=(-1)^k\epsilon_{2^k}.
 $$
+
 Give us the sign of any one coefficient and we can write down all the others and name the circle. For the signs and the assignment of the circles there are just two answers without it. Make the change
+
 $$
 x\longmapsto-x,\qquad \sigma_n\longmapsto-\sigma_n
 \quad\hbox{for every }n.
 $$
+
 Carry each colour with its circle. On each circle so followed the velocity, the ordinates of the two ends of the black and all comparisons of colours are unaltered, even if given at every date. The circle $x=0$ may be included. It has never stirred.
 
 There is a slight obscurity about the word *we*. Where did we keep our designation of the first circle?
 
-Put a mark on the first circle and allow a comparison of the mark with the motion. If the marked abscissa is $\mu\,2\pi/3$, the answer to the question whether we agree is the sign of $\mu\sigma_1$. Reflect the mark also. Both factors change sign. We have lost no means of agreeing.
+Put a mark on the first circle and allow a comparison of the mark with the motion. If the marked abscissa is $\mu\thinspace 2\pi/3$, the answer to the question whether we agree is the sign of $\mu\sigma_1$. Reflect the mark also. Both factors change sign. We have lost no means of agreeing.
 
 Suppose the marked circle advances. I may have marked a particular circle beforehand and found on trial that it advanced. Or I may have waited for the motion and marked the advancing circle. In the latter case the assertion that the marked circle advances is a tautology. The mark itself can be placed alike in the two experiments, and the whole subsequent record, down to the last figure, will be the same.[^cowles]
 
 It is easy to suggest a second trial. Change all the signs of (1) and repeat the prescription for putting on the mark. By the first prescription the marked circle now recedes. By the second it still advances.
 
 There is a small omission in these directions. Let the prescription depend solely on the two motions and on what has been carried along with them, and let it follow the circles when they are interchanged. Then necessarily
+
 $$
 \mu(-\sigma)=-\mu(\sigma),
 $$
+
 where we understand that everything supplied to the prescription goes into the interchange. To keep the mark at the same abscissa, as the first prescription requires, we must have $\mu(-\sigma)=\mu(\sigma)$.
 
 We have changed all the signs a good many times in the course of the argument. The difficulty is to leave one alone.
@@ -341,12 +352,14 @@ Suppose that both circles advance. We have (7) again. The two steps $2d,2e$ toge
 Choose any two of the three dates. Let $f$ be the arc described between them. Put the beginnings as far apart at the earlier date as either circle will travel. Give two advancing circles the difference $-f$. At the later date it will be $f$. Both lengths are $2f$, just as if the difference had remained $-f$ throughout.
 
 Choose, for instance, the first and last dates. The three differences and the corresponding lengths are
+
 $$
 \begin{array}{ccc}
--(d+e)&d-e&d+e\\
+-(d+e)&d-e&d+e\cr
 2(d+e)&2|d-e|&2(d+e).
 \end{array}
 $$
+
 It is the middle reading which betrays the advance.
 
 Two readings of $\pi$ would by themselves prove cancellation. The only differences which give this reading are $\pi/2$ and $-\pi/2$ modulo $2\pi$, and $0<2f<\pi$.
@@ -369,34 +382,30 @@ I shall have the answer written on the last coefficient.
 
 There is an ambiguity of some consequence in these directions. The last coefficient is to take part in the reckoning. We are prescribing the signs of a motion, and all the coefficients, including the last, take part in the motion.
 
-Let $p$ be the product of the signs preceding the last, and $b$ the sign to be entered. Then
-$$
-b=pb.
-$$
-If $p=-1$ neither inscription is correct. If $p=1$ we may answer it either way and be right.
+Let $p$ be the product of the signs preceding the last, and $b$ the sign to be entered. Then $b=pb$. If $p=-1$ neither inscription is correct. If $p=1$ we may answer it either way and be right.
 
 I shall have two copies of the answer.
 
-Reserve the last two terms, call the product of the preceding signs $p$ as before, and put the same sign $b$ on both. Now
-$$
-b=pb^2=p.
-$$
-Every choice of the preceding signs admits just one answer. Change any one of them. In the complete polynomial we shall have changed three signs. With three copies we are in our first difficulty again.
+Reserve the last two terms, call the product of the preceding signs $p$ as before, and put the same sign $b$ on both. Now $b=pb^2=p$. Every choice of the preceding signs admits just one answer. Change any one of them. In the complete polynomial we shall have changed three signs. With three copies we are in our first difficulty again.
 
 ### Can we read what we have written?
 
 Give us the three lengths of §7. We know all the signs relatively. We can see whether the last two signs agree. Suppose they do. What should we gain by an assurance that the answer was right?
 
 Take four terms. The two readings of the signs still possible before we use this assurance might be
+
 $$
 (+,-,-,-),\qquad (-,+,+,+).
 $$
+
 There are three minus signs in one line and one in the other. Both products are negative. The two copies agree in either case. They say minus in the first and plus in the second. If we are assured of a correct inscription we can discard the second reading and name the advancing circle.
 
 With five terms take
+
 $$
 (+,-,+,-,-),\qquad (-,+,-,+,+).
 $$
+
 Now we have three minus signs and two respectively. The copies say minus in the first case and plus in the second. Both inscriptions are right. We cannot name the circle.
 
 Indeed, on changing every sign, the answer written changes sign. The product changes sign precisely when the number of terms is odd. With an even number the product can be read from the relative signs alone. With an odd number we can check the writing. If one inscription is wrong so is the other.
