@@ -13,7 +13,7 @@ Give Alice the complex number `CMPLX(-1.0, -0.0)`. She may add zero. Give Dido t
 
 Adding a real touches only the real part. Adding a complex number makes the two imaginary parts meet. Opposite zeros sum to +0. The square root reads the sign as the side of the cut along the negative real axis. All four results are exact. See the C23 draft on [branch cuts, §7.3.3](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf#page=210) and [addition, G.5.3](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf#page=557), and [IEEE 754-2019, §6.3](https://doi.org/10.1109/IEEESTD.2019.8766229).
 
-Which later calculations let Dido substitute values that compare equal? Kahan follows the sign through [*Branch Cuts for Complex Elementary Functions*](https://homes.cs.washington.edu/`ztatlock/599z-17sp/papers/branch-cuts-kahan-87.pdf#page=2).
+Which later calculations let Dido substitute values that compare equal? Kahan follows the sign through [*Branch Cuts for Complex Elementary Functions*](https://homes.cs.washington.edu/~ztatlock/599z-17sp/papers/branch-cuts-kahan-87.pdf#page=2).
 
 ## What does the sign remember?
 
