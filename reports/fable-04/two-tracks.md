@@ -36,8 +36,8 @@ The paper’s single track, observed at the opening speed, half speed and quarte
 
 | Arc | Difference (rad) |
 | --- | ---: |
-| First | 0.00000825906868848028 |
-| Second | 0.000000516191372269091 |
+| 1 | 0.00000825906868848028 |
+| 2 | 0.000000516191372269091 |
 
 The improvement is very nearly a factor of sixteen. At higher frequencies the leading saving in binary places is the difference between (6) and the price in §8. Both instruments still use exact prescribed speeds. The second track dispenses with setting one circle abreast of the other at a particular instant.
 
