@@ -492,6 +492,23 @@ In one case we know the answer and cannot say whether it has been given us. In t
 
 <!-- page break -->
 
+## 11a. I Heard It On The Grapevine
+
+> Ich hör es von den Weisen:\
+> Ein Nagel bewahrt ein Eisen,\
+> ein Eisen das Ross, ein Ross den Mann,\
+> ein Mann die Burg, der kämpfen kann.\
+> Eine Burg bezwingt das Land,\
+> sodass es um Huld ringt.\
+> Der Nagel ist wohl angewandt,\
+> der Eisen, Ross, Mann, Burg und Land\
+> zu solchen Ehren verholfen hat.\
+> Daher steht sein Name so hoch.
+
+If I told you how I translated this or gave you an English translation, would it help you understand what I mean by pausing to write this?
+
+<!-- page break -->
+
 ## 12. The vacant place
 
 Write 1 for a plus and 0 for a minus. The last two inscriptions of §11 are $10100$ and $01011$. Set three switches on a circle from the first three signs. We need the signs themselves for this. The lengths of §7 will not do.
