@@ -1,0 +1,133 @@
+--- shear.md
++++ shear.md
+@@ -376 +376 @@
+-If $p=-1$ neither inscription is correct. If $p=1$ we may answer it either way and be right.
++If $p=-1$ we cannot answer the question. If $p=1$ we may answer it either way and be right.
+@@ -388 +388 @@
+-Give us the three lengths of §7. We know all the signs relatively. We can see whether the last two signs agree. Suppose they do. What should we gain by an assurance that the answer was right?
++Give us the three lengths of §7. We know all the signs relatively. We know in particular whether the last two agree. Let us be assured that they agree and give the right answer.
+@@ -394 +394 @@
+-There are three minus signs in one line and one in the other. Both products are negative. The two copies agree in either case. They say minus in the first and plus in the second. If we are assured of a correct inscription we can discard the second reading and name the advancing circle.
++The product is negative in both. Only the first writer has put the answer in the proper places. We can name the advancing circle.
+@@ -400,10 +400,5 @@
+-Now we have three minus signs and two respectively. The copies say minus in the first case and plus in the second. Both inscriptions are right. We cannot name the circle.
+-
+-Indeed, on changing every sign, the answer written changes sign. The product changes sign precisely when the number of terms is odd. With an even number the product can be read from the relative signs alone. With an odd number we can check the writing. If one inscription is wrong so is the other.
+-
+-| Terms | Product known | Can check copies for truth | Directions if right |
+-| --- | --- | --- | --- |
+-| Even | Yes | No | One |
+-| Odd | No | Yes | Two |
+-
+-In one case we know the answer and cannot say whether it has been given us. In the other we can say whether it has been given us and do not know what it is.
++Both writers are right. We cannot name the circle.
++
++Indeed, on changing every sign, the answer written changes sign. The product changes sign precisely when the number of terms is odd. With an even number the product can be read from the relative signs alone. With an odd number it is the correctness of the writing which we can read.
++
++In the first case we can find out which way the circle went if we can trust the writer. In the second we can find out whether to trust the writer.
+--- seats.md
++++ seats.md
+@@ -49 +49 @@
+-One bit settles all six entries. Try to find one entry you can alter.
++Each time someone puts matters right, she gives the other guest the only objection.
+@@ -199 +199 @@
+-Did Alice wait longer between the two returns than she waited for the first? Only the two original letters count.
++Did Alice wait longer between the two returns than she waited for the first?
+@@ -205,3 +205,3 @@
+-On getting the first letter back Alice sends it straight out again, just once. Dido can tell which road a letter comes by. Let her arm on the first arrival, ring on the next and disarm. Give her a separate stroke if the two doors open together.
+-
+-*Dido hears the straight door twice running. Where is the letter sent by B?*
++On getting the first letter back Alice sends it straight out again, just once. Dido can tell which road a letter comes by. Let her arm on the first arrival and ring on the next. Give her a separate stroke for a tie.
++
++*The first letter came straight. The next one comes straight too. Where is the letter sent by B?*
+@@ -217,2 +216,0 @@
+-Cover the doors. In either play Dido would hear three knocks. With arbitrary delays, even a letter coming by B could beat the very first arrival.
+-
+@@ -225 +223 @@
+-Put the three chairs back in the room. We’ll use the slips of the second sheet, one answer in each space, at least one approval at every seating.
++Keep the two distinct arrivals after the first. Put the three chairs back in the room. We’ll use the slips of the second sheet, one answer in each space, at least one approval at every seating.
+@@ -237,3 +235 @@
+-Seat the guests at AB with bells disarmed. Neither may move yet. Dido fills her own slip and sends just the letter she wrote in the first space, B or C. Both know the promise. On receipt Alice can fill her own slip by the same reckoning. They need never show one another their slips.
+-
+-On reading B, Alice makes the first move. On reading C, she sends a knock to release Dido, who moves on its arrival. This knock rings neither bell. Play by the old rules from the first move. The first correction uses the answer. The next five bring both guests home with the answer still on the slips.
++Put the guests at AB. If the second wait was longer, Alice moves. If it was shorter, Dido moves. The first correction spends the answer. The next five bring both guests home with the answer still on the slips.
+@@ -245,5 +241,5 @@
+-Either choice can be made first. To change it afterwards and keep the promise, they must change all six entries.
+-
+-Any one of the six spaces will do for the first entry.
+-
+-*Try saving it for last.*
++She can give either answer when the spaces are empty. Once they’re full, changing her answer keeping the promise requires changing every entry on both slips.
++
++There is one bit of choice.
++
++*Which of the six spaces shall we leave free?*
+--- street.md
++++ street.md
+@@ -5 +5 @@
+-**Abstract.** The post sends a copy of a letter along every road. We give Dido two places in the street in which to write each answer. Two calendars call for the same number of reports in every eight places. With the same instructions for all the remaining places, one calendar gives a spectral gap and the other none. We determine which calendars guarantee a gap.
++**Abstract.** The post sends a copy of a letter along every road. We give Dido two places in the street in which to write her answer. She may write equally often, use the same number of places and receive the same instructions, and by changing the dates of her reports introduce a spectral gap.
+@@ -41 +41 @@
+-Has the number of returns more than quadrupled? At the third comparison in the second street we have eight against four times two. At the next we have fifty-six against thirty-two.
++Has the number of returns more than quadrupled? At the third comparison in the second street we have eight against twice four. At the next we have fifty-six against thirty-two.
+@@ -125 +125 @@
+-There is exactly one way to finish the group. Every letter can use the two widths just laid. We may supply another group and ask again, counting from the office as before.
++There is exactly one way to finish the group. Every letter can use the two widths just laid.
+@@ -133 +133 @@
+-Read the last width of the previous pair, using zero for the opening at the office. Keep this answer on receipt of 1 and reverse it on receipt of 4. Dido walks to the far end of the group carrying this one bit and there lays the two widths accordingly. They contribute either no double roads or two. Thus the receipt remains right after the roads are laid. At the next departure the last road beside her gives the old answer. Although the two copies together add nothing to the parity, either copy by itself tells her where to begin.
++Read the last width of the previous pair, using zero for the opening at the office. Keep this answer on receipt of 1 and reverse it on receipt of 4. Lay the two widths accordingly. They contribute either no double roads or two. Thus the receipt remains right after the roads are laid. At the next appointment Dido need only look at the road beside her.
+@@ -143 +143 @@
+-Give Dido a single road and then double roads for ever. She is to enter two reports, each a pair, for every four widths supplied. Let her take the widths in groups of two and two, or one and three, repeated. Parentheses enclose the two places in which she writes.
++Give Dido a single road and then double roads for ever. She is to enter two reports for every four widths supplied. Let her take the widths in groups of two and two, or one and three, repeated. Parentheses enclose the two places in which she writes.
+@@ -152 +152 @@
+-The second street has a gap for **every** choice of the supplied widths. A run of double roads cannot take in two successive pairs of answers. If it did, the intervening group, wholly double and of odd length, would have reversed the answer. The run can therefore contain at most the two places of one pair and the free places on either side. There are at most six double roads together. Six occur in the table, across the division between columns.
++The second street has a gap for **every** choice of the supplied widths. A run of double roads cannot take in two successive pairs of answers. If it did, the intervening group, wholly double and of odd length, would have reversed the answer. The run can therefore contain at most the two places of one pair and the free places on either side. There are at most six double roads together.
+@@ -156,8 +155,0 @@
+-### Start afresh
+-
+-Let Dido forget the answer just behind her. She writes the parity of the new group alone. She still writes twice. Use the same input as in the table.
+-
+-With two and two she begins $01(11)$. Every later group is $11(00)$. With one and three she begins $0(00)$, and every subsequent group has an odd number of doubles. Every road after the first report is double.
+-
+-**Both conclusions are reversed.** A Luna reader, trying §4 with groups of two and four against three and three, supplied the rule for this second experiment. The change consists in starting each journey with a clean account.
+-
+@@ -166 +158 @@
+-Restore the reckoning from the office and return to groups of two. The listener at the office knows the grouping and receives the successive exact $R_n$ alone. She can discover each width in turn by (1). Give her any finite record from a legal street.
++Return to groups of two. The listener at the office knows the grouping and receives the successive exact $R_n$ alone. She can discover each width in turn by (1). Give her any finite record from a legal street.
+@@ -168 +160 @@
+-Keep enough complete groups to cover it. On one continuation supply only single roads. No run in the tail can exceed two. Or supply a group which makes the next answer 1 and thereafter supply only double roads. Every subsequent answer remains 1. In each case we have kept the entire finite record.
++Keep enough complete groups to cover it. Thereafter supply only single roads. No run in the tail can exceed two. Or supply a group which makes the next answer 1 and thereafter supply only double roads. Every subsequent answer remains 1. In each case we have kept the entire record.
+@@ -173,33 +164,0 @@
+-
+-<!-- page break -->
+-
+-## 6. Which calendars will do?
+-
+-The dates in this question are places in the instructions. Our calendar gives the successive numbers of supplied widths between reports, beginning at the office. Each group is finite and nonempty. The list is infinite. There is no requirement of periodicity.
+-
+-**Theorem.** *A calendar gives a gap for every input precisely when both of the following bounds exist.*
+-
+-* *There is a bound on the size of a group.*
+-* *There is a bound on the number of consecutive groups of even size.*
+-
+-Whenever every input has a gap, there is one positive lower bound for all their gaps on this calendar.
+-
+-Suppose the bounds are $K,H$, respectively. Mark the pairs of answers entirely contained in a run of double roads. Any two consecutive marks have between them an even group, since the parity has remained odd. There are therefore at most $H+1$ marks.
+-
+-A run which meets a double pair can be extended to include both places. At either end allow for a group of at most $K$ supplied widths. Thus
+-$$
+-L=2K+2+H(K+2)
+-$$
+-bounds every run, including one meeting no pair at all. Apply (3). The resulting common bound need not be the best one.
+-
+-For the converse, if group sizes are unbounded give Dido nothing but doubles. If stretches of even groups are unbounded, arrange that **every answer is one**. In the first group supply one double and fill the remaining places with singles. From then on fill each even group with doubles and each odd group with one single and the remainder doubles. Each new group adds an even number of doubles. The answers remain one. An arbitrarily long stretch of even groups, omitting the first group if necessary, now gives an arbitrarily long piece without a single road. One input suffices.
+-
+-### The same answers
+-
+-Let every group have size two and let the first be $01$. In all later groups we may supply $00$ or $11$ as we please. Every answer on every such street is $11$.
+-
+-With $00$ throughout the tail we have a gap. With $11$ throughout the tail we have none.
+-
+-Even the receipts agree. The first is 4. Every later receipt is 1, for the double group gives sixteen returns and the single group one.
+-
+-Give us every receipt Dido will ever get and every answer she will ever write. We still cannot say whether the street has a gap.
