@@ -1,8 +1,8 @@
 # One Bit Is All You Need, And You Ain't Got It
 
-*Working draft · 17 December 2026*
+*17 December 2026*
 
-**Abstract.** Colour half of each of two circles black, beginning where you please on either. In a certain motion of the circles three measurements of the extent to which the colours disagree determine the signs of a Fourier series to within a simultaneous change of sign. With two measurements even the sign of the second coefficient relative to the first may be in doubt. We find the cost, in figures, of dispensing with a common zero.
+**Abstract.** Colour half of each of two circles black, beginning where you please on either. In a certain motion of the circles three measurements of the extent to which the colours disagree determine the signs of a Fourier series to within a simultaneous change of sign. With two measurements even the sign of the second coefficient relative to the first may be in doubt. We find the cost of dispensing with a common zero. We use the signs to set a circular machine. Two such machines, whose separate motions we can follow indefinitely, are then joined. Will there be another move?
 
 > How long can the motion which we observe have been going on?
 
@@ -19,7 +19,7 @@ $$
 \end{array}
 $$
 
-Here and below $n$ runs through the powers of 2, beginning with 1. The pressure is constant and there is no impressed force. The divergence and the term $u\thinspace \partial u/\partial y$ vanish, and the Navier–Stokes equations reduce to $u_t=u_{xx}$.[^ns] We confine ourselves throughout to shears of this kind.
+Here and below $n$ runs through the powers of 2, beginning with 1. The pressure is constant and there is no impressed force. The divergence and the term $u\thinspace \partial u/\partial y$ vanish, and the Navier–Stokes equations reduce to $u_t=u_{xx}$.[^ns] Until §12 we confine ourselves to shears of this kind.
 
 At $t=-T$ the series and all its derivatives converge absolutely, since any fixed power of $n$ may be inserted in $\sum 2^{-n}$. At $t=-T-h$, where $h>0$, the moduli of the Fourier coefficients would have to be $2^{-n}e^{hn^2}$, by the differential equation for each coefficient. They do not even tend to zero. Thus the greatest possible age of the motion at $t=0$ is $T$. There is nothing singular about the velocity at its earliest date.
 
@@ -421,3 +421,218 @@ Indeed, on changing every sign, the answer written changes sign. The product cha
 | Odd | No | Yes | Two |
 
 In one case we know the answer and cannot say whether it has been given us. In the other we can say whether it has been given us and do not know what it is.
+
+<!-- page break -->
+
+## 12. The vacant place
+
+Write 1 for a plus and 0 for a minus. The last two inscriptions of §11 are $10100$ and $01011$. Set three switches on a circle from the first three signs. We need the signs themselves for this. The lengths of §7 will not do.
+
+Use the control rule of Sutherland’s *Micropipelines*.[^sutherland] If the two neighbours of a switch disagree, give it the value of its predecessor. Otherwise leave it alone. Count one actual alteration at a time. Where several are possible take any one and reckon afresh.
+
+Call the places following the three switches A, C, B respectively. Put Alice between neighbours $01$, Dido between $10$, and leave the place between like neighbours vacant.
+
+| Switches | Alice | Dido | Vacancy |
+|:---:|:---:|:---:|:---:|
+| 101 | C | A | B |
+| 100 | B | A | C |
+| 110 | B | C | A |
+| 010 | A | C | B |
+| 011 | A | B | C |
+| 001 | C | B | A |
+| 101 | C | A | B |
+
+Each line obliges us to make the next. Alice and Dido go once round. The vacancy goes twice round the other way. At its first return the guests have exchanged places.
+
+I can follow the vacancy for ever without knowing which of our two inscriptions we used.
+
+Before moving, set the middle switch to 1. With $111$ we have finished. With $010$ we go on for ever. *Change* the middle switch instead and we are sure to have finished.
+
+### Leaving
+
+In an unfinished calculation Einstein had the density determine the expansion “apart from its sign”. In the next sentence he has matter leaving a volume.[^sign]
+
+Put a clerk at the middle switch. The place on his right is inside. In $100$ let the left neighbour be the predecessor. In $001$ let it be the right. We obtain $110$ and $011$ respectively. The clerk writes $0,1$ in either case. Reflect the whole circuit about him and he will go on making identical entries indefinitely.
+
+At each change a guest crosses from the predecessor’s side. The clerk can count every passage at his door. In the first case a guest entered. In the second a guest left. Give him one more entry at the first passage. Was the place just inside occupied immediately before it? With the wiring fixed he can now sign his whole account.
+
+[^sign]: A. Einstein, [*Zum kosmologischen Problem*](https://arxiv.org/pdf/1402.0132#page=21), AEA 2-112, after (4), translated by C. O’Raifeartaigh and others, p. 21. Einstein had already chosen expansion. The corrected equations give zero density. See pp. 9–10.
+
+[^sutherland]: I. E. Sutherland, [*Micropipelines*](https://web.stanford.edu/class/archive/ee/ee371/ee371.1066/handouts/sutherland_88.pdf#page=7), Comm. ACM **32** (1989), 720–738, Fig. 8 and the rule for Fig. 10, pp. 725–726. We use the rule for individual stages and make no assumption about their relative delays.
+
+<!-- page break -->
+
+## 13. Which end of the film?
+
+Take any number $n\ge 3$ of switches. Write 1 for an occupied place and 0 for a vacancy. We have now two sorts of 1. A line of switches $0110$, for example, gives the line of places $1010$, including the place from the last switch back to the first.
+
+A switch changes just when its predecessor differs from it and its successor agrees with it. Thus the whole business of a move, in the second notation, is to replace $10$ by $01$. Any such pair will do.
+
+Open the line of places at one switch and forbid a move across the opening. Count an inversion for each 1 followed, anywhere to its right, by a 0. Each move removes one inversion. In the following film the last column counts changes of digit between neighbours, omitting the two ends as a pair.
+
+| Places | Inversions | Changes |
+|:---:|---:|---:|
+| 1100 | 4 | 1 |
+| 1010 | 3 | 3 |
+| 0110 | 2 | 2 |
+| 0101 | 1 | 3 |
+| 0011 | 0 | 1 |
+
+We have finished sorting. Run the film backwards and read each line from the other end. We have the very same five photographs.[^film]
+
+### Close the line
+
+At once we may go from $0011$ to $1010$. We have got back to the second photograph.
+
+Put a clerk at each switch. Each begins with the place just following that switch, and counts inversions as before. Nobody forbids a move.
+
+| Places | First | Second | Third | Fourth |
+|:---:|---:|---:|---:|---:|
+| 1100 | 4 | 2 | 0 | 2 |
+| 1010 | 3 | 1 | 3 | 1 |
+| 0110 | 2 | 4 | 2 | 0 |
+| 0101 | 1 | 3 | 1 | 3 |
+| 0011 | 0 | 2 | 4 | 2 |
+| 1010 | 3 | 1 | 3 | 1 |
+
+For $n-1$ clerks the alteration is an ordinary exchange. For the remaining clerk $0w1$ becomes $1w0$. We gain one inversion for the two ends and one for every letter of $w$, whatever it is.
+
+By a majority of $n-1$ to one we are sorting at every move. The total number of inversions never alters.
+
+[^film]: The ends and the direction of running are separate particulars. For the question of recognizing a preparation from a film see E. H. Feng and G. E. Crooks, [*The Length of Time’s Arrow*](https://arxiv.org/pdf/0809.0025#page=2), equations (1)–(4). Our count of inversions is an integer attached to a reading of the row. We give it no thermodynamic interpretation.
+
+<!-- page break -->
+
+## 14. The dissenting clerk
+
+The clerk who has just gained $n-1$ inversions is stationed at the one switch which has changed. In $m$ moves, if $j$ passages have been made at his door, his account has altered by $nj-m$. If he counts the passages, two photographs of the row suffice to tell him how many moves were made all round the circle. His switch alone keeps the parity of $j$ if he knows how it was set.
+
+**Theorem 4.** *On a ring with both occupations and vacancies a clock which goes one place on every move, in whatever order the moves are made, can have $n$ places if we read the occupations, and $2n$ if we read the switches. These are the greatest possible numbers in either case.*
+
+We require a reading determined by the present arrangement, a fixed beginning and a fixed sense of reading. Fix the number $k$ of occupied places, $0 < k < n$. It must be even. Every such row will do, since we can set the first switch either way and reverse the setting whenever we pass a 1. We count downwards.
+
+Let $I$ be a clerk’s number of inversions and $s$ the setting of the switch at which the clerk begins. Read
+
+$$
+I\pmod n,\qquad I+ns\pmod {2n}.\quad (9)
+$$
+
+An ordinary exchange reduces both by one. At the exceptional exchange the second sum increases by $n-1+n$ or by $n-1-n$. Either will do.
+
+Here is the second reckoning for the film. We have taken $0100$ for the original switches.
+
+| Places | First | Second | Third | Fourth |
+|:---:|---:|---:|---:|---:|
+| 1100 | 4 | 6 | 0 | 2 |
+| 1010 | 3 | 5 | 7 | 1 |
+| 0110 | 2 | 4 | 6 | 0 |
+| 0101 | 1 | 3 | 5 | 7 |
+| 0011 | 0 | 2 | 4 | 6 |
+| 1010 | 7 | 1 | 3 | 5 |
+
+Move the beginning one place on. Moving an initial 0 to the end adds $k$ inversions. Moving a 1 loses $n-k$, and just in this case the new initial switch is the complement of the old. The second clock gains $k$ places in either case. The clerks need never set their clocks together. We have allowed each to see the row.
+
+### Could we have had a longer hand?
+
+Arrange for one passage across each switch. At an occupied place the departure must precede the arrival, at a vacancy the arrival must precede the departure. These are all the requirements. They order neighbouring passages on a circle. Both senses occur, so there is no directed circuit. Take any passage with no outstanding predecessor and continue. Each exchange will find its 1 and its 0 ready for it.
+
+In $n$ moves every occupation is restored and every switch has changed once. Repeat the order. In $2n$ moves the switches too are restored. The number of places of either clock must divide the length of the corresponding return. This proves the theorem.
+
+
+<!-- page break -->
+
+## 15. The two cuts
+
+There was a small liberty in the experiment in §12. We could set a switch to 1. Give us leave merely to join two ends.
+
+Take two motions, each independently chosen from the last example of §11. We have the three lengths for each and the assurance that both reports are right. Each choice is still open. Set the switches from the first three signs in their given order. We shall see the occupations only.
+
+Let both rings go as long as we please. Stop each at a return of its own vacancy to B. The number of returns of each may be prescribed and entered in the account. Cut both rings at B and join the end of each to the beginning of the other, keeping the sense of reading. Then release the switches.
+
+**Theorem 5.** *The separate accounts, even if continued indefinitely on the separate rings, do not determine whether a single move is possible on the joined ring. One comparison suffices. In the case in which one move is possible there is always another.*
+
+Suppose the vacancy has returned $j$ times. The first switch is as we set it for $j$ even, reversed for $j$ odd. At a cut we have either $101$ or $010$. The exposed ends of the same piece are alike. Compare one end of one piece with one of the other. Write $b=0$ for agreement and $b=1$ for disagreement. Both new places will read $b$.
+
+| Pieces | Switches together | Occupations |
+|:---:|:---:|:---:|
+| 101 and 101 | 101101 | 110110 |
+| 101 and 010 | 101010 | 111111 |
+
+Complementing both pieces supplies the other two cases. Complementing either piece alone before the separate runs leaves the whole of both vacancy records unaltered. Indeed the rule for changing a switch commutes with complementation. At the join this alteration reverses $b$.
+
+In the second line there is no vacancy. In the first there are four occupations and two vacancies. Every move preserves both numbers. Wherever the vacancies have got to there must be a 1 followed by a 0 somewhere on the circle.
+
+Nor can we neglect any particular door. Let the clerk at the first switch read $110110$. He has six inversions. If we pass him over, we spend one. We can go on spending them, since a row with an inversion has a 1 immediately followed by a 0 somewhere between its ends. When we have spent the last, the only passage possible is at his door.
+
+We can keep him waiting for six moves. We cannot keep him waiting for seven.
+
+At the outset the comparison is the one we made in §10. For a common assignment of abscissae, like first signs make the two displacements at one abscissa add and unlike signs make them cancel. We could have found their relation by the three joint readings there. Each extra return of either vacancy reverses the relation once. Given the number of returns on each side, we may make the comparison before either journey or when both are over.
+
+We have given no directions for recognizing the end of the motion by waiting. We can settle the question at the cuts, before making the join.
+
+<!-- page break -->
+
+## 16. The roads at the join
+
+Let the post be given the setting at the instant of joining. From one switch to the next allow a letter one road for each distinct digit found at the two ends. Thus a vacant place gives one road and an occupied place two. Use this same setting for the whole account. The movement of the letters and the alteration of the switches are two different calculations.
+
+We may go round the six houses. Or we may put the office at one of them and write out the road widths repeatedly to the right for ever. In the latter case we have made a street with an end. A letter may travel either way on any road.
+
+Write $B$ for the symmetric matrix with the number of roads between two houses as the corresponding entry. A half-step is $B/4$ and a step is $T=(B/4)^2$. At most four roads leave a house. Use counting measure on the houses and call $1-\lVert T\rVert$ the gap. We take the whole space.[^road]
+
+**Theorem 6.** *On the circle and on the street the gap in the first line of §15 is*
+
+$$
+\frac{15-\sqrt{33}}{32}.
+$$
+
+*In the second line it is zero.*
+
+Begin one place before the first join. The widths in the first line are $2,1,2$ repeated. Put
+
+$$
+\lambda=\frac{1+\sqrt{33}}2,\qquad v=(4/\lambda,1,1,4/\lambda,1,1,\ldots).
+$$
+
+Then $Bv=\lambda v$ round the circle. At a house with two double roads we have $4=\lambda(4/\lambda)$, and at either neighbour $1+8/\lambda=\lambda$. On the street we lose one term at the office, so $Bv\le\lambda v$. In the second line take $v$ constant and $\lambda=4$.
+
+For a finitely supported $u$, Cauchy’s inequality gives
+
+$$
+|(Bu)_i|^2\le (Bv)_i\sum_j B_{ij}|u_j|^2/v_j .
+$$
+
+Sum and use symmetry and the same bound once more. Thus $\lVert B\rVert\le\lambda$. On the street truncate $v$ after $m$ periods. The error in the eigenvector equation has bounded norm, being confined to the ends, while the norm of the truncated vector tends to infinity. Hence on either road $\lVert B\rVert=\lambda$. By symmetry the norm of $B^2$ is the square of this number. Division by 16 proves the theorem.
+
+[^road]: The convention of [*The Road That Reports*](https://github.com/Protonk/underhand/blob/ea88601050862f68efe8dd3471f743a9293a657c/clients/street/the-road-that-reports.md#3-the-length-of-an-uninterrupted-run), §§2–4. The gap is a bound for this particular walk. No fixed vector has been removed.
+
+<!-- page break -->
+
+## 17. The account at the office
+
+We need not go far to tell the streets apart. Send a copy of a letter along every road out of each house, beginning with one letter at the office. Include copies which have been home before. In four moves we may go one house out and home twice, or two houses out and home once. With first widths $w_1,w_2$ the number home is
+
+$$
+w_1^4+w_1^2w_2^2.
+$$
+
+We get twenty letters on the first street and thirty-two on the second.
+
+Let Dido keep a different account. As in §11 we are to find the parity of a number and to include the two copies of the answer in the count. Here a double road counts one and a single road zero.
+
+Leave out two widths after the first five and two after every subsequent four. Ask Dido to supply them. Each is to report the parity of the number of doubles from the office up to and including the pair itself.
+
+Dido gets one receipt for each group of five or four supplied widths, before she fills the two gaps following it. Send a letter straight through the group and straight home, taking all choices of road independently. A group containing $h$ doubles gives $4^h$ letters back. Give her the remainder on division by five. She gets 1 for even $h$ and 4 for odd. In the former case keep the old answer, in the latter reverse it. Begin with zero. Two copies add nothing to the parity. Thus every pair can be laid in just one way.
+
+Here are the actual streets, written as zeros and ones. The column on the right repeats. Parentheses enclose the places left out for Dido.
+
+| | Beginning | Each succeeding group |
+|---|:---:|:---:|
+| First | $10110(11)$ | $0110(11)$ |
+| Second | $11111(11)$ | $1111(11)$ |
+
+Every width she supplies is the width we took out. Give us every receipt she will ever get. They are $4,1,1,1,\ldots$ in either case. Give us also every answer she will ever write. They are all affirmative.
+
+We can reverse the verdict about the gap without altering any of them. Before joining, let the vacancy on just one ring go once more round. The extra turn would show in an account of the moves. To keep that too, start one ring with the other correct inscription of §11 instead. In either case we have altered a pair of places on the circle. In writing out the street we repeat the alteration indefinitely.
+
+We had supposed ourselves a bit short of knowing which way the machine went. We were a bit short of knowing whether, on putting the two machines together, there would be another move.
