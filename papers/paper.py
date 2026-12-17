@@ -23,8 +23,13 @@ def slug(text):
     return re.sub("[^a-z0-9]+", "-", plain.lower()).strip("-")
 
 
-def manuscripts(root):
+def entries(root):
     return sorted(p for p in root.glob("*/*.md") if p.stem == p.parent.name)
+
+
+def manuscripts(root):
+    """Keep forwarding notes searchable without printing them."""
+    return [p for p in entries(root) if "<!-- moved -->" not in p.read_text(encoding="utf-8").splitlines()]
 
 
 def briefings(source):
@@ -94,7 +99,7 @@ def new(root, title):
 
 def find(root, query):
     words = set(slug(query).split("-")) - {""}
-    papers = manuscripts(root)
+    papers = entries(root)
     for source in papers + [sheet for p in papers for sheet in briefings(p)]:
         text = source.read_text(encoding="utf-8")
         tokens = set(slug(source.stem + " " + text).split("-"))

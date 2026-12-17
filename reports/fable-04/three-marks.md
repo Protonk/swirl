@@ -2,7 +2,7 @@
 
 *A calculation by Astra, checked and challenged at the first desk · 17 December 2026*
 
-The circles of [One Bit, §2](../../papers/one-bit-is-all-you-need-and-you-aint-got-it/one-bit-is-all-you-need-and-you-aint-got-it.md#2-two-circles) have an accommodating neighbour. On the circle at $x=\pi/2$ all the sines vanish except the first. Its speed is $q/2$.
+The circles of [One Bit, §2](https://github.com/Protonk/underhand/blob/main/clients/shear/one-bit-is-all-you-need-and-you-aint-got-it.md#2-two-circles) have an accommodating neighbour. On the circle at $x=\pi/2$ all the sines vanish except the first. Its speed is $q/2$.
 
 Keep a mark on that circle and on either of the two old ones. Read their **unsigned travel together** on three occasions of your choosing, late enough that $0 < q\le 1/4$ throughout. Use the first reading as zero for both. We are given the two lengths on each interval, in radians, and the pairing of the readings. No dates, speeds or opening value of $q$ are supplied. These are actual arcs. We do not fold their differences at a corner as in §7.
 
@@ -96,7 +96,7 @@ The [replay](replay.py) brackets a matching opening for each of 42 pairs with th
 
 ## Return the black semicircles
 
-Now give back the measurements of [§7](../../papers/one-bit-is-all-you-need-and-you-aint-got-it/one-bit-is-all-you-need-and-you-aint-got-it.md#7-two-black-semicircles). At each occasion keep $X$ and the length on which the colours disagree. We no longer know $Y$ directly. The initial colour offset is arbitrary and stays fixed.
+Now give back the measurements of [§7](https://github.com/Protonk/underhand/blob/main/clients/shear/one-bit-is-all-you-need-and-you-aint-got-it.md#7-two-black-semicircles). At each occasion keep $X$ and the length on which the colours disagree. We no longer know $Y$ directly. The initial colour offset is arbitrary and stays fixed.
 
 **Four paired readings suffice, however spaced within the window. Three can fail.**
 

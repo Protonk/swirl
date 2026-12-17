@@ -2,6 +2,8 @@
 
 Open a title for the full Markdown text. The second column links to the PDF and any companion briefings. To look for an argument in either collection, try `python3 papers/paper.py find penny`. Supply several words to require all of them, or leave them out for a list of paths.
 
+[One Bit Is All You Need, And You Ain't Got It](https://github.com/Protonk/underhand/blob/main/clients/shear/one-bit-is-all-you-need-and-you-aint-got-it.md) is now the main paper of Underhand. [Read the PDF](https://github.com/Protonk/underhand/blob/main/clients/shear/one-bit-is-all-you-need-and-you-aint-got-it.pdf).
+
 <!-- papers -->
 | Markdown | Reading copy | Opening question |
 |---|---|---|
@@ -11,7 +13,6 @@ Open a title for the full Markdown text. The second column links to the PDF and 
 | [Just The Way It Is](just-the-way-it-is/just-the-way-it-is.md) | [PDF](just-the-way-it-is/just-the-way-it-is.pdf) · [Briefings](just-the-way-it-is/briefings/README.md) | How long ago were the first three minutes? |
 | [May I Spend the Penny?](may-i-spend-the-penny/may-i-spend-the-penny.md) | [PDF](may-i-spend-the-penny/may-i-spend-the-penny.pdf) | Who tells Dido that she has kept everything the next reader could need? |
 | [One Bit Is All You Need](one-bit-is-all-you-need/one-bit-is-all-you-need.md) | [PDF](one-bit-is-all-you-need/one-bit-is-all-you-need.pdf) | Can an inhabitant of a galaxy tell another inhabitant which way their galaxy is rotating? |
-| [One Bit Is All You Need, And You Ain't Got It](one-bit-is-all-you-need-and-you-aint-got-it/one-bit-is-all-you-need-and-you-aint-got-it.md) | [PDF](one-bit-is-all-you-need-and-you-aint-got-it/one-bit-is-all-you-need-and-you-aint-got-it.pdf) | How long can the motion which we observe have been going on? |
 | [Penny For Your Thoughts?](penny-for-your-thoughts/penny-for-your-thoughts.md) | [PDF](penny-for-your-thoughts/penny-for-your-thoughts.pdf) | Alice reads a clock twice without letting any time go by. Can Dido tell? |
 | [The Address of a Zero](the-address-of-a-zero/the-address-of-a-zero.md) | [PDF](the-address-of-a-zero/the-address-of-a-zero.pdf) | Which finite word gives the printer away? |
 | [The Dark Window](the-dark-window/the-dark-window.md) | [PDF](the-dark-window/the-dark-window.pdf) | What is going round the pond? |

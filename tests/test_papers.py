@@ -54,6 +54,13 @@ class PaperTests(unittest.TestCase):
                 self.assertEqual(text.splitlines().count("$$") % 2, 0)
                 self.assertNotIn("{{title}}", text)
 
+    def test_moved_paper_still_answers_to_its_title(self):
+        note = paper.new(self.root, "One Bit")
+        note.write_text("# One Bit\n\n<!-- moved -->\n\n[PDF](https://example.org/book.pdf)\n")
+        self.assertEqual(list(paper.find(self.root, "one bit")), [(note, "One Bit")])
+        self.assertEqual(paper.manuscripts(self.root), [])
+        self.assertNotIn("One Bit", paper.catalogue(self.root))
+
     def test_briefings_are_searchable_without_becoming_papers(self):
         manuscript = paper.new(self.root, "An Orbit")
         folder = manuscript.parent / "briefings"

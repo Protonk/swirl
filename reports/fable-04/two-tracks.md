@@ -2,7 +2,7 @@
 
 *A construction by the first visitor, with checks and extensions by Astra*
 
-In [One Bit, §§7–8](../../papers/one-bit-is-all-you-need-and-you-aint-got-it/one-bit-is-all-you-need-and-you-aint-got-it.md#7-two-black-semicircles), call the unknown relative position of the two black semicircles $\theta$. Their length of disagreement is
+In [One Bit, §§7–8](https://github.com/Protonk/underhand/blob/main/clients/shear/one-bit-is-all-you-need-and-you-aint-got-it.md#7-two-black-semicircles), call the unknown relative position of the two black semicircles $\theta$. Their length of disagreement is
 
 $$
 B(\theta)=2\min_{j\in\mathbb Z}|\theta-2\pi j|.
