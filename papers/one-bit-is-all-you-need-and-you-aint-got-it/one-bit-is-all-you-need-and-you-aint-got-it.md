@@ -1,7 +1,5 @@
 # One Bit Is All You Need, And You Ain't Got It
 
-*17 December 2026*
-
 **Abstract.** Colour half of each of two circles black, beginning where you please on either. In a certain motion of the circles three measurements of the extent to which the colours disagree determine the signs of a Fourier series to within a simultaneous change of sign. With two measurements even the sign of the second coefficient relative to the first may be in doubt. We find the cost of dispensing with a common zero. We use the signs to set a circular machine. Two such machines, whose separate motions we can follow indefinitely, are then joined. Will there be another move?
 
 > How long can the motion which we observe have been going on?
@@ -38,6 +36,14 @@ With $d=20$ we have rather more than our million. The first nineteen terms give 
 <!-- page break -->
 
 ## 2. Two circles
+
+> *Observation*
+>
+> “There is a kind of character in thy life\
+> That to th’ observer doth thy history\
+> Fully unfold.”
+>
+> — Duke Vincentio, William Shakespeare, [*Measure for Measure*, I.i.30–32](https://www.folger.edu/explore/shakespeares-works/measure-for-measure/read/1/1/#line-1.1.30).
 
 There is a certain extravagance in doubling the number of places at which we take the velocity, as we see on passing from $d$ to $d+1$. The midpoints of the old intervals give, for the first term which had escaped observation,
 
@@ -166,6 +172,12 @@ where the constant is absolute. All the quantities required to price the next si
 
 ## 5. What date have we found?
 
+> *Limit*
+>
+> “I can almost see it.”
+>
+> — Miley Cyrus, [*The Climb*](https://www.youtube.com/watch?v=NG2zyeVRcbs) (2009).
+
 Suppose that the series is infinite, and let $\tau$ be the age of the motion, reckoned from its earliest possible date, when the common speed is $a$. Thus $S=e^{-\tau}$. By (3) and the estimate for $H(s)$,
 
 $$
@@ -186,6 +198,8 @@ Give us the distance to any assigned positive tolerance. We can stop the series 
 
 At any proposed last term we have a positive allowance of error for deciding whether to go on. If there is a last term we shall reach it. If there is none we can establish the presence of as many terms as we please.
 
+<!-- page break -->
+
 ## 6. The adjustment of the zero
 
 Two marks on one circle keep their distance apart. Put one mark on each circle and the change in the difference of their ordinates gives us twice the arc.
@@ -205,6 +219,12 @@ Let us see how little we need put on the circles, and whether we need put it the
 <!-- page break -->
 
 ## 7. Two black semicircles
+
+> *Classification*
+>
+> “Une classe, c’est un groupe de choses ; or les choses ne se présentent pas d’elles-mêmes ainsi groupées à l’observation.”
+>
+> — Émile Durkheim et Marcel Mauss, [*De quelques formes primitives de classification*](https://fr.wikisource.org/wiki/Essais_de_sociologie/07#166) (1903).
 
 Colour half of each circle black and the remainder white. Begin each black semicircle where you please. Let the colours be carried round without spreading. This is an addition to the problem. They have no effect upon (1).
 
@@ -381,6 +401,12 @@ It is one thing to find a friend for $-2$ by addition. It is another to find, on
 
 ## 11. Where shall we put the answer?
 
+> *Confirmation*
+>
+> “Please, please, please don’t prove I’m right.”
+>
+> — Sabrina Carpenter, [*Please Please Please*](https://www.youtube.com/watch?v=Yl_thbk40A0) (2024).
+
 Take a polynomial of (1). I wish to be told whether the number of its negative coefficients is odd. The sign of their product, with the positive coefficients included, will do.
 
 I shall have the answer written on the last coefficient.
@@ -397,19 +423,11 @@ Reserve the last two terms, call the product of the preceding signs $p$ as befor
 
 Give us the three lengths of §7. We know all the signs relatively. We can see whether the last two signs agree. Suppose they do. What should we gain by an assurance that the answer was right?
 
-Take four terms. The two readings of the signs still possible before we use this assurance might be
+Take four terms. The two readings of the signs still possible before we use this assurance might be $(+,-,-,-)$ and $(-,+,+,+)$.
 
-$$
-(+,-,-,-),\qquad (-,+,+,+).
-$$
+There are three minus signs in one reading and one in the other. Both products are negative. The two copies agree in either case. They say minus in the first and plus in the second. If we are assured of a correct inscription we can discard the second reading and name the advancing circle.
 
-There are three minus signs in one line and one in the other. Both products are negative. The two copies agree in either case. They say minus in the first and plus in the second. If we are assured of a correct inscription we can discard the second reading and name the advancing circle.
-
-With five terms take
-
-$$
-(+,-,+,-,-),\qquad (-,+,-,+,+).
-$$
+With five terms take $(+,-,+,-,-)$ and $(-,+,-,+,+)$.
 
 Now we have three minus signs and two respectively. The copies say minus in the first case and plus in the second. Both inscriptions are right. We cannot name the circle.
 
@@ -543,6 +561,12 @@ In $n$ moves every occupation is restored and every switch has changed once. Rep
 
 ## 15. The two cuts
 
+> *Bell*
+>
+> “I didn’t hear no bell!”
+>
+> — Randy Marsh, *South Park*, [“The Losing Edge,”](https://www.youtube.com/watch?v=VCBbxjwSboQ) S09E05 (2005).
+
 There was a small liberty in the experiment in §12. We could set a switch to 1. Give us leave merely to join two ends.
 
 Take two motions, each independently chosen from the last example of §11. We have the three lengths for each and the assurance that both reports are right. Each choice is still open. Set the switches from the first three signs in their given order. We shall see the occupations only.
@@ -609,6 +633,12 @@ Sum and use symmetry and the same bound once more. Thus $\lVert B\rVert\le\lambd
 <!-- page break -->
 
 ## 17. The account at the office
+
+> *Remainder*
+>
+> “Dramas so singular in theme and temper cannot be strictly called comedies or tragedies.”
+>
+> — Frederick S. Boas, “The Problem-Plays” in *Shakspere and His Predecessors* (1896), [p. 345](https://books.google.com/books?id=YkMxAAAAMAAJ&pg=PA345).
 
 We need not go far to tell the streets apart. Send a copy of a letter along every road out of each house, beginning with one letter at the office. Include copies which have been home before. In four moves we may go one house out and home twice, or two houses out and home once. With first widths $w_1,w_2$ the number home is
 
