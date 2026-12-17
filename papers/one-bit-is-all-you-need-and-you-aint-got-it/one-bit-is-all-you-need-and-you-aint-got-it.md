@@ -222,7 +222,7 @@ Let us see how little we need put on the circles, and whether we need put it the
 
 > *Classification*
 >
-> “Une classe, c’est un groupe de choses ; or les choses ne se présentent pas d’elles-mêmes ainsi groupées à l’observation.”
+> “Une classe, c’est un groupe de choses ; or les choses ne se présentent pas d’elles-mêmes ainsi groupées à l’observation.”
 >
 > — Émile Durkheim et Marcel Mauss, [*De quelques formes primitives de classification*](https://fr.wikisource.org/wiki/Essais_de_sociologie/07#166) (1903).
 
