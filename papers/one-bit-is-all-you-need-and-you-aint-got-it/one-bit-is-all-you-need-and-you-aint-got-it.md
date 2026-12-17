@@ -1,14 +1,14 @@
 # One Bit Is All You Need, And You Ain't Got It
 
-*Working draft*
+*Working draft · 17 December 2026*
 
-**Abstract.** A particle of a viscous liquid is known to be on one of two lines. The distance which it describes while its speed falls from $1/32$ to $1/64$ determines, in the example considered here, all the signs of a Fourier series to within a simultaneous change of sign. We find how many figures of the distance are required.
+**Abstract.** Colour half of each of two circles black, beginning where you please on either. In a certain motion of the circles three measurements of the extent to which the colours disagree determine the signs of a Fourier series to within a simultaneous change of sign. With two measurements even the sign of the second coefficient relative to the first may be in doubt. We find the cost, in figures, of dispensing with a common zero.
 
 > How long can the motion which we observe have been going on?
 
 ## 1. The age of a motion
 
-In the particular case which we shall discuss we can answer this question exactly if we know the velocity of every particle at one instant. We may be quite unable to give any upper bound if we know the velocities of a million particles at every subsequent instant. A good deal depends upon the selection of the million.
+In the particular case which we shall discuss we can answer this question exactly if we know the velocity everywhere at one instant. We may be quite unable to give any upper bound if we know it at a million places at every subsequent instant. A good deal depends upon the selection of the million.
 
 Take periods $2\pi$ in $x,y,z$, viscosity unity, and velocity $(0,u,0)$, where
 
@@ -25,9 +25,9 @@ Stop the series at any term. The resulting motion can have been going on for eve
 
 If the coefficient of $\sin x$ at the present instant is $A$, then $T=-\log(2|A|)$. The first coefficient tells us exactly where the limit is, if there is one. We may require the whole series to discover whether there is one.
 
-Put a particle at each of the abscissae $2\pi j/2^d$, $0\leq j<2^d$, where $d\geq1$.[^landfall] Every term from $n=2^{d-1}$ onwards vanishes at every one of these points, since $nx$ is a multiple of $\pi$. Moreover $\dot x=0$. The particles will never correct the defect in our selection.
+Take the velocities at the abscissae $2\pi j/2^d$, $0\leq j<2^d$, where $d\geq1$.[^landfall] For $n=2^{d-1}$ we have $nx=\pi j$. Each succeeding frequency doubles this multiple of $\pi$. All these terms vanish. Moreover $\dot x=0$. No amount of following the motion will improve our selection.
 
-With $d=20$ we have rather more than our million. The first nineteen terms give the entire subsequent history of every one of them, without an error in a single figure.
+With $d=20$ we have rather more than our million. The first nineteen terms give the entire subsequent record at all of them, without an error in a single figure.
 
 [^ns]: C. L. Fefferman, [*Existence and Smoothness of the Navier–Stokes Equation*](https://www.claymath.org/library/monographs/MPPc.pdf#page=64), p. 57, equations (1) and (2).
 
@@ -35,9 +35,9 @@ With $d=20$ we have rather more than our million. The first nineteen terms give 
 
 <!-- page break -->
 
-## 2. The choice of a particle
+## 2. Two circles
 
-There is a certain extravagance in doubling the number of observers on each occasion. The midpoints of the old intervals give, for the first term which had escaped observation,
+There is a certain extravagance in doubling the number of places at which we take the velocity, as we see on passing from $d$ to $d+1$. The midpoints of the old intervals give, for the first term which had escaped observation,
 
 $$
 \sin\left(2^{d-1}\frac{(2j+1)\pi}{2^d}\right)=(-1)^j.
@@ -47,7 +47,7 @@ All the later terms still vanish. Subtract the terms already known from the velo
 
 It is much simpler to divide the circle into three parts, and to do it once.
 
-In a plane $z=\mathrm{constant}$ follow a particle on one of the two lines $x=\eta\,2\pi/3$, where $\eta=\pm1$, and suppose that we have forgotten which. Since $2^k\equiv(-1)^k\pmod 3$, we have, on writing $c=\sqrt3/2$ and $q=e^{-(t+T)}$,
+In a plane $z=\mathrm{constant}$ take the two circles $x=\eta\,2\pi/3$, where $\eta=\pm1$ and $y$ runs from $0$ to $2\pi$. Since $2^k\equiv(-1)^k\pmod 3$, we have, on writing $c=\sqrt3/2$ and $q=e^{-(t+T)}$,
 
 $$
 u=\eta\sigma_1 F(q),\qquad
@@ -55,9 +55,9 @@ F(q)=c\sum_{n=1,2,4,\ldots}\epsilon_n 2^{-n}q^{n^2},
 \qquad \epsilon_{2^k}=(-1)^k\sigma_1\sigma_{2^k}.       \tag{2}
 $$
 
-In particular $\epsilon_1=1$. We admit also every finite initial sum containing the first term. There are no omissions before the last term. In either case we make the observation on the part of the motion for which $0<q\leq1$.
+In particular $\epsilon_1=1$. We admit also every finite initial sum containing the first term. There are no omissions before the last term. We use only $0<q\leq1$, even for a polynomial.
 
-The sum of the weights $2^{-n}$ after the first is less than $1/3$, as we see by including 2 and all the multiples of 4. Hence $F(q)>cq/6>q/8$. The particle never reverses its motion. When its speed is at most $1/32$ we must have $q<1/4$. For $0<q\leq1/4$ both $F'(q)$ and $F(q)/q$ lie between
+The sum of the weights $2^{-n}$ after the first is less than $1/3$, as we see by including 2 and all the multiples of 4. Hence $F(q)>cq/6>q/8$. The two circles turn equally and in opposite senses. Neither reverses. When their common speed is at most $1/32$ we must have $q<1/4$. For $0<q\leq1/4$ both $F'(q)$ and $F(q)/q$ lie between
 
 $$
 \frac{15c}{32}\quad\text{and}\quad\frac{17c}{32}.       \tag{3}
@@ -65,9 +65,9 @@ $$
 
 Indeed $n^2q^{n^2-1}\leq1/16$ for $n\geq2$, and the sum of the weights after the first is less than $1/2$. The same bounds apply to every partial sum.
 
-Let $0<a\leq 1/32$. The particle passes once through each of the speeds $a$ and $a/2$. We keep the sign of its velocity and the distance $D$ travelled between these two occasions. We keep neither date. The units are the same in all the comparisons. In particular the unit of time is that in which the first term falls to $1/e$ of its initial value.
+Let $0<a\leq 1/32$. The speed takes each of the values $a$ and $a/2$ just once. Write $D_a$, or $D$, for the length of arc described by either circle in the interval. We shall suppose the two speeds prescribed exactly, in the units of (1). The first harmonic falls to $1/e$ of its value in unit time. We require neither date.
 
-**Theorem.** *The distance alone determines all the $\epsilon_n$, including the place, if any, at which the series stops.*
+**Theorem 1.** *For given $a$ the distance alone determines all the $\epsilon_n$, including the place, if any, at which the series stops.*
 
 There is a difficulty about the measurement of $D$ which we shall consider in §6. It will be as well to see first what can be done with it.
 
@@ -88,7 +88,7 @@ $$
 \frac14 M < \epsilon_N\{D(P)-D(F)\}<2M.                         \tag{4}
 $$
 
-The obvious procedure of correcting the integrand would give us the wrong sign. We have prescribed the speeds at the ends of the journey. We must correct the limits of integration also.
+Add to the first term a second which increases the speed at every date. The journey is shortened. If we correct the integrand alone we get the wrong sign. We have prescribed the speeds at the ends of the journey and must correct the limits also.
 
 Write $H=F-P$ and let $F(S)=a$, $F(R)=a/2$. Then
 
@@ -99,7 +99,7 @@ D(P)-D(F)=
 -\int_r^s H(q)\,\frac{dq}{q}.                                \tag{5}
 $$
 
-The first integral is the important one. By the mean value theorem it is
+The first integral is the important one. By Cauchy’s mean value theorem it is
 
 $$
 \frac{F(\xi)}{\xi F'(\xi)}\{F(s)-F(S)\}
@@ -126,9 +126,9 @@ This proves (4).
 
 ## 4. The reading of the distance
 
-If $D=D(P)$, the series ends with $P$. Otherwise (4) gives the sign of the next term, and we repeat the calculation with the enlarged polynomial and the old value of $D$. This proves the theorem.
+With exact comparisons, if $D=D(P)$ the series ends with $P$. Otherwise (4) gives the sign of the next term, and we repeat the calculation with the enlarged polynomial and the old value of $D$. This proves the theorem.
 
-For the first approximation $P=cq/2$ and $D(P)=a/2$. As $\epsilon_2=-\sigma_1\sigma_2$, we have, on taking $a=1/32$, a particularly simple result. The first two coefficients of (1) have like signs if the particle travels *farther* than $1/64$, and unlike signs if it travels *less*. In case of equality there is no second term.
+For the first approximation $P=cq/2$ and $D(P)=a/2$. As $\epsilon_2=-\sigma_1\sigma_2$, we have, on taking $a=1/32$, a particularly simple result. The first two coefficients of (1) have like signs if either circle turns through *farther* than $1/64$, and unlike signs if it turns through *less*. In case of equality there is no second term.
 
 Here is a numerical example. We have taken the four signs of (1) to be $+,+,-,+$, and stopped at 8. The distance travelled is $.015629132819847416\ldots$. The errors of the successive calculations of it are as follows.[^figures]
 
@@ -143,7 +143,7 @@ It is the same journey in all four lines. A second journey, undertaken when the 
 
 ### The number of figures
 
-There is some interest in estimating the error which we may allow in $D$. The polynomial $P$ is now given. We are to distinguish the two signs and the absence of a further term, for every continuation of $P$. Suppose that the error in the reported distance may be anything between $-2^{-b}$ and $2^{-b}$. The calculations with $P$ may be made as accurately as we please. We charge here only for the accuracy of the distance. The two speeds at which the observation begins and ends are prescribed exactly.
+There is some interest in estimating the error which we may allow in $D$. The polynomial $P$ is now given. We are to distinguish the two signs and the absence of a further term, for every continuation of $P$. Suppose that the error in the reported distance may be anything between $-2^{-b}$ and $2^{-b}$. The calculations with $P$ may be made as accurately as we please. We charge here only for the accuracy of the distance. The two speeds are prescribed exactly.
 
 An error less than $M/8$ will do. If the reported distance differs from $D(P)$ by less than $M/8$ we stop. Otherwise the sign of the difference settles the question. An error of $M$ will not do. The mean of the distances for $P$ and for $P$ with one more term is an admissible report for either.
 
@@ -161,7 +161,7 @@ where the constant is absolute. All the quantities required to price the next si
 
 ## 5. What date have we found?
 
-Suppose that the series is infinite, and let $\tau$ be the age of the motion, reckoned from its earliest possible date, when the particle has speed $a$. Thus $S=e^{-\tau}$. By (3) and the estimate for $H(s)$,
+Suppose that the series is infinite, and let $\tau$ be the age of the motion, reckoned from its earliest possible date, when the common speed is $a$. Thus $S=e^{-\tau}$. By (3) and the estimate for $H(s)$,
 
 $$
 |s-S|\leq\frac{32}{15c}|H(s)|=O(2^{-N}4^{-N^2}).
@@ -175,50 +175,235 @@ $$
 
 Thus the age, measured in the time the first term takes to halve, is the coefficient of $N^2$ in an estimate of the number of figures required in a measurement of length.
 
-Suppose, for example, that we lose the record of the journey and make the measurement afresh, beginning where we left off. The charge for the same sign is increased by $N^2\log_2(s/r)+O(1)$ binary places, by (6) applied to the two journeys. We have $s/r>5/3$.
+Repeat the measurement, beginning where we left off. The charge for the same sign increases by $N^2\log_2(s/r)+O(1)$ binary places, by (6) applied to the two journeys. We have $s/r>5/3$.
 
-There is a qualification of some importance. Give us the distance to any assigned positive tolerance. We can stop the infinite series so late that the alteration in the distance is less than this tolerance. The direction of motion is unaltered. The new motion has no earliest date. The two prescribed speeds are the same in both experiments.
+Give us the distance to any assigned positive tolerance. We can stop the series so late that the alteration in the distance is less than this tolerance. We have kept both prescribed speeds and lost the earliest date altogether.
 
-There is no contradiction between this fact and our test for the last term. If there *is* a last term we can, by successive improvements of the reading, establish the fact. If there is none, we can establish the presence of as many terms as we please.
+At any proposed last term we have a positive allowance of error for deciding whether to go on. If there is a last term we shall reach it. If there is none we can establish the presence of as many terms as we please.
 
-## 6. A question about the observer
+## 6. The adjustment of the zero
 
-We have supposed that the particle can tell how far it has gone. It would be a little hasty to allow it to make a mark in the liquid and suppose the mark would wait for it. Any two particles on its line preserve their distance exactly.
+Two marks on one circle keep their distance apart. Put one mark on each circle and the change in the difference of their ordinates gives us twice the arc.
 
-There is a rather tempting way of dispensing with the fixed mark. Put a second particle on the other of our two lines. Their velocities are equal and opposite at every instant. Each can recognise both occasions independently by its own speed. The change in the difference of their ordinates, taken absolutely, is $2D$. There is no ambiguity about turns. By (3), $D<17c/128$, so that the least absolute residue of the change modulo $2\pi$ will serve.
+To measure $D_{a/2}$, the arc from $a/2$ to $a/4$, we want the instrument to read zero at $a/2$. How shall we set the marks at $a$?
 
-Here we should like to stop for a moment. We can make the two particles agree, without communication, upon the instants at which a comparison is to be made. What entitles either of them to make the comparison? They remain on different lines for the whole of the motion.
+The mark on the advancing circle must be behind the other by $2D_a$. There is no difficulty about complete turns. By (3) each arc is less than $17c/128$.
 
-We shall leave this question here, and allow the comparison of ordinates.
+The directions for setting the zero, if given in full, would enable us to dispense with the experiment. They tell us every relative sign. The number of places required in $2D_a$ differs by at most one from that required in $D_a$. To read the same sign from $D_{a/2}$ costs us the extra $N^2\log_2(s/r)+O(1)$ places of §5.
+
+We can of course wait until the speed is $a/2$ and then put the marks abreast. Indeed we can dispense with the marks. At this instant associate each point of one circle with the point of equal ordinate on the other. The motion carries this correspondence both ways. The two circles, regarded merely as sets of points, present precisely the same appearance throughout.
+
+Here we should like to stop for a moment. We can follow the correspondence as long as we please. What use does the motion make of it? We may omit the correspondence altogether and (1) will proceed quite as well.
+
+Let us see how little we need put on the circles, and whether we need put it there punctually.
 
 <!-- page break -->
 
-## 7. The remaining sign
+## 7. Two black semicircles
 
-Let the positive direction of the $y$-axis be given. Denote the sign of the observed velocity by $h$. What we have found is
+Colour half of each circle black and the remainder white. Begin each black semicircle where you please. Let the colours be carried round without spreading. This is an addition to the problem. They have no effect upon (1).
+
+At the three prescribed speeds $a,a/2,a/4$ take the total lengths $L_0,L_1,L_2$ on which the colours disagree. Compare equal ordinates. We may displace the origin on either circle by any amount, provided we keep the displacement and the common sense of reckoning throughout. We keep no account of where the black begins or which circle is which.
+
+**Theorem 2.** *These three lengths determine everything determined by $D_a$. The first two do not.*
+
+Write $d=D_a$, $e=D_{a/2}$. For the calculation let $\theta$ be the difference at speed $a$ of the ordinates at which the black begins, taking the advancing circle first. The length of disagreement is
 
 $$
-h=\eta\sigma_1,\qquad
+B(\theta)=2\min_{j\in\mathbb Z}|\theta-2\pi j|.
+$$
+
+For a displacement of less than half a turn we get two strips of disagreement, one at either end. The advancing circle gains $2d$ on the other, then $2e$. Our readings are
+
+$$
+B(\theta),\qquad B(\theta+2d),\qquad B(\theta+2d+2e).           \tag{7}
+$$
+
+Take two different values $d,d'$ and start both experiments at $\theta=-(d+d')$. The second arguments are $d-d'$ and $d'-d$. The first two readings agree. We may take the second terms of (2) of opposite signs.
+
+Put
+$$
+l=\tfrac14|L_1-L_0|,\qquad m=\tfrac14|L_2-L_1|.
+$$
+Between consecutive multiples of $\pi$ the graph of $B$ is straight, with slope $2$ or $-2$. Since $2(d+e)<\pi$, we have
+$$
+l\le d,\qquad m\le e,\qquad
+\text{at least one equality}.                                  \tag{8}
+$$
+
+It might seem necessary to discover which of the two readings of the arc we can trust. There is no need to do so.
+
+For take any two series (2) and stop just before the first place at which they differ. By (4) the two distances lie on opposite sides of the distance for the common polynomial, or one is equal to it if the series stops there. Their order is **the same at every speed** $a$ under consideration.
+
+Of two proposed accounts of (7) one would therefore give both arcs longer than the other. It would require both inequalities in (8) to be strict. This proves the theorem.
+
+<!-- page break -->
+
+## 8. The price of the third reading
+
+We can carry out the calculation of §4 with one slight alteration. At each stage compare with the polynomial $P$ by forming
+$$
+\max\{l-D_a(P),\,m-D_{a/2}(P)\}.
+$$
+By (8) its sign is the sign of $d-D_a(P)$, including zero. We can even interchange black and white on either circle throughout the experiment. The two differences of lengths then change sign. Their absolute values are unaltered.
+
+How nearly can two different motions agree at all three readings? Write their arcs as $d,e$ and $d',e'$, with $d>d'$ and therefore $e>e'$. Put
+$$
+h=d-d',\qquad k=e-e'.
+$$
+
+If the first difference in the series occurs at $N$, put $p=N^2$ and use $r,s$ for their common polynomial as in §3. Applying (4) at the two speeds, and adding the errors on opposite sides of the polynomial when necessary, we have
+$$
+0<k/h<8(r/s)^p\le 8(17/30)^4<1.
+$$
+
+**Theorem 3.** *The least possible value of the greatest of the three discrepancies in length is $2k$.* Each motion may have its own original disposition of the colours.
+
+For in the interval in which the longer motion gives equality in (8), the absolute changes of length differ by at least $4k$. At one end or the other the lengths must differ by at least $2k$.
+
+To attain the bound put $v=h+k/2$ and start the two motions at $-v$ and $v$ respectively. The first readings agree. All four subsequent arguments of $B$ lie between $0$ and $\pi$, since $v<3d/2$ and the arcs are less than $17c/128$. The differences of the next two readings, with their signs, are
+$$
+4h-4v=-2k,\qquad 4h+4k-4v=2k.
+$$
+
+Thus an error of $k$ in each length will admit a common report. Take the means. Any smaller allowance separates the two motions.
+
+For a given initial polynomial and proposed term $N$ put $M'=c\,2^{-N}r^{N^2}$. By (4) on the later journey, $k>M'/4$ if the answers at $N$ differ. An error less than $M'/4$ in each length alters the maximum above by less than $M'/8$. Compare the altered maximum with $\pm M'/8$. Between these limits we stop. Outside them we have the sign of the discrepancy, by (4). An error of $2M'$ always admits a common report for the polynomial and any single extension. The number of binary places required is therefore
+$$
+N^2\log_2(1/r)+N+O(1).
+$$
+
+We pay for the later journey. We may have measured the earlier one quite correctly.
+
+There is a reason for insisting on the word *prescribed*. Alter the upper speed alone by a small amount. The ratio of the alteration in the arc to that in the speed tends to $F(S)/(S F'(S))$, by §3. It lies between $15/17$ and $17/15$. A small independent error in fixing the occasion is thus quite as serious as an error of the same order in reading the arc.
+
+<!-- page break -->
+
+## 9. The remaining sign
+
+We have allowed ourselves exact halves, three exact speeds, the comparison of colours at equal ordinates and the addition of lengths. In particular the comparison must be the same comparison each time. If we could move one origin afresh on each occasion we could make all three readings zero, whatever the series.
+
+Let the positive sense of $y$ be given. Ask for an account of the motion of the first circle. We are told that by the first is meant the one which advances. This is an excellent definition. For the arc between any two of our speeds we can verify every figure in the account.
+
+We had called one of the circles the first before the motion was given. We wanted to know whether we meant the same one.
+
+Indeed, if the advancing circle is $x=\eta\,2\pi/3$, then
+$$
+\eta\sigma_1=1,\qquad
 \sigma_1\sigma_{2^k}=(-1)^k\epsilon_{2^k}.
 $$
-
-If we are told which line the particle occupies, we can write down the signs of the whole series. If we are told the sign of any one coefficient, we can name the line and write down all the other signs.
-
-It might be supposed that our difficulty in the absence of either piece of information arose from our having kept so little of the observation. Let us give the observer the whole history of the velocities of both particles, distinguishing the particles by name. We may add the dates, all the ordinates, and the position of a third particle on the line $x=0$.
-
-Make the change
-
+Give us the sign of any one coefficient and we can write down all the others and name the circle. For the signs and the assignment of the circles there are just two answers without it. Make the change
 $$
-x\longmapsto -x,\qquad \sigma_n\longmapsto-\sigma_n
+x\longmapsto-x,\qquad \sigma_n\longmapsto-\sigma_n
 \quad\hbox{for every }n.
 $$
+Carry each colour with its circle. On each circle so followed the velocity, the ordinates of the two ends of the black and all comparisons of colours are unaltered, even if given at every date. The circle $x=0$ may be included. It has never stirred.
 
-Keep each name with its particle. The velocity of each named particle at every date is precisely what it was before, for the two changes of sign cancel in each term of (1). The ordinates may be taken to be the same throughout. The third particle has not moved.
+There is a slight obscurity about the word *we*. Where did we keep our designation of the first circle?
 
-There are just two answers to the question of the signs and the assignment of the lines. Our calculation excludes any more, and the reflection supplies both.
+Put a mark on the first circle and allow a comparison of the mark with the motion. If the marked abscissa is $\mu\,2\pi/3$, the answer to the question whether we agree is the sign of $\mu\sigma_1$. Reflect the mark also. Both factors change sign. We have lost no means of agreeing.
 
-It is interesting to compare the first two terms. The observation that our particle has gone farther than $1/64$ while its speed fell from $1/32$ to $1/64$ disposes of two of the four possible pairs. No improvement in the measurement and no prolongation of the observation will distinguish $(+,+)$ on one assignment of the lines from $(-,-)$ on the other, with all the later signs reversed as well.
+Suppose the marked circle advances. I may have marked a particular circle beforehand and found on trial that it advanced. Or I may have waited for the motion and marked the advancing circle. In the latter case the assertion that the marked circle advances is a tautology. The mark itself can be placed alike in the two experiments, and the whole subsequent record, down to the last figure, will be the same.[^cowles]
 
-Our observer can, of course, distinguish the two lines perfectly well. Let her call the one on which the motion is positive the first. She can send us a perfectly unambiguous account of every observation made on the first line, and we can verify every figure in it.
+It is easy to suggest a second trial. Change all the signs of (1) and repeat the prescription for putting on the mark. By the first prescription the marked circle now recedes. By the second it still advances.
 
-We had called one of the lines the first before the motion was given. We wanted to know whether she meant ours.
+There is a small omission in these directions. Let the prescription depend solely on the two motions and on what has been carried along with them, and let it follow the circles when they are interchanged. Then necessarily
+$$
+\mu(-\sigma)=-\mu(\sigma),
+$$
+where we understand that everything supplied to the prescription goes into the interchange. To keep the mark at the same abscissa, as the first prescription requires, we must have $\mu(-\sigma)=\mu(\sigma)$.
+
+We have changed all the signs a good many times in the course of the argument. The difficulty is to leave one alone.
+
+[^cowles]: The Speaker informed Mr. Cowles that he could not then withdraw his vote and, when Mr. Cowles asked to change it, advised him to withdraw it. [*Congressional Record*, vol. 21, 29 January 1890, p. 949](https://www.govinfo.gov/content/pkg/GPO-CRECB-1890-pt1-v21/pdf/GPO-CRECB-1890-pt1-v21-56-2.pdf#page=4).
+
+<!-- page break -->
+
+## 10. The two additions
+
+We can do without a first circle if we can keep two circles together.
+
+Put beside (1) a second motion with all the signs reversed. For the moment we are given that the reversal was made at the same abscissae. Enter the displacements from speed $a$ to speed $a/2$ in two columns, one for each abscissa. We may put the advance of the first motion on the left.
+
+| Motion | At one abscissa | At the other |
+| --- | ---: | ---: |
+| First | $+d$ | $-d$ |
+| Second | $-d$ | $+d$ |
+
+Add by columns. We have two zeros. Add diagonally. We have $2d$ and $-2d$. Either sum will tell us which addition was made, provided we examine it before adding it to the other.
+
+We can make the trial with the colours of §7. Keep the partners together for the three readings. Compare the colour at $y$ on one circle with that at $b-y$ on its partner, keeping $b$ fixed. If the black begins at $y_0$ on the second circle, it begins at $b-y_0-\pi$ when read backwards. A displacement of $v$ therefore counts as $-v$, and the difference of the two beginnings changes by the *sum* of the displacements.
+
+If the sum vanishes, the three lengths of disagreement are equal. They need not be zero.
+
+Suppose that both circles advance. We have (7) again. The two steps $2d,2e$ together cover less than $\pi$, the distance between consecutive corners of the graph of $B$. On at least one step the graph is straight, of slope $2$ or $-2$. One of the changes of length is therefore $4d$ or $4e$ in absolute value. The same argument applies if both circles recede.
+
+Choose any two of the three dates. Let $f$ be the arc described between them. Put the beginnings as far apart at the earlier date as either circle will travel. Give two advancing circles the difference $-f$. At the later date it will be $f$. Both lengths are $2f$, just as if the difference had remained $-f$ throughout.
+
+Choose, for instance, the first and last dates. The three differences and the corresponding lengths are
+$$
+\begin{array}{ccc}
+-(d+e)&d-e&d+e\\
+2(d+e)&2|d-e|&2(d+e).
+\end{array}
+$$
+It is the middle reading which betrays the advance.
+
+Two readings of $\pi$ would by themselves prove cancellation. The only differences which give this reading are $\pi/2$ and $-\pi/2$ modulo $2\pi$, and $0<2f<\pi$.
+
+If our addition fails to give zero we obtain the whole series of relative signs, by Theorem 2. Compare $y$ with $b+y$ instead, and it is the cancelling pair which gives us this information.
+
+What have we learnt by obtaining two zeros? If we were given the reversal, we have established that equal abscissae were paired, without naming either of them. Withdraw the assurance of the reversal. Two copies of the very same motion with unequal abscissae paired will do as well. Interchange the circles of the second copy, taking their colours with them, and every comparison survives.
+
+Give us the reversal again. We know now who met. How were the meetings arranged? We may have joined the circles at equal abscissae before the signs were given. Or we may have tried the additions and kept the pairs which gave zero. We shall have secured precisely the same partners.
+
+It is one thing to find a friend for $-2$ by addition. It is another to find, on adding, that its friend is $2$.
+
+<!-- page break -->
+
+## 11. Where shall we put the answer?
+
+Take a polynomial of (1). I wish to be told whether the number of its negative coefficients is odd. The sign of their product, with the positive coefficients included, will do.
+
+I shall have the answer written on the last coefficient.
+
+There is an ambiguity of some consequence in these directions. The last coefficient is to take part in the reckoning. We are prescribing the signs of a motion, and all the coefficients, including the last, take part in the motion.
+
+Let $p$ be the product of the signs preceding the last, and $b$ the sign to be entered. Then
+$$
+b=pb.
+$$
+If $p=-1$ neither inscription is correct. If $p=1$ we may answer it either way and be right.
+
+I shall have two copies of the answer.
+
+Reserve the last two terms, call the product of the preceding signs $p$ as before, and put the same sign $b$ on both. Now
+$$
+b=pb^2=p.
+$$
+Every choice of the preceding signs admits just one answer. Change any one of them. In the complete polynomial we shall have changed three signs. With three copies we are in our first difficulty again.
+
+### Can we read what we have written?
+
+Give us the three lengths of §7. We know all the signs relatively. We can see whether the last two signs agree. Suppose they do. What should we gain by an assurance that the answer was right?
+
+Take four terms. The two readings of the signs still possible before we use this assurance might be
+$$
+(+,-,-,-),\qquad (-,+,+,+).
+$$
+There are three minus signs in one line and one in the other. Both products are negative. The two copies agree in either case. They say minus in the first and plus in the second. If we are assured of a correct inscription we can discard the second reading and name the advancing circle.
+
+With five terms take
+$$
+(+,-,+,-,-),\qquad (-,+,-,+,+).
+$$
+Now we have three minus signs and two respectively. The copies say minus in the first case and plus in the second. Both inscriptions are right. We cannot name the circle.
+
+Indeed, on changing every sign, the answer written changes sign. The product changes sign precisely when the number of terms is odd. With an even number the product can be read from the relative signs alone. With an odd number we can check the writing. If one inscription is wrong so is the other.
+
+| Terms | Product known | Can check copies for truth | Directions if right |
+| --- | --- | --- | --- |
+| Even | Yes | No | One |
+| Odd | No | Yes | Two |
+
+In one case we know the answer and cannot say whether it has been given us. In the other we can say whether it has been given us and do not know what it is.
