@@ -415,7 +415,7 @@ Now we have three minus signs and two respectively. The copies say minus in the 
 
 Indeed, on changing every sign, the answer written changes sign. The product changes sign precisely when the number of terms is odd. With an even number the product can be read from the relative signs alone. With an odd number we can check the writing. If one inscription is wrong so is the other.
 
-| Terms | Product known | Can check copies for truth | Directions if right |
+| Terms | Know product | Can test copies | Ways round if right |
 | --- | --- | --- | --- |
 | Even | Yes | No | One |
 | Odd | No | Yes | Two |
@@ -486,7 +486,7 @@ At once we may go from $0011$ to $1010$. We have got back to the second photogra
 
 Put a clerk at each switch. Each begins with the place just following that switch, and counts inversions as before. Nobody forbids a move.
 
-| Places | First | Second | Third | Fourth |
+| Places | I | II | III | IV |
 |:---:|---:|---:|---:|---:|
 | 1100 | 4 | 2 | 0 | 2 |
 | 1010 | 3 | 1 | 3 | 1 |
@@ -507,7 +507,7 @@ By a majority of $n-1$ to one we are sorting at every move. The total number of 
 
 The clerk who has just gained $n-1$ inversions is stationed at the one switch which has changed. In $m$ moves, if $j$ passages have been made at his door, his account has altered by $nj-m$. If he counts the passages, two photographs of the row suffice to tell him how many moves were made all round the circle. His switch alone keeps the parity of $j$ if he knows how it was set.
 
-**Theorem 4.** *On a ring with both occupations and vacancies a clock which goes one place on every move, in whatever order the moves are made, can have $n$ places if we read the occupations, and $2n$ if we read the switches. These are the greatest possible numbers in either case.*
+**Theorem 4.** *On a ring with both occupations and vacancies a clock which goes one place on every move, in whatever order the moves are made, can have* $n$ *places if we read the occupations, and* $2n$ *if we read the switches. These are the greatest possible numbers in either case.*
 
 We require a reading determined by the present arrangement, a fixed beginning and a fixed sense of reading. Fix the number $k$ of occupied places, $0 < k < n$. It must be even. Every such row will do, since we can set the first switch either way and reverse the setting whenever we pass a 1. We count downwards.
 
@@ -521,7 +521,7 @@ An ordinary exchange reduces both by one. At the exceptional exchange the second
 
 Here is the second reckoning for the film. We have taken $0100$ for the original switches.
 
-| Places | First | Second | Third | Fourth |
+| Places | I | II | III | IV |
 |:---:|---:|---:|---:|---:|
 | 1100 | 4 | 6 | 0 | 2 |
 | 1010 | 3 | 5 | 7 | 1 |
