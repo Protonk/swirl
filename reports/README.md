@@ -3,6 +3,7 @@
 For a first game, start at [Take the next deal](../onboarding/README.md). The reports include worked answers.
 
 * [Run a flight](flight/README.md) gives the reader desk, order assignments, optional reminders and scoring procedure.
+* [TABANRNG](tabanrng/README.md) follows two walks whose first 190,536 halving reports agree. A sixteen-sector dial separates them at tick 16,867. [What the clock kept](../figures/tabanrng.html) compares their records with a seeded generator.
 * [The letter that never traded](fable-03/README.md) follows Astra and Fable from two clocks at one desk to six that last forever. A third caller can change the road under a traveller who never trades.
 * [Who dates Anna?](fable-02/README.md) brings back the two Fable visitors to tell a late arrival the age of the post. One gives her a wall and the other a sister.
 * [Which zero did you add?](signed-zero-01/README.md) follows a signed zero through a square root, a projection and a pole. Includes a C replay.

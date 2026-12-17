@@ -32,6 +32,7 @@ from swirl.galaxy import show_galaxy
 from swirl.laws import convolve, variance
 from swirl.monty import show_monty
 from swirl.prime_history import show_primes
+from swirl.tabanrng import show_tabanrng
 
 
 def show_dial():
@@ -111,6 +112,7 @@ if __name__ == "__main__":
     show_dial()
     show_cards()
     show_rulers()
+    show_tabanrng(4096)
     show_echoes()
     show_disks()
     show_birds()
