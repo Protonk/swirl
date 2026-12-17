@@ -228,7 +228,7 @@ Let us see how little we need put on the circles, and whether we need put it the
 
 Colour half of each circle black and the remainder white. Begin each black semicircle where you please. Let the colours be carried round without spreading. This is an addition to the problem. They have no effect upon (1).
 
-At the three prescribed speeds $a,a/2,a/4$ take the total lengths $L_0,L_1,L_2$ on which the colours disagree. Compare equal ordinates. We may displace the origin on either circle by any amount, provided we keep the displacement and the common sense of reckoning throughout. We keep no account of where the black begins or which circle is which.
+At the three prescribed speeds $a,a/2,a/4$ take the total lengths $L_0,L_1,L_2$ on which the colours disagree. Compare equal ordinates. We may displace the origin on either circle by any amount, provided we keep the displacement and the common sense of reckoning throughout. If we could move one origin afresh on each occasion we could make all three readings zero, whatever the series. We keep no account of where the black begins or which circle is which.
 
 **Theorem 2.** *These three lengths determine everything determined by* $D_a$. *The first two do not.*
 
@@ -309,13 +309,68 @@ There is a reason for insisting on the word *prescribed*. Alter the upper speed 
 
 <!-- page break -->
 
+## 8a. Which points are abreast?
+
+In §6 we put two marks abreast by giving them equal ordinates. It would have been natural to put each as near the other as possible.
+
+In looking for pairs of matching circles in the microwave sky the astronomers have had occasion to distinguish the shortest way round the universe *through us* from the shortest way round it. The latter may be considerably shorter. We borrow their half-turn space.[^compact]
+
+Keep the periods $2\pi$ in $x$ and $y$. In place of the period in $z$ make the identification
+
+$$
+(x,y,z)\sim(-x,-y,z+H),\qquad H>0.
+$$
+
+Twice round gives a period $2H$. The positive direction of $y$ is reversed at the join. So is the sign of every sine in (1). The motion will do as it stands.
+
+Put $b=2\pi/3$ and take our circles $x=\pm b$ in the plane $z=0$. From $(b,y,0)$ go a distance $b$ in the positive direction of $x$. Since $2b\equiv-b\pmod{2\pi}$ we arrive at ordinate $y$ on the other circle. Go instead a distance $H$ in either direction along $z$. We arrive at ordinate $-y$.
+
+For an even number of half-turns the projection on $x$ gives a lower bound $b$ for the length. For an odd number the projection on $z$ gives $H$. Only the straight roads give equality.
+
+If $H > b$ the nearest point gives us the comparison of §7. Three readings give us every relative sign.
+
+If $H < b$ two marks once abreast remain so. The marks at $y$ and $-y$ come to $y+s$ and $-(y+s)$. The length $C$ of disagreement is constant. We may read it for ever without discovering whether there is a second term.
+
+We have altered nothing in the neighbourhood of either circle.
+
+Let $H=b$. At $y=0$ all three shortest journeys take us to the very same point. Increase $y$ a little. By one road the point of arrival advances and by the other two it recedes.
+
+Let us require an isometry of the whole space. Bamler and Kleiner have shown that, under their hypotheses, a given isometry of the initial time-slices of two three-dimensional Ricci flows extends uniquely even through singularities.[^flow] Here the metric is flat and would remain unaltered. Our difficulty comes a little earlier. We have two isometries to give them,
+
+$$
+(x,y,z)\longmapsto(-x,y,-z),\qquad (x,y,z)\longmapsto(-x,-y,z).
+$$
+
+Both respect the identifications and preserve orientation. The first reverses every sign in (1). The second preserves the motion. It is by the second that we learn nothing about it.
+
+Let us take all three roads. At each of the three speeds count the length of disagreement once by each road and give us only the sum. We receive
+
+$$
+L_0+2C,\qquad L_1+2C,\qquad L_2+2C.
+$$
+
+The two subtractions of §7 dispose of both superfluous journeys. We have precisely our old $l$ and $m$. We can write out $F$.
+
+[^compact]: A way round is here a loop which cannot be contracted to a point. COMPACT Collaboration, [*Cosmic topology. Part I. Limits on orientable Euclidean manifolds from circle searches*](https://arxiv.org/pdf/2211.02603v4#page=9), Fig. 2 and [Appendix A.2](https://arxiv.org/pdf/2211.02603v4#page=16), pp. 15–16.
+
+[^flow]: R. H. Bamler and B. Kleiner, [*Uniqueness and stability of Ricci flow through singularities*](https://arxiv.org/pdf/1709.04122v2#page=9), Theorem 1.3. See also the last sentence of the caption to [Fig. 8](https://arxiv.org/pdf/1709.04122v2#page=36), p. 36.
+
+<!-- page break -->
+
 ## 9. The remaining sign
 
-We have allowed ourselves exact halves, three exact speeds, the comparison of colours at equal ordinates and the addition of lengths. In particular the comparison must be the same comparison each time. If we could move one origin afresh on each occasion we could make all three readings zero, whatever the series.
+> *Reflection*
+>
+> “…an auxiliary variable that conveys one bit of information (or misinformation) about any numerical variable that takes on 0 as its value.”
+>
+> — W. Kahan, *Branch Cuts for Complex Elementary Functions*\
+> *(or: Much Ado About Nothing’s Sign Bit)* (1987), [p. 167](https://grouper.ieee.org/groups/msc/ANSI_IEEE-Std-754-2019/background/kahan86branch.pdf#page=2).
 
-Let the positive sense of $y$ be given. Ask for an account of the motion of the first circle. We are told that by the first is meant the one which advances. This is an excellent definition. For the arc between any two of our speeds we can verify every figure in the account.
+It remains to prefix a sign to $F$. We know that both signs are wanted.
 
-We had called one of the circles the first before the motion was given. We wanted to know whether we meant the same one.
+Let the positive sense of $y$ in our plane be given. Ask for an account of the motion of the first circle. We are told that by the first is meant the one which advances. This is an excellent definition. For the arc between any two of our speeds we can verify every figure in the account.
+
+We had named the first circle before the motion was given. Did we mean the same one?
 
 Indeed, if the advancing circle is $x=\eta\thinspace 2\pi/3$, then
 
@@ -324,20 +379,15 @@ $$
 \sigma_1\sigma_{2^k}=(-1)^k\epsilon_{2^k}.
 $$
 
-Give us the sign of any one coefficient and we can write down all the others and name the circle. For the signs and the assignment of the circles there are just two answers without it. Make the change
+Give us the sign of any one coefficient and we can write down all the others and name the circle. Without it there are just two answers.
 
-$$
-x\longmapsto-x,\qquad \sigma_n\longmapsto-\sigma_n
-\quad\hbox{for every }n.
-$$
-
-Carry each colour with its circle. On each circle so followed the velocity, the ordinates of the two ends of the black and all comparisons of colours are unaltered, even if given at every date. The circle $x=0$ may be included. It has never stirred.
+Replace $x$ by $-x$ and every $\sigma_n$ by $-\sigma_n$. Carry each colour with its circle. On each circle so followed the velocity, the ordinates of the two ends of the black and all comparisons of colours are unaltered, even if given at every date. The circle $x=0$ may be included. It has never stirred.
 
 There is a slight obscurity about the word *we*. Where did we keep our designation of the first circle?
 
 Put a mark on the first circle and allow a comparison of the mark with the motion. If the marked abscissa is $\mu\thinspace 2\pi/3$, the answer to the question whether we agree is the sign of $\mu\sigma_1$. Reflect the mark also. Both factors change sign. We have lost no means of agreeing.
 
-Suppose the marked circle advances. I may have marked a particular circle beforehand and found on trial that it advanced. Or I may have waited for the motion and marked the advancing circle. In the latter case the assertion that the marked circle advances is a tautology. The mark itself can be placed alike in the two experiments, and the whole subsequent record, down to the last figure, will be the same.[^cowles]
+Suppose the marked circle advances. I may have marked it beforehand and found on trial that it advanced. Or I may have waited for the motion and marked the advancing circle. In the latter case the assertion is a tautology. The mark may be in the same place in both experiments and the whole subsequent record the same to the last figure.[^cowles]
 
 It is easy to suggest a second trial. Change all the signs of (1) and repeat the prescription for putting on the mark. By the first prescription the marked circle now recedes. By the second it still advances.
 
