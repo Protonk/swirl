@@ -53,7 +53,7 @@ The games live in [swirl/](swirl/). Run one by name with `python3 -m swirl.pond`
 
 The strongest recovery here is exact on **each** flash tape. Dido can report $(N_{\rm red}-L/2)^2$ for any window. Now let the lamp report only the **total** flashes. Both `R | RB` and `R | BB` are legal with a suitable pairing offset. Each gives one flash. Their squared discrepancies are 0 and 1. Telling Dido where the pairs start resolves the ambiguity.
 
-The notebook gives the derivations, records for a second player, and the assumptions for estimating variance from one history. The reading room indexes the PDF editions and gives the cache commands. [Mathematical notebook](NOTEBOOK.md) · [Reading room](reading/README.md)
+The notebook gives the derivations, records for a second player, and the assumptions for estimating variance from one history. The reading room indexes the PDF editions and gives the cache commands. [Mathematical notebook](NOTEBOOK.md) · [Reading room](reading/README.md) · [Reading reports](reports/README.md)
 
 ## The eighth bird
 
