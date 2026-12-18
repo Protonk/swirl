@@ -10,7 +10,7 @@ from urllib.request import Request, urlopen
 ROOM = Path(__file__).resolve().parent
 URLS = {
     "one-bit.pdf": "https://raw.githubusercontent.com/Protonk/underhand/"
-                   "7fbb10c035600af4c8610991f55a73d51b811bb5/"
+                   "759f9e7249f5939256ad402184c5162cc69c0523/"
                    "paper/one-bit-is-all-you-need-and-you-aint-got-it.pdf",
     "back-where.pdf": "https://raw.githubusercontent.com/Protonk/widdershins/"
                       "a9358cefa6528a16d57ace0c478036afd3bcfde8/papers/back-where/back-where.pdf",

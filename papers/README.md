@@ -2,7 +2,7 @@
 
 Open a title for the full Markdown text. The second column links to the PDF and any companion briefings. To look for an argument in either collection, try `python3 papers/paper.py find penny`. Supply several words to require all of them, or leave them out for a list of paths.
 
-[One Bit Is All You Need, And You Ain't Got It](https://github.com/Protonk/underhand/blob/main/paper/one-bit-is-all-you-need-and-you-aint-got-it.md) is now the main paper of Underhand. [Read the PDF](https://github.com/Protonk/underhand/blob/main/paper/one-bit-is-all-you-need-and-you-aint-got-it.pdf).
+[One Bit Is All You Need, And You Ain't Got It](https://github.com/Protonk/underhand/blob/759f9e7249f5939256ad402184c5162cc69c0523/paper/one-bit-is-all-you-need-and-you-aint-got-it.md) is now the main paper of Underhand. [Read the PDF](https://github.com/Protonk/underhand/blob/759f9e7249f5939256ad402184c5162cc69c0523/paper/one-bit-is-all-you-need-and-you-aint-got-it.pdf).
 
 <!-- papers -->
 | Markdown | Reading copy | Opening question |

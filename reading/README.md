@@ -28,7 +28,9 @@ python3 reading/fetch.py --from-dir /path/to/source-pdfs
 
 ## 0. One Bit Is All You Need, And You Ain't Got It
 
-[Underhand at the pinned revision](https://github.com/Protonk/underhand/blob/7fbb10c035600af4c8610991f55a73d51b811bb5/paper/one-bit-is-all-you-need-and-you-aint-got-it.pdf) · [Lean companion](https://github.com/Protonk/underhand/blob/7fbb10c035600af4c8610991f55a73d51b811bb5/paper/README.md) · [Small experiments](https://github.com/Protonk/underhand/tree/7fbb10c035600af4c8610991f55a73d51b811bb5/forays)
+[Underhand at the pinned revision](https://github.com/Protonk/underhand/blob/759f9e7249f5939256ad402184c5162cc69c0523/paper/one-bit-is-all-you-need-and-you-aint-got-it.pdf) · [Lean companion](https://github.com/Protonk/underhand/blob/759f9e7249f5939256ad402184c5162cc69c0523/paper/README.md) · [Small experiments](https://github.com/Protonk/underhand/tree/759f9e7249f5939256ad402184c5162cc69c0523/forays)
+
+Swirl uses Underhand at [`759f9e7`](https://github.com/Protonk/underhand/commit/759f9e7249f5939256ad402184c5162cc69c0523) for both the manuscript and the Lean example. If you have an earlier edition, move `reading/cache/one-bit.pdf` aside and run `python3 reading/fetch.py` from the root.
 
 The vacancy in §12 goes round twice while each guest goes round once. In §15 the occupation records on two rings can agree for ever while the joined rings disagree about the possibility of a move. In §17 a single office can recover the whole street by keeping each count of returns.
 
