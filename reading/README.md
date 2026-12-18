@@ -28,7 +28,7 @@ python3 reading/fetch.py --from-dir /path/to/source-pdfs
 
 ## 0. One Bit Is All You Need, And You Ain't Got It
 
-[Underhand at the pinned revision](https://github.com/Protonk/underhand/blob/b96dd185729bc62370fc68a55404d076e58a72a4/paper/one-bit-is-all-you-need-and-you-aint-got-it.pdf) · [Lean companion](https://github.com/Protonk/underhand/blob/b96dd185729bc62370fc68a55404d076e58a72a4/paper/README.md) · [Small experiments](https://github.com/Protonk/underhand/tree/b96dd185729bc62370fc68a55404d076e58a72a4/forays)
+[Underhand at the pinned revision](https://github.com/Protonk/underhand/blob/b92025b76a35fa6d2e369a847a362b7bd40e7720/paper/one-bit-is-all-you-need-and-you-aint-got-it.pdf) · [Lean companion](https://github.com/Protonk/underhand/blob/b92025b76a35fa6d2e369a847a362b7bd40e7720/paper/README.md) · [Small experiments](https://github.com/Protonk/underhand/tree/b92025b76a35fa6d2e369a847a362b7bd40e7720/forays)
 
 The vacancy in §12 goes round twice while each guest goes round once. In §15 the occupation records on two rings can agree for ever while the joined rings disagree about the possibility of a move. In §17 a single office can recover the whole street by keeping each count of returns.
 
