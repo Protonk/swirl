@@ -28,11 +28,34 @@ def squared_red_error(flashes):
     return Fraction(sign_sum**2, 4)
 
 
+def offer_room(left, here, right):
+    """Reply to the preceding switch using just the two places incident here.
+
+    Both vacant certifies agreement in the three-piece game. No offer
+    gives no verdict. The sender need not know which game is being played.
+    """
+    return left == here == right
+
+
+def third_switch(initial, left, here, right):
+    """At switch 2 retain its opening digit and inspect switches 1, 2, 3.
+
+    In the three-piece game, zero must stay shut iff its incoming place
+    was vacant at the join. Ask at opening and at every local change.
+    """
+    if left == here == right:
+        return True
+    if left == right != here == initial:
+        return False
+    return None
+
+
 def agreement_after_silence(door, ticks):
     """Three pieces cut at B. Have the three exposed settings agreed?
 
     Door 0, 1 or 2 is a switch on the first piece. Count actual changes
-    since the join, none here. Return True for certainty and None if
+    since the join, none here. This version supplies a tick for every
+    change anywhere. Return True for certainty and None if
     either answer is possible. See onboarding/one-bit/Bell.lean.
     """
     if type(door) is not int or door not in (0, 1, 2):

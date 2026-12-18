@@ -122,6 +122,11 @@ def ready(w, i):
     return w[i-1] != w[i] == w[(i+1) % len(w)]
 
 
+def copy_predecessor(w, i):
+    """One authorised change on a ring, before any exchange of exits."""
+    return w[:i] + w[i-1] + w[i+1:]
+
+
 def moves(state, marks):
     """Yield all available local actions. No priority between independent actions.
 
@@ -153,7 +158,7 @@ def act(state, event):
     rows, free = list(state.rows), list(state.free)
     for r, i in event:
         w = rows[r]
-        rows[r] = w[:i] + w[i-1] + w[i+1:]
+        rows[r] = copy_predecessor(w, i)
         if i == 0:
             free[r] = False
     return State(tuple(rows), tuple(free), state.joined or event == PAIR)

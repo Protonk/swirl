@@ -42,6 +42,8 @@ In [**Which clock survives?**](lens/CLOCK.md) Dido sends a note around a circle 
 
 In [**Four letters home**](callers.html) a letter is a disagreement between two switches. Let either caller through. [What did it cost to recover the seventh photograph?](CALLERS.md)
 
+In [**Room for a witness**](clearance.html), put a camera at every switch. All their journals agree, yet the lamp can be lit for 3 or 59 of the 60 changes. [What happens when a switch has to earn the reading?](CLEARANCE.md)
+
 ## Why do I keep seeing a square?
 
 Try [letter 9980](index.html#view=rider&tag=9980). At the opening knock, 64, it has made sixteen laps of one square. Choose **Find fifth junction**. The first exchange happens on knock 2817, when only 9980 and 9884 are present at one junction. They take the old exits. Letter 9980 gets home once more, completing lap 705. It comes back to the exchanged port at 2821, then [arrives at a fifth junction](index.html#view=rider&tag=9980&tick=2822) at 2822. The original player stopped at 2048.
@@ -137,6 +139,8 @@ The arguments are side, seed, total knocks, reporting interval, post, switch and
 Append `state PATH` after the switch or optional `rewind` to save the final **forward** state to a new file. Read the slot count from the CSV. The file holds one exit per slot followed by one letter tag per slot, both in slot order as little-endian unsigned 32-bit integers. Zero in the second array means vacant. [read_state](survey.py) checks the length and reads both arrays.
 
 With Node and Rust available, `python3 -m growth.check` compares the three players on sides 3 and 4. Set `NODE` to the Node executable if needed. Try both launch choices for each of two seeds in all seven modes, omitting the chain on the odd grid. These 52 runs compare 1,188 rows of checksums, cycle counts, lengths, box maxima and squared errors. At knock 29 compare **every exit and every tag** against Python. The native and browser players also rewind both arrays to launch. The proofs in [Who went round?](LAP.md) use the actual permutations.
+
+The same check compares all the cameras in Room for a witness, and every reachable state of the two browser starts under all 512 installations. The browser plays an order to forecast the work. Python computes the area between two staircases.
 
 Run `python3 -m growth.endurance` with Rust to send [a billion letter-hops on each of two posts](../tests/README.md#longer-runs). Add `--browser` to repeat both journeys in Node and compare every final address and letter.
 

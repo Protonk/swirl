@@ -8,7 +8,7 @@ from itertools import islice, product
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from . import callers, reunion
+from . import callers, clearance, reunion
 from .exposures import NEAR, census as exposure_census, controls, fresh, listen, tape, windows
 from .laps import follow, three_points
 from .packets import packet_blocks
@@ -141,6 +141,35 @@ def check_callers():
                    input=json.dumps(records), text=True, check=True)
 
 
+def check_clearance():
+    """Every installation from the two browser launches, including delayed offers."""
+    records, cameras = [], []
+    for mask in range(512):
+        req = {i for i in range(9) if mask & (1 << i)}
+        seen = set()
+        todo = [clearance.joined(e) for e in ('111', '101')]
+        while todo:
+            s = todo.pop()
+            if s in seen:
+                continue
+            seen.add(s)
+            choices = {}
+            for event in clearance.moves(s, req):
+                t = clearance.act(s, event)
+                todo.append(t)
+                key = ('+' if event[0] == 'offer' else '') + str(event[1])
+                choices[key] = [t.bits, sum(1 << i for i in t.offers)]
+            records.append([s.bits, mask, sum(1 << i for i in s.offers), choices,
+                            clearance.budget(s.bits, req)])
+    for d, sharp in product((3, 4, 10, 20), (False, True)):
+        for side, order in enumerate(clearance.shutter(d, sharp)):
+            rows = tuple(clearance.film(clearance.joined('1'*d), order))
+            cameras.append([d, sharp, side, order, rows,
+                            [clearance.journal(rows, i) for i in range(3*d)]])
+    subprocess.run([os.environ.get("NODE", "node"), str(HERE/"clearance-check.js")],
+                   input=json.dumps([records, cameras]), text=True, check=True)
+
+
 def check_observers(browser, sigma):
     assert browser["stamps"] == list(map(list, three_points(sigma)))
     post80 = opened(4, 4, 80, sigma)
@@ -214,6 +243,7 @@ def check(exe):
     print("Both seven-house launches agree through 1,008 on seals, switches, lamps and meetings.")
     check_returns()
     check_callers()
+    check_clearance()
 
 
 if __name__ == "__main__":

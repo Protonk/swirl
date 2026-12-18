@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Room for a witness · Swirl</title>
+<link rel="stylesheet" href="room.css">
+<link rel="stylesheet" href="clearance.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html">Swirl <span>The growing post</span></a>
+  <nav><a href="#expose">Exposure</a><a href="#ask">Ring</a><a href="#two">Door 2</a><a href="CLEARANCE.md">Notes ↗</a></nav>
+</header>
+<main>
+  <section id="expose">
+    <h1>Room for a witness</h1>
+    <p>Put a lamp between two switches. It lights when their digits differ. How much of the day was it lit?</p>
+    <article>
+      <div class="tools">
+        <label>Switches <select id="size">
+          <option>9</option><option>12</option><option>30</option><option selected>60</option>
+        </select></label>
+        <label>Camera at <select id="site"></select></label>
+        <label><input id="sharp" type="checkbox"> Largest difference at 0</label>
+        <div class="seg" role="group" aria-label="When to sample the lamp">
+          <button id="all" aria-pressed="true">Every copy</button>
+          <button id="local" aria-pressed="false">Changes here</button>
+        </div>
+      </div>
+      <div class="plate" aria-live="polite">
+        <div class="print"><span>Early</span><div id="strip0"></div><output id="light0"></output></div>
+        <div class="print"><span>Late</span><div id="strip1"></div><output id="light1"></output></div>
+        <div id="same"></div>
+      </div>
+      <p id="explain"></p>
+    </article>
+    <p class="caption">Each camera writes its left neighbour, itself and its right neighbour at the opening and whenever that view changes. The lamp is between the first two digits. Every camera keeps the same journal in both runs. Try shortening the ring.</p>
+  </section>
+  <section id="ask">
+    <h2>Ask for room</h2>
+    <p>A letter occupies each lit link. It may advance clockwise into a vacancy by changing one switch. Insist on two vacancies at a few switches and see who can still move.</p>
+    <article>
+      <div class="tools">
+        <label>Join <select id="ends">
+          <option value="111">101 · 101 · 101</option>
+          <option value="101">101 · 010 · 101</option>
+        </select></label>
+        <div class="seg presets" role="group" aria-label="Waiting switches">
+          <button data-sites="">None</button><button data-sites="0">0</button>
+          <button data-sites="036">0 3 6</button><button data-sites="024">0 2 4</button>
+          <button data-sites="014">0 1 4</button>
+        </div>
+      </div>
+      <div id="bench">
+        <div class="diagram">
+          <svg id="wheel" viewBox="0 0 440 416" role="img" aria-label="Nine switches around the ring"></svg>
+          <div class="key"><span>● Letter</span><span>◯ Waits for two</span><span>● May act</span></div>
+        </div>
+        <div id="desk">
+          <div class="small">Wait for two at</div>
+          <div id="requests" role="group" aria-label="Toggle requests and restart"></div>
+          <p>Changing the installation restarts the ring.</p>
+          <div class="small">Choose a move</div>
+          <div id="choices"></div>
+          <div id="offers" aria-live="polite"></div>
+          <div class="buttons"><button id="undo">Undo</button><button id="reset">Start over</button></div>
+          <details id="reveal">
+            <summary>Let the referee count</summary>
+            <div id="spent"></div>
+            <div id="work" aria-hidden="true"></div>
+            <div id="due" aria-live="polite"></div>
+          </details>
+        </div>
+      </div>
+    </article>
+    <div class="notes">
+      <section><h2>The offer</h2>
+      <p>Choose 0 alone. Play only copies until you run out. Switch 1 can offer room to 0 when both its places are vacant. Neither can fill until 0 copies. Try the other join.</p></section>
+      <section><h2>Move one request</h2>
+      <p>Join three copies of 101. Try 0, 2, 4. Move the middle request to 1. Look at the referee’s account. Can you stop this ring by choosing the order of the moves?</p></section>
+    </div>
+  </section>
+  <section id="two">
+    <h2>Can switch 2 tell?</h2>
+    <p>Remove all requests. Join three pieces. Did their ends agree? Switch 2 remembers its opening digit and sees switches 1, 2 and 3. It gets no ticks.</p>
+    <article>
+      <div class="tools">
+        <button id="more">Read the sixth entry</button>
+        <div class="seg" role="group" aria-label="Installation at zero">
+          <button id="free" aria-pressed="true">Zero free</button>
+          <button id="pin" aria-pressed="false">Zero decides once</button>
+        </div>
+      </div>
+      <div class="plate">
+        <div class="trial"><span>101 · 101 · 101</span><output id="agree"></output></div>
+        <div class="trial"><span>101 · 101 · 010</span><output id="mixed"></output></div>
+      </div>
+      <p id="verdict" aria-live="polite"></p>
+    </article>
+    <p class="caption">The rows line up by entry. They need no common date. The referee keeps each list of attempted copies fixed, skipping any blocked switch. <a href="CLEARANCE.md#two-answers-at-the-third-switch">All eight starts and the proof ↗</a></p>
+  </section>
+  <div class="end"><a href="callers.html">← Four letters home</a><a href="CLEARANCE.md">The two orders and the proof ↗</a></div>
+</main>
+<script src="clearance.js"></script>
+<script src="clearance-view.js"></script>
+</body>
+</html>

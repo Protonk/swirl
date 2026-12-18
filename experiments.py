@@ -6,6 +6,7 @@ from random import Random
 
 from growth.appointments import show_appointments
 from growth.callers import show_callers
+from growth.clearance import show_clearance
 from growth.exposures import show_exposures
 from growth.invitations import show_invitations
 from growth.laps import show_post
@@ -140,3 +141,4 @@ if __name__ == "__main__":
     show_relay()
     show_history()
     show_callers()
+    show_clearance()

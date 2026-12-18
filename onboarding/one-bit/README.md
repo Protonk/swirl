@@ -36,3 +36,5 @@ At switch 0 the three ends `111` give places `110110110`. The ends `101` give `1
 </details>
 
 At the third switch, what if the bell **rings** on the next tick?
+
+[Room for a witness](../../growth/CLEARANCE.md#two-answers-at-the-third-switch) takes away the ticks. Let zero decide at the join whether it will ever copy. Can the third switch now settle both cases?

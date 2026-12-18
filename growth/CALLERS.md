@@ -106,6 +106,8 @@ A016789 B012346789012356789 A234 B4 +
 
 The four copies which pass from one side of the exchange to the other touch none of the six switches in view. The desk's whole record agrees. At the exchange one account still owes four changes. The other owes none.
 
+Now put a recorder at **every** switch. [Room for a witness](CLEARANCE.md) asks which differences an entire collection of local records can miss.
+
 ~~~sh
 python3 -m growth.callers
 python3 -m unittest -v tests.test_callers
