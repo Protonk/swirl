@@ -8,7 +8,7 @@ A switch whose neighbours disagree copies its predecessor. Count one actual chan
 
 ## Try it
 
-With Git and Elan installed, run these commands from the Swirl root. Lake fetches the [finite part of Underhand](https://github.com/Protonk/underhand/tree/32f51b0c2536c1d359520113ac9efbc5520de0f9/Underhand/Finite) at the same revision as the [paper](https://github.com/Protonk/underhand/blob/32f51b0c2536c1d359520113ac9efbc5520de0f9/paper/one-bit-is-all-you-need-and-you-aint-got-it.pdf#page=32).
+With Git and Elan installed, run these commands from the Swirl root. Lake fetches the [finite part of Underhand](https://github.com/Protonk/underhand/tree/b96dd185729bc62370fc68a55404d076e58a72a4/Underhand/Finite) at the same revision as the [paper](https://github.com/Protonk/underhand/blob/b96dd185729bc62370fc68a55404d076e58a72a4/paper/one-bit-is-all-you-need-and-you-aint-got-it.pdf#page=32).
 
 ```sh
 cd onboarding/one-bit
