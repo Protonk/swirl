@@ -12,7 +12,7 @@ Alice and Dido live inside the experiment. A clock can tell them when to look. A
 
 [**In plain sight**](figures/in-plain-sight.md) · Take my queen, call my bluff, then split the search with a friend. Four interactive pictures and a print.
 
-[**The growing post**](growth/README.md) · Grow circuits out of four- and six-hop trips. [Open the local player](growth/index.html) and try to follow one letter all the way round.
+[**The growing post**](growth/README.md) · [Follow one letter](growth/index.html). In [the pond](growth/HOUSE.md) each house reads three visits and can change the road the next letter takes. In [the street](growth/CALENDARS.md#two-witnesses-for-the-same-wrong-date) two clocks agree on the wrong date. Every further visit can go on confirming it.
 
 ## Try it on a million numbers
 
@@ -24,6 +24,8 @@ printf '0\n1\n1\n0\n' | python3 sampling.py --input - --keep 1/2 --exact
 ~~~
 
 The first command tries four delivery rates on one history. `peak` chooses the greatest predicted difference per triple from the free clock in the long run. The second tries your four numbers. Each reads the tape once, averages over every pattern of loss and writes CSV. [Bring your own tape, choose a different test, or work out the peak](SAMPLING.md).
+
+Here we supply independent chances of delivery. In the post a delivery takes a road. We can use the sampler to ask what difference that makes.
 
 ## Three things to try with a pencil
 

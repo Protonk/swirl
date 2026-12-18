@@ -4,7 +4,7 @@ Freeze the post for a moment and trace a circuit. Set the post going again. Supp
 
 **Did anybody make the trip?**
 
-[A local player](index.html) · [The rule and the measurements](README.md)
+[A local player](index.html#view=circuits) · [The rule and the measurements](README.md)
 
 ## Four letters
 

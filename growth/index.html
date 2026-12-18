@@ -25,8 +25,8 @@
   <div class="brand"><svg viewBox="0 0 42 42" class="mark" aria-hidden="true"><g transform="rotate(-32 21 21)"><ellipse cx="21" cy="21" rx="21" ry="9"/><ellipse cx="21" cy="21" rx="17" ry="14"/><ellipse cx="21" cy="21" rx="7" ry="20"/><circle cx="33" cy="13.6" r="3"/></g></svg>Swirl <span>Growth / 01</span></div>
   <nav aria-label="View">
     <button data-view="traffic"><svg><use href="#i-traffic"/></svg>Traffic</button>
-    <button data-view="circuits" aria-pressed="true"><svg><use href="#i-circuits"/></svg>Circuits</button>
-    <button data-view="rider"><svg><use href="#i-rider"/></svg>Inhabitants</button>
+    <button data-view="circuits"><svg><use href="#i-circuits"/></svg>Circuits</button>
+    <button data-view="rider" aria-pressed="true"><svg><use href="#i-rider"/></svg>Inhabitants</button>
   </nav>
   <div class="top"><button id="notes"><svg><use href="#i-help"/></svg><span>Field notes</span></button><button id="settings"><svg><use href="#i-settings"/></svg>World</button></div>
 </header>
@@ -34,7 +34,7 @@
  <section class="stage" aria-label="Three dimensional post">
    <canvas id="sky" aria-label="Rotatable projection. Drag to orbit, shift drag to pan, scroll to zoom." tabindex="0"></canvas>
    <div id="seeking" hidden></div>
-   <div class="viewTitle"><div class="kicker" id="worldName"></div><h1 id="title">The longest circuit</h1></div>
+   <div class="viewTitle"><div class="kicker" id="worldName"></div><h1 id="title">A letter’s journey</h1></div>
    <div class="camera">
     <button id="plus" title="Zoom in" aria-label="Zoom in">+</button><button id="minus" title="Zoom out" aria-label="Zoom out">−</button>
     <button id="centre" title="Reset camera" aria-label="Reset camera"><svg><use href="#i-centre"/></svg></button>
@@ -60,7 +60,7 @@
        <label><input id="fullTrail" type="checkbox" checked> Full trail</label>
       </div>
      </div>
-     <button class="border" id="test">Test a lap <span>↗</span></button>
+     <button class="border" id="test" hidden>Test a lap <span>↗</span></button>
    </div>
    <div class="block" id="scales">
      <div class="split"><span class="eyebrow">Counting window</span><button class="link" id="what">How to read</button></div>

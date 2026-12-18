@@ -12,7 +12,7 @@ const side=read("side",16,4,32);
 const spec={side:[4,8,16,32].includes(side)?side:16, seed:read("seed",25,0,0xffffffff),
             mode:Object.hasOwn(labels,params.get("mode"))?params.get("mode"):"mixed",
             sigma:params.get("sigma")==="-1"?-1:1};
-let view=["circuits","traffic","rider"].includes(params.get("view"))?params.get("view"):"circuits";
+let view=["circuits","traffic","rider"].includes(params.get("view"))?params.get("view"):"rider";
 let width=read("width",1,1,spec.side/2);
 if(width&(width-1)) width=1;
 el("retain").value=read("observe",100,1,100);

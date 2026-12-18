@@ -93,7 +93,6 @@ def show_invitations(side=4, seed=4):
     post = Post(side, seed)
     for _ in range(64):
         post.step()
-    print("  Longest frozen circuit at 64:", max(post.cycles()))
     book = learn(post, 6)
     for _ in range(6):
         book.step()
@@ -104,7 +103,6 @@ def show_invitations(side=4, seed=4):
     assert agrees(book, post)
     print("  Rebuilt the post at 64 from knocks 64 to 70.")
     print("  At", post.tick, "all", len(post.routes), "exits and", len(book.words), "seals agree.")
-    print("  Longest frozen circuit at 128:", max(post.cycles()))
 
 
 if __name__ == "__main__":

@@ -197,6 +197,14 @@ def repair(corner):
         print("Late exchange", late.waking, *late.dates(), corrected_date(*late.dates()))
 
 
+def show_wager():
+    x, y, names, first = wager()
+    print("\nAsk the street twice")
+    print("  Ages at waking", x.waking, y.waking, "Anna says", anna_date(x.before[5][0]))
+    print("  At +584 the same renaming fits the past and the future.", names, "seals change.")
+    print("  First difference with the launch list:", first)
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="replay all sixteen in Room")

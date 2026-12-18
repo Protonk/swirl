@@ -122,6 +122,13 @@ def show_post():
     print("\nThe growing post")
     tape = period()
     print("  Four letters, period", len(tape), "best runs of required turns", streaks(tape))
+    for sign in (1, -1):
+        mail = [(t, bit) for t, home, bit, _ in three_points(sign) if home and t]
+        print("  Letter 224, sign", sign, "Alice reads (knock, stamp)", mail)
+
+
+def show_chain():
+    """Reproduce the frozen-map comparison on the deliberately phased chain."""
     chain = Post(8, chain=True)
     launch = deepcopy(chain)
     for _ in range(4):
@@ -134,9 +141,6 @@ def show_post():
     assert all(chain.routes[i] == j for i, j in zip(kept, kept[1:]))
     print("  Letter 1,", len(track)-1, "hops,", len(kept)-1, "kept, home gaps",
           list(home_gaps(home_lamp(launch, 0, 2*length))))
-    for sign in (1, -1):
-        mail = [(t, bit) for t, home, bit, _ in three_points(sign) if home and t]
-        print("  Letter 224, sign", sign, "Alice reads (knock, stamp)", mail)
 
 
 if __name__ == "__main__":
@@ -147,6 +151,7 @@ if __name__ == "__main__":
         if hits:
             print("%2d" % tick, ''.join(chr(65+i) for i in exits), *hits)
     show_post()
+    show_chain()
     p = Post(8, seed=25)
     for _ in range(96):
         p.step()

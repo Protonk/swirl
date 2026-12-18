@@ -2,13 +2,15 @@
 
 Can a place acquire a direction of travel from the mail that passes through it?
 
+Try [the pond](HOUSE.md). Its houses can do something with a reading. Then [ask the street twice](CALENDARS.md#two-witnesses-for-the-same-wrong-date). Even a complete account of the callers to come can leave the date of the first call in doubt.
+
 [Open the player](index.html) locally in a browser. On a Mac, run `open growth/index.html` from the repository root. The page works offline, directly from disk. No server or installation is needed.
 
 Play forward or backward, step with the arrow keys, drag to orbit and scroll to zoom. Shift and drag to pan. **World** replays another launch to the same knock. **Copy replay link** saves the world and observation settings in the address, with the same local file path. The browser clock runs from 0 through 4096.
 
-* **Circuits** holds the current exits fixed and draws a longest circuit. Gold points are its present letters. The curves round the corners. A break at the edge of the picture continues on the opposite face. Choose **Test a lap** before pressing play.
-* **Traffic** counts letters at the same knock. Change the counting window while the post stands still. A bright region in the wiring need not be crowded with mail.
 * **Inhabitants** follows an actual letter. The investigator can see its trail, including the last completed trip's winding. A lamp at one slot can only recognize that letter's seal there. [Dido](../swirl/dido.py) counts the gaps between flashes. Try **Three points, one clock** to change what counts as home.
+* **Traffic** counts letters at the same knock. Change the counting window while the post stands still. A bright region in the wiring need not be crowded with mail.
+* [**Circuits**](index.html#view=circuits) holds the current exits fixed and draws a longest circuit. Gold points are its present letters. The curves round the corners. A break at the edge of the picture continues on the opposite face. Choose **Test a lap** before pressing play.
 
 [**Who went round?**](LAP.md) gives two proofs, a counterexample in the other direction and a game for two observers.
 
@@ -92,9 +94,16 @@ This is a convention for spending one bit. It selects between two initial wiring
 * **Weave** replaces the $zx$ family by parallelograms spanned by $z$ and $x+y$. It changes one family of neighbours and keeps the same count of incoming slots. Both grids retain preferred directions.
 * **Crossed** changes only two addresses at launch. It can change the next letter sent even if the same letters occupy all the same slots. The equal-route proof assumes straight launch.
 
+## Two retired searches
+
+* In [the original galaxy](../swirl/galaxy.py) we supplied a rotating ring and asked which way it turned. Keep `python3 -m swirl.galaxy` for checking the listener with the answer built in.
+* We can [make a frozen circuit as long as we please](LAP.md#a-circuit-as-long-as-you-like). Keep `python3 -m growth.laps` for testing who, if anybody, takes its turns.
+
+For choosing the next run, try changing what a junction can pass to its next caller. Compare what the two callers can do, even when the investigator can draw the same picture of their journeys.
+
 ## First measurements
 
-At launch the mixed straight post has only four- and six-hop circuits. In the opening view, side 16, seed 25, knock 64, the longest has 2,292 slots. Of 456 starters, the last diverges on hop 38. This is a verdict about **these departures**. For a positive control, side 4, seed 25, knock 4 has a 12-hop longest circuit. Both starters complete it. The browser tests at most 512 hops and reports survivors separately if it stops early. Ties use the circuit containing the least slot number.
+At launch the mixed straight post has only four- and six-hop circuits. In [Circuits](index.html#view=circuits), side 16, seed 25, knock 64, the longest has 2,292 slots. Of 456 starters, the last diverges on hop 38. This is a verdict about **these departures**. For a positive control, side 4, seed 25, knock 4 has a 12-hop longest circuit. Both starters complete it. The browser tests at most 512 hops and reports survivors separately if it stops early. Ties use the circuit containing the least slot number.
 
 For a box of side $w$, let $C$ count the letters with a uniformly chosen integer origin on the torus. Include waits in the cell containing their midpoint, using half-open cells. Each letter belongs to $w^3$ boxes and there are $6n^3$ letters. Thus $E C=6w^3$. We report $F_w=\operatorname{Var}(C)/(6w^3)$ over **all** $n^3$ origins. The full world has zero count variance.
 

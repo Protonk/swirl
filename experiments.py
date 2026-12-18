@@ -5,6 +5,7 @@ from math import floor, log2
 from random import Random
 
 from growth.appointments import show_appointments
+from growth.calendars import show_wager
 from growth.callers import show_callers
 from growth.clearance import show_clearance
 from growth.exposures import show_exposures
@@ -31,7 +32,6 @@ from swirl.clocks import shared_counts, walk
 from swirl.dido import estimate_stride, sliding_count_variance, squared_errors_from_total, squared_red_error
 from swirl.echo_joins import show_echo_joins
 from swirl.eighth_bird import show_birds
-from swirl.galaxy import show_galaxy
 from swirl.laws import convolve, variance
 from swirl.monty import show_monty
 from swirl.prime_history import show_primes
@@ -123,7 +123,6 @@ if __name__ == "__main__":
     show_echo_joins()
     show_carries()
     show_monty()
-    show_galaxy()
     show_post()
     show_invitations()
     show_winding()
@@ -134,6 +133,7 @@ if __name__ == "__main__":
     show_turn()
     show_house()
     show_appointments()
+    show_wager()
     show_returns()
     show_peg()
     show_watch()
