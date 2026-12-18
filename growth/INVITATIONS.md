@@ -26,7 +26,9 @@ Choose either bit at the beginning of a circuit. If we want the whole arrangemen
 
 Join $n$ copies of the village in one ring, with the same mail in each. On finishing a ten-place circuit we are two villages away. It takes $n/\gcd(n,2)$ such trips to get back to the same village. Our bit has been turned over once in effect on each trip. The other circuits impose no condition. Consequently we can have **all the bits back in 336 knocks precisely when four divides the number of villages**. For odd $n$ the fewest disagreements is two. For $n$ twice an odd number it is four, since each troublesome circuit has split in two.
 
-If we duplicate the bits as well as the mail, no number of copies helps. Each will repeat the error of the first. Even when four villages suffice, somebody choosing the opening has to distinguish them. No caller has been told the period at which we make this comparison.
+If we duplicate the bits as well as the mail, no number of copies helps. Each will repeat the error of the first.
+
+In four villages we can say exactly what the two opposite villages owe one another. Follow any of the twenty places on the two troublesome circuits for ten periods. It lands at the corresponding place opposite, with its bit turned over. On either of the other kinds of circuit, two trips take us opposite with the bit unchanged, since both windings are odd. **Of the 39 corresponding bits, twenty must disagree and nineteen must agree.** This holds for every successful opening, whichever way the current goes. No caller has been told the period at which we make this comparison.
 
 Run `python3 -m growth.guests`. The [checks](../tests/test_guests.py) construct the best openings and rewind both launches on one through eight villages. They also compare the unnamed deliveries with the following reconstruction in four ordinary posts.
 
