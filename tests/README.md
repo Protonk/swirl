@@ -2,6 +2,16 @@
 
 From the root, `python3 experiments.py` plays the games and `python3 -m unittest -v` discovers the offline tests. Both use the standard library. To run a single file, try `python3 -m unittest -v tests.test_delivery`.
 
+## Where does a reading come from?
+
+| Question | Check |
+|---|---|
+| Does the house need a saved film to undo an exchange? | [Rewind the pond](test_house.py) with just the mail, exits and strips. |
+| Are the anonymous deliveries the ones we predicted from the roll calls? | [Follow the deposits](test_guests.py) and check the return condition on one to eight villages. |
+| Can a junction speak without being told its last visit was the last? | [Compare every prefix](test_tapes.py) on the two travelling strips. |
+| Who chose the order of copies? | [Count the legal orders](test_vacancies.py) and check the mark at each local move. |
+| Do two exposures with the same mean date tell the same story? | [Compare enclosures](test_one_flow.py) with substitution. [Run the full Fourier comparison](../growth/ONE-FLOW.md#replay) with a local copy of Toromi. |
+
 ## Which letter came home?
 
 Take the straight launch on side four, seed 25, with equal roads. [The small test](test_delivery.py) checks each knock through 48.

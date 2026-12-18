@@ -18,6 +18,7 @@ from growth.lens.history import show_history
 from growth.lens.message import show_message
 from growth.lens.passages import show_lens
 from growth.lens.relay import show_relay
+from growth.one_flow import show_flow
 from growth.peg import show_peg
 from growth.reunion import show_reunion
 from growth.returns import show_returns
@@ -138,6 +139,7 @@ if __name__ == "__main__":
     show_appointments()
     show_wager()
     show_returns()
+    show_flow()
     show_peg()
     show_watch()
     show_lens()

@@ -28,6 +28,19 @@ def squared_red_error(flashes):
     return Fraction(sign_sum**2, 4)
 
 
+def read_grid(low, high, cost):
+    """Certify one dyadic print from an enclosure and the supplied grid.
+    A tie, even at an endpoint, earns no print.
+    """
+    if low > high or type(cost) is not int or cost < 0:
+        raise ValueError("give an ordered enclosure and a nonnegative cost")
+    scale = 1 << cost
+    nearest = round(low * scale)
+    if 2*nearest - 1 < 2*low*scale and 2*high*scale < 2*nearest + 1:
+        return Fraction(nearest, scale)
+    return None
+
+
 def another_vacancy(previous, present):
     """At successive copies the switch itself alternates. A repeated mark
     rules out a single circulating vacancy. Otherwise give no verdict.

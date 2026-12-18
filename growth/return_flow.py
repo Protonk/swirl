@@ -42,12 +42,18 @@ def program(*counts, combine=join):
     return result
 
 
-def toromi_join(checkout):
-    """Use a local Toromi checkout for every join. No installed dependency."""
+def load_fourier(checkout):
+    """Read the finite Fourier operations from a local Toromi checkout."""
     path = Path(checkout) / "experiments" / "fourier.py"
     spec = spec_from_file_location("toromi_fourier", path)
     fourier = module_from_spec(spec)
     spec.loader.exec_module(fourier)
+    return fourier
+
+
+def toromi_join(checkout):
+    """Use a local Toromi checkout for every join. No installed dependency."""
+    fourier = load_fourier(checkout)
     c, pair = fourier.C, fourier.real_pair
 
     def combine(left, right):

@@ -30,6 +30,8 @@ In [**Who taught the pond to turn?**](turn.html) start every letter shuttling ou
 
 In [**Two doors, one clock**](returns.html) move Dido’s door. The two worlds issue matching receipts through meeting 598. Give both computations one more division. [The two pennies and the Toromi construction](RETURNS.md)
 
+In [**The same mean date**](ONE-FLOW.md), prepare all three jobs in one unforced flow. Read the same frequencies on the same three dates. Can we get the other flow’s answer by changing the exposure?
+
 In [**How old was the street?**](WHEN.md) Dido wakes on the fifth visit by a lone letter. Give her a hand with three positions. Then take away the far end of the road.
 
 In [**Eve carries the calendar**](PEG.md) Dido must post a letter on Eve’s last visit of the year. Take away the almanac. Give Eve a peg and a penny.

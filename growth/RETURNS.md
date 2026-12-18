@@ -4,6 +4,8 @@
 
 Give each return another division of size **(2)**. Now rebuild both from the receipts and try again.
 
+[Can one preparation carry several joins?](ONE-FLOW.md) Two shutters with the same mean date can print one calculation’s receipts on the other calculation.
+
 ## What returns
 
 Take [Landfall’s rule for one division][repair]. Taking $a$ squares acts on the tail by $H_a(t)=(2-t)/2^a$. Read a list of divisions from the right and stop with tail zero. Print the number of squares spent and the stopped value.
@@ -100,7 +102,7 @@ $$
 
 All three agree everywhere. For instance at $(3,1,0)$ the initial coefficient is zero, while the vertical derivative is $-1/16$ in one run and $+1/16$ in the other. Lean checks the union of the supports. Outside it all three readings vanish. Even with the stopped value $3/8$ this record fails [Toromi’s decoder test][records] for the third value, $13/32$ or $11/32$.
 
-Each join prepares a fresh polynomial and reads its initial derivative. We choose the encoding, the two receivers and the reuse of the results. The perimeter supplies the clock. This construction makes no claim of a single fluid trajectory carrying out the successive joins.
+Here each join prepares a fresh polynomial and reads its initial derivative. We choose the encoding, the two receivers and the reuse of the results. The perimeter supplies the clock. [The same mean date](ONE-FLOW.md) puts a prescribed finite list into one flow and compares two ways to integrate the readings over an interval.
 
 ## Replay
 
