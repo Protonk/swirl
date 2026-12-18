@@ -163,10 +163,10 @@ def show_flow(checkout=None):
     print("\nTwo doors in one shear")
     for job in (digit(2), program(1, 1)):
         flow = prepare(digit(2), job, digit(2))
-        print("  Latest permitted exposure", horizon(flow))
+        print("  Middle job", "(1,1)" if job._span > 0 else "(2)", "window ends at", horizon(flow))
         print("  Together (value, span)", prints(flow))
-        if job._span > 0:
-            print("  Same mean date, unequal weights", prints(flow, weights=WIDE))
+        skew = (WIDE, NARROW) if job._span > 0 else (NARROW, WIDE)
+        print("  Same mean date, unequal weights", prints(flow, weights=skew[0], reference=skew[1]))
         if checkout:
             print("  Toromi modes by Taylor order", toromi_check(flow, checkout))
 

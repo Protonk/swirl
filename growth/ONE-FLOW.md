@@ -84,7 +84,7 @@ For the two rows that opened this note, $\delta=1/22720100424840000$ in the chos
 
 On the second flow expose the values wide and the references narrow. Each normalized average still has error at most $\eta$. The quotient now carries the ratio of the two moments of order $r$. It is one for the first two readings. For the third it is $13/11$. Even multiplied by $13/11$ the error bound stays below half a grid spacing.
 
-We print $13/32$. Exchange the shutters on the first flow and we print $11/32$. The spans use the reference shutter throughout. The second span still gives the game away.
+We print $13/32$. Exchange the shutters on the first flow and we print $11/32$. The spans use the reference shutter throughout. The second span still gives the game away. It is $-1/16$ on the second flow and $+1/16$ on the first.
 
 Bring all three dates as close to the opening as you please. The substitution persists.
 

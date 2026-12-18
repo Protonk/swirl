@@ -88,11 +88,13 @@ def agrees(book, post):
             and book.positions() == {tag: i for i, tag in enumerate(post.letters) if tag})
 
 
-def show_invitations(side=4, seed=4):
-    print("\nThe invitations")
+def show_invitations(side=4, seed=4, *, maps=False):
+    print("\nThe invitations with seven roll calls")
     post = Post(side, seed)
     for _ in range(64):
         post.step()
+    if maps:
+        print("  Longest frozen circuit at 64:", max(post.cycles()))
     book = learn(post, 6)
     for _ in range(6):
         book.step()
@@ -103,8 +105,10 @@ def show_invitations(side=4, seed=4):
     assert agrees(book, post)
     print("  Rebuilt the post at 64 from knocks 64 to 70.")
     print("  At", post.tick, "all", len(post.routes), "exits and", len(book.words), "seals agree.")
+    if maps:
+        print("  Longest frozen circuit at 128:", max(post.cycles()))
 
 
 if __name__ == "__main__":
-    show_invitations()
-    show_invitations(16, 25)
+    show_invitations(maps=True)
+    show_invitations(16, 25, maps=True)
