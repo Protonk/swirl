@@ -6,7 +6,7 @@ leanOptions = { warningAsError = true }
 [[require]]
 name = "underhand_finite"
 git = "https://github.com/Protonk/underhand.git"
-rev = "b92025b76a35fa6d2e369a847a362b7bd40e7720"
+rev = "7fbb10c035600af4c8610991f55a73d51b811bb5"
 subDir = "finite"
 
 [[lean_lib]]
