@@ -30,6 +30,15 @@ def coordinates(n, v):
     return v % n, v//n % n, v//(n*n)
 
 
+def trading_pairs(routes, letters, junctions, reverse=False):
+    """The two occupied entrances, when the local switch has a trade to make."""
+    for start in range(0, junctions*PORTS, PORTS):
+        hits = [i for i in range(start, start+PORTS)
+                if letters[routes[i] if reverse else i]]
+        if len(hits) == 2:
+            yield hits
+
+
 def advance(routes, letters, junctions, reverse=False, frozen=False):
     """Simultaneous move. The inverse reads occupancy BEFORE undoing the swaps."""
     if not reverse:
@@ -38,13 +47,9 @@ def advance(routes, letters, junctions, reverse=False, frozen=False):
             after[j] = letters[i]
     switches = 0
     if not frozen:
-        for start in range(0, junctions*PORTS, PORTS):
-            hits = [i for i in range(start, start+PORTS)
-                    if letters[routes[i] if reverse else i]]
-            if len(hits) == 2:
-                i, j = hits
-                routes[i], routes[j] = routes[j], routes[i]
-                switches += 1
+        for i, j in trading_pairs(routes, letters, junctions, reverse):
+            routes[i], routes[j] = routes[j], routes[i]
+            switches += 1
     if reverse:
         after = [letters[i] for i in routes]
     return after, switches

@@ -1,5 +1,37 @@
 # The invitations
 
+## A bit for the next caller
+
+Give every stop, even a private wait, one bit. Give every letter one bit. Any opening will do.
+
+Take the bit at the stop. Leave your own. If the junction trades, it turns over the two bits just left. Carry the bit you took down the old road. A stop with no caller keeps what it has.
+
+That is enough to deliver something to your guest. Your guest is whoever next uses the stop. [Below](#why-it-works) we can predict the recipient and the delay from a much more generous set of observations. The [delivery itself](guests.py) consults neither, and needs no starting signal to clear the stops. Reverse the ordinary dispatch, turn over the two deposits at each trade, then exchange the bits again.
+
+### Can we get everything back at once?
+
+Try the [seven houses](TURN.md#deal), keeping their ordinary rule throughout. After 336 knocks every switch and every occupied place is back. Cover the seals. **Can we choose the bits so they too come back?**
+
+There are 32 stops and seven letters. The referee labels the 39 bits, follows them for 336 knocks and records each destination and whether the bit has been turned over an odd number of times. Put the destinations end to end until each label comes home. Count a turn of the village at the two ends of the road from house 7 to house 1, with opposite signs. Here is the whole [count](guests.py) with 3 sending back.
+
+| Circuits of bits | Periods of 336 per circuit | Turns of the village | On completing the circuit |
+|---:|---:|---:|---|
+| 2 | 3 | 1 | Same |
+| 2 | 10 | −2 | Opposite |
+| 1 | 13 | 3 | Same |
+
+Let 3 send through and only the signs of the turns change. A mark can stay at a stop for several knocks. Count its crossings only when the mail carries it.
+
+Choose either bit at the beginning of a circuit. If we want the whole arrangement to repeat after **one** period, each next bit is prescribed. On each of the ten-place circuits the last prescription contradicts the first. We can satisfy every prescription except these two. We can put the two disagreements wherever we please, one on each circuit.
+
+Join $n$ copies of the village in one ring, with the same mail in each. On finishing a ten-place circuit we are two villages away. It takes $n/\gcd(n,2)$ such trips to get back to the same village. Our bit has been turned over once in effect on each trip. The other circuits impose no condition. Consequently we can have **all the bits back in 336 knocks precisely when four divides the number of villages**. For odd $n$ the fewest disagreements is two. For $n$ twice an odd number it is four, since each troublesome circuit has split in two.
+
+If we duplicate the bits as well as the mail, no number of copies helps. Each will repeat the error of the first. Even when four villages suffice, somebody choosing the opening has to distinguish them. No caller has been told the period at which we make this comparison.
+
+Run `python3 -m growth.guests`. The [checks](../tests/test_guests.py) construct the best openings and rewind both launches on one through eight villages. They also compare the unnamed deliveries with the following reconstruction in four ordinary posts.
+
+## Rebuilding a table
+
 **A letter may never travel the circuit you see on the map. How many actual journeys would it take to supply the whole map?**
 
 Start the [ordinary mixed post](README.md), straight launch. Let it grow as long as you like. Knock on the door. Take seven roll calls, one now and six more at successive knocks. Give each traveller the name of the exact stop they occupy, including private waits. Tell them which stops share a junction.

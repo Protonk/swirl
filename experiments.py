@@ -9,6 +9,7 @@ from growth.calendars import show_wager
 from growth.callers import show_callers
 from growth.clearance import show_clearance
 from growth.exposures import show_exposures
+from growth.guests import show_guests
 from growth.house import show_house
 from growth.invitations import show_invitations
 from growth.laps import show_post
@@ -124,6 +125,7 @@ if __name__ == "__main__":
     show_carries()
     show_monty()
     show_post()
+    show_guests()
     show_invitations()
     show_winding()
     show_room()

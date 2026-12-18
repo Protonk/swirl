@@ -22,7 +22,7 @@ Play forward or backward, step with the arrow keys, drag to orbit and scroll to 
 
 In [**Meet me at the bell**](reunion.html), let Dido wait to speak. Assemble a portrait from pairs of dates. Try the centre at 258 knocks, then at 260. [The receiver’s clock and the reversible penny](REUNION.md)
 
-[**The invitations**](INVITATIONS.md) give the travellers a way to build a working copy of their post from seven roll calls.
+[**The invitations**](INVITATIONS.md) let a traveller leave a bit for a guest without naming either one. On how many copies of the village can the bits and the post come home together?
 
 In [**Who taught the pond to turn?**](turn.html) start every letter shuttling out and back. A current goes round forever although every frozen map has a break. [The deal and the proof](TURN.md)
 
