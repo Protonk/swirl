@@ -8,6 +8,7 @@ From the root, `python3 experiments.py` plays the games and `python3 -m unittest
 |---|---|
 | Does the house need a saved film to undo an exchange? | [Rewind the pond](test_house.py) with just the mail, exits and strips. |
 | Are the anonymous deliveries the ones we predicted from the roll calls? | [Follow the deposits](test_guests.py) and check the return condition on one to eight villages. |
+| Can the order reverse with every house’s record intact? | [Move two empty envelopes](test_any_one.py) and follow every allowed order indefinitely. |
 | Can a junction speak without being told its last visit was the last? | [Compare every prefix](test_tapes.py) on the two travelling strips. |
 | Who chose the order of copies? | [Count the legal orders](test_vacancies.py) and check the mark at each local move. |
 | Do two exposures with the same mean date tell the same story? | [Compare enclosures](test_one_flow.py) with substitution. [Run the full Fourier comparison](../growth/ONE-FLOW.md#replay) with a local copy of Toromi. |

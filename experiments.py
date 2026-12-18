@@ -4,6 +4,7 @@ from fractions import Fraction
 from math import floor, log2
 from random import Random
 
+from growth.any_one import show_any_one
 from growth.appointments import show_appointments
 from growth.calendars import show_wager
 from growth.callers import show_callers
@@ -129,6 +130,7 @@ if __name__ == "__main__":
     show_post()
     show_guests()
     show_invitations()
+    show_any_one()
     show_winding()
     show_room()
     show_tapes()
