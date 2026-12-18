@@ -8,6 +8,8 @@ How much of the day was the lamp at the first switch lit?
 
 [Try the two exposures](clearance.html). Give the post more room.
 
+[Which vacancy came back?](#which-vacancy-came-back) Each time the switch works, a vacancy passes it going the other way.
+
 ## A letter between two clocks
 
 Take the rings of [Eight ticks and no bell](../onboarding/one-bit/README.md).
@@ -181,6 +183,31 @@ complements, indefinitely. This last comparison concerns zero alone.
 Zero can sometimes do better. On the agreeing ring copy 2 and then
 1. Zero sees `111`. The two vacancies this requires are impossible
 with mixed ends. Can we arrange for such a report to arrive?
+
+## Which vacancy came back?
+
+Allow an ordinary ring with at least one letter and one vacancy. A copy at $i$ moves the vacancy from place $i$ to place $i-1$. Give it a bit and turn the bit over on the way. No switch has priority. No vacancy has a name.
+
+When the two ends of a vacant place are both 0, the two ends of the place it moves into will both be 1, and conversely. **Whether the travelling bit agrees with its two ends travels with the vacancy.** It can keep this distinction without knowing where it is.
+
+Vacancies cannot pass one another. At any one switch they present themselves in cyclic order, beginning with the nearest vacancy at or ahead of it. This order is independent of which other copies go first. Indeed, some copy is always possible at a boundary between a letter and a vacancy. The two ends of any link must take turns. In an infinite run some switch works infinitely often, hence so do both its neighbours, and so on round the ring.
+
+At one's own successive copies one's own digit alternates. If the incoming mark ever **repeats**, two different vacancies have been here. A single remembered mark suffices to make [this comparison](../swirl/dido.py) once we have had a first visit.
+
+Try the following two orders, repeating each row.
+
+| Switches | Vacant places | Order of copies |
+|---|---|---|
+| `1101010` | 0 | `0654321` |
+| `1100010` | 0, 2, 3 | `0623541` |
+
+With a camera at zero the three digits agree even after **every** copy anywhere. Check two rows of instructions apiece. All the switches have come home. In the second ring the vacancies now at 0, 2, 3 were formerly at 3, 0, 2. Only after six rows have both switches and vacancies come home together.
+
+Let every vacancy take its bit from its ends. Zero now sees `101010` on six occasions of its own in either ring. On the second ring there are 83,572,893,013,555 ways of ordering six copies at each switch. Every one gives zero that same word. A camera watching the neighbours between copies could see the order change.
+
+Set all three bits to 0 instead. Zero reads `001110`. On its second copy it has evidence of another vacancy. In fact every switch will get such evidence by its third copy for six of the eight openings. In the other two the vacancies all agree with their ends or all disagree. A bit can keep the parity of its journey exactly and confirm us in a mistaken identity.
+
+Run `python3 -m growth.vacancies`. The [enumerator](vacancies.py) adds the numbers of continuations from each permitted next copy, reusing identical subproblems. Six is the investigator’s stopping rule. [The checks](../tests/test_vacancies.py) also try a single contrary bit at each vacancy of every moving binary ring of three through seven switches.
 
 ## Ask for room
 

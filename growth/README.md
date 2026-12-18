@@ -48,6 +48,8 @@ In [**Four letters home**](callers.html) a letter is a disagreement between two 
 
 In [**Room for a witness**](clearance.html), put a camera at every switch. All their journals agree, yet the lamp can be lit for 3 or 59 of the 60 changes. [What happens when a switch has to earn the reading?](CLEARANCE.md)
 
+[**Which vacancy came back?**](CLEARANCE.md#which-vacancy-came-back) Let the vacancies carry a bit. Which answers survive every order in which the mail can move?
+
 ## Why do I keep seeing a square?
 
 Try [letter 9980](index.html#view=rider&tag=9980). At the opening knock, 64, it has made sixteen laps of one square. Choose **Find fifth junction**. The first exchange happens on knock 2817, when only 9980 and 9884 are present at one junction. They take the old exits. Letter 9980 gets home once more, completing lap 705. It comes back to the exchanged port at 2821, then [arrives at a fifth junction](index.html#view=rider&tag=9980&tick=2822) at 2822. The original player stopped at 2048.

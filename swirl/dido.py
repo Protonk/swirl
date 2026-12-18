@@ -28,6 +28,15 @@ def squared_red_error(flashes):
     return Fraction(sign_sum**2, 4)
 
 
+def another_vacancy(previous, present):
+    """At successive copies the switch itself alternates. A repeated mark
+    rules out a single circulating vacancy. Otherwise give no verdict.
+    """
+    if previous is not None and previous == present:
+        return True
+    return None
+
+
 def offer_room(left, here, right):
     """Reply to the preceding switch using just the two places incident here.
 
