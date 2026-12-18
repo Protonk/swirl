@@ -4,6 +4,8 @@ A letter arrives at your junction for the first time. Start a clock. **Can you t
 
 [Try the appointments](tapes.html#direction) before reading the answer. On a Mac, run `open growth/tapes.html` from the root and choose **Which way?** The [corona](tapes.html) and [two tapes](tapes.html#reader) use the same mail. Everything runs offline.
 
+[Take away the clock.](#no-fourth-visit) Can the letters themselves do the work of those appointments?
+
 What if it takes six knocks to get a reply? [One bell, two observers](EXPOSURES.md) puts a second listener at the same junction. [Try the bell](tapes.html#bell).
 
 ## The deal
@@ -51,7 +53,30 @@ In both strips every occupied knock is isolated. On the right, 124 of the silenc
 
 The promise matters. In the [control census](tape-data/controls.csv), read every junction first reached by 8,036 in those strips and farther out. With the exits held, 4,252 of 4,399 on the right also give `00` at 8 and 26. Open at 90, where the winding axis has changed, and try the two sides $y<-32$ and $y\ge32$. With local switches, 11,574 of 12,090 on the positive side give `00`, as do all 14,636 on the negative side.
 
-### The same tape forever
+## No fourth visit
+
+Keep the same two fresh strips. Disconnect the clock. The switch can act when there is mail. Nobody tells it that a visit was the last. Give it the same instructions everywhere, with no preferred entrance. It may tell whether two visits used the same door.
+
+The switch already has to do something different when exactly two arrive. In the two strips this happens only on the right. A visit with a pair will do. Give it a four-bit register, initially zero, which advances on each visit. A carry will also do. On the left there are at most fifteen visits. The [referee](tapes.py) counts the junctions that can speak.
+
+| Instrument | Of 76 on the left | Of 60 on the right |
+|---|---:|---:|
+| A trade | 0 | 8 |
+| A trade or a carry | 0 | 32 |
+| Marks on the doors | 26 | 60 |
+
+For the third trial take away the register. Put a bit at each entrance, initially clear. Read the bit under a lone letter, or write `x` for a pair. Turn over the bits at the occupied entrances. Wire the following short sequences into the [listener](../swirl/dido.py). It speaks on the first match from the opening.
+
+* Left on `000`, `0011`, `001010`.
+* Right on `0x`, `0101`, `0100`, `001x`, `001011`, `00101x`.
+
+This costs the bits and a means to keep one's place in the instructions. The [check](../tests/test_tapes.py) compares every prefix with all the records from the other strip. Whole towns translate with their entrances intact, so the same check serves on every farther strip.
+
+Each of the remaining fifty junctions hears `010`. Three lone letters use the same door. At $(653,0,4)$ on the right the first **four** visits use the same door. Even a perfect memory of which doors were used gives the fifty no occasion on which they could safely say left. The investigator can see that they will never have a fourth visit.
+
+The clean opening does work too. At $(-232,-1,0)$ on the left the first six visits use doors 7, 5, 18, 7, 5, 18. Leave a mark on door 5. The listener says right on the fourth visit. Every letter took the same road.
+
+## The same tape forever
 
 Take $(650,0,2)$ and $(658,0,2)$. Their first letters arrive at 4,236 and 4,288. On their own clocks both get 114 flashes, the last at 512. Their binary tapes agree forever.
 

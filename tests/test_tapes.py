@@ -6,10 +6,11 @@ from itertools import combinations, product
 from pathlib import Path
 from unittest import TestCase
 
-from swirl.dido import packet_side, silence_endings, silences
+from swirl.dido import arrival_marks, hear_doors, hear_trade, packet_side, silence_endings, silences
 from growth.packets import packet_blocks
 from growth.room import Room, opened
-from growth.tapes import answers, census, record, relative, report, strip, strip_counts, witnesses
+from growth.tapes import (answers, census, door_counts, record, relative, report,
+                          strip, strip_counts, witnesses)
 
 DATA = Path(__file__).resolve().parents[1] / "growth/tape-data"
 
@@ -92,6 +93,45 @@ class PacketTapeTests(TestCase):
         self.assertEqual(strip_counts(self.blocks[1], 650),
                          dict(sites=60, ones=2074, closed=2014, max=57,
                               even=0, changed=30, endings=212, several=124))
+
+    def test_without_a_clock_or_a_last_call(self):
+        books = {s: strip(self.blocks[s], x, doors=True) for s, x in ((-1, -234), (1, 650))}
+        language = {s: {''.join(arrival_marks(row.values())) for row in rows.values()}
+                    for s, rows in books.items()}
+        self.assertEqual(door_counts(self.blocks[-1], -234), (0, 0, {-1: 26, None: 50}))
+        self.assertEqual(door_counts(self.blocks[1], 650), (8, 32, {1: 60}))
+        for s, rows in books.items():
+            other = language[-s]
+            shifted = strip(self.blocks[s], min(p[0] for p in rows) + self.blocks[s].shift,
+                            doors=True)
+            for (x, y, z), row in rows.items():
+                self.assertEqual(relative(row), relative(shifted[x+self.blocks[s].shift, y, z]))
+                word = ''.join(arrival_marks(row.values()))
+                for i in range(len(word)+1):
+                    part = word[:i]
+                    expected = None if any(w.startswith(part) for w in other) else s
+                    self.assertEqual(hear_doors(part), expected)
+                if hear_doors(word) is None:
+                    self.assertEqual(word, '010')
+                    self.assertEqual(len(set(row.values())), 1)
+        self.assertEqual(list(books[1][653, 0, 4].values())[:4], [(13,)] * 4)
+        # An arbitrary relabelling of the entrances leaves these readings alone.
+        self.assertIsNone(hear_doors(arrival_marks([(13,)]*3)))
+        self.assertEqual(hear_doors(arrival_marks([(13,)]*4)), 1)
+
+    def test_one_bit_already_on_the_door(self):
+        visits = strip(self.blocks[-1], -234, doors=True)[-232, -1, 0].values()
+        self.assertEqual(hear_doors(arrival_marks(visits)), -1)
+        self.assertEqual(hear_doors(arrival_marks(visits, ink=(5,))), 1)
+
+    def test_speaks_at_the_call(self):
+        def until(verdict):
+            yield from verdict
+            raise AssertionError('asked for a later visit')
+        self.assertEqual(hear_doors(until('001010')), -1)
+        self.assertEqual(hear_trade(until([(2,), (4, 5)])), 1)
+        self.assertEqual(hear_trade(until([(3,)]*16), register=True), 1)
+        self.assertIsNone(hear_trade([(3,)]*15, register=True))
 
     def test_seals(self):
         block = self.blocks[1]

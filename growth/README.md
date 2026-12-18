@@ -16,7 +16,7 @@ Play forward or backward, step with the arrow keys, drag to orbit and scroll to 
 
 [**Too much room**](ROOM.md) opens the seams of the post. In the [second player](room.html), count first visits and letters still there. Run `open growth/room.html` on a Mac.
 
-[**A star of silences**](TAPES.md) gives each junction one bit per knock. Open [the tapes](tapes.html) to build a corona, uncover the seals or try to tell which group passed with two appointments.
+[**A star of silences**](TAPES.md) gives each junction one bit per knock. [Take the clock away](TAPES.md#no-fourth-visit) and let a caller turn over a bit at the door it uses. The investigator can still open [the tapes](tapes.html) to build a corona or try two appointments.
 
 [**One bell, two observers**](EXPOSURES.md) takes six knocks to read the mail. [Ring every four](tapes.html#bell). Alice finishes a reading when Dido begins one. Try making them report together.
 

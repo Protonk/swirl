@@ -2,7 +2,7 @@
 
 from collections import Counter, defaultdict
 
-from swirl.dido import silence_endings, silences
+from swirl.dido import arrival_marks, hear_doors, hear_trade, silence_endings, silences
 from .packets import START, packet_blocks
 from .post import PORTS
 from .room import Room, opened
@@ -56,24 +56,25 @@ def census(histories, stop):
                 longest=max(ages, default=0), several=several)
 
 
-def strip(block, start):
+def strip(block, start, *, doors=False):
     """All visits for all time in one fresh strip of a travelling packet.
 
     Each event in the reference block has exactly one translate in the strip.
     Check the prehistory, direction and gaps to the middle in packet_blocks().
+    A town translates with its entrance indices intact. Seals can change.
     """
     d = block.shift
     if (d > 0 and start < 650) or (d < 0 and start > -234):
         raise ValueError("use an untouched strip beyond the checkpoint")
     rows = defaultdict(lambda: defaultdict(list))
-    for dt, (x, y, z), tag in block.visits:
+    for dt, (x, y, z), tag, port in block.visits:
         target = start + (x - start) % abs(d)
         copies = (target - x) // d
         assert copies >= 0 and x + copies*d == target
         # The only exchanges in the return permutation are disjoint pairs.
         assert block.permutation[block.permutation[tag]] == tag
         seal = block.permutation[tag] if copies % 2 else tag
-        rows[target, y, z][START + dt + copies*block.period].append(seal)
+        rows[target, y, z][START + dt + copies*block.period].append(port if doors else seal)
     return {xyz: {t: tuple(sorted(names)) for t, names in sorted(row.items())}
             for xyz, row in rows.items()}
 
@@ -91,6 +92,20 @@ def witnesses(blocks):
 
 def answers(rows, times):
     return Counter("".join("1" if t in row else "0" for t in times) for row in rows)
+
+
+def untimed(row):
+    """Three instruments on the same calls. Only the investigator gets a total."""
+    calls = row.values()
+    trade = hear_trade(calls) is not None
+    counter = hear_trade(calls, register=True) is not None
+    return trade, counter, hear_doors(arrival_marks(calls))
+
+
+def door_counts(block, start):
+    rows = strip(block, start, doors=True)
+    trade, counter, answers = zip(*(untimed(row) for row in rows.values()))
+    return sum(trade), sum(counter), dict(Counter(answers))
 
 
 def strip_counts(block, start):
@@ -126,6 +141,8 @@ def show_tapes():
     tapes = witnesses(blocks)
     for side, start in ((-1, -234), (1, 650)):
         print("  Fresh strip starting at", start, strip_counts(blocks[side], start))
+        print("   No clock. Trades alone, with counter, then door marks:",
+              door_counts(blocks[side], start))
         for times in ((7, 8, 22), (8, 26), (86, 156)):
             print("   ", times, dict(answers(tapes[side], times)))
 

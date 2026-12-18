@@ -82,7 +82,8 @@ def packet_blocks():
                 assert all(region(room.mail[k]) == side for k in old)
                 assert all(-8 <= y < 8 and -8 <= z < 8 for x, y, z in coords)
                 phases[side].append([x for x, _, _ in coords])
-                visits[side].extend((dt, xyz, k) for k, xyz in zip(old, coords)
+                visits[side].extend((dt, xyz, k, room.mail[k][1] % PORTS)
+                                    for k, xyz in zip(old, coords)
                                     if room.mail[k][1] < PORTS * room.n**3)
             if dt == period or (side == 1 and dt == 2*period):
                 shift = towns * (dt//period)

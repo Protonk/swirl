@@ -664,6 +664,47 @@ def silence_endings(reports):
             age += 1
 
 
+def hear_trade(visits, *, register=False):
+    """A trade, or a carry from an optional four-bit register, excludes the left."""
+    word = 0
+    for doors in visits:
+        if len(doors) == 2:
+            return 1
+        if register:
+            word = (word + 1) % 16
+            if not word:
+                return 1
+    return None
+
+
+def arrival_marks(visits, ink=()):
+    """Only occupied doors toggle. A trade can report itself directly."""
+    marked = set(ink)
+    for doors in visits:
+        if len(doors) not in (1, 2) or len(set(doors)) != len(doors):
+            raise ValueError('these strips have one or two distinct occupied doors per visit')
+        sign = 'x' if len(doors) == 2 else str(int(doors[0] in marked))
+        marked.symmetric_difference_update(doors)
+        yield sign
+
+
+def hear_doors(marks):
+    """First decisive prefix on the two calibrated strips. No end signal.
+
+    None is the referee's observation that the instrument has yet to speak.
+    """
+    prefix = ''
+    for mark in marks:
+        prefix += mark
+        if prefix in ('000', '0011', '001010'):
+            return -1
+        if prefix in ('0x', '0101', '0100', '001x', '001011', '00101x'):
+            return 1
+        if len(prefix) == 6:
+            break
+    return None
+
+
 def packet_side(at_8, at_26):
     """Local opening 80, fresh strips only. First contact is knock zero."""
     if at_8 not in (0, 1) or at_26 not in (0, 1) or at_8 and at_26:
