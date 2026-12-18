@@ -12,6 +12,8 @@ Alice and Dido live inside the experiment. A clock can tell them when to look. A
 
 [**In plain sight**](figures/in-plain-sight.md) · Take my queen, call my bluff, then split the search with a friend. Four interactive pictures and a print.
 
+[**The other lightning rod**](growth/DISCHARGE.md) · Watch two rods in São Paulo. Ask the house that missed. [Twelve prints](growth/rod/two-calls.jpg) from a post where the ink plays.
+
 [**The growing post**](growth/README.md) · [Follow one letter](growth/index.html). In [the pond](growth/HOUSE.md) each house reads three visits and can change the road the next letter takes. In [the street](growth/CALENDARS.md#two-witnesses-for-the-same-wrong-date) two clocks agree on the wrong date. Every further visit can go on confirming it.
 
 ## Try it on a million numbers

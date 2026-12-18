@@ -8,7 +8,7 @@ from itertools import islice, product
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from . import any_one, callers, clearance, reunion
+from . import any_one, callers, clearance, discharge, reunion
 from .exposures import NEAR, census as exposure_census, controls, fresh, listen, tape, windows
 from .laps import follow, three_points
 from .packets import packet_blocks
@@ -231,6 +231,27 @@ def check_observers(browser, sigma):
         check_exposures(browser["exposures"], blocks)
 
 
+def check_discharge():
+    d = discharge
+    rules = [d.gate(ink, mail)[1] for ink in range(64) for mail in range(64)]
+    marks = [d.opening(v, 0) for v in range(d.SIDE**2 + d.MOUNTINGS)]
+    films = []
+    for k, gap, live in ((77, 16, True), (77, 16, False), (0, 1, True), (255, 64, True)):
+        frames = {key: [] for key in ("blue", "gold", "residual")}
+        for row in d.exposures(k, gap, live):
+            for key, layer in zip(frames, row):
+                frames[key].append(sorted(site*64 + mask for site, mask in layer.items()))
+        films.append(dict(k=k, d=gap, live=live, frames=frames))
+    records = d.census(d.LAST + 1)
+    assert [t for t in range(d.LAST + 1) if not d.mistakes(records, t)
+            and len({r[t][3] for r in records}) > 1] == [147]
+    rows = [[[*a, b, read, met] for a, b, read, met in r] for r in records]
+    data = dict(rules=rules, marks=marks, films=films, rows=rows)
+    subprocess.run([os.environ.get("NODE", "node"), str(HERE/"rod"/"check.js")],
+                   input=json.dumps(data), text=True, check=True)
+    print("Four discharge films and every distinct belt prefix through 221 agree with JS.")
+
+
 def check_post(exe, side, mode, seed, sigma):
     args = (side, seed, 29, 4, mode, sigma)
     post, rows, fifth = reference(*args)
@@ -284,6 +305,7 @@ def check(exe):
     check_callers()
     check_clearance()
     check_any_one()
+    check_discharge()
 
 
 if __name__ == "__main__":

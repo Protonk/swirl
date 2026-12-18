@@ -9,6 +9,7 @@ from growth.appointments import show_appointments
 from growth.calendars import show_wager
 from growth.callers import show_callers
 from growth.clearance import show_clearance
+from growth.discharge import show_discharge
 from growth.exposures import show_exposures
 from growth.guests import show_guests
 from growth.house import show_house
@@ -131,6 +132,7 @@ if __name__ == "__main__":
     show_guests()
     show_invitations()
     show_any_one()
+    show_discharge()
     show_winding()
     show_room()
     show_tapes()

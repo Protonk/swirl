@@ -4,6 +4,8 @@ Can a place acquire a direction of travel from the mail that passes through it?
 
 Try [the pond](HOUSE.md). Its houses can do something with a reading. Then [ask the street twice](CALENDARS.md#two-witnesses-for-the-same-wrong-date). Even a complete account of the callers to come can leave the date of the first call in doubt.
 
+[**The other lightning rod**](DISCHARGE.md) puts two high-speed films beside a post where every stroke changes a door. Run `open growth/rod/index.html` on a Mac. In [the viewing room](rod/index.html) wait one more delivery and see how much sooner the calls give themselves away.
+
 [Open the player](index.html) locally in a browser. On a Mac, run `open growth/index.html` from the repository root. The page works offline, directly from disk. No server or installation is needed.
 
 Play forward or backward, step with the arrow keys, drag to orbit and scroll to zoom. Shift and drag to pan. **World** replays another launch to the same knock. **Copy replay link** saves the world and observation settings in the address, with the same local file path. The browser clock runs from 0 through 4096.

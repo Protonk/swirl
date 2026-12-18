@@ -7,6 +7,7 @@ From the root, `python3 experiments.py` plays the games and `python3 -m unittest
 | Question | Check |
 |---|---|
 | Does the house need a saved film to undo an exchange? | [Rewind the pond](test_house.py) with just the mail, exits and strips. |
+| Could every departure agree while one house gives the opposite answer? | [Change the mark at A](test_discharge.py) and find the first visible difference in the mail. |
 | Are the anonymous deliveries the ones we predicted from the roll calls? | [Follow the deposits](test_guests.py) and check the return condition on one to eight villages. |
 | Can the order reverse with every house’s record intact? | [Move two empty envelopes](test_any_one.py) and follow every allowed order indefinitely. |
 | Can a junction speak without being told its last visit was the last? | [Compare every prefix](test_tapes.py) on the two travelling strips. |

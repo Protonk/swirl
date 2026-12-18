@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#06141c">
+<title>The other lightning rod · Swirl</title>
+<link rel="stylesheet" href="room.css">
+</head>
+<body>
+<header>
+  <div class="mast"><span>Swirl</span> <i></i> Viewing room</div>
+  <h1>The <em>other</em> lightning rod</h1>
+  <nav aria-label="Exhibits">
+    <a href="#ink"><b>01</b> Arithmetic</a>
+    <a href="#sky"><b>02</b> Two cameras</a>
+    <a href="#pulses"><b>03</b> Double pulse</a>
+    <a href="#witness"><b>04</b> The witness</a>
+  </nav>
+</header>
+<noscript>This viewing room needs JavaScript. The argument and references are in <a href="../DISCHARGE.md">the notes</a>.</noscript>
+<main>
+<section id="ink">
+  <div class="bench">
+    <div>
+      <div class="negative">
+        <canvas id="print" aria-label="The arithmetic post in three dimensions. Drag to turn. Use the view controls below for the same changes."></canvas>
+        <div class="stamp" id="bounds"></div>
+        <div class="plateNo" id="edition"></div>
+        <div id="detail" hidden></div>
+        <div id="dark" hidden>The two separate calls account for every mark.</div>
+        <div class="inscription">Drag to turn · Scroll to zoom</div>
+        <button class="save" id="save">Save print ↓</button>
+      </div>
+      <div class="transport">
+        <button id="play">Play</button><button id="back" aria-label="Previous service">−</button>
+        <input type="range" id="time" min="0" max="179" value="147" aria-label="Last service in exposure">
+        <button id="forward" aria-label="Next service">+</button><output for="time" id="date">147</output>
+      </div>
+      <div class="tools">
+        <button id="look">Look down</button>
+        <button id="flip">Turn it over</button>
+        <button id="straight" aria-pressed="false">Remove shear</button>
+        <button id="points" aria-pressed="false">Dots</button>
+        <button id="home">Reset</button>
+        <a href="sheet.html">12 prints ↗</a>
+      </div>
+    </div>
+    <aside>
+      <div class="small">Two calls · one post</div>
+      <h2>Let the ink play.</h2>
+      <p>Give each house six doors. A letter leaving by a door flips the mark on it. The next delivery has to reckon with the marks.</p>
+      <div class="switch" id="mode">
+        <button data-key="write" aria-pressed="true">Let it write</button><button data-key="hold" aria-pressed="false">Hold the marks</button>
+      </div>
+      <div class="slider"><label for="gap">Delay of the second call</label><output id="gapOut" for="gap"></output>
+      <input type="range" id="gap" min="1" max="64" value="16"></div>
+      <div class="slider"><label for="offset">Opening</label><output id="offsetOut" for="offset"></output>
+      <input type="range" id="offset" min="0" max="255" value="77"></div>
+      <div class="slider"><label for="span">Exposure</label><output id="spanOut" for="span"></output>
+      <input type="range" id="span" min="1" max="180" value="180"></div>
+      <div class="switch" id="layer">
+        <button data-key="pair" aria-pressed="true">Overlay</button><button data-key="joint" aria-pressed="false">Together</button>
+        <button data-key="residual" aria-pressed="false">Interaction</button>
+      </div>
+      <div id="legend"></div>
+      <div class="under"><button id="seek"></button></div>
+      <div id="race">Wait one more delivery
+        <button data-gap="33">33</button><button data-gap="34">34</button>
+      </div>
+    </aside>
+  </div>
+  <div class="essay">
+    <article>
+      <h3>Where did the second one go?</h3>
+      <p>Call once. Print every marked departure in <span class="blue">blue</span>. Make a second film with both calls. Wherever the films disagree, print <span class="gold">gold</span>. A gold stroke can mean that a departure <em>failed</em> to occur. Switch to <b>Together</b> to see what actually left.</p>
+      <p>Should the gold make a second copy of the blue, a little late? <b>Interaction</b> keeps just the marks where that guess fails. Hold the marks and try again. You can have forks everywhere and a perfectly blank photograph.</p>
+      <p>In opening 77 at delay 16, the first call finds <code>111100</code> four houses down the road and goes straight. It leaves <code>111101</code>. One door now stands out. When the second call gets there, it turns.</p>
+      <p>Try delays 33 and 34. Which pair first gives itself away?</p>
+    </article>
+    <article>
+      <h3>Which way is up?</h3>
+      <p>Height counts deliveries along a road. Look down to see the houses on their triangular grid. Turning the picture over leaves the mail alone. The optional shear comes from the method of <a href="../../figures/in-plain-sight.md"><i>In plain sight</i></a>.</p>
+      <p>Nothing in the post asks for a path between two points. There isn’t even an address on a letter.</p>
+      <a class="next" href="#sky">Look for the rod that missed →</a>
+    </article>
+  </div>
+</section>
+
+<section id="sky" hidden>
+  <div class="bench">
+    <div>
+      <div id="negatives">
+        <figure><figcaption>V12 <span>70,000/s</span></figcaption><canvas id="v12" width="128" height="360" aria-label="Narrow high-speed camera in São Paulo"></canvas><div id="time12"></div></figure>
+        <figure><figcaption>V711 <span>37,800/s</span></figcaption><canvas id="v711" width="368" height="416" aria-label="Wide high-speed camera in São Paulo"></canvas><div id="time711"></div></figure>
+      </div>
+      <div class="transport">
+        <button id="earlier" aria-label="Earlier frame">−</button>
+        <input id="film" min="0" max="26" value="22" type="range" aria-label="V12 frame">
+        <button id="later" aria-label="Later frame">+</button><output id="frameOut" for="film"></output>
+      </div>
+      <div class="tools" id="samples">
+        <button data-i="0">Approach</button><button data-i="22">Two leaders</button><button data-i="24">Last before glare</button>
+        <button data-i="25">Glare</button><button data-i="26">Later sample</button>
+      </div>
+    </div>
+    <aside>
+      <div class="small">São Paulo · 1 February 2017</div>
+      <h2>Watch the left rod.</h2>
+      <p>Two buildings. Each has an instrumented rod. A is on the left, B on the right. Both send a leader upwards. Only B makes the connection.</p>
+      <p>What could you tell about B if you worked at A?</p>
+      <div class="switch"><button id="cover" aria-pressed="false">Cover the right</button><button id="clipped" aria-pressed="false">Mark bright pixels</button></div>
+      <div class="slider"><label for="window">Combine successive frames</label><output id="windowOut" for="window"></output>
+        <input id="window" min="1" max="6" value="1" type="range"></div>
+      <div class="slider"><label for="contrast">Display exponent</label><output id="contrastOut" for="contrast"></output>
+        <input id="contrast" min="1" max="5" step="0.1" value="3" type="range"></div>
+      <div id="timing"></div>
+      <p class="note" id="jump"></p>
+    </aside>
+  </div>
+  <div class="essay">
+    <article><h3>The rod that missed</h3>
+      <p>At A, the experimenters measured a reversal of current when B connected. They give a peak of −701 amperes. We would have thrown that reading away if we had kept just the successful path.</p>
+      <p>The current came from another instrument. These are the two camera recordings. <a href="https://doi.org/10.1029/2022JD038082">Saba and colleagues, §§4.3–4.5, figures 2 and 4</a>.</p>
+    </article>
+    <article><h3>Two shutters</h3>
+      <p>Move one V12 frame at a time. The other view follows the nearest recorded timestamp. Zero here is the V12 frame of broad glare. The far right is a separate sample after a gap. Combining frames keeps the largest code at each pixel. Gold, when enabled, marks codes of 1014 or more.</p>
+      <p class="note">Selected from <a href="https://doi.org/10.5281/zenodo.7244891">Marcelo M. F. Saba’s recordings (2022)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Contrast, masking and integration selectable here.</p>
+      <a class="next" href="#pulses">Send a second pulse →</a>
+    </article>
+  </div>
+</section>
+
+<section id="pulses" hidden>
+  <div class="spread">
+    <figure>
+      <figcaption><span>01 / Nijdam et al.</span> <strong id="interval"></strong></figcaption>
+      <div id="lab" class="crop"></div>
+      <div id="loadPlate">
+        <h3>Bring in Figure 4.</h3>
+        <p>Open <a href="https://arxiv.org/pdf/1310.4307v2#page=7" target="_blank" rel="noreferrer">the paper on page 7</a>. Save the PDF and choose it below. The picture stays on this machine.</p>
+        <label class="file">Choose the PDF <input id="paper" type="file" accept="application/pdf"></label>
+        <p id="pdfError" role="status"></p>
+      </div>
+      <div class="tools"><button id="invert">Turn right side up</button><button id="prevTrial">Earlier panel</button><button id="nextTrial">Next panel</button></div>
+    </figure>
+    <figure>
+      <figcaption><span>02 / In plain sight</span> <strong id="treeName"></strong></figcaption>
+      <div id="tree" class="crop"></div>
+      <div class="tools" id="choices"></div>
+    </figure>
+  </div>
+  <div id="trials"></div>
+  <div class="essay">
+    <article><h3>Turn their Figure 4 upside down.</h3>
+      <p>Each interval belongs to a separate experiment. <span class="blue">Blue</span> records the first pulse, <span class="gold">yellow</span> the second. Where the exposures coincide you see white. Try 400 ns, 3.3 µs and 10 ms.</p>
+      <p class="note"><a href="https://arxiv.org/pdf/1310.4307v2#page=7">Nijdam, Takahashi, Markosyan &amp; Ebert, Fig. 4</a>. Artificial air at 133 mbar. Panels from the local copy, with the intervals set below.</p>
+    </article>
+    <article><h3>Take the queen.</h3>
+      <p>After Black plays 5…Bxd1, the three prints pick out different lines in a single chess tree. The two exposures on the left really were made in succession. Who made the second exposure on the right?</p>
+      <p><a href="../../figures/in-plain-sight.md">The chess print</a> · <a href="../../figures/in-plain-sight.jpg">Full plate</a></p>
+      <a class="next" href="#witness">Go back to the other rod →</a>
+    </article>
+  </div>
+</section>
+
+<section id="witness" hidden>
+  <div class="bench">
+    <div>
+      <div class="negative">
+        <canvas id="map" aria-label="Overhead view of the post at opening 77. A and B are 81 roads apart."></canvas>
+        <div class="stamp">Opening 077 · plan</div><div class="plateNo" id="trialID"></div>
+        <div id="receipts"></div>
+        <button id="lens">Magnify B</button>
+      </div>
+      <div class="transport">
+        <button id="before" aria-label="Earlier service">−</button>
+        <input id="when" min="0" max="221" value="147" type="range" aria-label="Service at which A is read">
+        <button id="after" aria-label="Later service">+</button><output for="when" id="cut"></output>
+      </div>
+      <div class="tools" id="cuts"><button data-t="104">104</button><button data-t="145">145</button><button data-t="146">146</button><button data-t="147">147</button><button data-t="148">148</button><button data-t="220">220</button><button data-t="221">221</button></div>
+    </div>
+    <aside>
+      <div class="small">One bit · 81 roads</div>
+      <h2>Ask A about B.</h2>
+      <p>Has B ever received two or more ones together? At A read the fourth mark from the right. An empty place says yes.</p>
+      <div id="answer"></div>
+      <div class="slider"><label for="delay">Seat of the second call</label><output id="delayOut" for="delay"></output>
+      <input id="delay" min="0" max="511" value="16" type="range"></div>
+      <div class="switch" id="cases"><button data-d="0">Alone</button><button data-d="8">8</button><button data-d="16">16</button><button data-d="17">17</button></div>
+      <div class="switch" id="edits"><button data-edit="none">Original</button><button data-edit="near">Flip near B</button><button data-edit="at">Flip at A</button></div>
+      <p class="note" id="history"></p>
+      <div id="score"></div>
+    </aside>
+  </div>
+  <div class="essay">
+    <article><h3>One appointment</h3>
+      <p>There are 512 openings on this belt. One call by itself, or one more at any of 511 other places. At 146 the mark is wrong for delay 16. At 148 it is wrong for delay 17. Read at 147.</p>
+      <p>We picked the two houses and the appointment after looking. No bell tells A when to read.</p>
+    </article>
+    <article><h3>One more opening</h3>
+      <p>Leave the delay at 16. Magnify B and change one mark two roads away. The first marked word to use that house comes at 145. The dashed line shows the departure we lost. By 147 the meeting at B has disappeared. Check what A got in the mail.</p>
+      <p>Now restore the mark. Compare a single call with delay 17 at frame 148. Do we even need to change a house?</p>
+      <h3>Change the reader.</h3>
+      <p>Return to delay 16 at 147. Flip the very mark we read at A. The answer reverses. Find the first difference anywhere in the mail. We’ve lengthened the film for the purpose.</p>
+      <a class="next" href="#ink">Go round again →</a>
+    </article>
+  </div>
+</section>
+</main>
+<footer><a href="../DISCHARGE.md">Notes, checks &amp; sources</a><a href="https://github.com/Protonk/swirl/tree/main/growth/rod">Swirl / viewing room ↗</a></footer>
+<script src="ink.js"></script>
+<script src="print.js"></script>
+<script src="room.js"></script>
+<script src="plates.js"></script>
+<script src="witness.js"></script>
+<script>visit()</script>
+</body>
+</html>
