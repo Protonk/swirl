@@ -2,6 +2,7 @@
 
 | Reading | Local PDF edition | Start here |
 | --- | --- | --- |
+| 0. One Bit Is All You Need, And You Ain't Got It | [Underhand, 34 pages](cache/one-bit.pdf#page=32) | §§12–17 and [a third piece](../onboarding/one-bit/README.md) |
 | 1. Back Where? | [Supplied paper, 12 pages](cache/back-where.pdf) | Sheets 6a–9, the tick and the subsequent acknowledgement |
 | 2. It hath no bottom | [Supplied dialogue with coda, 5 pages](cache/it-hath-no-bottom-coda.pdf) | pp. 1–5, especially the two heads in the coda |
 | 3. Landfall | [Committed book, 99 pages](cache/landfall.pdf) | Introduction p. 3, papers beginning pp. 6, 51 and 62 |
@@ -13,7 +14,7 @@
 | 9. Modelling collective motion in animals and the impact of underlying social networks | [Bode, York PhD thesis](cache/bode-thesis.pdf#page=74) | Chapter 3, especially §3.5, pp. 83–87 |
 | 10. Bose-Einstein Condensate general relativistic stars | [Chavanis & Harko, arXiv:1108.3986v1](cache/condensate.pdf#page=12) | §VI.C, equations (84)–(90), Figs. 7 and 9 |
 
-Git tracks the [SHA-256 manifest](SHA256SUMS) of these ten PDF editions. From the project root, verify the copies offline with
+Git tracks the [SHA-256 manifest](SHA256SUMS) for the eleven PDFs listed above. From the project root, verify the copies offline with
 
 ~~~sh
 python3 reading/fetch.py --check
@@ -24,6 +25,14 @@ To populate an empty cache, supply the directory holding the original coda PDF u
 ~~~sh
 python3 reading/fetch.py --from-dir /path/to/source-pdfs
 ~~~
+
+## 0. One Bit Is All You Need, And You Ain't Got It
+
+[Underhand at the pinned revision](https://github.com/Protonk/underhand/blob/32f51b0c2536c1d359520113ac9efbc5520de0f9/paper/one-bit-is-all-you-need-and-you-aint-got-it.pdf) · [Lean companion](https://github.com/Protonk/underhand/blob/32f51b0c2536c1d359520113ac9efbc5520de0f9/paper/README.md) · [Small experiments](https://github.com/Protonk/underhand/tree/32f51b0c2536c1d359520113ac9efbc5520de0f9/forays)
+
+The vacancy in §12 goes round twice while each guest goes round once. In §15 the occupation records on two rings can agree for ever while the joined rings disagree about the possibility of a move. In §17 a single office can recover the whole street by keeping each count of returns.
+
+**Swirl check.** Join three pieces at once. Give Dido a tick on every change and a bell at one switch. [What can she learn before the first bell?](../onboarding/one-bit/README.md)
 
 ## 1. Back Where?
 

@@ -40,6 +40,10 @@ Alice runs a game show. Dido has replaced its clock. The waiting times have the 
 
 You get one question before you rule. Save it. Now let the show charge one penny to switch for a dollar prize. Door C opens on the first knock. Would you spend the penny? [Visit three studios](../papers/what-time-is-the-goat/what-time-is-the-goat.md) · [Run the clocks](../swirl/monty.py)
 
+## Eight ticks and no bell
+
+You hear every change on a ring of switches and a bell at just one of them. Alice made the ring out of three pieces. Can you tell whether their ends all agreed when she joined them? [Take a seat at the join](one-bit/README.md) and try the same record one switch over.
+
 ## Leave somebody a turn
 
 Swirl asks what a universe must allow if one of its inhabitants is to build a universe in turn. The next player should be able to check something you got wrong. Leave them a public record, the move they can make and a question you haven't answered for them. Keep your prediction and the evidence for it separately.

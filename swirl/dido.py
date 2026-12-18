@@ -28,6 +28,20 @@ def squared_red_error(flashes):
     return Fraction(sign_sum**2, 4)
 
 
+def agreement_after_silence(door, ticks):
+    """Three pieces cut at B. Have the three exposed settings agreed?
+
+    Door 0, 1 or 2 is a switch on the first piece. Count actual changes
+    since the join, none here. Return True for certainty and None if
+    either answer is possible. See onboarding/one-bit/Bell.lean.
+    """
+    if type(door) is not int or door not in (0, 1, 2):
+        raise ValueError("choose a switch of the first piece")
+    if type(ticks) is not int or not 0 <= ticks <= 12 - 3 * door:
+        raise ValueError("impossible quiet record at this switch")
+    return True if ticks > 8 - door else None
+
+
 def hear_answers(knock, first):
     """Yield (answer date, answer, date learned) from one yes/no listen per answer.
 

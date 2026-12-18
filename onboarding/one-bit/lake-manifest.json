@@ -1,0 +1,16 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/Protonk/underhand.git",
+   "type": "git",
+   "subDir": "finite",
+   "scope": "",
+   "rev": "32f51b0c2536c1d359520113ac9efbc5520de0f9",
+   "name": "underhand_finite",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "32f51b0c2536c1d359520113ac9efbc5520de0f9",
+   "inherited": false,
+   "configFile": "lakefile.toml"}],
+ "name": "swirl_bell",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

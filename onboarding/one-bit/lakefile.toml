@@ -1,0 +1,13 @@
+name = "swirl_bell"
+version = "0.1.0"
+defaultTargets = ["Bell"]
+leanOptions = { warningAsError = true }
+
+[[require]]
+name = "underhand_finite"
+git = "https://github.com/Protonk/underhand.git"
+rev = "32f51b0c2536c1d359520113ac9efbc5520de0f9"
+subDir = "finite"
+
+[[lean_lib]]
+name = "Bell"
