@@ -8,7 +8,7 @@ from itertools import islice, product
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from . import reunion
+from . import callers, reunion
 from .exposures import NEAR, census as exposure_census, controls, fresh, listen, tape, windows
 from .laps import follow, three_points
 from .packets import packet_blocks
@@ -118,6 +118,29 @@ def check_returns():
     print("Python and browser agree through 1,024 meetings in both worlds on receipts, continuations, orders and local answers.")
 
 
+def check_callers():
+    """Compare every available action, successor and lamp on the two roads."""
+    split = callers.opening(callers.photographs(), 65)
+    records = []
+    for marks in ((), callers.seats(split)):
+        seen = set()
+        todo = [split]
+        while todo:
+            state = todo.pop()
+            if state in seen:
+                continue
+            seen.add(state)
+            choices = {}
+            for event in callers.moves(state, marks):
+                after = callers.act(state, event)
+                todo.append(after)
+                key = '+' if event == callers.PAIR else 'AB'[event[0][0]]+str(event[0][1])
+                choices[key] = after
+            records.append((bool(marks), state, state.occupied(), choices))
+    subprocess.run([os.environ.get("NODE", "node"), str(HERE/"callers-check.js")],
+                   input=json.dumps(records), text=True, check=True)
+
+
 def check_observers(browser, sigma):
     assert browser["stamps"] == list(map(list, three_points(sigma)))
     post80 = opened(4, 4, 80, sigma)
@@ -190,6 +213,7 @@ def check(exe):
             assert [list(map(list, f.places)), f.through, f.lamps, f.meetings] == row, (crossed, t)
     print("Both seven-house launches agree through 1,008 on seals, switches, lamps and meetings.")
     check_returns()
+    check_callers()
 
 
 if __name__ == "__main__":

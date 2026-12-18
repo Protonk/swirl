@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four letters home · Swirl</title>
+<link rel="stylesheet" href="room.css">
+<style>
+main{max-width:1250px}h1{font-size:clamp(38px,4vw,58px)}
+#bench{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(274px,1fr)}
+#board{background:radial-gradient(ellipse at center,#132838,#0a141f 74%);display:grid;align-content:center}
+svg{display:block;width:100%;font:16px var(--mono);text-anchor:middle;fill:var(--paper)}
+.brand svg{width:38px}.track{stroke:#556779;stroke-width:2;fill:none}
+.route{font-size:15px;letter-spacing:3px;fill:var(--muted)}
+.price{font:49px Georgia,serif}.index{font-size:13px;fill:var(--muted)}
+.digit{stroke:#435769;stroke-width:1.6;fill:#101c28}
+.choice{cursor:pointer}.choice .digit{fill:#174943;stroke:var(--sea);stroke-width:2.5}
+.choice:hover .digit{fill:#287161;stroke:white}
+.seat{stroke:#edf4fe;stroke-width:2;fill:none;stroke-dasharray:4 3}
+.mark{fill:var(--gold);stroke:#132838;stroke-width:2}.name{fill:#09111a;font-weight:bold;font-size:14px}
+aside{padding:23px;border-left:1px solid var(--edge);min-height:334px}
+aside p{font-size:14px;margin:10px 0 17px}h2{font-size:clamp(22px,2.2vw,28px);margin-top:10px}
+.commands,.choices,.views{display:flex;gap:8px;flex-wrap:wrap}
+.views{margin:18px 0 10px}.choices{min-height:41px}
+.commands button,.views button,.choices button{border:1px solid #35475b;padding:8px 12px;color:var(--paper)}
+.choices button{background:#183d3d;color:#adf6ee;border-color:#336a68;font:15px var(--mono)}
+.digit+text{font-size:19px}
+#answer{white-space:pre;font-variant-numeric:tabular-nums}
+button:hover:enabled{border-color:var(--sea);color:white}button:disabled{opacity:.43;cursor:default}
+.commands{margin:16px 0 0;padding-top:16px;border-top:1px solid var(--edge)}
+.views span{align-self:center;margin-right:8px}#answer{color:var(--gold);font:14px/1.55 var(--mono);margin:10px 0}
+.key{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);padding:0 20px 12px;justify-content:center;font-size:13px}
+.key b{color:var(--sea)}.key em{font-style:normal;color:var(--gold)}
+.options label{font-size:14px;cursor:pointer}input{accent-color:var(--sea);vertical-align:middle}
+.notes{border-top:1px solid var(--edge);padding-top:11px;margin-top:18px}
+@media(max-width:900px){#bench{display:block}aside{border:0;border-top:1px solid var(--edge);min-height:0;padding:16px}
+ #board svg{max-height:46vh}.key{font-size:12px;gap:8px}main{padding-block:18px}.commands{margin-top:10px;padding-top:10px}
+ .options{gap:15px}.views button{padding:7px}.back{display:block}.index,.name{font-size:18px}.digit+text{font-size:23px}}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="index.html"><svg viewBox="0 0 42 42" aria-hidden="true"><g transform="rotate(-32 21 21)"><ellipse cx="21" cy="21" rx="21" ry="9"/><ellipse cx="21" cy="21" rx="17" ry="14"/><ellipse cx="21" cy="21" rx="7" ry="20"/><circle cx="33" cy="13" r="3"/></g></svg>Swirl <span>The growing post</span></a>
+ <a href="CALLERS.md">Field notes ↗</a>
+</header>
+<main>
+ <div class="heading">
+  <h1>Four letters home</h1>
+  <div class="options">
+   <label><input id="seats" type="checkbox" checked> Keep the seats</label>
+   <label><input id="digits" type="checkbox" checked> Switches</label>
+   <label><input id="names" type="checkbox"> Uncover seals</label>
+  </div>
+ </div>
+ <p>Where two neighbours disagree, put a letter between them. Choose a lit switch to copy its predecessor. Can you deliver the four letters to A1, A5, B1 and B5?</p>
+ <article id="bench">
+  <div id="board">
+   <svg id="wiring" viewBox="0 0 770 392" role="img" aria-label="Two roads, numbered from the desk at the middle. Use the buttons beside the drawing to change switches."></svg>
+   <div class="key"><em>● Letter</em><b>◯ May copy</b><span id="seatkey">◌ Seat</span><span>0 &amp; 0 meet at the desk</span></div>
+  </div>
+  <aside>
+   <div class="small" id="count"></div>
+   <div aria-live="polite"><h2 id="status"></h2><p id="prompt"></p></div>
+   <div class="choices" id="choices"></div><div id="answer"></div>
+   <div class="commands"><button id="undo">Undo</button><button id="reset">Start over</button></div>
+  </aside>
+ </article>
+ <div class="views">
+  <span class="small">Go to</span><button id="split">The split · 65</button><button id="return">The return · 69</button>
+  <button id="clock">Try the old clock</button><button id="early">Join early</button><button id="late">Join late</button>
+ </div>
+ <div class="notes">
+  <section><h2>At the desk</h2><p>The two opening callers each have a free passage. After that, wait for two callers with room ahead. If the switches differ, let either one pass. If they agree, serve both and exchange exits. Hold the two deliveries there.</p></section>
+  <section><h2>On the road</h2><p>At the split each road marks the place just behind its other caller. Anyone who reaches that seat waits until someone is immediately behind. Take the seats away to stop the account at the exchange. Try joining early and late with the seals uncovered.</p></section>
+ </div>
+</main>
+<script src="callers.js"></script>
+<script src="callers-view.js"></script>
+</body>
+</html>
