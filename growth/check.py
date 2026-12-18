@@ -8,7 +8,7 @@ from itertools import islice, product
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from . import callers, clearance, reunion
+from . import any_one, callers, clearance, reunion
 from .exposures import NEAR, census as exposure_census, controls, fresh, listen, tape, windows
 from .laps import follow, three_points
 from .packets import packet_blocks
@@ -141,6 +141,45 @@ def check_callers():
                    input=json.dumps(records), text=True, check=True)
 
 
+def check_any_one():
+    """Run the standalone page's arithmetic without the browser interface."""
+    page = (HERE/"any-one.html").read_text()
+    engine = page.split('<script id="post">', 1)[1].split("</script>", 1)[0]
+    report = """
+    console.log(JSON.stringify([
+      [replay(0,'ABC'), replay(2,'ACB'), replay(1,'ABC'), replay(1,'ACB'),
+       replay(0,'ABC',true), replay(2,'ACB',true), replay(1,'ACB',true)],
+      original.frames, openings.map(t => [t, survivors(t),
+        Array.from({length:9}, (_, j) => alternative(t,j))])
+    ]));
+    """
+    runs, frames, panels = json.loads(subprocess.check_output(
+        [os.environ.get("NODE", "node")], input=engine + report, text=True))
+    for run, blanks, full in zip(runs, (0, 2, 1, 1, 0, 2, 1), (False,)*4 + (True,)*3):
+        post = (any_one.full_road if full else any_one.empty_road)(blanks)
+        assert len(run["frames"]) == (7 if full else 343)
+        for n, state in enumerate(run["frames"]):
+            assert state == dict(sw=post.switches, ink=post.doors, cw=post.cw, ccw=post.ccw)
+            if n+1 < len(run["frames"]):
+                i = "ABC".index(run["order"][n % 3])
+                before, mail, out, after = any_one.receipt(post, i)
+                assert run["records"][i][n//3] == ["".join(before), mail, out, "".join(after)]
+                assert run["waiting"][i][n//3] == bool(post.cw[i-1] or post.ccw[i])
+    assert frames == any_one.film()
+    same, reflected = any_one.matches(frames)
+    assert [p[0] for p in panels] == [0, 484, 1186]
+    for t, survivors, alternatives in panels:
+        counts = list(any_one.dated_counts(frames[t]))
+        assert survivors == counts + [2]*(32-len(counts))
+        assert len(alternatives) == 9
+        for s, other in zip(any_one.alternatives(frames[t]), alternatives):
+            assert other["frames"] == any_one.film(s)
+            assert other["net"] == any_one.traffic(other["frames"]).per_road
+            assert other.get("date") == same.get(s, reflected.get(s))
+            assert other["reflected"] == (s in reflected)
+    print("Seven queue replays, 512 signings at three dates and 27 complete alternative films agree.")
+
+
 def check_clearance():
     """Every installation from the two browser launches, including delayed offers."""
     records, cameras = [], []
@@ -244,6 +283,7 @@ def check(exe):
     check_returns()
     check_callers()
     check_clearance()
+    check_any_one()
 
 
 if __name__ == "__main__":

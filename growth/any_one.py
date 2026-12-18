@@ -81,7 +81,7 @@ class Post:
         return "".join(self.switches) + mail + "".join(self.doors)
 
     def snapshot(self):
-        return tuple(map(tuple, (self.switches, self.doors, self.cw, self.ccw)))
+        return tuple(map(tuple, (self.switches, self.doors, self.cw, self.ccw))) + (self.rule,)
 
     def ready(self, i, undo=False):
         if undo:
@@ -231,6 +231,19 @@ def empty_road(toward_c, a="--"):
                 ["-+", "0"*(2-toward_c), "0"])
 
 
+def full_road(toward_c, split="--"):
+    """Send alternating signs either way. A split may choose both initial signs."""
+    if toward_c == 1:
+        if len(split) != 2 or set(split) - set("+-"):
+            raise ValueError("one letter each way")
+        forward, backward = split
+    elif toward_c in (0, 2):
+        forward, backward = ("-+", "") if toward_c else ("", "-+")
+    else:
+        raise ValueError("two envelopes on BC")
+    return Post("011", ["--", "--", "+-"], ["", forward, "-"], ["-+", backward, "+"])
+
+
 def receipt(post, i):
     """Investigator records one visit, without reading the lengths of the queues."""
     before = post.switches[i], post.doors[i]
@@ -238,9 +251,9 @@ def receipt(post, i):
     return before, mail, outgoing, (post.switches[i], post.doors[i])
 
 
-def forced_records(a="--"):
+def forced_records(setup=empty_road):
     """Read each house separately in the opening with just one possible order."""
-    post = empty_road(0, a)
+    post = setup(0)
     opening = post.snapshot()
     records = [[], [], []]
     while True:
@@ -250,13 +263,13 @@ def forced_records(a="--"):
             return records
 
 
-def all_orders(toward_c, records, a="--"):
+def all_orders(post, records):
     """Explore every reachable queue state with a position in each proposed word.
 
     A closed graph with no dead ends and no mismatches certifies the words
     indefinitely. Each position belongs to the check, never to the house.
     """
-    pending = [(empty_road(toward_c, a).snapshot(), (0, 0, 0))]
+    pending = [(post.snapshot(), (0, 0, 0))]
     seen = set()
     edges = 0
     while pending:
@@ -294,10 +307,11 @@ def show_any_one():
               f"  change B's door", *traffic(film(change(s, B_DOOR))))
     print("  all nine on one side", *(sum(all(x in index for x in alternatives(s))
                                            for s in frames) for index in (same, reflected)))
-    records = forced_records()
-    print("  the empty road   visits per house", *(len(row) for row in records))
-    for n in range(3):
-        print(f"  {n} toward C   configurations and legal moves", *all_orders(n, records))
+    for road, cases in ((empty_road, (0, 1, 2)), (full_road, (0, 2))):
+        records = forced_records(road)
+        print(" ", road.__name__, "visits per house", *(len(row) for row in records))
+        for n in cases:
+            print(f"  {n} toward C   configurations and legal moves", *all_orders(road(n), records))
 
 
 if __name__ == "__main__":

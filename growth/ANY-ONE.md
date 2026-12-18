@@ -1,5 +1,7 @@
 # Change any one
 
+[Open the two experiments](any-one.html) directly from disk. No server is needed.
+
 A letter reaches B from A. It bears a minus sign. Both doors at B bear minus signs too. B sends through.
 
 Turn over the sign at the door the letter uses. What happens to the circulation of the post?
@@ -113,6 +115,49 @@ I first tried subtracting the numbers of letters arriving at A from its two neig
 
 The only road that could settle which of B and C had to go first carried no letters at all.
 
+## Fill every envelope
+
+I thought this might dispose of the difficulty.
+
+Use switches `011`, doors `-- -- +-`. Put `-+` on AB going to A. On CA send a minus to A and a plus to C. On BC put `-+` going to B. As before, try again with both going to C, minus first.
+
+Here is the entire mail in both villages. Each entry gives the two signs received, then the two dispatched. Read clockwise first in each pair.
+
+| Visit | A | B | C |
+|---|---|---|---|
+| First | `--` → `--` | `--` → `--` | `-+` → `+-` |
+| Second | `++` → `++` | `++` → `++` | `+-` → `-+` |
+
+Repeat. Every door changes sign at every visit. A and B change their switches as well. The two compulsory orders of B and C are opposite. Again we can have all three records forever without discovering which order held.
+
+Now **split the pair**. To give both B and C the right first visit, we must start with a minus going each way. Grant even this alteration. Each sends the other a minus at its first visit. At the second each requires a plus.
+
+Here is the restriction behind both experiments. Write out the successive letters B sends C. With both envelopes initially going to B, C reads that word from the beginning. With both going to C, C reads the two initial envelopes and then that same word. For both records to agree the word must repeat after two places, and the initial envelopes must supply its first two entries. The same argument applies from C to B. With one envelope each way, agreement with both arrangements would require repetition after **one** place.
+
+An unbroken succession of empty envelopes meets both requirements. Alternating signs meet just the first.
+
+## Forget the dates altogether
+
+To ask which of B and C acted first on their respective tenth visits we had to say where to begin counting. Dispense with that much agreement.
+
+With both envelopes on BC going to B there is just one clockwise envelope in the entire post. The house it is going to can act. Each other house lacks a clockwise receipt. Acting passes this privilege to the next house. There is always exactly one possible service.
+
+With both going to C, A and C can act. Whichever acts first, only the other can follow. This puts one envelope each way on every road. Now all three can act. Each group of three admits all six orders and ends with all three able to act again.
+
+This holds equally with the empty road and with every envelope full. After the first two services we can write out $6^n$ orders for the next $3n$ services. No selection among them enters a letter, a door or a switch at the end of the group.
+
+Even the three complete records taken together cannot tell us whether two houses were ever free to act together.
+
+### One more contact
+
+After taking the pair, **is another envelope waiting at either entrance?**
+
+In the first arrangement the only house able to act has one envelope from its predecessor and two from its successor. The answer is always yes. In the other, whoever goes first when all three are ready has just one from each side. The third service already supplies a no.
+
+This would require contact with an envelope left in the queue. The ordinary exchange handles just the two it takes. The envelope that would settle the question is already doing the work of admitting a later visit.
+
 ## Replay
 
 Run `python3 -m growth.any_one` for the counts and `python3 -m unittest -v tests.test_any_one` for the [checks](../tests/test_any_one.py). The [post](any_one.py) uses only its switches, signs and queues. The investigator tries alternative openings, matches frames and checks every legal service against the three repeating records until the finite graph closes.
+
+The [player](any-one.html) is a single file. In **The empty road**, take two steps and compare the houses ready to act. Then fill every envelope. In **Change any one**, try keeping the dates fixed. With Node available, `python3 -c 'from growth.check import check_any_one; check_any_one()'` compares the player with the queues in Python.

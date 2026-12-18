@@ -5,7 +5,7 @@ from unittest import TestCase
 
 from growth.any_one import (B_DOOR, FIRST, HOUSES, RULES, SIGNS, VISITOR, Post,
                             advance, all_orders, alternatives, census, change,
-                            dated_counts, empty_road, film, forced_records,
+                            dated_counts, empty_road, film, forced_records, full_road,
                             matches, mirror, receipt, traffic, visit)
 
 
@@ -69,7 +69,7 @@ class Envelopes(TestCase):
     def test_opposite_precedence_identical_receipts(self):
         records = forced_records()
         self.assertEqual([len(r) for r in records], [114]*3)
-        self.assertEqual([all_orders(n, records) for n in range(3)],
+        self.assertEqual([all_orders(empty_road(n), records) for n in range(3)],
                          [(342, 342), (684, 1026), (798, 1368)])
         for n, orders in enumerate((("ABC",), ("ABC", "ACB"), ("ACB",))):
             for order in orders:
@@ -83,7 +83,56 @@ class Envelopes(TestCase):
         # A counter that can read both directions of every road can tell.
         self.assertEqual([sum(map(len, empty_road(n).cw)) for n in range(3)], [1, 2, 3])
         with self.assertRaises(AssertionError):
-            all_orders(2, records, a="+-")
+            all_orders(empty_road(2, a="+-"), records)
+
+    def test_every_envelope_full(self):
+        records = forced_records(full_road)
+        self.assertEqual([len(row) for row in records], [2]*3)
+        self.assertEqual([all_orders(full_road(n), records) for n in (0, 2)],
+                         [(6, 6), (14, 24)])
+        for row in records:
+            for before, mail, outgoing, after in row:
+                self.assertNotIn("0", mail+outgoing)
+                self.assertEqual(before[1].translate(SIGNS), after[1])
+        for pair in ("--", "-+", "+-", "++"):
+            p = full_road(1, pair)
+            for t in range(2):
+                batch = [receipt(p, i) for i in HOUSES]
+                self.assertEqual(batch == [r[t] for r in records], pair == "--" and t == 0)
+            with self.assertRaises(AssertionError):
+                all_orders(full_road(1, pair), records)
+
+    def test_the_other_road_allows_six_orders(self):
+        for setup in (empty_road, full_road):
+            forced = setup(0)
+            start = forced.snapshot()
+            while True:
+                i, = (i for i in HOUSES if forced.ready(i))
+                forced.serve(i)
+                self.assertTrue(forced.cw[i-1] or forced.ccw[i])
+                if forced.snapshot() == start:
+                    break
+            after_two = set()
+            for first, second in ((0, 2), (2, 0)):
+                p = setup(2)
+                self.assertEqual([i for i in HOUSES if p.ready(i)], [0, 2])
+                p.serve(first)
+                self.assertEqual([i for i in HOUSES if p.ready(i)], [second])
+                p.serve(second)
+                self.assertTrue(all(p.ready(i) for i in HOUSES))
+                after_two.add(p.snapshot())
+            self.assertEqual(len(after_two), 1)
+            start, = after_two
+            ends = set()
+            for order in permutations(HOUSES):
+                p = Post(*start)
+                for i in order:
+                    p.serve(i)
+                    if i == order[0]:
+                        self.assertFalse(p.cw[i-1] or p.ccw[i])
+                self.assertTrue(all(p.ready(i) for i in HOUSES))
+                ends.add(p.snapshot())
+            self.assertEqual(len(ends), 1)
 
 
 class Films(TestCase):

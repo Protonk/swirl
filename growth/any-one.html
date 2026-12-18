@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The empty road · Swirl</title>
+<style>
+:root {
+  --bg:#f6f3eb; --ink:#112e37; --mute:#50666a; --paper:#fffdf7; --line:#cfd4cc;
+  --teal:#02695f; --gold:#ffca70; --mist:#80e3ce; --night:#112f3b; --rust:#a43d1e;
+}
+* { box-sizing:border-box }
+body { background:var(--bg); color:var(--ink); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; margin:0 }
+main { margin:auto; max-width:1040px; padding:0 26px 60px }
+nav, footer, .row, .controls, .tabs, .tags { display:flex; align-items:center; gap:12px }
+nav, footer, .row { justify-content:space-between }
+nav { border-bottom:1px solid var(--line); padding:15px 0 }
+footer { border-top:1px solid var(--line); margin-top:30px; padding-top:18px; color:var(--mute); font-size:.9rem }
+nav strong, .tag { font:700 .76rem/1.5 ui-monospace,Menlo,monospace; letter-spacing:.1em; text-transform:uppercase }
+nav strong { color:var(--teal); letter-spacing:.16em }
+a { color:var(--teal); text-decoration-thickness:1px; text-underline-offset:3px }
+button, input { font:inherit; cursor:pointer; accent-color:var(--teal) }
+button, .tabs a {
+  background:none; color:inherit; border:1px solid var(--line); padding:8px 15px;
+  font-weight:600; border-radius:8px; font-size:.93rem; min-height:42px; touch-action:manipulation
+}
+button:hover, .tabs a:hover { border-color:var(--teal) }
+button[aria-pressed=true], .primary, .tabs [aria-current] { color:white; background:var(--teal); border-color:var(--teal) }
+:focus-visible { outline:3px solid #ca672d; outline-offset:3px }
+.tabs { gap:5px }
+.tabs a { text-decoration:none; display:flex; align-items:center; border-color:transparent }
+h1,h2,h3,p { margin:0 }
+h1,h2,h3 { font:normal 2rem/1.1 Georgia,serif; letter-spacing:-.035em }
+h1 { font-size:clamp(2.6rem,6vw,4.5rem); margin:32px 0 10px }
+h2 { font-size:1.85rem; margin-bottom:6px }
+h3 { font-size:1.58rem; margin:8px 0 12px }
+.lede { font:normal clamp(1.1rem,2vw,1.28rem)/1.45 Georgia,serif; max-width:43em; margin-bottom:20px }
+small,.note { color:var(--mute); font-size:.91rem }
+.note { max-width:50em; margin:8px 0 }
+.pair,.results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
+.village { border-radius:15px; background:var(--night); color:white; padding:16px 22px 12px; overflow:hidden }
+.village svg { display:block; width:100%; max-height:276px }
+.village .tag { color:var(--gold) }
+.ready { text-align:center; color:var(--mist); font:600 .95rem/1.5 ui-monospace,Menlo,monospace; margin:0 0 4px }
+.order { display:flex; gap:6px; font:600 .85rem ui-monospace,monospace }
+.order span { border:1px solid #597179; color:#c0d4d4; padding:2px 8px; border-radius:5px }
+.order .done { background:var(--mist); color:var(--ink); border-color:var(--mist) }
+.legend { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 22px; margin-top:12px; font-size:.88rem; color:var(--mute) }
+.legend i { display:inline-block; width:1.4em; text-align:center; border:1px solid var(--teal); border-radius:3px; font:700 .9em/1.05 monospace; color:var(--teal) }
+.legend i.empty { border-color:#ae6521; color:var(--rust) }
+.controls { margin:18px 0 8px; flex-wrap:wrap; gap:8px }
+.controls input { flex:1; min-width:130px; margin:0 6px }
+#play { width:5em }
+input[type=range] { min-height:32px }
+output, table, .score { font-variant-numeric:tabular-nums }
+.panel { margin-top:20px; padding:20px 24px; background:var(--paper); border:1px solid var(--line); border-radius:14px }
+label { cursor:pointer }
+input[type=checkbox] { width:18px; height:18px; vertical-align:-3px; margin:0 6px 0 0 }
+table { width:100%; border-collapse:collapse; text-align:center; margin:12px 0 }
+th,td { padding:7px; border-top:1px solid var(--line) }
+th { font-size:.87rem; color:var(--mute) }
+tbody td,.mono, output { font:600 .98rem/1.5 ui-monospace,Menlo,monospace }
+td b { color:var(--teal); font-size:.85em }
+.changed { color:var(--rust); background:#fbebdd }
+.modes { display:flex; gap:6px 24px; flex-wrap:wrap }
+#status { margin:4px 0; color:var(--teal); font-weight:600 }
+details { margin-top:15px; max-width:48em }
+summary { cursor:pointer; font-weight:650; color:var(--teal) }
+details p { margin:8px 0 }
+.choices { display:grid; grid-template-columns:auto repeat(3, minmax(0,1fr)); align-items:center; gap:6px 10px; max-width:680px; text-align:center; margin:18px 0 }
+.choices button { background:var(--paper); padding:8px 5px; font-size:.96rem }
+.choices button[aria-pressed=true] { background:var(--teal) }
+.results { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.results article { padding:18px; margin-top:4px }
+.results .tag { color:var(--teal) }
+.score { font-size:1.62rem; font-weight:650; letter-spacing:-.025em }
+.result-line { font-size:.93rem; min-height:3em; margin:6px 0 }
+.barcode { width:100%; display:block; margin:14px 0 6px }
+code { font:600 .95rem monospace; white-space:pre }
+#dateLabels { display:grid; grid-template-columns:repeat(3,1fr); text-align:center; gap:10px }
+#dateLabels b { display:block; font:normal 2.3rem Georgia,serif; color:var(--teal) }
+#look { flex:1; min-width:100px }
+.inline { flex-wrap:wrap }
+@media(max-width:720px) {
+  main { padding:0 14px 32px } nav { padding:12px 0; gap:5px } .tabs { gap:2px }
+  .tabs a { padding:6px 9px; font-size:.85rem } nav strong { font-size:.7rem }
+  .pair { gap:6px } .village { padding:10px 4px 2px; border-radius:10px }
+  .village .row { flex-direction:column; gap:5px } .village .tag { font-size:.7rem; letter-spacing:.03em }
+  .ready { font-size:.8rem }
+  .results { grid-template-columns:1fr; gap:8px } .results article { padding:15px }
+  .result-line { min-height:0 } .barcode { max-width:340px } .panel { padding:14px 10px }
+  h1 { margin-top:20px } h2 { font-size:1.5rem } th,td { padding:6px 2px } th { font-size:.74rem }
+  tbody td { font-size:.85rem } .controls input { min-width:80px }
+  #time { flex-basis:100%; order:5; margin:0 } #elapsed { margin-left:auto; font-size:.85rem }
+  .legend { gap:3px 12px; font-size:.78rem } .choices { gap:6px }
+  .choices button { font-size:.86rem } .choices .tag { font-size:.7rem; letter-spacing:0 }
+  #dateLabels { font-size:.8rem } footer { flex-wrap:wrap } .note,small { font-size:.86rem }
+}
+@media(max-width:375px) {
+  .tabs a, button { font-size:.8rem; padding:6px } .controls { gap:4px } #play { width:4.5em }
+  .choices button { font-size:.78rem } .tag { letter-spacing:.04em }
+}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Experiments">
+  <strong>Swirl</strong>
+  <div class="tabs">
+    <a id="roadLink" href="#road">The empty road</a>
+    <a id="signLink" href="#signs">Change any one</a>
+  </div>
+</nav>
+<section id="road">
+  <h1>The empty road</h1>
+  <p class="lede" id="lead">One road never carries a letter. Turn its two empty envelopes round and you reverse which house must go first. Can anybody tell from the mail?</p>
+  <div class="pair">
+    <div class="village"><div class="row"><span class="tag" id="leftLabel">B must go before C</span><div class="order" id="leftOrder"></div></div>
+      <svg id="left" viewBox="0 0 400 300" role="img"></svg>
+      <div class="ready" id="leftReady"></div>
+    </div>
+    <div class="village"><div class="row"><span class="tag" id="rightLabel">C must go before B</span><div class="order" id="rightOrder"></div></div>
+      <svg id="right" viewBox="0 0 400 300" role="img"></svg>
+      <div class="ready" id="rightReady"></div>
+    </div>
+  </div>
+  <div class="legend"><span><i>+</i> <i>−</i> Letter</span><span><i class="empty">×</i> Empty</span><span>→ Direction of delivery</span></div>
+  <div class="controls">
+    <button class="primary" id="play">Play</button>
+    <button id="next">Step</button><button id="reset">Reset</button>
+    <input type="range" min="0" max="342" value="0" id="time" aria-label="Services made">
+    <output id="elapsed" for="time"></output>
+  </div>
+  <div class="modes">
+    <label><input type="checkbox" id="full">Fill every envelope</label>
+    <label><input type="checkbox" id="split">Split the pair on BC</label>
+  </div>
+  <p class="note" id="rule"></p>
+  <p class="note">Take two steps. Compare the houses ready to act. We can see both queues on each road. Each house takes just the first envelope from each neighbour.</p>
+  <div class="panel">
+    <h2 id="receiptTitle"></h2>
+    <p class="note">Read each house’s visit across the row. Where the films differ, the left film is above the right.</p>
+    <table aria-label="Local records shared by both films">
+      <thead><tr><th>House</th><th>Before</th><th>In</th><th>Out</th><th>After</th><th id="extra" hidden>Waiting?</th></tr></thead>
+      <tbody id="receipts"></tbody>
+    </table>
+    <p id="status"></p>
+    <label><input type="checkbox" id="waiting">Also look for an envelope still waiting after the pair is taken</label>
+    <p class="note" id="contact" hidden></p>
+    <p class="note">Each house waits for an envelope from each neighbour. Read clockwise first, then the other way. Before and after show the switch and both door signs. A through switch sends each envelope onward. A back switch returns it.</p>
+    <details><summary>What did the empty road do?</summary>
+      <p>Every letter trades signs with the door it uses. If two letters take equal signs, the house reverses both deposits and changes its switch for next time. Empty envelopes make no exchange.</p>
+      <p>B and C both send back. Each always gets an empty envelope from the other, so neither can ever change its switch. Give B both empties to start and C depends on B’s first dispatch for its first visit, its second for its second, and so on. Give them to C and the obligation reverses.</p>
+      <p>The houses keep no visit numbers. We have lined up their visits for inspection. The comparison includes every sign, the switch before and after each visit and every empty delivery. It leaves out the lengths of the queues and the order between houses.</p>
+      <p>With both envelopes initially bound for B, exactly one house can act at a time. With both bound for C, after two services all three can act. From there any order of the three gives the same result. The player shows one of the six orders.</p>
+      <p>Fill every envelope for a second experiment. B and C now send each other alternating minus and plus signs. Moving both letters changes the delay by two places. Splitting the pair changes it by one.</p>
+    </details>
+  </div>
+</section>
+<section id="signs" hidden>
+  <h1>Change any one</h1>
+  <p class="lede">At three visits on the same journey, B gets a minus through the same door. Its switch and both its signs agree. Try turning over one sign at all three visits.</p>
+  <div class="choices" id="choices">
+    <span></span><span class="tag">Letter</span><span class="tag">Door</span><span class="tag">Door</span>
+  </div>
+  <p class="note" id="selected"></p>
+  <div class="row inline" style="margin:18px 0 6px">
+    <label><input type="checkbox" id="align" checked>Allow a change of date and convention</label>
+    <small>Original net per road <strong>−60</strong></small>
+  </div>
+  <div id="results" class="results" aria-live="polite"></div>
+  <p class="note">Each strip shows the three switches for 52 frames. The upper strip follows the original journey, the lower the alternative. The comparison checks all 15 entries of the frame, including every hidden sign.</p>
+  <div class="panel">
+    <h2>Keep the dates. Hide every sign.</h2>
+    <p class="note">Try all 512 signings. Keep each while its switches and occupied entrances agree with the original at every step.</p>
+    <div class="controls"><label for="look">Steps</label><input type="range" id="look" min="0" max="31" value="18"><output id="steps" for="look"></output></div>
+    <div id="dateLabels"></div>
+    <p class="note">Two signings survive indefinitely at each opening. Rename plus and minus everywhere and the houses make the same trades.</p>
+  </div>
+  <details><summary>How can one change give the whole journey back?</summary>
+    <p>The product of all nine signs never changes. One change reverses it. Exchanging the names of all nine signs reverses it too. A reflection fixes A and exchanges B and C, including the two entrances at every house. Neither convention changes how the houses work.</p>
+    <p>Find a single complete match under these conventions and every earlier and later frame must match too. An alternative opening has its own past. The post itself has no instruction to reach in and turn over one sign.</p>
+    <p>At frame 1,186 all the signs and switches are exactly as at frame 0. Only the approach to A has changed. Count the letters crossing one road clockwise, less those crossing it the other way, over a whole return.</p>
+  </details>
+</section>
+<footer><span>Swirl · Three houses, six envelopes</span><a href="https://github.com/Protonk/swirl/blob/main/growth/ANY-ONE.md">Rules, counts and proof ↗</a></footer>
+</main>
+<script id="post">
+// Two independent ways of visiting the same three houses. A queue holds
+// the oldest envelope first. A frame holds one envelope in each direction.
+const houses = "ABC", openings = [0, 484, 1186];
+const opposite = s => s.replace(/[+-]/g, c => c === "+" ? "-" : "+");
+const reverse = s => s.split("").reverse().join("");
+
+function visit(switches, doors, incoming) {
+  let send = "", keep = "";
+  for (let k = 0; k < 2; k++) {
+    const blank = incoming[k] === "0";
+    send += blank ? "0" : doors[k];
+    keep += blank ? doors[k] : incoming[k];
+  }
+  if (switches === "0") send = reverse(send);
+  if (send === "++" || send === "--") {
+    switches = switches === "0" ? "1" : "0";
+    keep = opposite(keep);
+  }
+  return [switches, keep, send];
+}
+
+function replay(n, order, full = false) {
+  const sw = [...(full ? "011" : "100")];
+  const ink = full ? ["--", "--", "+-"] : ["--", "+-", "-+"];
+  const pair = full ? "-+" : "00";
+  const cw = ["", pair.slice(0,n), "-"], ccw = ["-+", pair.slice(0,2-n), full ? "+" : "0"];
+  const frames = [], records = [[], [], []], waiting = [[], [], []];
+  const state = () => ({sw: sw.slice(), ink: ink.slice(), cw: cw.slice(), ccw: ccw.slice()});
+  frames.push(state());
+  for (let t = 0; t < (full ? 6 : 342); t++) {
+    const i = houses.indexOf(order[t % 3]), j = (i + 2) % 3;
+    if (!cw[j] || !ccw[i]) throw Error("Waiting for an envelope");
+    const mail = cw[j][0] + ccw[i][0];
+    const [next, left, send] = visit(sw[i], ink[i], mail);
+    records[i].push([sw[i] + ink[i], mail, send, next + left]);
+    sw[i] = next;
+    ink[i] = left;
+    cw[j] = cw[j].slice(1);
+    ccw[i] = ccw[i].slice(1);
+    waiting[i].push(Boolean(cw[j] || ccw[i]));
+    cw[i] += send[0];
+    ccw[j] += send[1];
+    frames.push(state());
+  }
+  return {frames, records, waiting, order};
+}
+
+function step(s) {
+  const mail = Array(6);
+  let sw = "", ink = "";
+  for (let i = 0; i < 3; i++) {
+    const j = i * 2;
+    const [next, left, send] = visit(s[i], s.slice(9+j,11+j), s.slice(3+j,5+j));
+    sw += next;
+    ink += left;
+    mail[(j+2)%6] = send[0];
+    mail[(j+5)%6] = send[1];
+  }
+  return sw + mail.join("") + ink;
+}
+
+function orbit(s) {
+  const frames = [];
+  let x = s, net = 0;
+  do {
+    frames.push(x);
+    net += Number(x[5] !== "0") - Number(x[4] !== "0");
+    x = step(x);
+    if (frames.length > 81920) throw Error("No return");
+  } while (x !== s);
+  return {frames, net};
+}
+
+function mirror(s) {
+  return s[0] + s[2] + s[1] + reverse(s.slice(3,5)) + reverse(s.slice(5,9))
+    + reverse(s.slice(9,11)) + reverse(s.slice(11));
+}
+
+const original = orbit("1110+-00--+---+");
+const dates = new Map(original.frames.map((s, i) => [s, i]));
+const visible = s => s.slice(0,9).replace(/-/g, "+");
+function alternative(t, position) {
+  const frame = original.frames[t];
+  const slots = Array.from({length: 15}, (_, i) => i).filter(i => "+-".includes(frame[i]));
+  const j = slots[position];
+  const start = frame.slice(0,j) + opposite(frame[j]) + frame.slice(j+1);
+  const other = orbit(start);
+  const inverted = opposite(start);
+  const reflected = !dates.has(inverted) && dates.has(mirror(inverted));
+  const date = dates.get(reflected ? mirror(inverted) : inverted);
+  const mismatch = other.frames.findIndex((s, i) =>
+    visible(s) !== visible(original.frames[(t+i)%original.frames.length]));
+  return {...other, t, date, reflected, mismatch, sign: frame[j]};
+}
+
+function survivors(t) {
+  let states = Array.from({length: 512}, (_, mask) =>
+    original.frames[t].replace(/[+-]/g, () => {
+      const c = mask & 1 ? "-" : "+";
+      mask >>= 1;
+      return c;
+    }));
+  const counts = [states.length];
+  for (let i = 1; i <= 31; i++) {
+    const goal = visible(original.frames[t+i]);
+    states = states.map(step).filter(s => visible(s) === goal);
+    counts.push(states.length);
+  }
+  return counts;
+}
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const number = n => n.toLocaleString("en-US").replace("-", "−");
+const symbols = s => s.replace(/-/g,"−").replace(/0/g,"×");
+const points = [[200,48],[345,244],[55,244]];
+const runs = [[replay(0,"ABC"), replay(2,"ACB")],
+              [replay(1,"ABC"), replay(1,"ACB")],
+              [replay(0,"ABC",true), replay(2,"ACB",true)],
+              [replay(0,"ABC",true), replay(1,"ACB",true)]];
+let timer = null;
+
+function line(a,b,ink,width) {
+  return '<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+
+    '" stroke="'+ink+'" stroke-width="'+width+'"/>';
+}
+
+function diagram(id, run, t) {
+  const s = run.frames[t];
+  const ready = [...houses].filter((_,i) => s.cw[(i+2)%3] && s.ccw[i]);
+  $(id+"Ready").textContent = "Ready · " + ready.join(" ");
+  const turn = t === 0 ? 0 : (t-1) % 3 + 1;
+  const a11y = [];
+  let svg = "";
+  $(id+"Order").innerHTML = [...run.order].map((x,i) =>
+    '<span class="'+(i < turn ? "done" : "")+'">'+x+'</span>').join("");
+  for (let i = 0; i < 3; i++) {
+    const a = points[i], b = points[(i+1)%3];
+    const x = b[0] - a[0], y = b[1] - a[1];
+    const angle = Math.atan2(y,x)*180/Math.PI;
+    const accent = i === 1 ? "var(--gold)" : "#668a91";
+    svg += line(a,b,accent,3);
+    // Both arrows point along the road. The head of a queue is nearest its receiver.
+    const envelopes = s.cw[i] + reverse(s.ccw[i]);
+    for (let j = 0; j < 2; j++) {
+      const positive = j < s.cw[i].length;
+      const fraction = j ? .66 : .34;
+      const cx = a[0]+x*fraction, cy = a[1]+y*fraction;
+      const blank = envelopes[j] === "0";
+      const color = blank ? "var(--gold)" : "var(--mist)";
+      a11y.push(symbols(envelopes[j])+" to "+houses[positive ? (i+1)%3 : i]);
+      svg += '<g transform="translate('+cx+' '+cy+')">'+
+        '<path transform="rotate('+(angle+(positive ? 0 : 180))+')" d="M25 -9 L37 0 L25 9 Z" fill="'+color+'"/>'+
+        '<rect x="-19" y="-15" width="38" height="30" rx="5" fill="'+(blank ? "var(--night)" : color)+'" stroke="'+color+'" stroke-width="2.5"/>'+
+        '<text text-anchor="middle" fill="'+(blank ? color : "var(--night)")+'" style="font:bold 26px monospace" y="9">'+symbols(envelopes[j])+'</text></g>';
+    }
+  }
+  points.forEach(([x,y],i) => {
+    const active = t && run.order[(t-1)%3] === houses[i];
+    svg += '<g transform="translate('+x+' '+y+')">'+
+      '<circle r="40" fill="'+(active ? "var(--mist)" : "var(--night)")+'" stroke="'+(active ? "var(--mist)" : "#9ababe")+'" stroke-width="2"/>'+
+      '<text text-anchor="middle" fill="'+(active ? "var(--night)" : "white")+'" style="font:600 27px sans-serif" y="-2">'+houses[i]+'</text>'+
+      '<text text-anchor="middle" fill="'+(active ? "var(--night)" : "var(--mist)")+'" style="font:bold 24px monospace" y="24">'+symbols(s.ink[i])+'</text></g>';
+  });
+  $(id).innerHTML = svg;
+  $(id).setAttribute("aria-label", run.order + ". " + a11y.join(", "));
+}
+
+const emptyLead = $("lead").textContent;
+function drawRoad() {
+  const split = $("split").checked, full = $("full").checked, t = Number($("time").value);
+  const [l,r] = runs[2*full + Number(split)];
+  const length = l.frames.length - 1;
+  $("lead").textContent = full ?
+    "Try a new opening with six letters. Every door changes sign at every visit. Can the houses tell which order they worked in?" : emptyLead;
+  $("time").max = length;
+  diagram("left", l, t);
+  diagram("right", r, t);
+  $("leftLabel").textContent = split && !full ? "B can precede C" : "B must precede C";
+  $("rightLabel").textContent = split ? "C can precede B" : "C must precede B";
+  $("elapsed").textContent = t + " / " + length;
+  $("rule").textContent = full ? (split ?
+    "Keep the left film. On the right, give B and C a minus each to secure the first visit. Step through the second." :
+    "On BC the minus travels ahead of the plus. Every door changes sign at every visit. Now try splitting the pair.") :
+    (split ? "Both films now start in the same state. We can choose either order." :
+    "BC is the gold road. At the opening both empties go to B on the left and to C on the right.");
+  const p = Math.max(0,Math.floor((t-1)/3));
+  $("receiptTitle").textContent = "Visit " + (p+1) + " of " + length/3;
+  const extra = $("waiting").checked;
+  $("extra").hidden = $("contact").hidden = !extra;
+  $("contact").textContent = split ?
+    "The additional column reads the queues in these two particular orders of service." :
+    "On the left the answer is always yes. On the right, after two services all three houses are ready. Whoever goes next has exactly one envelope at each entrance.";
+  const state = x => "<b>"+(x[0]==="1" ? "Thru" : "Back")+"</b> "+symbols(x.slice(1));
+  const compare = (a,b) => a === b ? "<td>"+a+"</td>" :
+    '<td class="changed">'+a+"<br>"+b+"</td>";
+  $("receipts").innerHTML = l.records.map((word,i) => {
+    const cells = word[p].map((v,k) => {
+      const show = k === 0 || k === 3 ? state : symbols;
+      return compare(show(v), show(r.records[i][p][k]));
+    });
+    if (extra) cells.push(compare(...[l,r].map(run => run.waiting[i][p] ? "Yes" : "No")));
+    return "<tr><th>"+houses[i]+"</th>"+cells.join("")+"</tr>";
+  }).join("");
+  const same = JSON.stringify(l.records) === JSON.stringify(r.records);
+  $("status").textContent = same ? (full ?
+    "All six ordinary receipts match. These two visits repeat forever." :
+    "All 342 ordinary receipts match, including the blanks.") :
+    (p === 0 ? "All three first visits agree." : "B and C each need a plus. Each gets a minus.");
+}
+
+function pause() {
+  clearInterval(timer);
+  timer = null;
+  $("play").textContent = "Play";
+}
+function tick() {
+  const t = Number($("time").value);
+  $("time").value = t === Number($("time").max) ? 0 : t + 1;
+  if (t + 1 === Number($("time").max)) pause();
+  drawRoad();
+}
+$("play").onclick = () => {
+  if (timer !== null) return pause();
+  if ($("time").value === $("time").max) $("time").value = 0;
+  tick();
+  if ($("time").value !== $("time").max) {
+    $("play").textContent = "Pause";
+    timer = setInterval(tick, 650);
+  }
+};
+$("next").onclick = () => { pause(); tick(); };
+$("reset").onclick = () => { pause(); $("time").value = 0; drawRoad(); };
+$("time").oninput = () => { pause(); drawRoad(); };
+$("waiting").onchange = drawRoad;
+$("split").onchange = $("full").onchange = () => { pause(); $("time").value = 0; drawRoad(); };
+drawRoad();
+
+let choice = 5;
+let alternatives;
+const counts = openings.map(survivors);
+const titles = [];
+for (let i = 0; i < 3; i++) {
+  const home = houses[i];
+  const label = document.createElement("strong");
+  label.textContent = home;
+  $("choices").append(label);
+  for (const j of [i, 3+i*2, 4+i*2]) {
+    const button = document.createElement("button");
+    const from = houses[(i + (j % 2 ? 2 : 1))%3];
+    titles[j] = j < 3 ? "Letter at " + home : "Door at " + home + " from " + from;
+    button.textContent = j < 3 ? "At "+home : "From "+from;
+    button.setAttribute("aria-label", titles[j]);
+    button.dataset.index = j;
+    button.onclick = () => choose(j);
+    $("choices").append(button);
+  }
+}
+function choose(j) {
+  choice = j;
+  for (const b of $("choices").querySelectorAll("button"))
+    b.setAttribute("aria-pressed", Number(b.dataset.index) === j);
+  $("selected").textContent = titles[j] + " · Turn over this sign and leave the other eight alone.";
+  alternatives = openings.map(t => alternative(t,j));
+  results();
+}
+function barcode(alt, align) {
+  const match = align && alt.date !== undefined;
+  const start = match ? alt.date : alt.t;
+  let svg = '<svg class="barcode" viewBox="0 0 260 64" aria-hidden="true">';
+  for (let i = 0; i < 52; i++) {
+    const a = original.frames[(start+i)%original.frames.length];
+    let b = alt.frames[i%alt.frames.length];
+    if (match) b = opposite(alt.reflected ? mirror(b) : b);
+    for (let j = 0; j < 3; j++) {
+      for (const [s,offset] of [[a,0],[b,36]]) {
+        const ink = s[j] === "0" ? "#d9ded6" : b[j] !== a[j] && offset ? "var(--rust)" : "var(--teal)";
+        svg += '<rect x="'+(i*5)+'" y="'+(offset+j*10)+'" width="4" height="8" fill="'+ink+'"/>';
+      }
+    }
+  }
+  return svg + "</svg>";
+}
+function results() {
+  const align = $("align").checked;
+  $("results").innerHTML = alternatives.map(alt => {
+    const matched = align && alt.date !== undefined;
+    const name = !align ? "Dates fixed" : !matched ? "Different journey" :
+                 alt.reflected ? "Reflected journey" : "Same journey";
+    const note = matched ? "Match at "+number(alt.date)+". Rename the signs"+
+      (alt.reflected ? " and reflect." : ".") : "First visible difference after "+alt.mismatch+
+      (alt.mismatch === 1 ? " step." : " steps.");
+    return '<article class="panel"><span class="tag">Frame '+number(alt.t)+' · '+
+      symbols(alt.sign)+" → "+symbols(opposite(alt.sign))+'</span><h3>'+name+'</h3>'+
+      '<span class="score">'+(alt.net>0 ? "+" : "")+number(alt.net)+'</span> net per road<br>'+
+      '<small>Return in '+number(alt.frames.length)+' frames</small>'+
+      barcode(alt,align)+'<p class="result-line">'+note+'</p></article>';
+  }).join("");
+}
+function survivorsAtDate() {
+  const n = Number($("look").value);
+  $("steps").textContent = n;
+  $("dateLabels").innerHTML = counts.map((row,i) => "<span>Frame "+number(openings[i])+
+    "<b>"+row[n]+"</b>signings left</span>").join("");
+}
+$("align").onchange = results;
+$("look").oninput = survivorsAtDate;
+function route() {
+  pause();
+  const signs = location.hash === "#signs";
+  $("road").hidden = signs;
+  $("signs").hidden = !signs;
+  for (const id of ["roadLink","signLink"]) $(id).removeAttribute("aria-current");
+  $(signs ? "signLink" : "roadLink").setAttribute("aria-current","page");
+  document.title = (signs ? "Change any one" : "The empty road") + " · Swirl";
+  if (signs && !alternatives) { choose(choice); survivorsAtDate(); }
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
