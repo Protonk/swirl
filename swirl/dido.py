@@ -471,6 +471,16 @@ def read_invitations(reports):
     raise ValueError("a traveller has yet to find a mark")
 
 
+def house_signal(last_three, leaving):
+    """The two doors of one house are bits 1 and 2. Both together give 3.
+
+    The switch can use the outgoing side after routing its mail. Only
+    nonempty calls have entries. On reused paper the entries are sums mod 2
+    on the two wires, and need no longer spell the three actual visits.
+    """
+    return leaving in (1, 2) and last_three == (leaving, 3, leaving)
+
+
 def gaze_candidates(tapes, looks):
     """Index cyclic calibration tapes by words. The clock starts at any knock.
 

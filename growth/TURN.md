@@ -6,6 +6,8 @@ Set seven letters shuttling back and forth between seven houses. Tonight every l
 
 **Which verdict would you trust if every map in the meantime had a break in it?**
 
+[Let the houses act on what they hear.](HOUSE.md) What happens to the current when a house can exchange its exits on the evidence of its last three visits?
+
 ## Deal
 
 Keep the two acts of [the growing post](README.md). A junction with two arrivals sends both letters on their appointed way, then exchanges the two exits for next time. A letter halfway down a road has a private wait. A house lights its lamp if either entrance is occupied, just before departure.

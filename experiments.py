@@ -8,6 +8,7 @@ from growth.appointments import show_appointments
 from growth.callers import show_callers
 from growth.clearance import show_clearance
 from growth.exposures import show_exposures
+from growth.house import show_house
 from growth.invitations import show_invitations
 from growth.laps import show_post
 from growth.lens.faces import show_faces
@@ -131,6 +132,7 @@ if __name__ == "__main__":
     show_exposures()
     show_reunion()
     show_turn()
+    show_house()
     show_appointments()
     show_returns()
     show_peg()
