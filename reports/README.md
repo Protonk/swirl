@@ -3,6 +3,7 @@
 For a first game, start at [Take the next deal](../onboarding/README.md). The reports include worked answers.
 
 * [Run a flight](flight/README.md) gives the reader desk, order assignments, optional reminders and scoring procedure.
+* [No village is a moment](fable-05/README.md) gives a mathematician and a physicist the same post. Five comparisons at one door recover a relation between marks two villages apart.
 * [A letter from the other end of time](fable-04/README.md) brings two fresh Fable visitors to the circles and the chairs. One recovers about four binary places in a trial. The other lets Alice write to Dido out of a childhood that Dido has yet to reach.
 * [Can you change just one bit?](street-01/README.md) follows twelve readers into a triangle, a shear and a street. One reader’s two reversed verdicts supplied a second experiment.
 * [TABANRNG](tabanrng/README.md) follows two walks whose first 190,536 halving reports agree. A sixteen-sector dial separates them at tick 16,867. [What the clock kept](../figures/tabanrng.html) compares their records with a seeded generator.
