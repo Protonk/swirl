@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#020612">
+  <title>Do we see the same sky?</title>
+  <link rel="stylesheet" href="night.css">
+  <script src="fine-passage.js" defer></script>
+  <script src="circuits.js" defer></script>
+  <script src="flow.js" defer></script>
+  <script src="roads.js" defer></script>
+  <script src="star.js" defer></script>
+  <script src="ink.js" defer></script>
+  <script src="joints.js" defer></script>
+  <script src="field.js" defer></script>
+  <script src="night.js" defer></script>
+</head>
+<body>
+  <main>
+    <canvas id="sky" aria-label="A sky lit by one hidden star. The sight stays on the star as the trails pass above the horizon."></canvas>
+    <div class="caption">
+      <h1>Do we see <br>the <em>same sky?</em></h1>
+      <p>I don’t know, ask Whitman or the learn’d astronomer.</p>
+      <div class="controls">
+        <button type="button" id="reset">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1.65 7M4 4v6h6"/></svg>
+          Reset generation
+        </button>
+        <button type="button" id="watch" aria-controls="sky" aria-keyshortcuts="Space">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l14-8Z"/></svg>
+          <span>Play</span>
+        </button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
