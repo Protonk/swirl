@@ -3,8 +3,10 @@
 'use strict';
 const assert=require('node:assert/strict');
 const road=require('./road.js'), plate=require('./plate.js');
+const threads=require('./threads.js');
 const {size:N,directions:B}=road, {W,H}=plate;
-const lines=plate.receive();
+const lines=plate.receive(), book=threads.receive();
+const grid=threads.geometry(1360,800);
 
 // Build the road again with the odd increments, then inspect every path
 // from its sending end, independently of the backwards search in look().
@@ -48,14 +50,16 @@ function gcd(x,y) { return y ? gcd(y,x%y) : x; }
 
 let total=0, least=N, most=0, aligned=0;
 const lights=[], senders=new Set(), peaks=[];
+const strides=[];
 for(let eye=0;eye<N;eye++) {
-  const received=new Uint8Array(N), rays=new Map(), offsets=[];
+  const received=new Uint16Array(N), rays=new Map(), offsets=[];
+  strides.push(received);
   const counts=road.look(eye,(slot,d)=>{
     const last=(eye+d)%N, dx=X[last]-X[eye], dy=Y[last]-Y[eye];
     assert.equal(slot,sector(dx,dy));
     const source=(eye+4*d)%N;
     assert.ok(source!==eye && !received[d]);
-    received[d]=1;
+    received[d]=slot+1;
     senders.add(source);
     const g=gcd(Math.abs(dx),Math.abs(dy)), key=(dx/g)+','+(dy/g);
     const n=(rays.get(key)||0)+1;
@@ -74,12 +78,12 @@ for(let eye=0;eye<N;eye++) {
     assert.equal(counts[j],row.counts[(j+(eye>=plate.lap ? B/2 : 0))%B]);
     // Put this ant under a pointer at a different height on every trial.
     // Move the whole picture across both joins, then read the selected bin.
-    const offset=(eye+3*j)%512;
-    const time=(eye+offset+.5)%N;
-    const pick=plate.sample(lines,time,512,(j+.5)/B,1-offset/512);
+    const offset=(eye+3*j)%grid.h;
+    const first=(grid.y[eye]-offset+grid.height)%grid.height;
+    const pick=grid.pick(first,{x:(j+.5)/B,y:1-(offset+.5)/grid.h});
     assert.equal(pick.k,eye);
-    assert.equal(pick.slot,j);
-    assert.equal(pick.n,counts[j]);
+    assert.equal(pick.s,j);
+    assert.equal(book.rows[pick.k][pick.s],counts[j]);
     if (counts[j]>=56) peaks.push([eye,j,counts[j]]);
   }
   const n=counts.reduce((s,x)=>s+x,0);
@@ -93,9 +97,39 @@ for(let eye=0;eye<N;eye++) {
 assert.deepEqual([senders.size,total,least,most,aligned],[2048,421836,145,295,3]);
 assert.deepEqual(peaks,[[243,42,56],[781,86,56],[1267,170,56],[1805,214,56]]);
 console.log('All four-leg paths checked both ways. Reports per eye',least,'to',most,'total',total);
-assert.equal(plate.sample(lines,0,512,0,0).k,N-512);
-assert.equal(plate.sample(lines,0,512,1,1).slot,B-1);
+assert.equal(grid.pick(0,{x:0,y:0}).k,grid.owner[grid.h-1]);
+assert.deepEqual(grid.pick(0,{x:1,y:1}),{k:0,s:B-1,j:grid.h-1});
 console.log('All',N*B,'choices of eye and direction match the incoming reports.');
+
+// Each stroke starts and ends at the messenger's own bearing unless the
+// same stride succeeds in the same mark next door, even at the lap seam.
+let joins=0;
+for(let k=0;k<N;k++) {
+  const used=new Uint16Array(B);
+  road.look(k,(s,d,side,r)=>{
+    const i=3*used[s]++, stroke=book.paths[k][s];
+    const p=(B*side/(4*r)+.5)%1;
+    assert.ok(Math.abs(stroke[i+1]-p)<1e-12);
+    for(const sign of [-1,1]) {
+      const neighbour=(k+sign+N)%N;
+      const joined=strides[neighbour][d]===s+1;
+      let end=p;
+      if(joined) {
+        if(sign>0)joins++;
+        const a=(neighbour+d)%N;
+        const dx=road.x[a]-road.x[neighbour],dy=road.y[a]-road.y[neighbour];
+        const radius=Math.abs(dx)+Math.abs(dy);
+        // Measure the fraction along the current edge in this quadrant.
+        const along=dx*dy>=0 ? Math.abs(dy) : Math.abs(dx);
+        end=(p+(B*along/(4*radius)+.5)%1)/2;
+      }
+      assert.ok(Math.abs(stroke[i+1+sign]-end)<1e-12);
+    }
+  });
+}
+assert.equal(joins,232808);
+assert.equal(book.totals.links,joins);
+console.log(joins,'joins between successive reports from the same messenger.');
 
 // The same traveller keeps the same offset from the eye as everyone moves.
 assert.equal(lights[198].length+lights[279].length,0);
@@ -116,6 +150,48 @@ function company(k) {
 const first=company(199);
 for(const ant of company(278)) assert.ok(!first.has(ant));
 console.log('Slot 42 stays lit for 80 steps. No carrier in common at the ends.');
+
+// Keep the arrivals, the integrated ink and the mean grey separate.
+// Compare the same viewport at 1x and 2x and check a phone in portrait.
+for (const [w,h,peak] of [[1360,800,243],[2720,1600,244],[1170,2532,243]]) {
+  const g=threads.geometry(w,h);
+  for(let k=0;k<N;k++) {
+    const first=(g.y[k]+g.height-Math.floor(h/2))%g.height;
+    const point={x:.5,y:(h-Math.floor(h/2)-.5)/h};
+    for(const step of [1,10,-1,-10]) {
+      const cursor={...point};
+      g.shift(first,cursor,step,step);
+      const next=g.pick(first,cursor);
+      assert.equal(next.k,(k-step+N)%N);
+      assert.equal(next.s,B/2+step);
+    }
+  }
+  for (const local of [true,false]) {
+    const ink=new Float64Array(N*B);
+    const beforeRounding=new Float64Array(N);
+    const film=threads.expose(book,g,local,(k,s,mass,area)=>{
+      ink[k*B+s]+=mass;
+      if(s===42)beforeRounding[k]+=area*255*Math.sqrt(mass/(mass+24*area));
+    });
+    let brightest=-1, step=-1;
+    for(let k=0;k<N;k++) for(let s=0;s<B;s++) {
+      const count=book.rows[k][s];
+      assert.ok(Math.abs(ink[k*B+s]-count)<1e-10);
+      let sum=0;
+      for(let j=g.y[k];j<g.y[k+1];j++) for(let i=g.x[s];i<g.x[s+1];i++)
+        sum+=film[j*w+i];
+      assert.equal(sum>0,count>0);
+      if(s===42 && k>=198 && k<=279) {
+        const grey=sum/((g.x[s+1]-g.x[s])*(g.y[k+1]-g.y[k]));
+        if(grey>brightest){ brightest=grey; step=k; }
+      }
+    }
+    assert.equal(step,peak);
+    const patch=beforeRounding.slice(198,280);
+    assert.equal(198+patch.indexOf(Math.max(...patch)),peak);
+    console.log(w,h,local?'local':'fine','peak mean grey in slot 42 at',step);
+  }
+}
 
 // Compare the raw readings, the two low-resolution ink samples under each
 // pair of rows, then all RGB channels of the corresponding 6 by 2 patch.

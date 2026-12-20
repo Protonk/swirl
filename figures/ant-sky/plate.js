@@ -1,5 +1,5 @@
 // One phase stamp per eye. Half a lap later every sight turns half a turn.
-// This lets the photograph and the movable reader reuse the first 1,024 lines.
+// The colour print can therefore reuse the first 1,024 lines.
 const SkyPlate = (() => {
   'use strict';
   const {size, directions, look} = typeof module==='undefined' ? AntSky : require('./road.js');
@@ -13,24 +13,15 @@ const SkyPlate = (() => {
     return (k ^ k>>>16) >>> 0;
   }
 
-  function receive() {
+  function receive(atMarks=false) {
     return Array.from({length:lap}, (_,eye) => {
       const rays = [];
       const counts = look(eye, (slot, d, side, r) => {
         // Leave half a receptor at the cut so slot zero prints whole.
-        rays.push((side/(4*r)+.5/directions)%1, slot);
+        rays.push(atMarks ? (slot+.5)/directions : (side/(4*r)+.5/directions)%1, slot);
       });
       return {counts, rays:new Float32Array(rays)};
     });
-  }
-
-  // Invert the projection before looking at any developed pixel. At the
-  // half-lap seam, apply the same half-turn to the eye as to the picture.
-  function sample(lines,time,span,x,y) {
-    const k=Math.floor(time-(1-y)*span)&(size-1);
-    const slot=Math.max(0,Math.min(directions-1,Math.floor(x*directions)));
-    const counts=lines[k%lap].counts, turn=k>=lap ? directions/2 : 0;
-    return {k,slot,counts,turn,n:counts[(slot+turn)%directions]};
   }
 
   // The upper and lower edges meet with the two halves exchanged. Even the
@@ -141,6 +132,47 @@ const SkyPlate = (() => {
     return film;
   }
 
-  return {receive, sample, print, develop, expose, deposit, index, lap, fleck, W, H};
+  function surface(w,h) {
+    const canvas=document.createElement('canvas');
+    canvas.width=w; canvas.height=h;
+    return canvas;
+  }
+
+  function ground(w,h) {
+    const page=surface(w,h);
+    const g=page.getContext('2d');
+    const grad=g.createLinearGradient(0,0,w,h);
+    grad.addColorStop(0,'#030613');
+    grad.addColorStop(.47,'#09162b');
+    grad.addColorStop(1,'#050a18');
+    g.fillStyle=grad;
+    g.fillRect(0,0,w,h);
+    const grain=g.getImageData(0,0,w,h);
+    for(let i=0;i<w*h;i++) {
+      const delta=(fleck(i)&31)/4-4;
+      for(let c=0;c<3;c++) grain.data[4*i+c]+=delta;
+    }
+    g.putImageData(grain,0,0);
+    return page;
+  }
+
+  // Each half-lap is a copy of the same print, shifted half a turn.
+  function draw(c,paper,film,time,pitch) {
+    const {width:w,height:h}=paper;
+    c.drawImage(paper,0,0);
+    c.save();
+    c.globalCompositeOperation='lighter';
+    const tile=Math.floor(time/lap);
+    for(let i=tile;i<=tile+1;i++) {
+      const base=h+(time-i*lap)*pitch;
+      if(base<=0)break;
+      const x=i%2===0 ? 0 : -w*.5;
+      c.drawImage(film,x,base-lap*pitch,w,lap*pitch);
+      if(x)c.drawImage(film,x+w,base-lap*pitch,w,lap*pitch);
+    }
+    c.restore();
+  }
+
+  return {receive, print, develop, expose, deposit, index, lap, fleck, W, H, ground, draw};
 })();
 if (typeof module !== 'undefined') module.exports = SkyPlate;

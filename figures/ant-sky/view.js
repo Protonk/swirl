@@ -1,109 +1,114 @@
-// Each line is a different eye, and each column a compass division.
-const View = (() => {
+// The drawings and the reader use the same row of the walk.
+const View=(()=>{
   'use strict';
-  const {lap,fleck,sample}=SkyPlate;
-  const {directions}=AntSky;
+  const {size:N,directions:B}=AntSky;
+  const palette=Uint32Array.from({length:256},(_,i)=>0xff000000+i*0x10101);
 
-  function surface(w,h) {
-    const canvas=document.createElement('canvas');
-    canvas.width=w; canvas.height=h;
-    return canvas;
-  }
+  function make(){
+    const book=Threads.receive();
+    const prints=[];
+    const mode={art:false,marks:false,local:true,lens:false};
+    let g,scale,raster,bytes,plain,divided,coarse,film,paper;
 
-  function ground(w,h) {
-    const page=surface(w,h);
-    const g=page.getContext('2d');
-    const grad=g.createLinearGradient(0,0,w,h);
-    grad.addColorStop(0,'#030613');
-    grad.addColorStop(.47,'#09162b');
-    grad.addColorStop(1,'#050a18');
-    g.fillStyle=grad;
-    g.fillRect(0,0,w,h);
-    const grain=g.getImageData(0,0,w,h);
-    for(let i=0;i<w*h;i++) {
-      const delta=(fleck(i)&31)/4-4;
-      for(let c=0;c<3;c++) grain.data[4*i+c]+=delta;
+    function resize(w,h,s){
+      scale=s;
+      g=Threads.geometry(w,h);
+      raster=new ImageData(w,h);
+      bytes=new Uint32Array(raster.data.buffer);
+      plain=divided=coarse=paper=null;
+      update();
     }
-    g.putImageData(grain,0,0);
-    return page;
-  }
-
-  function gleam() {
-    const light=surface(80,80);
-    const g=light.getContext('2d');
-    const grad=g.createRadialGradient(40,40,0,40,40,40);
-    for(const [f,color] of [[0,'#fffee2'],[.09,'#ffeab7ce'],[.28,'#ffb4646e'],[.6,'#ff81531f'],[1,'#ea5b1800']])
-      grad.addColorStop(f,color);
-    g.fillStyle=grad;
-    g.fillRect(0,0,80,80);
-    return light;
-  }
-
-  function make() {
-    const lines=SkyPlate.receive(), film=SkyPlate.print(lines);
-    const bank=Shore.bank(), spark=gleam();
-    let w,h,paper,span,pixel;
-
-    function resize(width,height,scale) {
-      w=width; h=height; pixel=scale;
-      paper=ground(w,h);
-      span=Math.min(700,Math.round(245+245*h/w));
-    }
-
-    function sky(c,time) {
-      c.drawImage(paper,0,0);
-      c.save();
-      c.globalCompositeOperation='lighter';
-      const scale=h/span;
-      const t=Math.floor(time/lap);
-      for (let tile=t;tile>=t-1;tile--) {
-        const base=h+((tile+1)*lap-time)*scale;
-        if (base<=0) continue;
-        const x=tile%2===0?0:-w*.5;
-        c.drawImage(film,x,base-lap*scale,w,lap*scale);
-        if (x) c.drawImage(film,x+w,base-lap*scale,w,lap*scale);
+    function update(){
+      if(mode.art){
+        if(!paper)paper=SkyPlate.ground(g.w,g.h);
+        const index=Number(mode.marks);
+        if(!prints[index])prints[index]=SkyPlate.print(SkyPlate.receive(mode.marks));
+        film=prints[index];
+      }else if(mode.marks){
+        if(!coarse){
+          coarse=new Uint8Array(g.w*N);
+          for(let k=0;k<N;k++)for(let i=0;i<B;i++)
+            coarse.fill(Threads.shade(book.rows[k][i]),k*g.w+g.x[i],k*g.w+g.x[i+1]);
+        }
+        film=coarse;
+      }else if(mode.local){
+        if(!divided)divided=Threads.expose(book,g,true);
+        film=divided;
+      }else{
+        if(!plain)plain=Threads.expose(book,g,false);
+        film=plain;
       }
-      c.restore();
     }
-
-    function sight(c,reading,y) {
-      const {counts,turn,slot,n}=reading;
-      const unit=w/directions, x=(slot+.5)*unit;
-      c.save();
-      c.fillStyle='#71674e';
-      c.fillRect(0,y-pixel/2,w,pixel);
-      c.globalCompositeOperation='lighter';
-      for (let i=0;i<directions;i++) {
-        if (!counts[i]) continue;
-        const at=((i+turn)%directions+.5)*unit;
-        const d=Math.sqrt(counts[i])*Math.min(18*pixel,unit*4);
-        c.drawImage(spark,at-d/2,y-d/2,d,d);
+    function change(code){
+      switch(code){
+        case 'KeyC':mode.art=!mode.art;break;
+        case 'KeyD':mode.marks=!mode.marks;break;
+        case 'KeyP':
+          if(mode.art||mode.marks)mode.art=mode.marks=false;
+          else mode.local=!mode.local;
+          break;
+        case 'KeyL':mode.lens=!mode.lens;break;
       }
-      c.restore();
-      bank(c,counts,turn,w,h,y,slot);
-      const sign=y>h*.5 ? -1 : 1;
-      const gap=Math.min(h*.35,Math.max(68*pixel,Math.min(unit*25,h*.25)));
-      c.fillStyle='#ffdc9d';
-      c.fillRect(x-pixel/2,y+sign*gap,pixel,-sign*14*pixel);
-      c.beginPath(); c.arc(x,y+sign*gap,1.8*pixel,0,2*Math.PI); c.fill();
-      c.font='italic '+19*pixel+'px Georgia, serif';
-      c.textAlign='center'; c.textBaseline='middle';
-      const msg=n===1?'1 arrival':n+' arrivals', pad=c.measureText(msg).width/2+10*pixel;
-      c.fillText(msg,Math.max(pad,Math.min(w-pad,x)),y+sign*(gap+18*pixel));
+      update();
     }
-
-    function draw(c,time,veil,point) {
-      sky(c,time);
-      if (veil<=0) return;
+    function reading(c,first,point){
+      const {w,h}=g;
+      const {k,s,j}=g.pick(first,point);
+      const line=book.rows[k],cuts=g.x,n=line[s];
+      c.fillStyle='black';c.fillRect(0,0,w,h);
+      const sign=j<h/2?1:-1,pitch=Math.min(h*.006,5*scale);
+      for(let m=0;m<B;m++) {
+        const a=cuts[m],b=cuts[m+1],len=line[m];
+        if(!len)continue;
+        const off=Math.max(0,Math.floor((b-a)*.2));
+        c.fillStyle=m===s?'#fff':'#bbb';
+        const top=Math.round(Math.max(pitch*.5,Math.min(h-pitch*(len-.5),j-pitch*(len-1)/2)));
+        for(let z=0;z<len;z++)c.fillRect(a+off,Math.round(top+pitch*z),Math.max(1,b-a-2*off),Math.max(1,Math.round(pitch*.52)));
+      }
+      const x=(cuts[s]+cuts[s+1])*.5;
+      const gap=Math.max(32*scale,Math.min(h*.31,pitch*Math.max(...line)*.56+20*scale));
+      const at=j+sign*gap;
+      c.fillStyle='white';
+      c.fillRect(Math.floor(x),at,Math.max(1,Math.round(scale)),sign*8*scale);
+      const msg='Eye '+k+' · mark '+s+' · '+n+(n===1?' arrival':' arrivals');
+      c.font=(Math.min(16,w/scale/20)*scale)+'px Georgia, serif';
+      c.textAlign='center';c.textBaseline='middle';
+      const pad=c.measureText(msg).width/2+scale*8;
+      c.fillText(msg,Math.max(pad,Math.min(w-pad,x)),at+sign*25*scale);
+    }
+    function magnify(c,point){
+      const {w,h}=g;
+      const z=6,n=Math.floor(Math.min(.44*h,.44*w,320*scale)/z);
+      if(n<4)return;
+      const x=Math.round(point.x*(w-n)),y=Math.round(point.y*(h-n));
+      const u=Math.round(point.x*(w-n*z));
+      // Leave the enlarged patch clear of a fingertip, including at the edges.
+      const gap=Math.min(28*scale,h/2-n*z);
+      const v=Math.round(point.touch ? point.y*h+(point.y<.5?gap:-gap-n*z) : point.y*(h-n*z));
       c.save();
-      c.fillStyle='#020612';
-      c.globalAlpha=.93*veil;
-      c.fillRect(0,0,w,h);
-      c.globalAlpha=veil;
-      sight(c,sample(lines,time,span,point.x,point.y),point.y*h);
+      c.imageSmoothingEnabled=false;
+      c.drawImage(c.canvas,x,y,n,n,u,v,n*z,n*z);
+      c.strokeStyle='white';c.lineWidth=1;c.strokeRect(u-.5,v-.5,n*z+1,n*z+1);
       c.restore();
     }
-    return {resize,draw,span:()=>span};
+    function start(time){return Math.round(time*g.pitch)%g.height}
+    function shift(time,point,dx,dy){g.shift(start(time),point,dx,dy)}
+    function draw(c,time,alone,point){
+      const {w,h,pitch,owner}=g;
+      const first=start(time);
+      if(alone){reading(c,first,point);return}
+      if(mode.art)SkyPlate.draw(c,paper,film,first/pitch,pitch);
+      else{
+        for(let y=0,i=0;y<h;y++){
+          const j=g.row(first,y);
+          let x=(mode.marks?owner[j]:j)*w,stop=x+w;
+          while(x<stop)bytes[i++]=palette[film[x++]];
+        }
+        c.putImageData(raster,0,0);
+      }
+      if(mode.lens)magnify(c,point);
+    }
+    return {resize,draw,change,mode,shift};
   }
   return {make};
 })();
