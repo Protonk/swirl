@@ -1,5 +1,5 @@
 // One phase stamp per eye. Half a lap later every sight turns half a turn.
-// This lets both the photographer and the foreground reuse the first 1,024 lines.
+// This lets the photograph and the movable reader reuse the first 1,024 lines.
 const SkyPlate = (() => {
   'use strict';
   const {size, directions, look} = typeof module==='undefined' ? AntSky : require('./road.js');
@@ -22,6 +22,15 @@ const SkyPlate = (() => {
       });
       return {counts, rays:new Float32Array(rays)};
     });
+  }
+
+  // Invert the projection before looking at any developed pixel. At the
+  // half-lap seam, apply the same half-turn to the eye as to the picture.
+  function sample(lines,time,span,x,y) {
+    const k=Math.floor(time-(1-y)*span)&(size-1);
+    const slot=Math.max(0,Math.min(directions-1,Math.floor(x*directions)));
+    const counts=lines[k%lap].counts, turn=k>=lap ? directions/2 : 0;
+    return {k,slot,counts,turn,n:counts[(slot+turn)%directions]};
   }
 
   // The upper and lower edges meet with the two halves exchanged. Even the
@@ -132,6 +141,6 @@ const SkyPlate = (() => {
     return film;
   }
 
-  return {receive, print, develop, expose, deposit, index, lap, fleck, W, H};
+  return {receive, sample, print, develop, expose, deposit, index, lap, fleck, W, H};
 })();
 if (typeof module !== 'undefined') module.exports = SkyPlate;

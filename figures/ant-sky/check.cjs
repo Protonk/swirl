@@ -72,6 +72,14 @@ for(let eye=0;eye<N;eye++) {
   const row=lines[eye%plate.lap];
   for(let j=0;j<B;j++) {
     assert.equal(counts[j],row.counts[(j+(eye>=plate.lap ? B/2 : 0))%B]);
+    // Put this ant under a pointer at a different height on every trial.
+    // Move the whole picture across both joins, then read the selected bin.
+    const offset=(eye+3*j)%512;
+    const time=(eye+offset+.5)%N;
+    const pick=plate.sample(lines,time,512,(j+.5)/B,1-offset/512);
+    assert.equal(pick.k,eye);
+    assert.equal(pick.slot,j);
+    assert.equal(pick.n,counts[j]);
     if (counts[j]>=56) peaks.push([eye,j,counts[j]]);
   }
   const n=counts.reduce((s,x)=>s+x,0);
@@ -85,6 +93,9 @@ for(let eye=0;eye<N;eye++) {
 assert.deepEqual([senders.size,total,least,most,aligned],[2048,421836,145,295,3]);
 assert.deepEqual(peaks,[[243,42,56],[781,86,56],[1267,170,56],[1805,214,56]]);
 console.log('All four-leg paths checked both ways. Reports per eye',least,'to',most,'total',total);
+assert.equal(plate.sample(lines,0,512,0,0).k,N-512);
+assert.equal(plate.sample(lines,0,512,1,1).slot,B-1);
+console.log('All',N*B,'choices of eye and direction match the incoming reports.');
 
 // The same traveller keeps the same offset from the eye as everyone moves.
 assert.equal(lights[198].length+lights[279].length,0);

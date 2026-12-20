@@ -2,7 +2,7 @@
 // bank of beads are properties of this print, downstream of the observer.
 const Shore = (() => {
   'use strict';
-  const {lap, fleck}=SkyPlate;
+  const {fleck}=SkyPlate;
   const palette=[
     [22,43,74], [19,66,100], [14,95,132], [15,127,151],
     [32,156,153], [102,188,164], [239,171,92], [224,96,50], [182,56,38]
@@ -38,48 +38,28 @@ const Shore = (() => {
     return atlas;
   }
 
-  function bank(lines) {
+  // At each direction, lay out one grain per delivery. Close to an edge,
+  // move the stack inwards so a high count can still be read in full.
+  function bank() {
     const atlas=lacquer();
-    const cache=[];
-    function dress(phase) {
-      const {counts,rays}=lines[phase], beads=new Float32Array(6*rays.length/2);
-      for (let i=0,j=0;i<rays.length;i+=2) {
-        const n=counts[rays[i+1]], seed=fleck(phase*AntSky.size+i);
-        const a=(seed&1023)/1024, b=(seed>>>10&1023)/1024, f=(seed>>>20)/4096;
-        const swell=Math.min(1,Math.sqrt(n/40));
-        const tint=Math.min(8,Math.floor(8*swell+b*1.9-1.2));
-        beads[j++]=rays[i]; beads[j++]=1-.42*swell+(a-.5)*.13;
-        beads[j++]=.68+f*.76; beads[j++]=b-.5;
-        beads[j++]=cell*Math.floor(a*poses); beads[j++]=cell*tint;
-      }
-      return beads;
-    }
-
-    // Inverse perspective. Each new row belongs to the ant immediately
-    // ahead of the last. The rows meet the eye in that same order.
-    function draw(c,w,h,edge,time,reach) {
-      const scale=Math.min(1.7,Math.sqrt(w*h/1024000)), first=Math.floor(time)+1;
-      const depth=h-edge;
-      for (let k=first;k<=time+1.23*reach;k++) {
-        const phase=k&(lap-1), v=(k-time)/reach;
-        const near=v/(4-3*v), turn=k&lap ? .5 : 0;
-        const spread=w*(1+near*.6), bottom=depth*near;
-        const size=(2.5+25*near)*scale;
-        const beads=cache[phase] || (cache[phase]=dress(phase));
-        for (let j=0;j<beads.length;j+=6) {
-          let x=beads[j]+turn;
-          if(x>=1) x--;
-          const d=size*beads[j+2];
-          x=w*.5+(x-.5)*spread+beads[j+3]*near*18*scale;
-          if(x<-d || x>w+d) continue;
-          const y=edge+bottom*beads[j+1];
-          if(y>h+d) continue;
-          c.drawImage(atlas,beads[j+4],beads[j+5],cell,cell,x-d*.5,y-d*.5,d,d);
+    return (c,counts,turn,w,h,y,selected)=>{
+      const unit=w/counts.length, grain=Math.min(unit*1.12,h/52);
+      const pitch=Math.max(grain*.80,Math.min(2.5,unit*1.7));
+      for (let i=0;i<counts.length;i++) {
+        const n=counts[i];
+        if (!n) continue;
+        const slot=(i+turn)%counts.length;
+        const x=(slot+.5)*unit, step=Math.min(pitch,h/(n+1));
+        const height=(n-1)*step;
+        const top=Math.min(h-grain/2-height,Math.max(grain/2,y-height/2));
+        const color=slot===selected ? 7 : Math.min(6,2+Math.floor(Math.sqrt(n)));
+        for (let j=0;j<n;j++) {
+          const pose=fleck(i*AntSky.size+j)%poses;
+          c.drawImage(atlas,pose*cell,color*cell,cell,cell,
+            x-grain/2,top+j*step-grain/2,grain,grain);
         }
       }
-    }
-    return draw;
+    };
   }
-
   return {bank};
 })();
