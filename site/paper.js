@@ -7,7 +7,7 @@
   const {h, at, point, centre, crossing, width} = Fold;
   const road = new Passage.Road();
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const optIn = new URLSearchParams(location.search).get('motion') === 'on';
+  const animate = document.querySelector('button');
   const paper = '#faf8f1', pencil = '#99988e', ink = '#262b2a', red = '#db3921';
   const clamp = (t,a,b) => Math.min(b, Math.max(t,a));
   const ease = x => x<=0 ? 0 : x>=1 ? 1 : x*x*(3-2*x);
@@ -155,10 +155,9 @@
     }
   }
 
-  let frame, previous;
+  let frame, previous, moving;
   function tick(now) {
     frame = null;
-    const moving = optIn || !still.matches;
     if (moving && previous!=null) time += (now-previous)*.00062;
     previous = now;
     draw();
@@ -171,6 +170,11 @@
     cancelAnimationFrame(frame);
     frame = previous = null;
     queue();
+  }
+  function setMotion(optIn=false) {
+    moving = optIn || !still.matches;
+    animate.hidden = moving;
+    restart();
   }
   function resize() {
     w = canvas.clientWidth;
@@ -273,8 +277,12 @@
     e.preventDefault();
   });
   document.addEventListener('visibilitychange',restart);
-  still.addEventListener('change',restart);
+  still.addEventListener('change',() => setMotion());
+  animate.addEventListener('click', e => {
+    setMotion(true);
+    if (e.detail===0) canvas.focus({preventScroll:true});
+  });
   window.addEventListener('resize',resize);
   resize();
-  queue();
+  setMotion(new URLSearchParams(location.search).get('motion')==='on');
 })();

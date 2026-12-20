@@ -2,7 +2,9 @@
 
 [Watch](https://protonk.github.io/swirl/) or open [site/index.html](site/index.html) in a browser. The page works offline with the rest of `site/` beside it.
 
-Drag to let the meetings move on without you. Pinch or scroll to zoom. Double-tap or double-click to catch up. The arrow keys, `+`, `−` and Home do the same work. With Reduce Motion enabled the view holds still. [Opt into motion for this visit](https://protonk.github.io/swirl/?motion=on).
+Drag to let the meetings move on without you. Pinch or scroll to zoom. Double-tap or double-click to catch up. The arrow keys, `+`, `−` and Home do the same work.
+
+With Reduce Motion enabled the view starts still. Choose **Animate** beside *Swirl* to start the travellers where you’re looking, or [open the moving page](https://protonk.github.io/swirl/?motion=on). Your device settings stay the same.
 
 ## One more guest at 55
 

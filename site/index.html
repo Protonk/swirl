@@ -16,27 +16,40 @@
     [hidden] { display: none; }
     canvas { touch-action: none; cursor: grab; outline-offset: -4px; }
     canvas:active { cursor: grabbing; }
-    a {
+    footer {
       position: absolute;
       left: max(11px, 2vw, env(safe-area-inset-left));
       bottom: max(10px, 2vh, env(safe-area-inset-bottom));
+      display: flex; align-items: center;
+    }
+    a {
       color: inherit; padding: 10px 12px; text-decoration: none;
       font: italic clamp(23px, 2.15vw, 33px)/1.1 Georgia, 'Times New Roman', serif;
       letter-spacing: -.045em; -webkit-tap-highlight-color: transparent;
       text-shadow: 0 0 4px #faf8f1, 0 0 9px #faf8f1, 0 0 13px #faf8f1;
     }
     a:hover, a:focus-visible { color: #bd321e; }
+    button {
+      display: flex; align-items: center; gap: 7px; min-height: 44px;
+      padding: 0 12px; border: 0; background: #faf8f1; color: #ab321e;
+      font: 500 14px system-ui, sans-serif; cursor: pointer;
+    }
+    button::before { content: ''; border: 5px solid transparent; border-left: 8px solid; border-right: 0; }
+    button:hover { text-decoration: underline; text-underline-offset: 3px; }
     :focus-visible { outline: 2px solid #bd321e; }
   </style>
   <script defer src="passage.js"></script>
   <script defer src="fold.js"></script>
-  <script defer src="paper.js"></script>
+  <script defer src="paper.js?v=2"></script>
 </head>
 <body>
   <main>
     <img src="still.png" alt="A trail of red travellers crosses the spaces left behind by a receding field of triangular tables.">
     <canvas hidden tabindex="0" role="img" aria-label="In Passing. Travellers meet at triangular tables. Mirror pairs divide a table into four. Alike pairs leave a gap. Drag or use the arrow keys to pan. Pinch, scroll, or use plus and minus to zoom. Double-tap or press Home to follow the meetings again."></canvas>
-    <a href="https://github.com/Protonk/swirl" aria-label="Swirl on GitHub">Swirl</a>
+    <footer>
+      <a href="https://github.com/Protonk/swirl" aria-label="Swirl on GitHub">Swirl</a>
+      <button type="button" hidden title="Reduce Motion is on. Animate for this visit." aria-label="Animate for this visit">Animate</button>
+    </footer>
   </main>
 </body>
 </html>
