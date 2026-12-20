@@ -2,7 +2,7 @@
 
 > If you can tell me exactly what I will say next, can I still surprise you when I say it?
 
-[The slips](AFTER-YOU.md) · [The cut](MEETINGS.md#one-change-of-rule) · [In Passing](IN-PASSING.md) · [Replay](swirl/tomorrow.py) · [Checks](tests/test_tomorrow.py)
+[The slips](AFTER-YOU.md) · [The cut](MEETINGS.md#one-change-of-rule) · [Tables and travellers](TABLES.md) · [Replay](swirl/tomorrow.py) · [Checks](tests/test_tomorrow.py)
 
 Start with no tables. Alice has two slips. Dido knows the two openings. Alice puts one slip above the other under a cover. **Which one is on top?** That is the only choice Alice gets.
 
@@ -106,7 +106,7 @@ Dido can even dispense with the reflected opening. Move two copies of `(3,5)` ni
 
 Under [the arrival rule](swirl/tables.py) a traveller can sit only at a table already present. A completed meeting spends a table and restores it, replaces it with one other table, or leaves none. The stock can never increase. With every table removed, each unequal slip can go on adding forever. Even an exact coincidence of spoken numbers causes no contact by itself.
 
-Keep just 55 from [In Passing](IN-PASSING.md) and its two guests. Each cut restores 55, returns the two guests and sends away another `(34,55)`. Each departing slip says 89 next and then strictly larger numbers. The traffic continues, and all meetings are at 55.
+Keep just 55 from [Tables and travellers](TABLES.md) and its two guests. Each cut restores 55, returns the two guests and sends away another `(34,55)`. Each departing slip says 89 next and then strictly larger numbers. The traffic continues, and all meetings are at 55.
 
 Now give the players their ordinary two-slip join back. They have to choose whom to join and when. Without cuts, each such join reduces the number of slips by one. With the cut we can use a finite opening to make arbitrarily many working tables.
 

@@ -1,25 +1,50 @@
 # In Passing
 
-[Watch](https://protonk.github.io/swirl/) or open [site/index.html](site/index.html) in a browser. The page works offline with the rest of `site/` beside it.
+[Watch](https://protonk.github.io/swirl/) · [Animate with Reduce Motion enabled](https://protonk.github.io/swirl/?motion=on) · [The earlier tables and travellers](TABLES.md)
 
-Drag to let the meetings move on without you. Pinch or scroll to zoom. Double-tap or double-click to catch up. The arrow keys, `+`, `−` and Home do the same work.
+> Two travellers carry a pencil. When does its point meet its own mark?
 
-With Reduce Motion enabled the view starts still. Choose **Animate** beside *Swirl* to start the travellers where you’re looking, or [open the moving page](https://protonk.github.io/swirl/?motion=on). Your device settings stay the same.
+The round traveller moves, then the square one. Their pencil stretches between them. Halfway along it, a red point draws on the surface. On its next visit the point turns hollow and rubs out the stroke. A little pigment stays behind.
 
-## One more guest at 55
+Look for the small red ring. The first time the pencil gets back to it on the Klein bottle, the travellers have exchanged places. Look across at the torus. Where is the point?
 
-There is a guest waiting at every table on the road from 8 to 21 to 55 to 144 and on. Send a single extra guest to 55, the mirror of the one already there. [The cut](MEETINGS.md#one-change-of-rule) restores 55, sends two guests back to it and sets another traveller on the way to 144. Nobody comes from 8 or 21 to interfere. Each of the two short trips takes a finite time. The same meeting can happen again and again.
+The lines below the drawings lay out the two traces straight. One space from dot to dot is one move. The page opens partway through a stroke.
 
-We supply the waiting tables, the order of arrivals and the shape of the road. A table that meets two alike guests disappears. The pair leaves the Fibonacci road and the picture. Other travellers keep crossing the gap. The camera follows the first meetings at successive addresses. It comes in 169.82 seconds into this particular order and shows 0.62 seconds of it per second on screen.
+[![The two pencils on the torus and the Klein bottle](site/trace.png)](https://protonk.github.io/swirl/)
 
-## What the browser computes
+Drag either drawing to turn it. Pinch or scroll to zoom. When enlarged, pan with two fingers or Shift-drag. Double-tap or double-click to put it back. With a drawing focused, use the arrow keys, plus, minus and Home. The travellers keep going. With Reduce Motion enabled, choose **Animate** beside *Swirl* for this visit.
 
-At address $i$ let $e=F_{6+2i}$ and $y=F_{5+2i}$. Every arrival on this road has one of two forms, $(e,y)$ or $(y,e)$. Two ordinary moves take $(e,y)$ through $(e,e+y)$ to $(2e+y,e+y)$, preserving the larger side. The same holds in reflection. At a cut, the two returns fill opposite sides, and the traveller sent on has its larger entry on the right when it reaches the next table. That is why the [browser](site/passage.js) can use an index and a side for each arrival.
+## What the travellers can tell
 
-The [twenty-minute check](tests/test_passing.py) begins with 1,100 tables and runs the actual integer slips through [the table rule](swirl/tables.py). It uses the opening draws of [Openwork](swirl/openwork.py) with seed 787. The first 1,100 draws after the glaze choose the seated guests. The next draw begins the timing sequence. The browser keeps two positions in that sequence, so a glance down the road can prepare more tables without changing any dates.
+Follow the pencil on sheet 3 of [*When, Again?*](https://github.com/Protonk/widdershins/blob/main/papers/when-again/when-again.md#two-straight-roads). Put Alice on row zero at column zero. Put Dido on row one at column one. Each moves two columns right when her turn comes. Label the columns A, B, C and repeat.
 
-In that interval 725 addresses receive 197,783 visits. The [browser checks](tests/passing.cjs) compare the date, address, side and outcome of every visit against the [Python record](tests/passing.json), both in one run and in eighth-second steps while looking ahead. The live page keeps going past the check.
+~~~text
+moves       0    1    2    3    4    5    6
+seating    AB   CB   CA   BA   BC   AC   AB
+Alice       0    2    2    4    4    6    6
+Dido        1    1    3    3    5    5    7
+point      ½   1½   2½   3½   4½   5½   6½
+~~~
 
-The [fold](site/fold.js) places 60 consecutive triangles in each strip. The [drawing](site/paper.js) gives each traveller a small sideways offset along the same curves so that a crowd can go round a corner several abreast. Only the drawing uses that offset. The order at a table still comes from the exact integer dates.
+As in [the joined strips on sheet 6b of *Back Where?*](https://github.com/Protonk/widdershins/blob/main/papers/back-where/figures/joined-strips.svg), let the readings between the marks count too. Join points two rows apart. To come back from three columns to the right, try two ways of joining the strip.
 
-To inspect individual sums or run the shorter study backwards, open [Openwork](figures/openwork/README.md).
+| On returning from column `x+3` to column `x` | Row 0 | Row 1 | Row ½ |
+| --- | ---: | ---: | ---: |
+| Torus. Subtract one row. | 1 | 0 | 1½ |
+| Klein bottle. Subtract the row from one. | 1 | 0 | ½ |
+
+The two rules agree exactly when $y-1 = 1-y$ modulo two, hence exactly on the two roads. That holds between chairs as well as at them. Choose the join in secret. Give each guest her chair letters and her companion's reports. Match every move and delivery in the two plays. Their records agree forever.
+
+Now let the point make a mark at the first seating. On arrival at the fourth seating, BA, report whether the point covers the mark. This one answer distinguishes the joins. The drawings give this sight to the viewer. The seating game gives neither guest that report.
+
+## A sign under erasure
+
+Put $s=6(y-1/2)$ modulo twelve. The return rules become $s+6$ and $-s$. The roads at three and nine are the common boundary of the two Möbius bands in the Klein bottle. The point follows the middle of the band at zero. After three moves the pencil occupies the original segment with the ends exchanged. On the torus the point has reached six. It takes another three moves to get to zero.
+
+The torus joins by two translations. For the bottle, put the cut at the point's row and take the signed distance from it. On crossing the strip that distance reverses. See [Toledo, Definitions 4.5 and 4.6 and Figure 4.4, page 46](https://www.math.utah.edu/~toledo/4510notes.pdf#page=46).
+
+The [journeys](site/journeys.js) follow one shared sequence. The [drawing](site/engrave.js) maps the whole pencil onto each surface, including the points between the two guests. In the three-dimensional picture the neck passes through the wall. A traveller stays on the same sheet. Ink is indexed by position along the route, so two strokes crossing on the screen cannot erase one another.
+
+The [browser](site/trace.js) spends 2.3 seconds showing each move. Changing that speed would leave the seating and the trace alone. One cycle of writing and rubbing takes twelve moves on the torus and six on the bottle. Open [site/index.html](site/index.html) locally with the rest of the folder beside it. Run `node tests/trace.cjs` from the root for the [checks](tests/trace.cjs).
+
+**For the next player.** Can the guests put the point's answer into their next exchange of letters?
