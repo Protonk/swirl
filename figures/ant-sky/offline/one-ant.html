@@ -8,7 +8,7 @@
   <title>Do we see* the same sky? · Swirl</title>
   <meta name="description" content="One ant sees a line. The ant behind her sees what she saw one step ago.">
   <meta property="og:image" content="https://protonk.github.io/swirl/sky/horizon.jpg">
-  <meta property="og:image:alt" content="Streams of blue grains reach the horizon and rise into a sky of lights.">
+  <meta property="og:image:alt" content="Blue and gold streams of light made from the views of hundreds of ants.">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA0MiIgZmlsbD0iI2ZmZGE5NyI+CiAgPGVsbGlwc2UgY3g9IjE0IiBjeT0iMjEiIHJ4PSIxMiIgcnk9IjgiIHRyYW5zZm9ybT0icm90YXRlKDE3IDE0IDIxKSIvPgogIDxjaXJjbGUgY3g9IjI1IiBjeT0iMjMiIHI9IjMiLz4KICA8cGF0aCBkPSJNMjggMjIgUTM0IDEyIDQyIDE4IFE0NyAyNCAzOCAyNiBRMjkgMjkgMjggMjJNNDIgMTdDNDAgOCA1MiA0IDU2IDE0UzQ5IDI0IDQyIDE3Ii8+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZkYTk3IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0zMiAyM0wyNCAzMyAxNCAzNk0zNSAyMkwzNSAzMiAyOSAzOU0zOSAyMUw0OCAzMiA1NiAzMyIvPgogICAgPHBhdGggZD0iTTMxIDIxTDI3IDEwIDE4IDVNMzYgMjBMMzQgMTEgMzYgNU00MCAyMEw0OSAyNiA1OSAyNU00OSAxMkw1NSA0IDYyIDNNNDYgMTFMNDMgNCA0MCAzIi8+CiAgPC9nPgo8L3N2Zz4K" type="image/svg+xml">
   <style>
     :root { background:#030713; color:#fff4dc; color-scheme:dark; }
@@ -63,7 +63,7 @@
       h1 { font-size:min(8.4vh,6vw); } h1 br { display:none; }
       .cue { margin-top:6px; } footer { bottom:max(3vh,env(safe-area-inset-bottom)); }
     }
-    @media (max-width:355px) {
+    @media (max-width:440px) {
       button { top:20px; bottom:auto; }
     }
     #apology { display:none; position:fixed; inset:0; overflow:auto; background:#060e1c;
@@ -88,10 +88,10 @@
 </head>
 <body>
   <main id="sky">
-    <canvas tabindex="0" role="img" aria-keyshortcuts="Space" aria-label="A line of lights on the horizon. Behind you, each ant sees what you saw a step earlier. Ahead of you, their views flow to the horizon as coloured grains. Hold the screen or Space to see just your own line."></canvas>
+    <canvas tabindex="0" role="img" aria-keyshortcuts="Space" aria-label="A moving sky made of many ants’ views. Hold anywhere to see one ant’s line. Drag up or down to change ants, left or right to count arrivals in one direction. Or hold Space and use the arrow keys."></canvas>
     <footer>
-      <h1>Do we see<a class="note" href="#apology" aria-label="Read our apology for the word see"><span class="asterisk" aria-hidden="true">*</span><span class="preview" aria-hidden="true"><span>We’ve taken a liberty with “see”. One ant gets just the horizon. We borrowed the rest of the picture from her neighbours.<i>Read our apology →</i></span></span></a> <br>the <em>same sky?</em></h1>
-      <div class="cue"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA0MiIgZmlsbD0iI2ZmZGE5NyI+CiAgPGVsbGlwc2UgY3g9IjE0IiBjeT0iMjEiIHJ4PSIxMiIgcnk9IjgiIHRyYW5zZm9ybT0icm90YXRlKDE3IDE0IDIxKSIvPgogIDxjaXJjbGUgY3g9IjI1IiBjeT0iMjMiIHI9IjMiLz4KICA8cGF0aCBkPSJNMjggMjIgUTM0IDEyIDQyIDE4IFE0NyAyNCAzOCAyNiBRMjkgMjkgMjggMjJNNDIgMTdDNDAgOCA1MiA0IDU2IDE0UzQ5IDI0IDQyIDE3Ii8+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZkYTk3IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0zMiAyM0wyNCAzMyAxNCAzNk0zNSAyMkwzNSAzMiAyOSAzOU0zOSAyMUw0OCAzMiA1NiAzMyIvPgogICAgPHBhdGggZD0iTTMxIDIxTDI3IDEwIDE4IDVNMzYgMjBMMzQgMTEgMzYgNU00MCAyMEw0OSAyNiA1OSAyNU00OSAxMkw1NSA0IDYyIDNNNDYgMTFMNDMgNCA0MCAzIi8+CiAgPC9nPgo8L3N2Zz4K" alt="">Hold for one ant’s view</div>
+      <h1>Do we see<a class="note" href="#apology" aria-label="Read our apology for the word see"><span class="asterisk" aria-hidden="true">*</span><span class="preview" aria-hidden="true"><span>We’ve taken a liberty with “see”. An ant gets one line. To make a sky, we borrowed a line from each of her neighbours.<i>Read our apology →</i></span></span></a> <br>the <em>same sky?</em></h1>
+      <div class="cue"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA0MiIgZmlsbD0iI2ZmZGE5NyI+CiAgPGVsbGlwc2UgY3g9IjE0IiBjeT0iMjEiIHJ4PSIxMiIgcnk9IjgiIHRyYW5zZm9ybT0icm90YXRlKDE3IDE0IDIxKSIvPgogIDxjaXJjbGUgY3g9IjI1IiBjeT0iMjMiIHI9IjMiLz4KICA8cGF0aCBkPSJNMjggMjIgUTM0IDEyIDQyIDE4IFE0NyAyNCAzOCAyNiBRMjkgMjkgMjggMjJNNDIgMTdDNDAgOCA1MiA0IDU2IDE0UzQ5IDI0IDQyIDE3Ii8+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZkYTk3IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik0zMiAyM0wyNCAzMyAxNCAzNk0zNSAyMkwzNSAzMiAyOSAzOU0zOSAyMUw0OCAzMiA1NiAzMyIvPgogICAgPHBhdGggZD0iTTMxIDIxTDI3IDEwIDE4IDVNMzYgMjBMMzQgMTEgMzYgNU00MCAyMEw0OSAyNiA1OSAyNU00OSAxMkw1NSA0IDYyIDNNNDYgMTFMNDMgNCA0MCAzIi8+CiAgPC9nPgo8L3N2Zz4K" alt="">Hold anywhere for one ant’s view</div>
     </footer>
     <button hidden type="button" title="Reduce Motion is on. Animate for this visit.">Animate</button>
     <noscript>This moving picture needs JavaScript.</noscript>
@@ -100,8 +100,8 @@
     <div class="letter">
       <a href="#sky">← Back to the sky</a>
       <h2 id="heading">An apology for <em>see</em></h2>
-      <p>Hold anywhere on the drawing. The line that stays was there all along. It’s the horizon. We make its marks taller so you can read them.</p>
-      <p>Our ant can count how many messages come from each of 256 directions. That’s the whole of her sight. Here’s one instant of it.</p>
+      <p>Pick a light and hold your finger on it. The line through your finger belongs to one ant. Move up or down to look through another ant’s eyes.</p>
+      <p>Each grain is a message. Slide sideways to count the ones arriving from a particular direction. Our ant has 256 such counts. Here’s everything she gets in one instant.</p>
       <figure>
         <svg viewBox="0 0 768 114" role="img" aria-label="A line of 256 directions at step 243. The tallest mark is about a sixth of the way from the left.">
           <path d="M0 57H768" stroke="#564a42"/>
@@ -112,17 +112,17 @@
 
       <h3>Who made the sky?</h3>
       <p>Put an ant at every step of a closed walk. Have them all take one step together. The ant just behind ours now stands where she stood a moment ago. Everyone else has moved up too, so that neighbour gets exactly the view our ant just had.</p>
-      <p>We lay those neighbours’ views above the horizon, one line after another. We lay the views of the ants ahead at our feet. A grain is one message reaching one of those ants. Watch a crowd of them reach the horizon and climb into the sky.</p>
+      <p>We stacked those lines in the order of the walk. Read them from top to bottom and you’re looking at many ants at once. Keep your finger still and the very same sequence comes to one ant, a step at a time.</p>
 
       <h3>What did we give them?</h3>
       <p>We drew the road with arithmetic. We put 2,048 ants on it, gave them a common compass and a single clock, and made them move in perfect step. We let a message travel through three other ants in an instant, provided it keeps going forward at each turn.</p>
       <p>The eye counts a message in the direction of its last messenger. Two messengers a little way apart can fall in the same part of the eye. All fifty-six in the light above came from different senders, along different final rays.</p>
-      <p>We picked an ant to travel with. We left the job of lighting the star open to everybody.</p>
+      <p>You pick an eye. We left the job of lighting the star open to everybody.</p>
 
       <h3>What did we keep for ourselves?</h3>
-      <p>We can look through every eye at once. We can even tell two rays apart when they fall on the same mark. We used those finer bearings to make the photograph. We supplied the colours, the grain, the glow and the shine on the water.</p>
+      <p>We can look through every eye at once. We can even tell two rays apart when they fall on the same mark. We used those finer bearings to make the photograph. We supplied the colours, the grain and the glow. You can put your finger on a bright patch and discover that the ant received nothing there. Some of the light has spread from next door.</p>
       <p>That treatment changes when the light looks brightest. The crowd at the eye is largest at step 243. The corresponding patch of the photograph is brightest at step 254.</p>
-      <p>About twelve seconds into the walk, look a sixth of the way in from the left. At sixteen steps a second the light lasts five seconds. The first and last messages have just one ant in common. The one watching.</p>
+      <p>Watch about a sixth of the way in from the left. As the bright streak passes one eye, that light lasts five seconds. The first and last deliveries have just one ant in common. The one watching.</p>
 
       <details>
         <summary>The exact rules</summary>
@@ -130,8 +130,8 @@
         <p>At place <i>k</i>, take the horizontal coordinate from <i>q(512 + 3k)</i> and the vertical coordinate from <i>q(5k)</i>. Advance every ant one place per step.</p>
         <p>Try every stride from 1 through 2,047 places. Take four equal strides around the numbering. Join the five positions by straight lines. Allow a message along that route if each change of direction is strictly less than a right angle. Count each allowed route once, with no loss for distance or delay for travel.</p>
         <p>Centre a diamond on the receiver with corners one unit east, north, west and south. Put 64 equal divisions on each edge. Number the marks counterclockwise from zero at the east corner. Extend a ray towards the last messenger. Count it at the nearest mark to the crossing, taking the next counterclockwise mark in a tie.</p>
-        <p>In the opening view, mark 42 lights up at step 199 and goes dark at 279. To date the photograph’s peak, we added the red, green and blue values of the six by two pixels for that mark at each step from 198 through 279, before fitting the picture to your screen.</p>
-        <p>We give each arrival one unit of light. More arrivals on the same mark warm the colour. We spread that light and add a repeatable scattering of flecks. A grain in the foreground stands for one arrival. Its size, shape and polish belong to the drawing. Your browser makes the picture as you watch.</p>
+        <p>From place zero, mark 42 lights up at step 199 and goes dark at 279. We show sixteen steps per second. To date the photograph’s peak, we added the red, green and blue values of the six by two pixels for that mark at each step from 198 through 279, before fitting the picture to your screen.</p>
+        <p>We give each arrival one unit of light. More arrivals on the same mark warm the colour. We spread that light and add a repeatable scattering of flecks. When you hold the screen, we show one polished grain for every arrival. The number beside your finger comes directly from the eye. Your browser makes the picture as you watch.</p>
       </details>
     </div>
   </article>
@@ -182,7 +182,7 @@ if (typeof module !== 'undefined') module.exports = AntSky;
 </script>
   <script>
 // One phase stamp per eye. Half a lap later every sight turns half a turn.
-// This lets both the photographer and the foreground reuse the first 1,024 lines.
+// This lets the photograph and the movable reader reuse the first 1,024 lines.
 const SkyPlate = (() => {
   'use strict';
   const {size, directions, look} = typeof module==='undefined' ? AntSky : require('./road.js');
@@ -205,6 +205,15 @@ const SkyPlate = (() => {
       });
       return {counts, rays:new Float32Array(rays)};
     });
+  }
+
+  // Invert the projection before looking at any developed pixel. At the
+  // half-lap seam, apply the same half-turn to the eye as to the picture.
+  function sample(lines,time,span,x,y) {
+    const k=Math.floor(time-(1-y)*span)&(size-1);
+    const slot=Math.max(0,Math.min(directions-1,Math.floor(x*directions)));
+    const counts=lines[k%lap].counts, turn=k>=lap ? directions/2 : 0;
+    return {k,slot,counts,turn,n:counts[(slot+turn)%directions]};
   }
 
   // The upper and lower edges meet with the two halves exchanged. Even the
@@ -315,7 +324,7 @@ const SkyPlate = (() => {
     return film;
   }
 
-  return {receive, print, develop, expose, deposit, index, lap, fleck, W, H};
+  return {receive, sample, print, develop, expose, deposit, index, lap, fleck, W, H};
 })();
 if (typeof module !== 'undefined') module.exports = SkyPlate;
 </script>
@@ -324,7 +333,7 @@ if (typeof module !== 'undefined') module.exports = SkyPlate;
 // bank of beads are properties of this print, downstream of the observer.
 const Shore = (() => {
   'use strict';
-  const {lap, fleck}=SkyPlate;
+  const {fleck}=SkyPlate;
   const palette=[
     [22,43,74], [19,66,100], [14,95,132], [15,127,151],
     [32,156,153], [102,188,164], [239,171,92], [224,96,50], [182,56,38]
@@ -360,56 +369,38 @@ const Shore = (() => {
     return atlas;
   }
 
-  function bank(lines) {
+  // At each direction, lay out one grain per delivery. Close to an edge,
+  // move the stack inwards so a high count can still be read in full.
+  function bank() {
     const atlas=lacquer();
-    const cache=[];
-    function dress(phase) {
-      const {counts,rays}=lines[phase], beads=new Float32Array(6*rays.length/2);
-      for (let i=0,j=0;i<rays.length;i+=2) {
-        const n=counts[rays[i+1]], seed=fleck(phase*AntSky.size+i);
-        const a=(seed&1023)/1024, b=(seed>>>10&1023)/1024, f=(seed>>>20)/4096;
-        const swell=Math.min(1,Math.sqrt(n/40));
-        const tint=Math.min(8,Math.floor(8*swell+b*1.9-1.2));
-        beads[j++]=rays[i]; beads[j++]=1-.42*swell+(a-.5)*.13;
-        beads[j++]=.68+f*.76; beads[j++]=b-.5;
-        beads[j++]=cell*Math.floor(a*poses); beads[j++]=cell*tint;
-      }
-      return beads;
-    }
-
-    // Inverse perspective. Each new row belongs to the ant immediately
-    // ahead of the last. The rows meet the eye in that same order.
-    function draw(c,w,h,edge,time,reach) {
-      const scale=Math.min(1.7,Math.sqrt(w*h/1024000)), first=Math.floor(time)+1;
-      const depth=h-edge;
-      for (let k=first;k<=time+1.23*reach;k++) {
-        const phase=k&(lap-1), v=(k-time)/reach;
-        const near=v/(4-3*v), turn=k&lap ? .5 : 0;
-        const spread=w*(1+near*.6), bottom=depth*near;
-        const size=(2.5+25*near)*scale;
-        const beads=cache[phase] || (cache[phase]=dress(phase));
-        for (let j=0;j<beads.length;j+=6) {
-          let x=beads[j]+turn;
-          if(x>=1) x--;
-          const d=size*beads[j+2];
-          x=w*.5+(x-.5)*spread+beads[j+3]*near*18*scale;
-          if(x<-d || x>w+d) continue;
-          const y=edge+bottom*beads[j+1];
-          if(y>h+d) continue;
-          c.drawImage(atlas,beads[j+4],beads[j+5],cell,cell,x-d*.5,y-d*.5,d,d);
+    return (c,counts,turn,w,h,y,selected)=>{
+      const unit=w/counts.length, grain=Math.min(unit*1.12,h/52);
+      const pitch=Math.max(grain*.80,Math.min(2.5,unit*1.7));
+      for (let i=0;i<counts.length;i++) {
+        const n=counts[i];
+        if (!n) continue;
+        const slot=(i+turn)%counts.length;
+        const x=(slot+.5)*unit, step=Math.min(pitch,h/(n+1));
+        const height=(n-1)*step;
+        const top=Math.min(h-grain/2-height,Math.max(grain/2,y-height/2));
+        const color=slot===selected ? 7 : Math.min(6,2+Math.floor(Math.sqrt(n)));
+        for (let j=0;j<n;j++) {
+          const pose=fleck(i*AntSky.size+j)%poses;
+          c.drawImage(atlas,pose*cell,color*cell,cell,cell,
+            x-grain/2,top+j*step-grain/2,grain,grain);
         }
       }
-    }
-    return draw;
+    };
   }
-
   return {bank};
 })();
 </script>
   <script>
+// Each line is a different eye, and each column a compass division.
 const View = (() => {
   'use strict';
-  const {lap,fleck}=SkyPlate;
+  const {lap,fleck,sample}=SkyPlate;
+  const {directions}=AntSky;
 
   function surface(w,h) {
     const canvas=document.createElement('canvas');
@@ -420,12 +411,10 @@ const View = (() => {
   function ground(w,h) {
     const page=surface(w,h);
     const g=page.getContext('2d');
-    const grad=g.createLinearGradient(0,0,0,h);
-    for (const [p,col] of [
-      [0,'#030615'],[.34,'#071126'],[.57,'#192e48'],[.631,'#584f62'],
-      [.651,'#b47668'],[.66,'#fcc088'],[.661,'#243c52'],[.691,'#142e42'],
-      [.76,'#0b1c2c'],[1,'#01040e']
-    ]) grad.addColorStop(p,col);
+    const grad=g.createLinearGradient(0,0,w,h);
+    grad.addColorStop(0,'#030613');
+    grad.addColorStop(.47,'#09162b');
+    grad.addColorStop(1,'#050a18');
     g.fillStyle=grad;
     g.fillRect(0,0,w,h);
     const grain=g.getImageData(0,0,w,h);
@@ -450,26 +439,24 @@ const View = (() => {
 
   function make() {
     const lines=SkyPlate.receive(), film=SkyPlate.print(lines);
-    const shore=Shore.bank(lines), spark=gleam();
-    let w,h,edge,paper,reach,skySteps;
+    const bank=Shore.bank(), spark=gleam();
+    let w,h,paper,span,pixel;
 
-    function resize(width,height) {
-      w=width; h=height;
-      edge=Math.round(.66*h);
+    function resize(width,height,scale) {
+      w=width; h=height; pixel=scale;
       paper=ground(w,h);
-      reach=Math.min(104,Math.round(64+30*h/w));
-      skySteps=Math.max(205,Math.min(510,Math.round(192+170*h/w)));
+      span=Math.min(700,Math.round(245+245*h/w));
     }
 
     function sky(c,time) {
+      c.drawImage(paper,0,0);
       c.save();
-      c.beginPath(); c.rect(0,0,w,edge); c.clip();
       c.globalCompositeOperation='lighter';
-      const scale=edge/skySteps;
+      const scale=h/span;
       const t=Math.floor(time/lap);
       for (let tile=t;tile>=t-1;tile--) {
-        const base=edge+((tile+1)*lap-time)*scale;
-        if (base<0) continue;
+        const base=h+((tile+1)*lap-time)*scale;
+        if (base<=0) continue;
         const x=tile%2===0?0:-w*.5;
         c.drawImage(film,x,base-lap*scale,w,lap*scale);
         if (x) c.drawImage(film,x+w,base-lap*scale,w,lap*scale);
@@ -477,47 +464,44 @@ const View = (() => {
       c.restore();
     }
 
-    function sight(c,time,alone) {
-      const k=Math.floor(time), counts=lines[k&(lap-1)].counts;
-      const unit=w/AntSky.directions;
+    function sight(c,reading,y) {
+      const {counts,turn,slot,n}=reading;
+      const unit=w/directions, x=(slot+.5)*unit;
       c.save();
+      c.fillStyle='#71674e';
+      c.fillRect(0,y-pixel/2,w,pixel);
       c.globalCompositeOperation='lighter';
-      c.fillStyle=alone?'#282329':'#643515';
-      c.fillRect(0,edge-1,w,2);
-      for (let i=0;i<counts.length;i++) {
-        const n=counts[i];
-        if (!n) continue;
-        const x=((i+(k&lap ? 128 : 0))%256+.5)*unit;
-        const height=Math.sqrt(n)*Math.min(6,h/215);
-        const d=height*(alone?5.8:3.4);
-        c.globalAlpha=alone ? .32:.57;
-        c.drawImage(spark,x-d/2,edge-d/2,d,d);
-        if(x<d/2)c.drawImage(spark,x+w-d/2,edge-d/2,d,d);
-        if(x>w-d/2)c.drawImage(spark,x-w-d/2,edge-d/2,d,d);
-        c.globalAlpha=1;
-        c.fillStyle=alone ? (n>=8?'#ffe2a7':'#8bc1d5') : '#fff2c8';
-        c.beginPath();
-        c.ellipse(x,edge,unit*.42,height*(alone?1:.29),0,0,2*Math.PI);
-        c.fill();
+      for (let i=0;i<directions;i++) {
+        if (!counts[i]) continue;
+        const at=((i+turn)%directions+.5)*unit;
+        const d=Math.sqrt(counts[i])*Math.min(18*pixel,unit*4);
+        c.drawImage(spark,at-d/2,y-d/2,d,d);
       }
       c.restore();
+      bank(c,counts,turn,w,h,y,slot);
+      const sign=y>h*.5 ? -1 : 1;
+      const gap=Math.min(h*.35,Math.max(68*pixel,Math.min(unit*25,h*.25)));
+      c.fillStyle='#ffdc9d';
+      c.fillRect(x-pixel/2,y+sign*gap,pixel,-sign*14*pixel);
+      c.beginPath(); c.arc(x,y+sign*gap,1.8*pixel,0,2*Math.PI); c.fill();
+      c.font='italic '+19*pixel+'px Georgia, serif';
+      c.textAlign='center'; c.textBaseline='middle';
+      const msg=n===1?'1 arrival':n+' arrivals', pad=c.measureText(msg).width/2+10*pixel;
+      c.fillText(msg,Math.max(pad,Math.min(w-pad,x)),y+sign*(gap+18*pixel));
     }
 
-    function draw(c,time,veil=0) {
-      if (veil<1) {
-        c.drawImage(paper,0,0);
-        sky(c,time);
-        shore(c,w,h,edge,time,reach);
-      }
-      if (veil>0) {
-        c.fillStyle='#030713';
-        c.globalAlpha=veil;
-        c.fillRect(0,0,w,h);
-        c.globalAlpha=1;
-      }
-      sight(c,time,veil>.5);
+    function draw(c,time,veil,point) {
+      sky(c,time);
+      if (veil<=0) return;
+      c.save();
+      c.fillStyle='#020612';
+      c.globalAlpha=.93*veil;
+      c.fillRect(0,0,w,h);
+      c.globalAlpha=veil;
+      sight(c,sample(lines,time,span,point.x,point.y),point.y*h);
+      c.restore();
     }
-    return {resize,draw};
+    return {resize,draw,span:()=>span};
   }
   return {make};
 })();
@@ -533,6 +517,7 @@ const View = (() => {
   const view=View.make();
   const eye=Number(params.get('ant'));
   let phase=Number.isInteger(eye) ? eye & AntSky.mask : 0;
+  const point={x:.5,y:.5};
   let frame=null, pointer=null, key=false, last=null, veil=0;
   let moving=!reduce.matches || params.get('motion')==='on';
   const sky=document.querySelector('#sky');
@@ -589,14 +574,14 @@ const View = (() => {
     document.body.classList.toggle('alone',alone);
     const delta=reduce.matches || !moving ? 1 : elapsed/230;
     veil=alone ? Math.min(1,veil+delta) : Math.max(0,veil-delta);
-    view.draw(c,phase,veil);
+    view.draw(c,phase,veil,point);
   }
   function resize() {
     const w=canvas.clientWidth, h=canvas.clientHeight;
     const scale=Math.min(devicePixelRatio,2,Math.sqrt(2800000/(w*h)));
     canvas.width=Math.max(1,Math.round(w*scale));
     canvas.height=Math.max(1,Math.round(h*scale));
-    view.resize(canvas.width,canvas.height);
+    view.resize(canvas.width,canvas.height,scale);
     paint();
   }
   function step(now) {
@@ -623,11 +608,24 @@ const View = (() => {
     if (pointer===null && !key) return;
     pointer=null; key=false; paint();
   }
+  const clamp=n=>Math.max(0,Math.min(1,n));
+  function locate(e) {
+    const box=canvas.getBoundingClientRect();
+    point.x=clamp((e.clientX-box.left)/box.width);
+    point.y=clamp((e.clientY-box.top)/box.height);
+  }
   canvas.addEventListener('pointerdown',e=>{
     if (e.button!==0 || !e.isPrimary) return;
     canvas.setPointerCapture(e.pointerId);
     pointer=e.pointerId;
+    locate(e);
     paint();
+  });
+  canvas.addEventListener('pointermove',e=>{
+    if (e.pointerId===pointer) {
+      locate(e);
+      if (!moving) paint();
+    } else if (pointer===null && !key && !veil && e.pointerType==='mouse') locate(e);
   });
   for (const event of ['pointerup','pointercancel','lostpointercapture'])
     canvas.addEventListener(event,e=>{
@@ -640,6 +638,15 @@ const View = (() => {
       else if (note.matches(':focus, :hover')) note.classList.add('quiet');
     }
     if (reading) return;
+    if (key && e.code.startsWith('Arrow')) {
+      e.preventDefault();
+      const step=e.shiftKey?10:1;
+      const dx=Number(e.code==='ArrowRight')-Number(e.code==='ArrowLeft');
+      const dy=Number(e.code==='ArrowDown')-Number(e.code==='ArrowUp');
+      point.x=clamp(point.x+dx*step/AntSky.directions);
+      point.y=clamp(point.y+dy*step/view.span());
+      if (!moving) paint();
+    }
     if (e.code==='Space' && e.target!==button) {
       e.preventDefault();
       if (!key) { key=true; paint(); }

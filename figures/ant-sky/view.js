@@ -1,6 +1,8 @@
+// Each line is a different eye, and each column a compass division.
 const View = (() => {
   'use strict';
-  const {lap,fleck}=SkyPlate;
+  const {lap,fleck,sample}=SkyPlate;
+  const {directions}=AntSky;
 
   function surface(w,h) {
     const canvas=document.createElement('canvas');
@@ -11,12 +13,10 @@ const View = (() => {
   function ground(w,h) {
     const page=surface(w,h);
     const g=page.getContext('2d');
-    const grad=g.createLinearGradient(0,0,0,h);
-    for (const [p,col] of [
-      [0,'#030615'],[.34,'#071126'],[.57,'#192e48'],[.631,'#584f62'],
-      [.651,'#b47668'],[.66,'#fcc088'],[.661,'#243c52'],[.691,'#142e42'],
-      [.76,'#0b1c2c'],[1,'#01040e']
-    ]) grad.addColorStop(p,col);
+    const grad=g.createLinearGradient(0,0,w,h);
+    grad.addColorStop(0,'#030613');
+    grad.addColorStop(.47,'#09162b');
+    grad.addColorStop(1,'#050a18');
     g.fillStyle=grad;
     g.fillRect(0,0,w,h);
     const grain=g.getImageData(0,0,w,h);
@@ -41,26 +41,24 @@ const View = (() => {
 
   function make() {
     const lines=SkyPlate.receive(), film=SkyPlate.print(lines);
-    const shore=Shore.bank(lines), spark=gleam();
-    let w,h,edge,paper,reach,skySteps;
+    const bank=Shore.bank(), spark=gleam();
+    let w,h,paper,span,pixel;
 
-    function resize(width,height) {
-      w=width; h=height;
-      edge=Math.round(.66*h);
+    function resize(width,height,scale) {
+      w=width; h=height; pixel=scale;
       paper=ground(w,h);
-      reach=Math.min(104,Math.round(64+30*h/w));
-      skySteps=Math.max(205,Math.min(510,Math.round(192+170*h/w)));
+      span=Math.min(700,Math.round(245+245*h/w));
     }
 
     function sky(c,time) {
+      c.drawImage(paper,0,0);
       c.save();
-      c.beginPath(); c.rect(0,0,w,edge); c.clip();
       c.globalCompositeOperation='lighter';
-      const scale=edge/skySteps;
+      const scale=h/span;
       const t=Math.floor(time/lap);
       for (let tile=t;tile>=t-1;tile--) {
-        const base=edge+((tile+1)*lap-time)*scale;
-        if (base<0) continue;
+        const base=h+((tile+1)*lap-time)*scale;
+        if (base<=0) continue;
         const x=tile%2===0?0:-w*.5;
         c.drawImage(film,x,base-lap*scale,w,lap*scale);
         if (x) c.drawImage(film,x+w,base-lap*scale,w,lap*scale);
@@ -68,47 +66,44 @@ const View = (() => {
       c.restore();
     }
 
-    function sight(c,time,alone) {
-      const k=Math.floor(time), counts=lines[k&(lap-1)].counts;
-      const unit=w/AntSky.directions;
+    function sight(c,reading,y) {
+      const {counts,turn,slot,n}=reading;
+      const unit=w/directions, x=(slot+.5)*unit;
       c.save();
+      c.fillStyle='#71674e';
+      c.fillRect(0,y-pixel/2,w,pixel);
       c.globalCompositeOperation='lighter';
-      c.fillStyle=alone?'#282329':'#643515';
-      c.fillRect(0,edge-1,w,2);
-      for (let i=0;i<counts.length;i++) {
-        const n=counts[i];
-        if (!n) continue;
-        const x=((i+(k&lap ? 128 : 0))%256+.5)*unit;
-        const height=Math.sqrt(n)*Math.min(6,h/215);
-        const d=height*(alone?5.8:3.4);
-        c.globalAlpha=alone ? .32:.57;
-        c.drawImage(spark,x-d/2,edge-d/2,d,d);
-        if(x<d/2)c.drawImage(spark,x+w-d/2,edge-d/2,d,d);
-        if(x>w-d/2)c.drawImage(spark,x-w-d/2,edge-d/2,d,d);
-        c.globalAlpha=1;
-        c.fillStyle=alone ? (n>=8?'#ffe2a7':'#8bc1d5') : '#fff2c8';
-        c.beginPath();
-        c.ellipse(x,edge,unit*.42,height*(alone?1:.29),0,0,2*Math.PI);
-        c.fill();
+      for (let i=0;i<directions;i++) {
+        if (!counts[i]) continue;
+        const at=((i+turn)%directions+.5)*unit;
+        const d=Math.sqrt(counts[i])*Math.min(18*pixel,unit*4);
+        c.drawImage(spark,at-d/2,y-d/2,d,d);
       }
       c.restore();
+      bank(c,counts,turn,w,h,y,slot);
+      const sign=y>h*.5 ? -1 : 1;
+      const gap=Math.min(h*.35,Math.max(68*pixel,Math.min(unit*25,h*.25)));
+      c.fillStyle='#ffdc9d';
+      c.fillRect(x-pixel/2,y+sign*gap,pixel,-sign*14*pixel);
+      c.beginPath(); c.arc(x,y+sign*gap,1.8*pixel,0,2*Math.PI); c.fill();
+      c.font='italic '+19*pixel+'px Georgia, serif';
+      c.textAlign='center'; c.textBaseline='middle';
+      const msg=n===1?'1 arrival':n+' arrivals', pad=c.measureText(msg).width/2+10*pixel;
+      c.fillText(msg,Math.max(pad,Math.min(w-pad,x)),y+sign*(gap+18*pixel));
     }
 
-    function draw(c,time,veil=0) {
-      if (veil<1) {
-        c.drawImage(paper,0,0);
-        sky(c,time);
-        shore(c,w,h,edge,time,reach);
-      }
-      if (veil>0) {
-        c.fillStyle='#030713';
-        c.globalAlpha=veil;
-        c.fillRect(0,0,w,h);
-        c.globalAlpha=1;
-      }
-      sight(c,time,veil>.5);
+    function draw(c,time,veil,point) {
+      sky(c,time);
+      if (veil<=0) return;
+      c.save();
+      c.fillStyle='#020612';
+      c.globalAlpha=.93*veil;
+      c.fillRect(0,0,w,h);
+      c.globalAlpha=veil;
+      sight(c,sample(lines,time,span,point.x,point.y),point.y*h);
+      c.restore();
     }
-    return {resize,draw};
+    return {resize,draw,span:()=>span};
   }
   return {make};
 })();

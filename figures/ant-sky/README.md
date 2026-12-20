@@ -4,21 +4,19 @@
 
 > A light lasts five seconds. Nobody who brings it to us at the start is still bringing it at the end.
 
-[![Light rising from the crowds of blue grains at the horizon](horizon.jpg)](https://protonk.github.io/swirl/sky/)
+[![Blue and gold streams of light made from the views of hundreds of ants](horizon.jpg)](https://protonk.github.io/swirl/sky/)
 
-**Hold the screen or the space bar.** The line you have left is the whole sky of one ant, right now. Release it. Hover over the asterisk for a footnote. Tap it or press Enter on it for the full explanation.
+**Hold anywhere.** The line at your finger is one ant’s view. Slide up or down to change ants. Slide sideways to count the messages from one direction. With the keyboard, hold Space and use the arrows. Shift moves ten places at a time. Hover over the asterisk for a footnote. Tap it or press Enter on it for the full explanation.
 
-**Does it matter where I press?** The [drawing](view.js) uses the same horizon twice. Holding the screen hides the surroundings and stretches each mark vertically. The [gesture](walk.js) supplies only a yes or a no. Choose the ant by her starting place instead.
+**Whose eye is it?** The [drawing](view.js) spreads a stretch of the walk over the whole screen. Each line belongs to the ant in that place. The [gesture](walk.js) supplies a height and a bearing. We take the count directly from the chosen eye. Pick a fleck of light. Does it have a messenger?
 
-The ant one place behind her sees what she saw a step ago. The next sees what she saw two steps ago. Stack their lines above hers and there is the photograph. The ants ahead have their own views too. Lay their lines down at our feet. Every grain down there is a messenger coming in to one of those eyes.
+The ant one place behind us sees what we saw a step ago. The next sees what we saw two steps ago. A vertical strip of the photograph can be read as a crowd’s view at one instant or one ant’s view over time.
 
-Follow a shoal to the horizon. When it gets there, whose recollection is it?
-
-On a Mac, from the Swirl root, run `open figures/ant-sky/index.html`. If you have Reduce Motion on, choose **Animate**. You can append `?motion=on` to the address. To ride with a different ant, try `?ant=1024&motion=on`. The page runs offline.
+On a Mac, from the Swirl root, run `open figures/ant-sky/index.html`. If you have Reduce Motion on, choose **Animate**. You can append `?motion=on` to the address. To shift the whole field halfway round, try `?ant=1024&motion=on`. The page runs offline.
 
 ## A place to look
 
-Begin with ant zero, the ordinary opening. Look a sixth of the way in from the left. About twelve seconds in, hold the screen and watch the light at the right edge of a little group there.
+Hold a sixth of the way in from the left, at mark 42 of the 256 directions. Where you hold determines when the light will reach you. Count steps from the moment your ant stands at place zero.
 
 | Step | Reports in that direction | Last messengers, in places relative to our ant |
 | ---: | ---: | --- |
@@ -62,7 +60,7 @@ There is a second way to see the same sky. Since both 3 and 5 are odd, $P(k+1024
 
 ## Where the light comes from
 
-The [shore](shore.js) gives one bead to each arrival in the rows ahead of us. Their size, lacquer and the relief of the banks belong to the drawing. The [horizon](view.js) shows the counts directly, with the height of each mark proportional to the square root of its count. The [photograph](plate.js) uses the finer bearings too. Each arrival deposits one unit of light, split over neighbouring samples. The crowd in its receptor supplies the warmth of its colour. The print adds grain, scatter and a soft glow. A bright speck on the print by itself gives us no count.
+The [reader](view.js) uses the same scale as the rolling photograph. Let $x,y$ run from zero to one across the page and down it. If the picture spans $L$ steps and the lower edge is at $t$, read place $⌊t-(1-y)L⌋$ modulo 2,048 and direction $⌊256x⌋$ (255 at the right edge). The [grains](shore.js) give each arrival in this line one bead. Their size and lacquer belong to the drawing. The [photograph](plate.js) uses the finer bearings too. Each arrival deposits one unit of light, split over neighbouring samples. The crowd in its receptor supplies the warmth of its colour. The print adds grain, scatter and a soft glow. A bright speck on the print by itself gives us no count.
 
 Try to date the peak of the light at 42 from the picture. In the window from step 198 through 279 the [check](check.cjs) finds three answers.
 
@@ -72,7 +70,7 @@ Try to date the peak of the light at 42 from the picture. In the window from ste
 | Ink before spreading, two adjacent samples in the coarser store | 244 and 245 share a row |
 | Sum of red, green and blue on the six by two patch of the developed plate | 254 |
 
-The latter two readings use the browser's negative before resizing, the horizon wash or the lettering. The larger patch of light survives the last report. The eleven steps between the first and last maxima belong to our treatment of the photograph. The ant has already moved on.
+The latter two readings use the browser's negative before resizing, the background wash or the lettering. The larger patch of light survives the last report. The eleven steps between the first and last maxima belong to our treatment of the photograph. The ant has already moved on.
 
 From the Swirl root, run
 

@@ -8,6 +8,7 @@
   const view=View.make();
   const eye=Number(params.get('ant'));
   let phase=Number.isInteger(eye) ? eye & AntSky.mask : 0;
+  const point={x:.5,y:.5};
   let frame=null, pointer=null, key=false, last=null, veil=0;
   let moving=!reduce.matches || params.get('motion')==='on';
   const sky=document.querySelector('#sky');
@@ -64,14 +65,14 @@
     document.body.classList.toggle('alone',alone);
     const delta=reduce.matches || !moving ? 1 : elapsed/230;
     veil=alone ? Math.min(1,veil+delta) : Math.max(0,veil-delta);
-    view.draw(c,phase,veil);
+    view.draw(c,phase,veil,point);
   }
   function resize() {
     const w=canvas.clientWidth, h=canvas.clientHeight;
     const scale=Math.min(devicePixelRatio,2,Math.sqrt(2800000/(w*h)));
     canvas.width=Math.max(1,Math.round(w*scale));
     canvas.height=Math.max(1,Math.round(h*scale));
-    view.resize(canvas.width,canvas.height);
+    view.resize(canvas.width,canvas.height,scale);
     paint();
   }
   function step(now) {
@@ -98,11 +99,24 @@
     if (pointer===null && !key) return;
     pointer=null; key=false; paint();
   }
+  const clamp=n=>Math.max(0,Math.min(1,n));
+  function locate(e) {
+    const box=canvas.getBoundingClientRect();
+    point.x=clamp((e.clientX-box.left)/box.width);
+    point.y=clamp((e.clientY-box.top)/box.height);
+  }
   canvas.addEventListener('pointerdown',e=>{
     if (e.button!==0 || !e.isPrimary) return;
     canvas.setPointerCapture(e.pointerId);
     pointer=e.pointerId;
+    locate(e);
     paint();
+  });
+  canvas.addEventListener('pointermove',e=>{
+    if (e.pointerId===pointer) {
+      locate(e);
+      if (!moving) paint();
+    } else if (pointer===null && !key && !veil && e.pointerType==='mouse') locate(e);
   });
   for (const event of ['pointerup','pointercancel','lostpointercapture'])
     canvas.addEventListener(event,e=>{
@@ -115,6 +129,15 @@
       else if (note.matches(':focus, :hover')) note.classList.add('quiet');
     }
     if (reading) return;
+    if (key && e.code.startsWith('Arrow')) {
+      e.preventDefault();
+      const step=e.shiftKey?10:1;
+      const dx=Number(e.code==='ArrowRight')-Number(e.code==='ArrowLeft');
+      const dy=Number(e.code==='ArrowDown')-Number(e.code==='ArrowUp');
+      point.x=clamp(point.x+dx*step/AntSky.directions);
+      point.y=clamp(point.y+dy*step/view.span());
+      if (!moving) paint();
+    }
     if (e.code==='Space' && e.target!==button) {
       e.preventDefault();
       if (!key) { key=true; paint(); }

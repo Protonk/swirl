@@ -7,7 +7,7 @@
   <title>Do we see* the same sky? · Swirl</title>
   <meta name="description" content="One ant sees a line. The ant behind her sees what she saw one step ago.">
   <meta property="og:image" content="https://protonk.github.io/swirl/sky/horizon.jpg">
-  <meta property="og:image:alt" content="Streams of blue grains reach the horizon and rise into a sky of lights.">
+  <meta property="og:image:alt" content="Blue and gold streams of light made from the views of hundreds of ants.">
   <link rel="icon" href="ant.svg" type="image/svg+xml">
   <style>
     :root { background:#030713; color:#fff4dc; color-scheme:dark; }
@@ -62,7 +62,7 @@
       h1 { font-size:min(8.4vh,6vw); } h1 br { display:none; }
       .cue { margin-top:6px; } footer { bottom:max(3vh,env(safe-area-inset-bottom)); }
     }
-    @media (max-width:355px) {
+    @media (max-width:440px) {
       button { top:20px; bottom:auto; }
     }
     #apology { display:none; position:fixed; inset:0; overflow:auto; background:#060e1c;
@@ -87,10 +87,10 @@
 </head>
 <body>
   <main id="sky">
-    <canvas tabindex="0" role="img" aria-keyshortcuts="Space" aria-label="A line of lights on the horizon. Behind you, each ant sees what you saw a step earlier. Ahead of you, their views flow to the horizon as coloured grains. Hold the screen or Space to see just your own line."></canvas>
+    <canvas tabindex="0" role="img" aria-keyshortcuts="Space" aria-label="A moving sky made of many ants’ views. Hold anywhere to see one ant’s line. Drag up or down to change ants, left or right to count arrivals in one direction. Or hold Space and use the arrow keys."></canvas>
     <footer>
-      <h1>Do we see<a class="note" href="#apology" aria-label="Read our apology for the word see"><span class="asterisk" aria-hidden="true">*</span><span class="preview" aria-hidden="true"><span>We’ve taken a liberty with “see”. One ant gets just the horizon. We borrowed the rest of the picture from her neighbours.<i>Read our apology →</i></span></span></a> <br>the <em>same sky?</em></h1>
-      <div class="cue"><img src="ant.svg" alt="">Hold for one ant’s view</div>
+      <h1>Do we see<a class="note" href="#apology" aria-label="Read our apology for the word see"><span class="asterisk" aria-hidden="true">*</span><span class="preview" aria-hidden="true"><span>We’ve taken a liberty with “see”. An ant gets one line. To make a sky, we borrowed a line from each of her neighbours.<i>Read our apology →</i></span></span></a> <br>the <em>same sky?</em></h1>
+      <div class="cue"><img src="ant.svg" alt="">Hold anywhere for one ant’s view</div>
     </footer>
     <button hidden type="button" title="Reduce Motion is on. Animate for this visit.">Animate</button>
     <noscript>This moving picture needs JavaScript.</noscript>
@@ -99,8 +99,8 @@
     <div class="letter">
       <a href="#sky">← Back to the sky</a>
       <h2 id="heading">An apology for <em>see</em></h2>
-      <p>Hold anywhere on the drawing. The line that stays was there all along. It’s the horizon. We make its marks taller so you can read them.</p>
-      <p>Our ant can count how many messages come from each of 256 directions. That’s the whole of her sight. Here’s one instant of it.</p>
+      <p>Pick a light and hold your finger on it. The line through your finger belongs to one ant. Move up or down to look through another ant’s eyes.</p>
+      <p>Each grain is a message. Slide sideways to count the ones arriving from a particular direction. Our ant has 256 such counts. Here’s everything she gets in one instant.</p>
       <figure>
         <svg viewBox="0 0 768 114" role="img" aria-label="A line of 256 directions at step 243. The tallest mark is about a sixth of the way from the left.">
           <path d="M0 57H768" stroke="#564a42"/>
@@ -111,17 +111,17 @@
 
       <h3>Who made the sky?</h3>
       <p>Put an ant at every step of a closed walk. Have them all take one step together. The ant just behind ours now stands where she stood a moment ago. Everyone else has moved up too, so that neighbour gets exactly the view our ant just had.</p>
-      <p>We lay those neighbours’ views above the horizon, one line after another. We lay the views of the ants ahead at our feet. A grain is one message reaching one of those ants. Watch a crowd of them reach the horizon and climb into the sky.</p>
+      <p>We stacked those lines in the order of the walk. Read them from top to bottom and you’re looking at many ants at once. Keep your finger still and the very same sequence comes to one ant, a step at a time.</p>
 
       <h3>What did we give them?</h3>
       <p>We drew the road with arithmetic. We put 2,048 ants on it, gave them a common compass and a single clock, and made them move in perfect step. We let a message travel through three other ants in an instant, provided it keeps going forward at each turn.</p>
       <p>The eye counts a message in the direction of its last messenger. Two messengers a little way apart can fall in the same part of the eye. All fifty-six in the light above came from different senders, along different final rays.</p>
-      <p>We picked an ant to travel with. We left the job of lighting the star open to everybody.</p>
+      <p>You pick an eye. We left the job of lighting the star open to everybody.</p>
 
       <h3>What did we keep for ourselves?</h3>
-      <p>We can look through every eye at once. We can even tell two rays apart when they fall on the same mark. We used those finer bearings to make the photograph. We supplied the colours, the grain, the glow and the shine on the water.</p>
+      <p>We can look through every eye at once. We can even tell two rays apart when they fall on the same mark. We used those finer bearings to make the photograph. We supplied the colours, the grain and the glow. You can put your finger on a bright patch and discover that the ant received nothing there. Some of the light has spread from next door.</p>
       <p>That treatment changes when the light looks brightest. The crowd at the eye is largest at step 243. The corresponding patch of the photograph is brightest at step 254.</p>
-      <p>About twelve seconds into the walk, look a sixth of the way in from the left. At sixteen steps a second the light lasts five seconds. The first and last messages have just one ant in common. The one watching.</p>
+      <p>Watch about a sixth of the way in from the left. As the bright streak passes one eye, that light lasts five seconds. The first and last deliveries have just one ant in common. The one watching.</p>
 
       <details>
         <summary>The exact rules</summary>
@@ -129,8 +129,8 @@
         <p>At place <i>k</i>, take the horizontal coordinate from <i>q(512 + 3k)</i> and the vertical coordinate from <i>q(5k)</i>. Advance every ant one place per step.</p>
         <p>Try every stride from 1 through 2,047 places. Take four equal strides around the numbering. Join the five positions by straight lines. Allow a message along that route if each change of direction is strictly less than a right angle. Count each allowed route once, with no loss for distance or delay for travel.</p>
         <p>Centre a diamond on the receiver with corners one unit east, north, west and south. Put 64 equal divisions on each edge. Number the marks counterclockwise from zero at the east corner. Extend a ray towards the last messenger. Count it at the nearest mark to the crossing, taking the next counterclockwise mark in a tie.</p>
-        <p>In the opening view, mark 42 lights up at step 199 and goes dark at 279. To date the photograph’s peak, we added the red, green and blue values of the six by two pixels for that mark at each step from 198 through 279, before fitting the picture to your screen.</p>
-        <p>We give each arrival one unit of light. More arrivals on the same mark warm the colour. We spread that light and add a repeatable scattering of flecks. A grain in the foreground stands for one arrival. Its size, shape and polish belong to the drawing. Your browser makes the picture as you watch.</p>
+        <p>From place zero, mark 42 lights up at step 199 and goes dark at 279. We show sixteen steps per second. To date the photograph’s peak, we added the red, green and blue values of the six by two pixels for that mark at each step from 198 through 279, before fitting the picture to your screen.</p>
+        <p>We give each arrival one unit of light. More arrivals on the same mark warm the colour. We spread that light and add a repeatable scattering of flecks. When you hold the screen, we show one polished grain for every arrival. The number beside your finger comes directly from the eye. Your browser makes the picture as you watch.</p>
       </details>
     </div>
   </article>
