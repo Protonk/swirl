@@ -15,8 +15,8 @@ The first command plays both turns with three postal rules. The last writes one 
 The investigator has the scene. Dido has just the name of the winning route and the public postal rule. Giving her the time of a return, a view of the stars moving on a stationary screen or a look at the JSON would change her game.
 
 ~~~python
-from galaxy import disk, frame, relay, replay
-from dido import galaxy_turn
+from swirl.galaxy import disk, frame, relay, replay
+from swirl.dido import galaxy_turn
 
 stars = disk("D", pairs=500, seed=25)
 scene = replay(stars, strength=0)

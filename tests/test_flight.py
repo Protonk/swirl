@@ -1,6 +1,7 @@
 """Exercise the reader desk with synthetic replies in a fresh directory."""
 
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path
 import runpy
@@ -11,6 +12,20 @@ from reports.flight import flight, play, review
 
 
 class FlightTests(unittest.TestCase):
+    def test_original_packets(self):
+        # The exact cards.json bytes received in each order before the new opening.
+        original = (flight.HERE / "packets.sha256").read_text().splitlines()
+        expected = {name: digest for digest, name in map(str.split, original)}
+        data = flight.stimuli()
+        actual = {}
+        for topic in data["topics"]:
+            for bits in flight.ALL:
+                packet = flight.packet(data, topic, bits)
+                body = json.dumps(packet, ensure_ascii=False, indent=2).encode()
+                actual[f"{topic}-{bits}.json"] = hashlib.sha256(body).hexdigest()
+        self.assertEqual(len(actual), 32)
+        self.assertEqual(actual, expected)
+
     def test_letter_exchange(self):
         dealer = runpy.run_path(str(flight.ROOT / "reports/inner-tube-02/deal.py"))
         seats, partners = dealer["plan"]()

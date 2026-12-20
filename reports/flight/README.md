@@ -20,7 +20,7 @@ The CSV fixes each seat, requested model, topic, order and SHA-256 of the exact 
 | Contracts | A then B | B then A |
 | Follow-ups | Wait before pairs | Pairs before wait |
 
-Each reader saves both opening replies before receiving the papers. Everyone gets the reading, the transfer including W and both follow-ups. Star readers finish with the original question again. See [the card text](cards.json). The maker takes excerpts from the live README and onboarding page and embeds the actual Markdown manuscripts. Check one packet after changing those sources.
+Each reader saves both opening replies before receiving the papers. Everyone gets the reading, the transfer including W and both follow-ups. Star readers finish with the original question again. See [the card text](cards.json). The [opening and four questions](opening.json) preserve the excerpts from [the original front page and onboarding](https://github.com/Protonk/swirl/tree/900f1c55e66ee5471efabf4513851a2dadd4e712). The maker still reads the manuscripts. The [32 packet digests](packets.sha256) cover all four topics in all eight orders, before optional reminders. Run `python3 -m unittest tests.test_flight` to compare the exact bytes.
 
 The standard counts give each model 40% stars and 20% each identification, printer and machines. Each order bit splits evenly within topic and model. Counts can be changed. The maker shuffles complete blocks of 20 Sol and 30 Luna and samples any remainder. Check the actual balance for smaller flights. Set a new seed to change the seat order. The shuffle never sets a reader’s sampling seed.
 

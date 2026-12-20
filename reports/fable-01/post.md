@@ -13,7 +13,7 @@ On the **three-penny** clock, consult three initially fair independent pennies i
 
 Each slip gives the incoming reading at its end less the outgoing reading at its start. The post throws away every zero and delivers everything else in order. Dido knows this rule. She gets no dates or gaps. To sample a typical delivery, condition on the first slip being kept and take that count and the next two arrivals, $U_1,U_2,U_3$. Both clocks have the same chance to deliver the first slip.
 
-Fable tried this post against [Dido's score](../../swirl/dido.py#L308-L317), $S=-\operatorname{Cov}(U_1,U_3)$. With [independent delivery at a common rate between zero and one](../../NOTEBOOK.md#a-letter-without-a-date) the score vanishes on the independent clock and is positive with three pennies. Here are the results when zeros go missing. The shared control always copies the incoming reading.
+Fable tried this post against [Dido's score](https://github.com/Protonk/swirl/blob/900f1c55e66ee5471efabf4513851a2dadd4e712/swirl/dido.py#L415-L423), $S=-\operatorname{Cov}(U_1,U_3)$. With [independent delivery at a common rate between zero and one](../../NOTEBOOK.md#a-letter-without-a-date) the score vanishes on the independent clock and is positive with three pennies. Here are the results when zeros go missing. The shared control always copies the incoming reading.
 
 | Clock | Fable's sample mean | Population score | Chance of delivered `11` |
 |---|---:|---:|---:|
@@ -81,7 +81,7 @@ The outside factors pay for the first opening and last close. Each interior cut 
 
 ## How the numbers were checked
 
-Run `python3 -m swirl.zero_post` and `python3 -m unittest -v tests.test_echo_joins.ZeroPostTests` at the root. [Dido's bet](../../swirl/dido.py#L319) sees two counts. [The investigator](../../swirl/zero_post.py) keeps the hidden readings and penny faces.
+Run `python3 -m swirl.zero_post` and `python3 -m unittest -v tests.test_echo_joins.ZeroPostTests` at the root. [Dido's bet](https://github.com/Protonk/swirl/blob/900f1c55e66ee5471efabf4513851a2dadd4e712/swirl/dido.py#L426-L432) sees two counts. [The investigator](../../swirl/zero_post.py) keeps the hidden readings and penny faces.
 
 1. Given a delivery, the next two arrive within four original intervals each. **Nine slips suffice.** For each launch phase, keep the previous outgoing reading, the pocket in rotation order and the letters delivered so far. Sum both possible readings at each cut with their probabilities. A dropped zero still advances the clock and the pocket. Discard paths whose first count is zero. Integrate before dividing by the chance of keeping the first slip.
 2. Split the launch interval where any of the first nine floors changes. On each piece the opening bit has linear probabilities and is independent of the pocket left after cut zero. Each subsequent cut costs at most two linear factors. Every word mass is therefore polynomial of degree at most 19. Integrate on each piece by interpolating at 20 interior points, using fractions throughout.

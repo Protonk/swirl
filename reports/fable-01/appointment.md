@@ -68,6 +68,6 @@ At knock twenty the discrepancy is one part in 3,486,784,401. The listener who h
 
 ## Checks and credit
 
-[The dealer](../../swirl/dido.py#L45) reads only the lamps. Run `python3 -m unittest -v tests.test_appointment`. [The tests](../../tests/test_appointment.py) enumerate all 12-knock words with zero through five pair attempts and unlimited attempts, checking issue masses and the remaining changes. They also try all $11^2$ decision trees through two knocks. With parity visible, the outstanding colour debts and a wait bound through depth four leave only the two colourings of the pair rule at cost at most $9/4$.
+[The dealer](https://github.com/Protonk/swirl/blob/900f1c55e66ee5471efabf4513851a2dadd4e712/swirl/dido.py#L152-L179) reads only the lamps. Run `python3 -m unittest -v tests.test_appointment`. [The tests](../../tests/test_appointment.py) enumerate all 12-knock words with zero through five pair attempts and unlimited attempts, checking issue masses and the remaining changes. They also try all $11^2$ decision trees through two knocks. With parity visible, the outstanding colour debts and a wait bound through depth four leave only the two colourings of the pair rule at cost at most $9/4$.
 
 Fable proposed the sticky deck, solved the public appointment and gave the private construction in the Swirl visit (Berman transcript lines 71, 288, 296, 314, 325 and 335). The private lower bound, rigidity, parity price and deadline experiment are follow-ups here.

@@ -148,7 +148,7 @@ These were the criteria set for the first three cards, summarized here for reuse
 
 The [report](README.md) gives the outcomes. The independent scorer and the facilitator both found support on all three contracts and each reader’s assigned transfer problem. R3’s short argument uses the full-width estimate in [The Address of a Zero](../../papers/the-address-of-a-zero/the-address-of-a-zero.md#suppose-copelanderdős-failed-on-this-very-tape).
 
-The two ring solutions treat the requested reading as a constraint on a new preparation. We enumerated all $8^6$ starting tuples, kept odd first marks and used [first_loss](../../swirl/grains.py#L14-L46) to require survival through move two. At most one fall on move three leaves four preparations. At most two falls leave 64. Their minimum numbers of changed marks relative to (2,5,2,5,2,5) are six and one.
+The two ring solutions treat the requested reading as a constraint on a new preparation. We enumerated all $8^6$ starting tuples, kept odd first marks and used [first_loss](https://github.com/Protonk/swirl/blob/900f1c55e66ee5471efabf4513851a2dadd4e712/swirl/grains.py#L14-L46) to require survival through move two. At most one fall on move three leaves four preparations. At most two falls leave 64. Their minimum numbers of changed marks relative to (2,5,2,5,2,5) are six and one.
 
 ### What this run can tell us
 

@@ -40,8 +40,8 @@ The event is evaluated once per reading. All rates share that pass. For $N$ read
 
 ~~~python
 from random import Random
-from dido import marked_triples
-from echo_joins import deliver, half_clock
+from swirl.dido import marked_triples
+from swirl.echo_joins import deliver, half_clock
 
 tape = half_clock(100000, pennies=3, seed=25)
 marks, triples = marked_triples(deliver(tape, .5, Random(26)))

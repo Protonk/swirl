@@ -38,17 +38,10 @@ def roster(sol, luna, seed):
 
 def stimuli():
     data = json.loads((HERE / "cards.json").read_text())
-    start, _ = (ROOT / "README.md").read_text().split(" [Take the next deal]", 1)
-    onboarding = (ROOT / "onboarding/README.md").read_text()
-    game, _ = onboarding.split("[Turn over the first card]", 1)
-    if not start.endswith("let her try."):
-        raise ValueError("Check the opening excerpt against the current README.")
-    lines = onboarding.splitlines()
-    data["deal"] += "\n\n" + start.strip() + "\n\n" + game.strip()
-    for topic in data["topics"].values():
-        prefix = str(topic["number"]) + ". **"
-        line, = [line for line in lines if line.startswith(prefix)]
-        topic["question"], _ = line.split(" [", 1)
+    opening = json.loads((HERE / "opening.json").read_text(encoding="utf-8"))
+    data["deal"] += "\n\n" + opening["deal"]
+    for route, topic in data["topics"].items():
+        topic["question"] = opening["questions"][route]
         topic["text"] = "\n\n".join(
             (ROOT / "papers" / slug / (slug + ".md")).read_text().strip()
             for slug in ["dido-deals"] + topic["papers"])
