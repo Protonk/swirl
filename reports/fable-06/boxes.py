@@ -11,6 +11,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from swirl.after_you import join, move, replies, write
+from swirl.tables import sit
 
 
 RIGHT = (3, 5)
@@ -80,24 +81,6 @@ def roads():
         if right == 2:
             assert fourth == 883
         print(right, "right", heard + [third, fourth], "remaining", sorted(stock))
-
-
-def sit(slip, tables):
-    """Fable's alternative to catch. A table is empty (None) or holds a slip."""
-    moved = move(slip)
-    word = max(moved)
-    if word not in tables:
-        return moved
-    if tables[word] is None:
-        tables[word] = moved
-        return None
-    together = join(join(tables.pop(word), moved), (word, word))
-    a, b = together
-    if a != b:
-        return together
-    assert a not in tables  # One table per address in these trials.
-    tables[a] = None
-    return None
 
 
 def orders(movers, tables, limit):

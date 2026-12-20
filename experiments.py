@@ -38,6 +38,7 @@ from swirl.dido import estimate_stride, sliding_count_variance, squared_errors_f
 from swirl.echo_joins import show_echo_joins
 from swirl.eighth_bird import show_birds
 from swirl.laws import convolve, variance
+from swirl.meetings import show_meetings
 from swirl.monty import show_monty
 from swirl.prime_history import show_primes
 from swirl.tabanrng import show_tabanrng
@@ -117,6 +118,7 @@ def show_disks():
 
 
 if __name__ == "__main__":
+    show_meetings()
     show_dial()
     show_cards()
     show_rulers()

@@ -35,6 +35,22 @@ The [rules and calculation](AFTER-YOU.md) give the price of a mark and a way to 
 
 **Try taking away your total.** Remember the word you wrote. Keep every number we write together. [What did the other player say?](AFTER-YOU.md#i-know-what-i-wrote)
 
+## Come at eight
+
+> What can a succession of meetings accomplish that no participant in those meetings ever accomplishes?
+
+You have three copies of `(3,5)` and one of `(5,3)`. I lay `(8,8)`. The first traveller to say eight sits there. When the second arrives, add both travellers and the table together. If they leave an equal pair, they have made the table for the next two.
+
+**I’ll be waiting at 456.** From one number I can tell whether your first two travellers came the same way. Can I tell who sat down first?
+
+[**Play together**](figures/meetings.html?raw=1) · [Try it with a pencil](MEETINGS.md) · [Build the reader](MEETINGS-READER.md) · [Fable’s visit](reports/fable-06/README.md)
+
+Save the [single HTML file](figures/meetings.html) and open it in a browser. Choose the arrivals, then cover the deal and pass the screen. In **Cut the tie**, give the table permission to divide the sum. Can you bring the same two slips back and send a third one away?
+
+~~~sh
+python3 -m swirl.meetings RLRLRR
+~~~
+
 ## The sixth ticket
 
 > Can the clocks in a universe decide who meets next?

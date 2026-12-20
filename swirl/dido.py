@@ -1432,3 +1432,25 @@ def read_letter(own_total, reply):
         else:
             break
     raise ValueError("there is no complete letter in this total")
+
+
+def read_456(reply):
+    """First replacement after my helper meets one of the two four-traveller exits."""
+    if type(reply) is not int or reply not in (2388, 2389):
+        raise ValueError("wait for a reply from the table at 456")
+    return reply - 2388
+
+
+def read_meeting(device, reply):
+    """Use just the prepared slips and one replacement at the common ear."""
+    if type(reply) is not int:
+        raise ValueError("wait for the ear's first replacement")
+    c = sum(device.ear)
+    p = reply - 4*c - max(device.ear)
+    for depth, helper in enumerate(device.inlets):
+        x = sum(helper)
+        if p == 3*x:
+            return depth, "LL"
+        if p == c - 2*x - max(helper):
+            return depth, "RR"
+    raise ValueError("the number does not fit this receiver")

@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Come at eight · Swirl</title>
+<style>
+:root{--ink:#112f2f;--muted:#496260;--page:#f6f2e8;--rule:#bec7bc;--gold:#ffda9b;--mint:#a4e6d2;--red:#a73821;--book:Georgia,serif;--mono:'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{max-width:1140px;margin:auto;padding:0 clamp(16px,4vw,56px) 40px;background:var(--page);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+header,.row,nav,.rail,.actions,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row,.rail,footer{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--rule)}
+a,button{color:inherit;text-underline-offset:3px}
+button{padding:11px 16px;background:transparent;border:1px solid var(--rule);font:600 15px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;border-radius:6px;cursor:pointer}
+button:hover:not(:disabled){border-color:currentColor}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d57149;outline-offset:3px}
+button:disabled{opacity:.42;cursor:default}
+nav button,.plain{font-size:14px;padding:8px 11px;border-color:transparent}
+.plain, .soft{color:var(--muted)}
+.brand{font:bold 28px var(--book);letter-spacing:-.05em;text-decoration:none}
+.primary,[aria-pressed=true]{background:var(--ink);color:var(--page);border-color:var(--ink)}
+h1,h2,p{margin:0}
+h1{font:normal clamp(48px,7vw,82px)/1.04 var(--book);letter-spacing:-.055em;margin:32px 0 10px}
+em,.tag{color:var(--red)}
+h2{font:normal 30px/1.2 var(--book);letter-spacing:-.035em}
+#intro{font-size:clamp(16px,1.6vw,19px);max-width:720px;margin-bottom:26px}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:clamp(24px,4vw,54px)}
+.rail,.tag,footer{font:12px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.rail{color:#bee4d8}
+.rail:before{content:'';width:7px;height:7px;border:1px solid;transform:rotate(45deg)}
+.rail i{height:1px;flex:1;background:currentColor;opacity:.34}
+.board{background:repeating-linear-gradient(0deg,#fff0 0 3px,#fff1 3px 3.18px),linear-gradient(116deg,#17484a,#103b3e 48%,#0e3235);color:#fdf8e9;border-radius:12px;padding:clamp(18px,3vw,32px);box-shadow:0 3px 0 #072326,0 12px 22px -18px #0e323588;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch}
+.seats{display:grid;grid-template-columns:1fr 28% 1fr;gap:4%;align-items:center;text-align:center;position:relative;min-height:212px}
+.seats:before{content:'';position:absolute;top:50%;width:100%;border-bottom:1px dashed #c0e0ce88}
+#table{position:relative;display:grid;place-content:center;aspect-ratio:1;border:1px solid #dec59b;background:#143738;box-shadow:0 0 0 6px #143738,0 0 0 7px #dec59b77,0 7px 14px #062626aa;border-radius:50%;font:clamp(35px,5vw,65px) var(--book);color:var(--gold);font-variant-numeric:lining-nums}
+.seat{transform:rotate(-4deg);border:1px dashed #b2d8cc99;min-height:86px;display:grid;place-items:center;color:#bad4cf;background:#133839;border-radius:4px;font-size:14px}
+.seat:last-child{transform:rotate(4deg)}
+.seat.full{color:var(--ink);background:linear-gradient(90deg,#fcf6e6,#f3eddb 49%,#e1d8c6 50%,#fffae9 53%,#fff6dc);font:clamp(20px,3vw,34px) var(--book);box-shadow:0 6px 10px #031d1e66;border:0;position:relative}
+.seat.full:after,.seat.full:before{content:'';left:0;right:0;position:absolute;border-top:1px solid #bac2aa;top:10px}
+.seat.full:after{top:auto;bottom:10px}
+#state{font:normal clamp(21px,2.3vw,26px)/1.2 var(--book);color:var(--mint);text-align:center;min-height:2.5em;text-wrap:balance}
+#detail{font:14px/1.6 var(--mono);text-align:center;color:#e3e7db;min-height:1.6em}
+.panel{display:flex;flex-direction:column;justify-content:center;gap:15px}
+.actions button{flex:1}
+#choices button{display:grid;gap:3px;text-align:center;font:normal 24px var(--book)}
+#choices button:first-child{background:var(--mint)}
+#choices button:last-child{background:var(--gold)}
+#choices small{font:600 13px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+#deals{display:flex;gap:6px}
+#deals button{padding:8px 10px;font-size:14px}
+#next{width:100%}
+details,footer{margin-top:26px;border-top:1px solid var(--rule);padding:15px 0}
+summary{font:23px var(--book);cursor:pointer}
+details p{max-width:760px;margin-top:12px}
+#answer .board{align-items:center;padding:35px 15px;gap:12px}
+#number{font:clamp(80px,12vw,130px)/1 var(--book);letter-spacing:-.045em;color:var(--mint)}
+#guesses{justify-content:center}
+#guesses button{border-color:#adc3b9}
+#verdict{margin:18px 0}
+#trail div{display:grid;grid-template-columns:100px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--rule)}
+#trail span{font:14px/1.7 var(--mono);overflow-wrap:anywhere}
+#again{margin:18px 0}
+@media(max-width:805px){.grid{grid-template-columns:1fr}.seats{min-height:160px;grid-template-columns:1fr min(130px,28%) 1fr}.seat{min-height:68px}.panel{gap:12px}.board{padding:22px}.seat.full{font-size:clamp(21px,5vw,33px)}}
+@media(max-width:540px){nav{order:3;flex-basis:100%;gap:4px}header{padding:12px 0}h1{margin-top:20px}.seats{min-height:125px}.seat{min-height:57px;font-size:12px}.board{padding:16px}#state{min-height:1.5em;font-size:20px}#intro{margin-bottom:18px}.grid{gap:20px}#trail div{grid-template-columns:1fr;gap:4px}#detail{font-size:12px}#deals button{font-size:13px}}
+</style>
+<header>
+  <a class="brand" href="../README.md">Swirl</a>
+  <nav aria-label="Experiment"><button id="race" aria-pressed="true">Two seats</button><button id="cut" aria-pressed="false">Cut the tie</button></nav>
+  <button class="plain" id="reset">Start over ↻</button>
+</header>
+<noscript>This game needs JavaScript. <a href="../MEETINGS.md">Try it on paper.</a></noscript>
+<main>
+<h1 id="title">Come at <em>eight</em></h1>
+<p class="soft" id="intro"></p>
+<section id="deal" class="grid">
+  <div class="board">
+    <div class="rail"><span id="road"></span><i></i><span id="where"></span></div>
+    <div class="seats"><div id="one" class="seat"></div><div id="table" aria-label="Table number"></div><div id="two" class="seat"></div></div>
+    <div id="state" aria-live="polite"></div><div id="detail"></div>
+  </div>
+  <div class="panel">
+    <div id="deals" role="group" aria-label="Opening stock">
+      <button>Three to one</button><button>Four to two</button><button>Two each</button>
+    </div>
+    <h2 id="ask"></h2><p id="hint" class="soft"></p>
+    <div class="actions" id="choices"><button id="a"></button><button id="b"></button></div>
+    <button id="next" class="primary" hidden></button>
+    <div class="row" id="progress"><span id="caption" class="tag"></span><button id="undo" class="plain">Undo</button></div>
+  </div>
+</section>
+<section id="answer" hidden>
+  <div class="board"><p class="rail" id="listen"></p><div id="number" tabindex="-1"></div>
+    <p id="question"></p><div class="actions" id="guesses"></div>
+  </div>
+  <div id="reveal" hidden><h2 id="verdict" aria-live="polite"></h2><div id="trail"></div>
+    <button id="again" class="primary">Play again</button></div>
+</section>
+<details id="rules"><summary>How to play together</summary>
+  <p>Replace the smaller entry by the sum and say the number you write. A slip sits when it says the number on a table. At the second arrival add the three left entries and the three right entries. A tie makes another table. An unequal result can go on speaking.</p>
+  <p>One player chooses the arrivals. Each selection plays a traveller from its opening until it sits. Pass the screen once the reader gets a number. The other player guesses how many opposite pairs met. Open the arithmetic to check the answer.</p>
+  <p>With three right and one left, a spare (174, 282) waits at 456 after its first move. Subtract 2388 from the reply. With six travellers there are helpers for three different journeys, all leading to 3817. Two each can leave a table with nobody coming. Only the dealer sees that outcome.</p>
+  <p><b>Reader’s key.</b> At 3817, the readings 19110 and 19392 mean no opposite pairs. The readings 19112 and 19113 mean one and two respectively. With two each, either reply at 1458 means the very first pair agreed. Try making this last hand go quiet.</p>
+  <p>In <b>Cut the tie</b> the dealer has already split the first tie at eight. Each button makes just one addition. Try to bring both slips back. The slip that goes out can carry on forever. No further word of its own can be eight.</p>
+</details>
+</main>
+<footer><a href="../MEETINGS.md">Play on paper</a><a href="../MEETINGS-READER.md">Build a receiver</a></footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const openings = [[3,5],[5,3]];
+const editions = [
+  {stock:[3,1], helpers:[[174,282]]},
+  {stock:[4,2], helpers:[[329,409],[334,405],[341,400],[1907,1910]]},
+  {stock:[2,2], helpers:[[126,156],[130,153],[728,730]]}
+];
+const sum = ([a,b]) => a+b;
+const move = ([a,b]) => a < b ? [a+b,b] : [a,a+b];
+const text = v => '('+v.join(', ')+')';
+const combine = (e,a,b) => [e+a[0]+b[0],e+a[1]+b[1]];
+function toTable(start, e) {
+  let slip=start, words=[];
+  do {
+    const w=sum(slip);
+    if (w>e) throw Error("Missed the table");
+    words.push(w);
+    slip=move(slip);
+  } while(words[words.length-1]!==e);
+  return {slip,words};
+}
+// Helpers sit before the deal. Only the first replacement from the last
+// table goes to the second player. The dealer keeps the replay for scoring.
+function reader(slip,helpers,rows) {
+  const waiting=helpers.map(move);
+  const ear=sum(helpers[helpers.length-1]);
+  let words=[];
+  while(sum(slip)<=ear) {
+    const e=sum(slip);
+    slip=move(slip);
+    words.push(e);
+    const guest=waiting.find(s=>Math.max(...s)===e);
+    if (!guest) continue;
+    const result=combine(e,slip,guest);
+    rows.push([e,slip,guest,result,words]);
+    if (e===ear) return {ear,reply:sum(result)};
+    slip=result;
+    words=[];
+  }
+  throw Error("No contact");
+}
+function play(d,order) {
+  const left=d.stock.slice(),rows=[],road=[8];
+  let table=8, seats=[],words=[],answer=null;
+  for (let i=0;i<order.length;i++) {
+    const side=order[i];
+    if (--left[side]<0) throw Error('Out of slips');
+    const guest=toTable(openings[side],table);
+    seats.push(guest.slip);
+    words=guest.words;
+    if (seats.length!==2) continue;
+    const joint=combine(table,...seats);
+    rows.push([table,...seats,joint,words]);
+    if (joint[0]!==joint[1]) {
+      answer=reader(joint,d.helpers,rows);
+      break;
+    }
+    if (i+1<order.length) {
+      table=joint[0];
+      road.push(table);
+      seats=[];
+    }
+  }
+  return {left,rows,road,table,seats,words,answer};
+}
+let which=0, order=[], workshop=false, last;
+const choices=[$('a'),$('b')];
+function seat(id,v,empty) {
+  $(id).className='seat'+(v?' full':'');
+  $(id).textContent=v?v.join('  │  '):empty;
+}
+function button(i,slip,label,off) {
+  choices[i].innerHTML=text(slip)+'<small>'+label+'</small>';
+  choices[i].disabled=off;
+}
+function redraw() {
+  $('answer').hidden=true;
+  $('deal').hidden=false;
+  $('deals').hidden=workshop;
+  $('race').setAttribute('aria-pressed',String(!workshop));
+  $('cut').setAttribute('aria-pressed',String(workshop));
+  $('undo').disabled=!order.length;
+  $('next').hidden=true;
+  $('choices').hidden=false;
+  if (workshop) { cutGame(); return; }
+  [...$('deals').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===which)));
+  $('title').innerHTML='Come at <em>eight</em>';
+  $('intro').textContent='You choose who sits down first. The other player gets one number. Can they tell how many pairs built the road?';
+  const d=editions[which];
+  last=play(d,order);
+  const {left,rows,road,table,seats,words,answer}=last;
+  $('road').textContent='Table '+road.join(' → ');
+  $('where').textContent='Dealer';
+  $('table').textContent=table;
+  seat('one',seats[0],'First seat');
+  seat('two',seats[1],'Second seat');
+  $('detail').textContent=words.length?'Each arrival says  '+words.join(' · '):'Both openings say 8.';
+  $('caption').textContent=order.length?order.map(i=>'RL'[i]).join(' · '):'No arrivals yet';
+  for (let i=0;i<2;i++) button(i,openings[i],(i?'Left':'Right')+' × '+left[i],!left[i]);
+  if (seats.length<2) {
+    $('ask').textContent=seats.length?'Who joins them?':'Send a traveller';
+    $('hint').textContent='Each slip replaces its smaller entry by the sum until it says the table number. Opposite guests make a new table.';
+    $('state').textContent=seats.length?'One guest is waiting.':'Two seats, one appointment.';
+    return;
+  }
+  $('choices').hidden=true;
+  $('next').hidden=false;
+  const joint=rows[road.length-1][3];
+  $('state').textContent='With the table they leave '+text(joint)+'.';
+  if (answer) {
+    $('ask').textContent='An answer at '+answer.ear;
+    $('hint').textContent='The pair has sent a number to the reader. Cover your work before passing the screen.';
+    $('next').textContent='Cover the deal & show the reply';
+  } else if (left[0]+left[1]) {
+    $('ask').textContent='A new table at '+joint[0];
+    $('hint').textContent='Nobody else has reached '+table+' yet. The next two are sure to reach the new table in time.';
+    $('next').textContent='Go to '+joint[0];
+  } else {
+    $('ask').textContent='Nobody left to call';
+    $('hint').textContent='Under the cover you can see the last table. The listener gets no announcement. Try changing one arrival.';
+    $('next').textContent='Deal again';
+  }
+}
+function pass() {
+  $('rules').open=false;
+  $('deal').hidden=true;
+  $('answer').hidden=false;
+  $('reveal').hidden=true;
+  $('intro').textContent='Take the other seat. This is the first number written after the meeting at your table.';
+  $('listen').textContent='Reader at '+last.answer.ear;
+  $('number').textContent=last.answer.reply;
+  $('question').textContent='How many opposite pairs met?';
+  $('guesses').replaceChildren();
+  const pairs=sum(editions[which].stock)/2;
+  for (let i=0;i<pairs;i++) {
+    const b=document.createElement('button');
+    b.textContent=['None','One','Two'][i];
+    b.onclick=()=>openBook(i);
+    $('guesses').append(b);
+  }
+  $('number').focus();
+}
+function openBook(i) {
+  $('guesses').replaceChildren();
+  const d=last.road.length-1;
+  $('question').textContent=i===d?'That’s right.':'You chose '+i+'.';
+  $('verdict').textContent=['No opposite pair','One opposite pair','Two opposite pairs'][d]+' before the exit.';
+  $('trail').replaceChildren();
+  for (const [e,a,b,r,words] of last.rows) {
+    const row=document.createElement('div');
+    row.innerHTML='<b>At '+e+'</b><span>'+words.join(' → ')+'<br>'+text(a)+' + '+text(b)+' + '+text([e,e])+' = '+text(r)+'</span>';
+    $('trail').append(row);
+  }
+  $('reveal').hidden=false;
+}
+function cutGame() {
+  let free=[[3,2],[5,3]],held=[null,null],out=0,spoken=[];
+  for (const i of order) {
+    free[i]=move(free[i]);
+    const w=Math.max(...free[i]);
+    spoken.push(w);
+    if (w===8) held[i]=free[i];
+    if (held.every(Boolean)) {
+      const e=8,y=5;
+      free=[[e-y,2*y-e],[y,e-y]];
+      held=[null,null];
+      out++;
+    }
+  }
+  $('title').innerHTML='Cut the <em>tie</em>';
+  $('intro').textContent='Split (21, 21) into a table at eight, two slips coming back and one going away. Can you get the table to pay for another traveller?';
+  $('road').textContent='Table 8';
+  $('where').textContent='Repeats · '+out;
+  $('table').textContent='8';
+  seat('one',held[0],'Seat A');
+  seat('two',held[1],'Seat B');
+  $('state').textContent=out && !held.some(Boolean) && free[0][1]===2?'Another (5, 8) leaves. Both slips are back.':'(21, 21) = (8, 8) + (3, 2) + (5, 3) + (5, 8)';
+  $('detail').textContent=spoken.length?'Last moves   '+spoken.slice(-9).join(' · '):'The outgoing slip says 13 next.';
+  $('ask').textContent='Make one addition';
+  $('hint').textContent='At the second arrival, cut the tie again. Each outgoing (5, 8) goes past the table for good. Its later moves are omitted.';
+  for (let i=0;i<2;i++) button(i,free[i],held[i]?'Waiting':'Move '+'AB'[i],!!held[i]);
+  $('caption').textContent=out+' further '+(out===1?'traveller':'travellers')+' sent out';
+}
+function reset() {
+  order=[];
+  $('rules').open=false;
+  redraw();
+}
+[...$('deals').children].forEach((b,i)=>b.onclick=()=>{which=i;reset()});
+choices.forEach((b,i)=>b.onclick=()=>{order.push(i);redraw()});
+$('undo').onclick=()=>{order.pop();redraw()};
+$('next').onclick=()=>{
+  if (last.answer) {pass();return}
+  if (!last.left.some(Boolean)) {reset();return}
+  const e=last.rows[last.road.length-1][3][0];
+  $('table').textContent=e;
+  $('road').textContent='Table '+last.road.concat(e).join(' → ');
+  seat('one',null,'First seat');
+  seat('two',null,'Second seat');
+  $('state').textContent='Two seats, one appointment.';
+  $('detail').textContent='The next arrivals will say '+e+'.';
+  $('ask').textContent='Send a traveller';
+  $('hint').textContent='The guests at the old table made this one. Who gets here first?';
+  $('choices').hidden=false;
+  $('next').hidden=true;
+};
+$('again').onclick=$('reset').onclick=reset;
+$('cut').onclick=()=>{workshop=true;reset()};
+$('race').onclick=()=>{workshop=false;reset()};
+reset();
+</script>
+</html>
