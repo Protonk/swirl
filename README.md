@@ -51,6 +51,20 @@ Save the [single HTML file](figures/meetings.html) and open it in a browser. Cho
 python3 -m swirl.meetings RLRLRR
 ~~~
 
+## Openwork
+
+We arrive in the middle of it. Two travellers meet and a glazed triangle opens into four. Two of the pieces will come back. One goes on in gold.
+
+[![Gold travellers crossing the gaps in a floor of triangular tables](figures/openwork/openwork.jpg)](figures/openwork/README.md)
+
+**Watch the holes.** The floor is coming apart and the traffic is getting heavier.
+
+Save the [single HTML file](figures/openwork/index.html?raw=1) and open it in a browser. Let it drift, or choose **Field notes → Visit 55** to watch one table add. [How the floor was laid](figures/openwork/README.md)
+
+~~~sh
+open figures/openwork/index.html
+~~~
+
 ## The sixth ticket
 
 > Can the clocks in a universe decide who meets next?

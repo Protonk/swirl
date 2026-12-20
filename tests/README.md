@@ -10,6 +10,8 @@ Run `python3 -m swirl` for the [two-player game](../AFTER-YOU.md) and `python3 -
 
 Run `python3 -m swirl.meetings --orders` to get the possible first replies with two extra right openings. The [checks](test_meetings.py) try every stock through twelve travellers and interleave all helper arrivals with the four- and six-traveller games. They also compare the first sixty words of the first seventeen exits, run the [receiver](../MEETINGS-READER.md) for all bounds through 32, and try all three orders of the [return to eight](../MEETINGS.md#one-change-of-rule).
 
+The [Openwork checks](test_openwork.py) follow 12,871 visits across 576 tables, compare the order before and after conversion to seconds, and check the [offline film](../figures/openwork/index.html) against a fresh recording. Run `python3 -m swirl.openwork` to print it again.
+
 ## Three clocks at one desk
 
 Run `python3 -m swirl.universe` for the [three-clock game](../UNIVERSE.md) and `python3 -m unittest -v tests.test_universe tests.test_flight` for both openings. The [clock checks](test_universe.py) run every legal order at the two cuts, bracket the heat mode, try a late exposure and compare six-ticket verdicts across 64 settings. The sealed-box checks include every possible tally from 1 through 30 tickets. The player check compares the [single-file edition](../figures/three-clocks/index.html) with 768 freshly played encounters. Reprint it with `python3 -m swirl.universe.press` after editing the template, style, script or post.
