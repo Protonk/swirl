@@ -121,6 +121,8 @@ Alice and Dido live inside the experiment. A clock can tell them when to look. A
 
 [**Do we see the same sky?**](figures/starry-night/) · Press Play. Keep your eye on [the star you cannot see](figures/starry-night/README.md#the-hidden-star).
 
+[**Through one ant’s eyes**](https://protonk.github.io/swirl/sky/) · Take away the appointed star. Hold the screen to see one line. Let go to see what the other ants are carrying. [An apology for *see*](https://protonk.github.io/swirl/sky/#apology) · [The experiment](figures/ant-sky/)
+
 [**The other lightning rod**](growth/DISCHARGE.md) · Watch two rods in São Paulo. Ask the house that missed. [Twelve prints](growth/rod/two-calls.jpg) from a post where the ink plays.
 
 [**The growing post**](growth/README.md) · [Follow one letter](growth/index.html). In [the pond](growth/HOUSE.md) each house reads three visits and can change the road the next letter takes. In [the street](growth/CALENDARS.md#two-witnesses-for-the-same-wrong-date) two clocks agree on the wrong date. Every further visit can go on confirming it.

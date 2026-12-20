@@ -40,6 +40,7 @@ Choose something to take away. Each row gives a game and somewhere to look under
 | [Hold the tape still](SAMPLING.md) | Lose nine letters in ten. Then let zeros travel at their own rate. | [The post that manufactures a penny](reports/fable-01/post.md) |
 | [Two letters in a galaxy](GALAXY.md) | Reverse the turn and change the post. | [One Bit Is All You Need](papers/one-bit-is-all-you-need/one-bit-is-all-you-need.md) |
 | [Do we see the same sky?](figures/starry-night/index.html) | Aim at a star that cannot report to you. | [The bearings](figures/starry-night/README.md) and [the single-file player](figures/starry-night/offline/do-we-see-the-same-sky.html) |
+| [Do we see the same sky? · One ant](https://protonk.github.io/swirl/sky/) | Choose an eye. Who lit the star? | [A light that lasts five seconds](figures/ant-sky/README.md) and [the single-file player](figures/ant-sky/offline/one-ant.html) |
 | [In plain sight](figures/bluff.html) | Take the queen. Ask a friend to split the search. | [The four pictures](figures/in-plain-sight.md) |
 | [What the clock kept](figures/tabanrng.html) | Give two nearly identical walks a finer dial. | [TABANRNG](reports/tabanrng/README.md) |
 
