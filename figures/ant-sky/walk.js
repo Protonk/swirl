@@ -1,0 +1,79 @@
+(() => {
+  'use strict';
+  const canvas=document.querySelector('canvas');
+  const c=canvas.getContext('2d',{alpha:false});
+  const button=document.querySelector('button');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const params=new URLSearchParams(location.search);
+  const view=View.make();
+  const eye=Number(params.get('ant'));
+  let phase=Number.isInteger(eye) ? eye & AntSky.mask : 0;
+  let frame=null, pointer=null, key=false, last=null, veil=0;
+  let moving=!reduce.matches || params.get('motion')==='on';
+
+  function paint(elapsed=0) {
+    const alone=pointer!==null || key;
+    document.body.classList.toggle('alone',alone);
+    const delta=reduce.matches || !moving ? 1 : elapsed/230;
+    veil=alone ? Math.min(1,veil+delta) : Math.max(0,veil-delta);
+    view.draw(c,phase,veil);
+  }
+  function resize() {
+    const w=canvas.clientWidth, h=canvas.clientHeight;
+    const scale=Math.min(devicePixelRatio,2,Math.sqrt(2800000/(w*h)));
+    canvas.width=Math.max(1,Math.round(w*scale));
+    canvas.height=Math.max(1,Math.round(h*scale));
+    view.resize(canvas.width,canvas.height);
+    paint();
+  }
+  function step(now) {
+    frame=null;
+    const elapsed=last===null ? 0 : Math.min(150,now-last);
+    // Sixteen steps per second. Show the tide halfway between steps too.
+    if (last===null || elapsed>=29) {
+      phase=(phase+elapsed*.016)%AntSky.size;
+      last=now;
+      paint(elapsed);
+    }
+    schedule();
+  }
+  function schedule() {
+    button.hidden=moving;
+    if (moving && !document.hidden) {
+      if (frame===null) frame=requestAnimationFrame(step);
+    } else {
+      cancelAnimationFrame(frame);
+      last=frame=null;
+    }
+  }
+  function release() {
+    if (pointer===null && !key) return;
+    pointer=null; key=false; paint();
+  }
+  canvas.addEventListener('pointerdown',e=>{
+    if (e.button!==0 || !e.isPrimary) return;
+    canvas.setPointerCapture(e.pointerId);
+    pointer=e.pointerId;
+    paint();
+  });
+  for (const event of ['pointerup','pointercancel','lostpointercapture'])
+    canvas.addEventListener(event,e=>{
+      if (e.pointerId===pointer) { pointer=null; paint(); }
+    });
+  window.addEventListener('blur',release);
+  window.addEventListener('keydown',e=>{
+    if (e.code==='Space' && e.target!==button) {
+      e.preventDefault();
+      if (!key) { key=true; paint(); }
+    }
+  });
+  window.addEventListener('keyup',e=>{
+    if (key && e.code==='Space') { key=false; paint(); }
+  });
+  window.addEventListener('resize',resize);
+  document.addEventListener('visibilitychange',()=>{ if (document.hidden) release(); schedule(); });
+  button.addEventListener('click',()=>{ moving=true; schedule(); });
+  reduce.addEventListener('change',()=>{ moving=!reduce.matches; paint(); schedule(); });
+  resize();
+  schedule();
+})();

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#030713">
+  <title>Do we see the same sky? · Swirl</title>
+  <meta name="description" content="One ant sees a line. The ant behind her sees what she saw one step ago.">
+  <link rel="icon" href="ant.svg" type="image/svg+xml">
+  <style>
+    :root { background:#030713; color:#fff4dc; color-scheme:dark; }
+    body { margin:0; overflow:hidden; -webkit-user-select:none; user-select:none;
+      -webkit-touch-callout:none; overscroll-behavior:none; }
+    main,canvas { position:fixed; inset:0; width:100%; height:100%; }
+    canvas { display:block; outline-offset:-6px; cursor:crosshair; touch-action:none; }
+    canvas:focus-visible { outline:1px solid #ffe2ad; }
+    footer { position:absolute; isolation:isolate; bottom:max(4.6vh,env(safe-area-inset-bottom),20px);
+      left:max(4vw,env(safe-area-inset-left),20px); pointer-events:none;
+      text-shadow:0 1px 12px #000816, 0 0 3px #000512; }
+    footer::before { content:""; position:absolute; width:200%; height:240%; z-index:-1;
+      left:-50%; top:-66%; background:radial-gradient(ellipse closest-side,#010614ed,#0106149a 48%,#01061400); }
+    h1 { margin:0; font:normal clamp(38px,min(5vw,8.2vh),116px)/.96 Baskerville,
+      "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; letter-spacing:-.041em; }
+    em { color:#ffdc9d; }
+    .cue { display:flex; align-items:center; gap:10px;
+      margin-top:clamp(10px,2.1vh,24px); font: 14px/1.3 system-ui,sans-serif; }
+    .cue img { width:27px; }
+    button { display:block; position:fixed; z-index:1; right:max(4vw,18px,env(safe-area-inset-right));
+      bottom:max(4.6vh,20px,env(safe-area-inset-bottom)); padding:12px 15px;
+      background:#030713cf; color:#ffe4ad; border:1px solid #ffe4ad70; border-radius:99px;
+      cursor:pointer; font: 500 14px/1.25 system-ui,sans-serif; }
+    button[hidden] { display:none; }
+    .alone footer,.alone button { opacity:0; pointer-events:none; }
+    @media (prefers-reduced-motion:no-preference) {
+      footer,button { transition:opacity .22s ease; }
+    }
+    button::before { content:"▶"; font-size:.84em; margin-right:8px; }
+    @media (max-aspect-ratio:9/10) {
+      h1 { font-size:clamp(36px,min(11.4vw,6.4vh),80px); }
+      .cue { font-size:13px; gap:8px; }
+    }
+    @media (max-height:520px) {
+      h1 { font-size:min(8.4vh,6vw); } h1 br { display:none; }
+      .cue { margin-top:6px; } footer { bottom:max(3vh,env(safe-area-inset-bottom)); }
+    }
+    @media (max-width:355px) {
+      button { top:20px; bottom:auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <canvas tabindex="0" role="img" aria-keyshortcuts="Space" aria-label="A line of lights on the horizon. Behind you, each ant sees what you saw a step earlier. Ahead of you, their views flow to the horizon as coloured grains. Hold the screen or Space to see just your own line."></canvas>
+    <footer>
+      <h1>Do we see <br>the <em>same sky?</em></h1>
+      <div class="cue"><img src="ant.svg" alt="">Hold for one ant’s view</div>
+    </footer>
+    <button hidden type="button" title="Reduce Motion is on. Animate for this visit.">Animate</button>
+    <noscript>This moving picture needs JavaScript.</noscript>
+  </main>
+  <script src="road.js"></script>
+  <script src="plate.js"></script>
+  <script src="shore.js"></script>
+  <script src="view.js"></script>
+  <script src="walk.js"></script>
+</body>
+</html>

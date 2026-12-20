@@ -20,6 +20,10 @@ For [In Passing](../IN-PASSING.md), run `node tests/trace.cjs`. The [checks](tra
 
 Run `python3 -m swirl.tomorrow` to [take the tables away](../TOMORROW.md). The [checks](test_tomorrow.py) play all 27,132 orders of the first nineteen words, try both orders of the quiet joins and arrange a shared word at each position from 2 through 200. They also search for working tables through 165 and keep twelve successive tables in service.
 
+## Do we see the same sky?
+
+For [one ant](../figures/ant-sky/README.md), run `python3 -m unittest -v tests.test_ant_sky` to follow one light and check the portable copy. Run `node figures/ant-sky/check.cjs` to try every four-leg route, compare opposite eyes and date the peak at the eye, in the ink and on the developed plate.
+
 ## Three clocks at one desk
 
 Run `python3 -m swirl.universe` for the [three-clock game](../UNIVERSE.md) and `python3 -m unittest -v tests.test_universe tests.test_flight` for both openings. The [clock checks](test_universe.py) run every legal order at the two cuts, bracket the heat mode, try a late exposure and compare six-ticket verdicts across 64 settings. The sealed-box checks include every possible tally from 1 through 30 tickets. The player check compares the [single-file edition](../figures/three-clocks/index.html) with 768 freshly played encounters. Reprint it with `python3 -m swirl.universe.press` after editing the template, style, script or post.
