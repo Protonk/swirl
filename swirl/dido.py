@@ -1341,3 +1341,43 @@ def product_answers(film, cut=None):
         raise ValueError("no instruction history produces these lamp readings")
     tests = {(order, required[b]) for b in range(cut_block, len(required)) for order in dark[b]}
     return ProductAnswers(cut_fixed, required[cut_block], cut_block == 0, tuple(sorted(tests)))
+
+
+def repair_order(door, bright):
+    """At the second arrival, the two doors name the two possible payers."""
+    if door not in ("straight", "detour") or type(bright) is not bool:
+        raise ValueError("wait for a named door and a definite lamp reading")
+    if bright:
+        return None
+    return 0 if door == "straight" else 1
+
+
+def road_from_receipts(tape):
+    """Six split tickets. A 1 carries the stamp of a separate return.
+
+    Discard the two opening tickets. A fixed three alternates, a fixed
+    four keeps paying, and the moving turnout has both a 0 and a pair of 1s.
+    """
+    if len(tape) != 6 or any(mark not in "01" for mark in tape):
+        raise ValueError("give six completed tickets as a word of 0s and 1s")
+    last = tape[2:]
+    if last == "1111":
+        return "4"
+    if last in ("0101", "1010"):
+        return "3"
+    if last in ("0110", "1101", "1011"):
+        return "live"
+    raise ValueError("the last four tickets break the three-road promise")
+
+
+def roads_from_total(tickets, punches):
+    """Read a box filled from launch. Only its capacity and punch tally survive."""
+    if type(tickets) is not int or type(punches) is not int or not 0 <= punches <= tickets:
+        raise ValueError("the punch count must fit in the box")
+    if tickets <= 1:
+        return ("3", "4", "live")
+    # See UNIVERSE.md, The fifteenth ticket. Each full period adds a fixed sum.
+    bands = (("3", (tickets - 1) // 2, tickets // 2 + 1),
+             ("4", tickets - 2, tickets),
+             ("live", 2 * tickets // 3 - 1, 2 * tickets // 3 + 1))
+    return tuple(road for road, low, high in bands if low <= punches <= high)

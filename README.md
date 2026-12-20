@@ -1,6 +1,42 @@
-> Which quantities can two inhabitants of a disordered system measure with an uncertainty that depends only on where they began and where they stopped?
-
 # Swirl
+
+> Can the clocks in a universe decide who meets next?
+
+Dido works behind a door. Every time two clocks come apart, a ticket slips underneath. A punch means that one of them had to make an extra trip before they could go together. Here are her first five tickets.
+
+~~~text
+0   0   1   0   1
+~~~
+
+Alice says the road has never moved. Eve says it changed twice.
+
+**Would you spend a penny on the next ticket?**
+
+[**Take the sixth ticket**](figures/three-clocks/index.html?raw=1) · [Play with three coins](UNIVERSE.md) · [Find another experiment](EXPERIMENTS.md) · [Papers](papers/README.md)
+
+Save the [single HTML file](figures/three-clocks/index.html) and open it in a browser. It works offline. At the waiting door you get exactly what Dido gets. Lift the cover and try **all six pairs**. Watch the extra trip at A. Who comes to meet A afterwards?
+
+## Make a world
+
+We give three little clocks two roads, a desk and a receiver that nobody empties. A letter opens the receiver. Another one takes the reading. The return of a clock can throw a switch in the road and bring the waiting clock to the desk. After that we can leave them alone.
+
+In one opening every ordered pair gets a turn. The clocks get home together. Something is still moving in the receiver.
+
+~~~sh
+python3 -m swirl
+python3 -m swirl --opening=++- --trace --turns 3
+python3 -m swirl --tally
+~~~
+
+[The construction](UNIVERSE.md#open-the-cover) gives the switches, the appointment and the cost of using the same instrument again. [The post](swirl/universe/post.py) runs until you stop asking for tickets. [The listener](swirl/dido.py) gets no dates or names. [The checks](tests/test_universe.py) can see both sides of the door.
+
+**Give Dido a box.** Let her count all the punches once, when the box fills. With fifteen tickets she can always identify the road. Give her room for [one more](UNIVERSE.md#the-fifteenth-ticket).
+
+[The experiment catalogue](EXPERIMENTS.md) follows the questions that got us here, from a lamp between cards to the mail that builds the road. [The mathematical notebook](NOTEBOOK.md) keeps the rules for clocks, observations and losses. [The reading room](reading/README.md) keeps the editions.
+
+## The first deal
+
+> Which quantities can two inhabitants of a disordered system measure with an uncertainty that depends only on where they began and where they stopped?
 
 Alice lays three cards under a cover, in order red, red, black. She uses the first card as a reference and turns on a lamp whenever the next card differs from the previous one. Dido, who sees only the lamp, writes `01`. She knows the last two cards have different colours. Exactly one is red. Exchange every red for black and she sees the same thing. She can settle a counting question without being able to name either card.
 

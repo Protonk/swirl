@@ -1,0 +1,41 @@
+# Experiments in Swirl
+
+Choose something to take away. Each row gives a game and somewhere to look under the cover. The [original front page](https://github.com/Protonk/swirl/blob/900f1c55e66ee5471efabf4513851a2dadd4e712/README.md) keeps the earlier order of play.
+
+## Take away the timetable
+
+| Game | What to try | Under the cover |
+| --- | --- | --- |
+| [The sixth ticket](figures/three-clocks/index.html) | Let the clock that paid invite the next one. Lock the road. | [Three clocks at one desk](UNIVERSE.md) |
+| [Two doors, one clock](growth/returns.html) | Move Dido’s door. Wait for the six hundredth instruction. | [Two pennies](growth/RETURNS.md) and [one flow](growth/ONE-FLOW.md) |
+| [Four letters home](growth/callers.html) | Pass either caller first. Make the desk announce when the work is over. | [What the desk misses](growth/CALLERS.md) |
+| [Room for a witness](growth/clearance.html) | Let a switch wait for an offer. Try giving every vacancy a mark. | [The offers and the price](growth/CLEARANCE.md) |
+| [Eight ticks and no bell](onboarding/one-bit/README.md) | Listen at the other end of the piece. | [The third switch](growth/CLEARANCE.md#two-answers-at-the-third-switch) |
+| [Meet me at the bell](growth/reunion.html) | Give the receiver one penny. Require two readings on the same date. | [Two observers](growth/EXPOSURES.md) and [their receiver](growth/REUNION.md) |
+| [How old was the street?](growth/WHEN.md) | Make a clock out of the visits of a companion. | [The peg](growth/PEG.md), [the watch](growth/WATCH.md) and [the wrong date](growth/CALENDARS.md) |
+
+## Let the road change
+
+| Game | What to try | Under the cover |
+| --- | --- | --- |
+| [The growing post](growth/index.html) | Follow [one letter](growth/index.html#view=rider&tag=9980). Freeze the forwarding table. | [Who went round?](growth/LAP.md) and [the post](growth/README.md) |
+| [Too much room](growth/room.html) | Open a seam and count first arrivals. | [The room](growth/ROOM.md) |
+| [A star of silences](growth/tapes.html) | Take away the clock at a junction. | [The tapes](growth/TAPES.md) |
+| [Who taught the pond to turn?](growth/turn.html) | Change one shuttle and ask a house to act on three visits. | [Direction](growth/TURN.md), [the thirty-fourth exchange](growth/HOUSE.md) and [invitations](growth/INVITATIONS.md) |
+| [Change any one](growth/any-one.html) | Trade two empty envelopes. Keep every door’s record. | [The triangle](growth/ANY-ONE.md) |
+| [When to stop focusing](growth/lens/README.md) | Send the reader just behind the road builders. | [Surgery](growth/lens/SURGERY.md), [a clock](growth/lens/CLOCK.md) and [its history](growth/lens/HISTORY.md) |
+| [The other lightning rod](growth/rod/index.html) | Ask the house that missed. Try delays 33 and 34. | [The experiment](growth/DISCHARGE.md) and [twelve prints](growth/rod/sheet.html) |
+
+## Cover the object
+
+| Game | What to try | Under the cover |
+| --- | --- | --- |
+| [Take the next deal](onboarding/README.md) | Give Dido one penny and no cards she can see. | [Dido deals](papers/dido-deals/dido-deals.md) and [the counterfactuals](swirl/counterfactuals.py) |
+| [The first notebook](NOTEBOOK.md) | Count reds, bend a ruler, or listen to an echo twice. | [First pass](README.md#reproduce-the-first-pass), [the eighth bird](README.md#the-eighth-bird) and [primes](README.md#what-can-dido-know-about-a-prime) |
+| [Hold the tape still](SAMPLING.md) | Lose nine letters in ten. Then let zeros travel at their own rate. | [The post that manufactures a penny](reports/fable-01/post.md) |
+| [Two letters in a galaxy](GALAXY.md) | Reverse the turn and change the post. | [One Bit Is All You Need](papers/one-bit-is-all-you-need/one-bit-is-all-you-need.md) |
+| [Do we see the same sky?](figures/starry-night/index.html) | Aim at a star that cannot report to you. | [The bearings](figures/starry-night/README.md) and [the single-file player](figures/starry-night/offline/do-we-see-the-same-sky.html) |
+| [In plain sight](figures/bluff.html) | Take the queen. Ask a friend to split the search. | [The four pictures](figures/in-plain-sight.md) |
+| [What the clock kept](figures/tabanrng.html) | Give two nearly identical walks a finer dial. | [TABANRNG](reports/tabanrng/README.md) |
+
+Open the HTML files from a local checkout. The [tests](tests/README.md) distinguish offline Python replays from optional comparisons with other engines. The [reading room](reading/README.md) explains which sources need a local copy. The [reports](reports/README.md) include the readers’ own experiments, their replays and the [flight desk](reports/flight/README.md). The [paper catalogue](papers/README.md) pairs manuscripts with the printable editions.
