@@ -1441,6 +1441,33 @@ def read_456(reply):
     return reply - 2388
 
 
+def read_addition(word, reply, *, together=False):
+    """The two free slips were both due to say word. What made the first one?
+
+    Return the two summands in increasing order. A second call of word
+    consumes the evidence. With the agreed join, subtract the other slip's
+    total too. Neither a name nor a timestamp reaches this reader.
+    """
+    if any(type(n) is not int or n <= 0 for n in (word, reply)):
+        raise ValueError("give two positive replacements")
+    if not together and reply == word:
+        return None
+    kept = reply - (2 if together else 1)*word
+    if not 0 < word-kept < kept:
+        raise ValueError("the two words break the common total promise")
+    return word-kept, kept
+
+
+def read_right_join(word, reply, partner):
+    """Both can write word on the right. My partner meets the writer first.
+
+    The unused slip then joins them and the result makes one replacement.
+    Did the FIRST join produce equal entries?
+    """
+    _, kept = read_addition(word, reply-sum(partner), together=True)
+    return kept+partner[0] == word+partner[1]
+
+
 def read_meeting(device, reply):
     """Use just the prepared slips and one replacement at the common ear."""
     if type(reply) is not int:

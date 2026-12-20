@@ -55,6 +55,8 @@ Save the [single HTML file](figures/meetings.html) and open it in a browser. Cho
 python3 -m swirl.meetings RLRLRR
 ~~~
 
+**Take the tables away.** I can predict your twentieth word. I’ll need to hear the twenty-first to tell you which addition made it. [Ask me tomorrow](TOMORROW.md).
+
 ## Openwork
 
 We arrive in the middle of it. Two travellers meet and a glazed triangle opens into four. Two of the pieces will come back. One goes on in gold.

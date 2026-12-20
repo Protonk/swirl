@@ -42,6 +42,7 @@ from swirl.meetings import show_meetings
 from swirl.monty import show_monty
 from swirl.prime_history import show_primes
 from swirl.tabanrng import show_tabanrng
+from swirl.tomorrow import show_tomorrow
 
 
 def show_dial():
@@ -119,6 +120,7 @@ def show_disks():
 
 if __name__ == "__main__":
     show_meetings()
+    show_tomorrow()
     show_dial()
     show_cards()
     show_rulers()

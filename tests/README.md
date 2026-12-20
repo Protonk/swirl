@@ -14,6 +14,10 @@ The [Openwork checks](test_openwork.py) follow 12,871 visits across 576 tables, 
 
 For [In Passing](../IN-PASSING.md), the [Python replay](test_passing.py) uses the slips themselves. Run `node tests/passing.cjs` to compare two replays of the browser arithmetic with the [same record](passing.json) and check every join in a pair of folds. The Pages workflow runs both checks.
 
+## Ask me tomorrow
+
+Run `python3 -m swirl.tomorrow` to [take the tables away](../TOMORROW.md). The [checks](test_tomorrow.py) play all 27,132 orders of the first nineteen words, try both orders of the quiet joins and arrange a shared word at each position from 2 through 200. They also search for working tables through 165 and keep twelve successive tables in service.
+
 ## Three clocks at one desk
 
 Run `python3 -m swirl.universe` for the [three-clock game](../UNIVERSE.md) and `python3 -m unittest -v tests.test_universe tests.test_flight` for both openings. The [clock checks](test_universe.py) run every legal order at the two cuts, bracket the heat mode, try a late exposure and compare six-ticket verdicts across 64 settings. The sealed-box checks include every possible tally from 1 through 30 tickets. The player check compares the [single-file edition](../figures/three-clocks/index.html) with 768 freshly played encounters. Reprint it with `python3 -m swirl.universe.press` after editing the template, style, script or post.
