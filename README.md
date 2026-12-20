@@ -2,9 +2,9 @@
 
 **A game for two players.**
 
-[**In Passing**](https://protonk.github.io/swirl/) · Watch the tables and travellers. Drag to stay in one place, pinch to zoom and double-tap to follow the meetings again.
+[**In Passing**](https://protonk.github.io/swirl/) · Two travellers carry a pencil around a torus and a Klein bottle. Watch the point rub out its own trace. Drag either surface to turn it, pinch to zoom and double-tap to reset the view.
 
-[How the page works](IN-PASSING.md) · [Start moving even with Reduce Motion enabled](https://protonk.github.io/swirl/?motion=on)
+[How the page works](IN-PASSING.md) · [Animate with Reduce Motion enabled](https://protonk.github.io/swirl/?motion=on) · [The earlier tables and travellers](https://protonk.github.io/swirl/tables.html)
 
 > Can I leave you something to read while I go on with my calculation?
 

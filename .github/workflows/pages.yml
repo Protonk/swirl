@@ -6,6 +6,7 @@ on:
     paths:
       - 'site/**'
       - 'tests/passing.*'
+      - 'tests/trace.cjs'
       - 'tests/test_passing.py'
       - 'swirl/openwork.py'
       - 'swirl/tables.py'
@@ -27,8 +28,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Check the arrivals and the folds
+      - name: Check the pencil, the arrivals and the folds
         run: |
+          node tests/trace.cjs
+          node --check site/engrave.js
+          node --check site/trace.js
           python3 -m unittest -v tests.test_passing
           node tests/passing.cjs
           node --check site/paper.js

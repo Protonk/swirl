@@ -5,51 +5,82 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#faf8f1">
   <title>In Passing · Swirl</title>
-  <meta name="description" content="A game for two, already in progress. Watch the tables and travellers in Swirl.">
-  <meta property="og:image" content="https://protonk.github.io/swirl/still.png">
+  <meta name="description" content="Two travellers carry a pencil around a torus and a Klein bottle. Watch the point find its own mark.">
+  <meta property="og:image" content="https://protonk.github.io/swirl/trace.png">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <style>
-    :root { background: #faf8f1; color: #252a29; }
-    body { margin: 0; overflow: hidden; overscroll-behavior: none; }
-    main { position: fixed; inset: 0; }
-    canvas, img { width: 100%; height: 100%; display: block; object-fit: cover; }
-    [hidden] { display: none; }
-    canvas { touch-action: none; cursor: grab; outline-offset: -4px; }
-    canvas:active { cursor: grabbing; }
+    :root { background:#faf8f1; color:#252a29; --red:#ce351e; }
+    body { margin:0; overflow:hidden; font-family:Georgia, 'Times New Roman', serif; overscroll-behavior:none; }
+    main { position:fixed; inset:0; display:flex; align-items:stretch; gap:2vw;
+      padding:max(7vh,env(safe-area-inset-top)) max(3vw,env(safe-area-inset-right))
+        max(12vh,env(safe-area-inset-bottom)) max(3vw,env(safe-area-inset-left)); }
+    figure { flex:1; margin:0; display:flex; flex-direction:column; justify-content:center; min-width:0; min-height:0; }
+    .page { position:relative; flex:1; min-height:0; max-height:49vw; }
+    canvas { display:block; }
+    .page canvas { position:absolute; inset:0; width:100%; height:100%; }
+    canvas[tabindex] { touch-action:none; cursor:grab; outline-offset:-4px; }
+    canvas[tabindex]:active { cursor:grabbing; }
+    figcaption { margin-top:clamp(4px,1.6vh,20px); display:flex; flex-direction:column;
+      align-items:center; gap:7px; font:italic clamp(19px,1.68vw,27px)/1.15 Georgia,'Times New Roman',serif;
+      letter-spacing:-.035em; }
+    .ruler { width:clamp(156px,16vw,252px); height:19px; }
     footer {
-      position: absolute;
-      left: max(11px, 2vw, env(safe-area-inset-left));
-      bottom: max(10px, 2vh, env(safe-area-inset-bottom));
-      display: flex; align-items: center;
+      position:fixed; bottom:max(10px,2vh,env(safe-area-inset-bottom));
+      left:max(11px,2vw,env(safe-area-inset-left)); right:max(11px,2vw,env(safe-area-inset-right));
+      display:flex; align-items:center; pointer-events:none;
     }
-    a {
-      color: inherit; padding: 10px 12px; text-decoration: none;
-      font: italic clamp(23px, 2.15vw, 33px)/1.1 Georgia, 'Times New Roman', serif;
-      letter-spacing: -.045em; -webkit-tap-highlight-color: transparent;
-      text-shadow: 0 0 4px #faf8f1, 0 0 9px #faf8f1, 0 0 13px #faf8f1;
+    a,button { color:inherit; pointer-events:auto; -webkit-tap-highlight-color:transparent; }
+    a { padding:10px 12px; text-decoration:none; font:italic clamp(23px,2.15vw,33px)/1.1 Georgia,'Times New Roman',serif;
+      letter-spacing:-.045em; text-shadow:0 0 4px #faf8f1,0 0 9px #faf8f1,0 0 13px #faf8f1; }
+    a:hover, a:focus-visible { color:var(--red); }
+    button { display:flex; align-items:center; gap:7px; min-height:44px; padding:0 12px;
+      border:0; background:#faf8f1; color:#ab321e; font:500 14px system-ui,sans-serif; cursor:pointer; }
+    button::before { content:''; border:5px solid transparent; border-left:8px solid; border-right:0; }
+    button:hover { text-decoration:underline; text-underline-offset:3px; }
+    :focus-visible { outline:2px solid var(--red); }
+    [hidden] { display:none; }
+    #still { width:100%; height:100%; object-fit:contain; }
+    @media (max-aspect-ratio: 10/11) {
+      main { flex-direction:column; gap:1.5vh;
+        padding:max(1.4vh,env(safe-area-inset-top)) 3vw max(7vh,calc(46px + env(safe-area-inset-bottom))); }
+      .page { max-height:94vw; }
+      figcaption { font-size:19px; margin-top:2px; gap:1px; }
+      .ruler { width:156px; height:16px; }
+      footer { bottom:max(0px,env(safe-area-inset-bottom)); left:max(6px,env(safe-area-inset-left)); }
     }
-    a:hover, a:focus-visible { color: #bd321e; }
-    button {
-      display: flex; align-items: center; gap: 7px; min-height: 44px;
-      padding: 0 12px; border: 0; background: #faf8f1; color: #ab321e;
-      font: 500 14px system-ui, sans-serif; cursor: pointer;
+    @media (max-height:540px) and (orientation:landscape) {
+      main { padding-top:1vh; padding-bottom:46px; }
+      figcaption { margin-top:0; gap:0; font-size:17px; }
+      footer { bottom:0; left:max(0px,env(safe-area-inset-left)); }
+      footer a { font-size:20px; }
     }
-    button::before { content: ''; border: 5px solid transparent; border-left: 8px solid; border-right: 0; }
-    button:hover { text-decoration: underline; text-underline-offset: 3px; }
-    :focus-visible { outline: 2px solid #bd321e; }
   </style>
-  <script defer src="passage.js"></script>
-  <script defer src="fold.js"></script>
-  <script defer src="paper.js?v=2"></script>
+  <script defer src="journeys.js"></script>
+  <script defer src="engrave.js"></script>
+  <script defer src="trace.js"></script>
+  <noscript><style>figure {display:none}</style></noscript>
 </head>
 <body>
-  <main>
-    <img src="still.png" alt="A trail of red travellers crosses the spaces left behind by a receding field of triangular tables.">
-    <canvas hidden tabindex="0" role="img" aria-label="In Passing. Travellers meet at triangular tables. Mirror pairs divide a table into four. Alike pairs leave a gap. Drag or use the arrow keys to pan. Pinch, scroll, or use plus and minus to zoom. Double-tap or press Home to follow the meetings again."></canvas>
-    <footer>
-      <a href="https://github.com/Protonk/swirl" aria-label="Swirl on GitHub">Swirl</a>
-      <button type="button" hidden title="Reduce Motion is on. Animate for this visit." aria-label="Animate for this visit">Animate</button>
-    </footer>
+  <main aria-label="In Passing">
+    <noscript><img id="still" src="trace.png" alt="Two travellers draw a red line around a torus and a Klein bottle."></noscript>
+    <figure>
+      <div class="page">
+        <canvas aria-hidden="true"></canvas>
+        <canvas tabindex="0" role="img" aria-label="Torus. The circle and square take turns moving. Their pencil draws in red, then rubs out its trace six moves later. Drag or use the arrow keys to rotate. Pinch, scroll or press plus and minus to zoom. Double tap or press Home to reset."></canvas>
+      </div>
+      <figcaption>Torus<canvas class="ruler" aria-hidden="true"></canvas></figcaption>
+    </figure>
+    <figure>
+      <div class="page">
+        <canvas aria-hidden="true"></canvas>
+        <canvas tabindex="0" role="img" aria-label="Klein bottle. The same two travellers carry the pencil back to its mark in three moves. The travellers take six to return. Drag or use the arrow keys to rotate. Pinch, scroll or press plus and minus to zoom. Double tap or press Home to reset."></canvas>
+      </div>
+      <figcaption>Klein bottle<canvas class="ruler" aria-hidden="true"></canvas></figcaption>
+    </figure>
   </main>
+  <footer>
+    <a href="https://github.com/Protonk/swirl/blob/main/IN-PASSING.md" aria-label="Swirl. How In Passing works">Swirl</a>
+    <button type="button" hidden title="Reduce Motion is on. Animate for this visit." aria-label="Animate for this visit">Animate</button>
+  </footer>
 </body>
 </html>

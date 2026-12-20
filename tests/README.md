@@ -12,7 +12,9 @@ Run `python3 -m swirl.meetings --orders` to get the possible first replies with 
 
 The [Openwork checks](test_openwork.py) follow 12,871 visits across 576 tables, compare the order before and after conversion to seconds, and check the [offline film](../figures/openwork/index.html) against a fresh recording. Run `python3 -m swirl.openwork` to print it again.
 
-For [In Passing](../IN-PASSING.md), the [Python replay](test_passing.py) uses the slips themselves. Run `node tests/passing.cjs` to compare two replays of the browser arithmetic with the [same record](passing.json) and check every join in a pair of folds. The Pages workflow runs both checks.
+For [tables and travellers](../TABLES.md), the [Python replay](test_passing.py) uses the slips themselves. Run `node tests/passing.cjs` to compare two replays of the browser arithmetic with the [same record](passing.json) and check every join in a pair of folds.
+
+For [In Passing](../IN-PASSING.md), run `node tests/trace.cjs`. The [checks](trace.cjs) follow both directions from all six seatings, then compare the two joins on samples along the moving pencil. The Pages workflow checks both versions of the page.
 
 ## Three clocks at one desk
 

@@ -9,7 +9,8 @@ Choose something to take away. Each row gives a game and somewhere to look under
 | [After you](figures/after-you/index.html) | Write a letter. Move both slips after folding them. | [Where the words went](AFTER-YOU.md) |
 | [Come at eight](figures/meetings.html) | Make a table for the next pair. Read the number that reaches 456. | [What survives a meeting?](MEETINGS.md) and [a receiver for longer journeys](MEETINGS-READER.md) |
 | [Openwork](figures/openwork/index.html) | Watch the travellers cross the places where tables used to be. | [How the floor was laid](figures/openwork/README.md) |
-| [In Passing](https://protonk.github.io/swirl/) | Stay behind after the last meeting at a table. | [One more guest at 55](IN-PASSING.md) |
+| [Tables and travellers](https://protonk.github.io/swirl/tables.html) | Stay behind after the last meeting at a table. | [One more guest at 55](TABLES.md) |
+| [In Passing](https://protonk.github.io/swirl/) | When does the pencil meet its own mark? | [A sign under erasure](IN-PASSING.md) |
 | [The sixth ticket](figures/three-clocks/index.html) | Let the clock that paid invite the next one. Lock the road. | [Three clocks at one desk](UNIVERSE.md) |
 | [Two doors, one clock](growth/returns.html) | Move Dido’s door. Wait for the six hundredth instruction. | [Two pennies](growth/RETURNS.md) and [one flow](growth/ONE-FLOW.md) |
 | [Four letters home](growth/callers.html) | Pass either caller first. Make the desk announce when the work is over. | [What the desk misses](growth/CALLERS.md) |
