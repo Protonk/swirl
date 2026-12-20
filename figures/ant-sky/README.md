@@ -1,12 +1,14 @@
 # Do we see the same sky?
 
-[Open the drawing](index.html) · [Take it away in one file](offline/one-ant.html) · [The first telescope](../starry-night/README.md#one-star)
+[Watch](https://protonk.github.io/swirl/sky/) · [An apology for *see*](https://protonk.github.io/swirl/sky/#apology) · [Take it away in one file](offline/one-ant.html) · [The first telescope](../starry-night/README.md#one-star)
 
 > A light lasts five seconds. Nobody who brings it to us at the start is still bringing it at the end.
 
-[![Light rising from the crowds of blue grains at the horizon](horizon.jpg)](index.html)
+[![Light rising from the crowds of blue grains at the horizon](horizon.jpg)](https://protonk.github.io/swirl/sky/)
 
-**Hold the screen or the space bar.** The line you have left is the whole sky of one ant, right now. Release it.
+**Hold the screen or the space bar.** The line you have left is the whole sky of one ant, right now. Release it. Hover over the asterisk for a footnote. Tap it or press Enter on it for the full explanation.
+
+**Does it matter where I press?** The [drawing](view.js) uses the same horizon twice. Holding the screen hides the surroundings and stretches each mark vertically. The [gesture](walk.js) supplies only a yes or a no. Choose the ant by her starting place instead.
 
 The ant one place behind her sees what she saw a step ago. The next sees what she saw two steps ago. Stack their lines above hers and there is the photograph. The ants ahead have their own views too. Lay their lines down at our feet. Every grain down there is a messenger coming in to one of those eyes.
 
@@ -80,6 +82,6 @@ python3 -m unittest -v tests.test_ant_sky
 python3 figures/ant-sky/pack.py
 ~~~
 
-The [Python check](../../tests/test_ant_sky.py) reads direction 42 directly from the integer legs. The last command remakes the portable file.
+The [Python check](../../tests/test_ant_sky.py) reads direction 42 directly from the integer legs. The last command remakes the portable file. The [Pages build](../../.github/workflows/pages.yml) checks that copy and serves it at `/swirl/sky/` alongside the existing homepage.
 
 **For the next player.** Our ant saw the light come and go. Could she tell that the company changed if we let her keep the counts and took the road away?

@@ -1,10 +1,12 @@
-name: In Passing on GitHub Pages
+name: Swirl on GitHub Pages
 
 on:
   push:
     branches: [main]
     paths:
       - 'site/**'
+      - 'figures/ant-sky/**'
+      - 'tests/test_ant_sky.py'
       - 'tests/passing.*'
       - 'tests/trace.cjs'
       - 'tests/test_passing.py'
@@ -36,6 +38,16 @@ jobs:
           python3 -m unittest -v tests.test_passing
           node tests/passing.cjs
           node --check site/paper.js
+      - name: Check the sky and publish the portable copy
+        run: |
+          python3 -m unittest -v tests.test_ant_sky
+          node figures/ant-sky/check.cjs
+          node --check figures/ant-sky/shore.js
+          node --check figures/ant-sky/view.js
+          node --check figures/ant-sky/walk.js
+          mkdir -p site/sky
+          cp figures/ant-sky/offline/one-ant.html site/sky/index.html
+          cp figures/ant-sky/horizon.jpg site/sky/horizon.jpg
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
