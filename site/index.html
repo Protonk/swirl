@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf8f1">
+  <title>In Passing · Swirl</title>
+  <meta name="description" content="A game for two, already in progress. Watch the tables and travellers in Swirl.">
+  <meta property="og:image" content="https://protonk.github.io/swirl/still.png">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <style>
+    :root { background: #faf8f1; color: #252a29; }
+    body { margin: 0; overflow: hidden; overscroll-behavior: none; }
+    main { position: fixed; inset: 0; }
+    canvas, img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    [hidden] { display: none; }
+    canvas { touch-action: none; cursor: grab; outline-offset: -4px; }
+    canvas:active { cursor: grabbing; }
+    a {
+      position: absolute;
+      left: max(11px, 2vw, env(safe-area-inset-left));
+      bottom: max(10px, 2vh, env(safe-area-inset-bottom));
+      color: inherit; padding: 10px 12px; text-decoration: none;
+      font: italic clamp(23px, 2.15vw, 33px)/1.1 Georgia, 'Times New Roman', serif;
+      letter-spacing: -.045em; -webkit-tap-highlight-color: transparent;
+      text-shadow: 0 0 4px #faf8f1, 0 0 9px #faf8f1, 0 0 13px #faf8f1;
+    }
+    a:hover, a:focus-visible { color: #bd321e; }
+    :focus-visible { outline: 2px solid #bd321e; }
+  </style>
+  <script defer src="passage.js"></script>
+  <script defer src="fold.js"></script>
+  <script defer src="paper.js"></script>
+</head>
+<body>
+  <main>
+    <img src="still.png" alt="A trail of red travellers crosses the spaces left behind by a receding field of triangular tables.">
+    <canvas hidden tabindex="0" role="img" aria-label="In Passing. Travellers meet at triangular tables. Mirror pairs divide a table into four. Alike pairs leave a gap. Drag or use the arrow keys to pan. Pinch, scroll, or use plus and minus to zoom. Double-tap or press Home to follow the meetings again."></canvas>
+    <a href="https://github.com/Protonk/swirl" aria-label="Swirl on GitHub">Swirl</a>
+  </main>
+</body>
+</html>

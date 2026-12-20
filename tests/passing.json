@@ -1,0 +1,10 @@
+{
+  "addresses": 725,
+  "actions": {
+    "cut": 1174,
+    "wait": 1174,
+    "spent": 724,
+    "pass": 194711
+  },
+  "digest": "ce1574e6ec1d91a5b50a04f273590c3620614d077bcf1546af00b5bc0c6fb542"
+}

@@ -2,6 +2,10 @@
 
 **A game for two players.**
 
+[**In Passing**](https://protonk.github.io/swirl/) · Watch the tables and travellers. Drag to stay in one place, pinch to zoom and double-tap to follow the meetings again.
+
+[How the page works](IN-PASSING.md) · [Start moving even with Reduce Motion enabled](https://protonk.github.io/swirl/?motion=on)
+
 > Can I leave you something to read while I go on with my calculation?
 
 Take two slips of paper. You write `(3, 5)`. I write `(5, 3)`. Keep the left and right places in order. On your own slip, replace the smaller number by the sum. Say the number you write. If the numbers agree, there is no move.
