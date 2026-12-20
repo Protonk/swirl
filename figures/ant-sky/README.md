@@ -1,6 +1,6 @@
 # Do we see the same sky?
 
-[Watch](https://protonk.github.io/swirl/sky/) · [An apology for *see*](https://protonk.github.io/swirl/sky/#apology) · [Take it away in one file](offline/one-ant.html) · [The first telescope](../starry-night/README.md#one-star)
+[Watch](https://protonk.github.io/swirl/sky/) · [How we drew the sky](https://protonk.github.io/swirl/sky/#apology) · [Take it away in one file](offline/one-ant.html) · [The first telescope](../starry-night/README.md#one-star)
 
 > A light lasts five seconds. Nobody who brings it to us at the start is still bringing it at the end.
 

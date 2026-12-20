@@ -31,7 +31,7 @@
     const wasReading=reading;
     reading=location.hash==='#apology';
     sky.inert=reading;
-    document.title=reading ? 'An apology for see · Swirl' : title;
+    document.title=reading ? 'How we drew the sky · Swirl' : title;
     if (reading) {
       fromSky=Boolean(event);
       release();
