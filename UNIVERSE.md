@@ -179,11 +179,11 @@ This gives the old [endpoint question](NOTEBOOK.md) a new count. For example, wr
 From the root with Python and the standard library, try
 
 ~~~sh
-python3 -m swirl
-python3 -m swirl --opening=++- --trace --turns 3
-python3 -m swirl --direct 4 --locked --cycle
-python3 -m swirl --opening=++- --pace 3
-python3 -m swirl --tally
+python3 -m swirl.universe
+python3 -m swirl.universe --opening=++- --trace --turns 3
+python3 -m swirl.universe --direct 4 --locked --cycle
+python3 -m swirl.universe --opening=++- --pace 3
+python3 -m swirl.universe --tally
 python3 -m unittest -v tests.test_universe
 ~~~
 

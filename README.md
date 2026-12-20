@@ -1,5 +1,42 @@
 # Swirl
 
+**A game for two players.**
+
+> Can I leave you something to read while I go on with my calculation?
+
+Take two slips of paper. You write `(3, 5)`. I write `(5, 3)`. Keep the left and right places in order. On your own slip, replace the smaller number by the sum. Say the number you write. If the numbers agree, there is no move.
+
+~~~text
+you    (3, 5)  →  (8, 5)  →  (8, 13)  →  (21, 13)
+me     (5, 3)  →  (5, 8)  →  (13, 8)  →  (13, 21)
+~~~
+
+We can say the same numbers forever. Now stop anywhere and **join** the slips. Add left to left and right to right. Play on the resulting slip.
+
+If we both stopped just after saying eight, we've made `(13, 13)`. Neither of us can say another word.
+
+## Leave a mark
+
+Give me one more slip, `(1, 1)`. It can't make a single move. I'll join it to mine before my first addition. I now write ten. You carry on as before. Make as many additions as you like. So will I.
+
+**Can you catch me at a bad moment and stop the game?**
+
+[**Play together**](figures/after-you/index.html?raw=1) · [Try it with a pencil](AFTER-YOU.md) · [Find another experiment](EXPERIMENTS.md) · [Papers](papers/README.md)
+
+Save the [single HTML file](figures/after-you/index.html) and open it in a browser. Pass the screen between you. Each of us writes a secret word with slips of ones. Fold both letters. **You can still change either calculation.**
+
+When we join, each of us keeps our own total. If the joint slip makes a move, we hear the same number. With that much I can read what you wrote and you can read what I wrote. Can we both get a letter through if we send the same word?
+
+~~~sh
+python3 -m swirl
+~~~
+
+The [rules and calculation](AFTER-YOU.md) give the price of a mark and a way to make the paper by joining two working slips. The [game](swirl/after_you.py) keeps two integers on each slip. The [reader](swirl/dido.py) gets a total and a reply. The [checks](tests/test_after_you.py) can see both hands.
+
+**Try taking away your total.** Remember the word you wrote. Keep every number we write together. [What did the other player say?](AFTER-YOU.md#i-know-what-i-wrote)
+
+## The sixth ticket
+
 > Can the clocks in a universe decide who meets next?
 
 Dido works behind a door. Every time two clocks come apart, a ticket slips underneath. A punch means that one of them had to make an extra trip before they could go together. Here are her first five tickets.
@@ -16,16 +53,16 @@ Alice says the road has never moved. Eve says it changed twice.
 
 Save the [single HTML file](figures/three-clocks/index.html) and open it in a browser. It works offline. At the waiting door you get exactly what Dido gets. Lift the cover and try **all six pairs**. Watch the extra trip at A. Who comes to meet A afterwards?
 
-## Make a world
+### Make a world
 
 We give three little clocks two roads, a desk and a receiver that nobody empties. A letter opens the receiver. Another one takes the reading. The return of a clock can throw a switch in the road and bring the waiting clock to the desk. After that we can leave them alone.
 
 In one opening every ordered pair gets a turn. The clocks get home together. Something is still moving in the receiver.
 
 ~~~sh
-python3 -m swirl
-python3 -m swirl --opening=++- --trace --turns 3
-python3 -m swirl --tally
+python3 -m swirl.universe
+python3 -m swirl.universe --opening=++- --trace --turns 3
+python3 -m swirl.universe --tally
 ~~~
 
 [The construction](UNIVERSE.md#open-the-cover) gives the switches, the appointment and the cost of using the same instrument again. [The post](swirl/universe/post.py) runs until you stop asking for tickets. [The listener](swirl/dido.py) gets no dates or names. [The checks](tests/test_universe.py) can see both sides of the door.

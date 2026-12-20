@@ -1,0 +1,93 @@
+:root{--bg:#f6f2e8;--ink:#102f30;--muted:#4d6562;--line:#c1c8bc;--red:#a93b25;--mint:#9ce2cf;--honey:#ffcd81;--book:Georgia,'Times New Roman',serif;--digits:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0 auto;background:var(--bg);color:var(--ink);max-width:1140px;padding:0 clamp(16px,4vw,54px);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+header,footer,.row,.foot,.headline,.rail,.hand,#actions,.choices,.keys,.brand{display:flex;align-items:center;gap:12px}
+header,footer,.headline,.foot,.row{justify-content:space-between}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+a,button{color:inherit;text-underline-offset:.2em}
+button{font:600 15px/1.35 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:transparent;padding:10px 15px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+button:disabled{opacity:.42;cursor:default}
+button:hover:not(:disabled){border-color:currentColor}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #da7743;outline-offset:3px}
+.brand{font:bold 28px var(--book);letter-spacing:-.045em;text-decoration:none;gap:8px}
+.quiet,nav button,.link{border-color:transparent;font-size:14px;padding:9px 11px}
+.quiet{color:var(--muted)}
+.link{padding:4px 0;color:var(--red)}
+button[aria-pressed=true],.action{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.action{width:100%;padding:14px}
+.action:hover:not(:disabled){background:#1b5154}
+.headline{margin:35px 0 14px;flex-wrap:wrap}
+h1,h2,p{margin:0}
+h1{font:normal clamp(48px,7vw,86px)/1 var(--book);letter-spacing:-.06em}
+em{color:var(--red)}
+h2{font:normal 30px/1.1 var(--book);letter-spacing:-.035em}
+.tag,.rail,footer{font:12px/1.4 var(--digits);text-transform:uppercase;letter-spacing:.1em}
+.tag{color:var(--red)}
+.lead{font-size:clamp(16px,1.65vw,20px);max-width:720px;margin-bottom:28px;color:var(--muted)}
+.columns{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);gap:clamp(26px,5vw,58px)}
+.desk{background:repeating-linear-gradient(0deg,#fff0 0 3px,#fff1 3px 3.18px),linear-gradient(116deg,#17454a,#0c3235 55%,#08282b);color:var(--bg);padding:clamp(20px,3vw,36px);border-radius:12px;box-shadow:0 3px 0 #072326,0 12px 22px -18px #0e323588;display:flex;flex-direction:column;justify-content:space-between}
+.rail{color:#c3dfd8;font-size:12px}
+.rail i{height:1px;flex:1;background:currentColor;opacity:.32}
+.slip{display:grid;grid-template-columns:1fr 1fr;align-items:center;margin:28px auto 14px;width:94%;min-height:150px;background:linear-gradient(100deg,#f0e8d4,#fffbed 47%,#e9e0cd 50%,#fff7e5 51%,#f4ecd9);color:var(--ink);border-radius:3px;box-shadow:0 10px 24px #071d2066;transform:rotate(-1.35deg);position:relative}
+.slip:after,.slip:before{content:'';position:absolute;left:0;right:0;border-top:1px solid #b6b6a7;top:13px}
+.slip:after{top:auto;bottom:13px}
+.slip strong{text-align:center;font:normal clamp(44px,7vw,83px) var(--book);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.04em}
+.slip[data-size=long] strong{font-size:clamp(26px,4vw,44px)}
+.slip strong.small{color:var(--red)}
+.tape{display:flex;align-items:center;justify-content:center;gap:clamp(3px,.65vw,9px);height:62px;font:24px var(--digits);color:var(--mint)}
+.tape b,.hand b{color:var(--honey)}
+.tape span{color:#dae6dd9c}
+.tape small{font:15px var(--book);font-style:italic;color:#c3dfd8}
+#word{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0 18px}
+#word span{height:62px;text-align:center;border-bottom:2px solid var(--line);font:44px/1.3 var(--book)}
+#word span.filled{border-color:var(--red)}
+.keys button{flex:1;font:26px var(--book);padding:11px}
+.keys button small{font:15px var(--digits);color:var(--red);margin-left:9px}
+.extra{margin:22px 0;font-size:15px}
+.extra label{flex:1}
+.extra button{width:38px;height:38px;padding:0;font-size:20px}
+.extra output{font:20px var(--digits)}
+.foot{font-size:14px;color:var(--muted);margin:25px 0;flex-wrap:wrap}
+details{border-top:1px solid var(--line);padding:16px 0 0}
+summary{cursor:pointer;font-weight:600}
+details p,#challenge{color:var(--muted);max-width:76ch;margin:13px 0}
+footer{margin:30px 0 20px;padding-top:18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+footer a{text-transform:none;letter-spacing:0;font:14px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.center{text-align:center;align-items:center;min-height:340px;gap:18px}
+.center .rail{width:100%}
+#number{font:clamp(40px,6vw,78px)/1.1 var(--book);color:var(--honey);letter-spacing:-.04em;overflow-wrap:anywhere}
+#detail{max-width:52ch;font-size:18px;white-space:pre-line;overflow-wrap:anywhere}
+#actions,.choices{flex-wrap:wrap;justify-content:center}
+#actions button,.hand button{border-color:#698880}
+#actions button:first-child{background:var(--honey);color:var(--ink);border-color:var(--honey)}
+.choices{justify-content:flex-start;margin-bottom:18px;gap:8px}
+.hand{padding:16px 0;justify-content:space-between;flex-wrap:wrap}
+.hand strong{min-width:5em;font:clamp(21px,3.1vw,36px) var(--book)}
+.hand span{font:clamp(16px,2vw,24px) var(--digits);color:var(--mint);letter-spacing:2px;flex:1;overflow-wrap:anywhere}
+.hand div{display:flex;gap:5px}
+#equation{border-top:1px solid #698880;text-align:center;color:var(--honey);font:clamp(22px,3vw,36px) var(--book);padding:22px 0 5px;margin-top:12px}
+#challenge{margin:22px 0}
+@media(max-width:740px){
+  header{padding:14px 0;gap:4px}
+  nav button,.quiet{padding:8px 6px;font-size:13px}
+  .brand{font-size:22px;gap:3px}.brand svg{width:25px;height:25px}
+  .columns{grid-template-columns:1fr;gap:22px}
+  .headline{margin:24px 0 12px}.lead{margin-bottom:16px}
+  .slip{min-height:106px;margin:18px auto 6px}
+  .slip strong{font-size:54px}
+  .tape{height:42px;font-size:20px}
+  #word{margin:2px 0 12px}#word span{font-size:36px;height:48px}
+  .extra{margin:14px 0}.rail,.tag{font-size:10px}
+  .hand{gap:9px}.hand div{width:100%}.hand div button{flex:1;font-size:13px;padding:9px 5px}
+  .choices button{font-size:13px;padding:8px}
+  #actions button{flex:1 0 auto}
+}
+@media(max-width:475px){
+  header{flex-wrap:wrap}nav{order:3;display:flex;width:100%;margin-top:6px}nav button{flex:1}
+  .rail{letter-spacing:.045em}.tag{max-width:14ch;text-align:right}
+  .slip strong{font-size:41px}.slip[data-size=long] strong{font-size:24px}
+  .tape{gap:1px;font-size:17px}
+  .foot{gap:5px;font-size:13px}
+  footer{font-size:9px}footer a{font-size:12px}
+}

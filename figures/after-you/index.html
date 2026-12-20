@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After you · Swirl</title>
+<!-- Printed by python3 -m swirl.letterpress -->
+<style>
+:root{--bg:#f6f2e8;--ink:#102f30;--muted:#4d6562;--line:#c1c8bc;--red:#a93b25;--mint:#9ce2cf;--honey:#ffcd81;--book:Georgia,'Times New Roman',serif;--digits:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0 auto;background:var(--bg);color:var(--ink);max-width:1140px;padding:0 clamp(16px,4vw,54px);font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+header,footer,.row,.foot,.headline,.rail,.hand,#actions,.choices,.keys,.brand{display:flex;align-items:center;gap:12px}
+header,footer,.headline,.foot,.row{justify-content:space-between}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+a,button{color:inherit;text-underline-offset:.2em}
+button{font:600 15px/1.35 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:transparent;padding:10px 15px;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+button:disabled{opacity:.42;cursor:default}
+button:hover:not(:disabled){border-color:currentColor}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #da7743;outline-offset:3px}
+.brand{font:bold 28px var(--book);letter-spacing:-.045em;text-decoration:none;gap:8px}
+.quiet,nav button,.link{border-color:transparent;font-size:14px;padding:9px 11px}
+.quiet{color:var(--muted)}
+.link{padding:4px 0;color:var(--red)}
+button[aria-pressed=true],.action{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.action{width:100%;padding:14px}
+.action:hover:not(:disabled){background:#1b5154}
+.headline{margin:35px 0 14px;flex-wrap:wrap}
+h1,h2,p{margin:0}
+h1{font:normal clamp(48px,7vw,86px)/1 var(--book);letter-spacing:-.06em}
+em{color:var(--red)}
+h2{font:normal 30px/1.1 var(--book);letter-spacing:-.035em}
+.tag,.rail,footer{font:12px/1.4 var(--digits);text-transform:uppercase;letter-spacing:.1em}
+.tag{color:var(--red)}
+.lead{font-size:clamp(16px,1.65vw,20px);max-width:720px;margin-bottom:28px;color:var(--muted)}
+.columns{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);gap:clamp(26px,5vw,58px)}
+.desk{background:repeating-linear-gradient(0deg,#fff0 0 3px,#fff1 3px 3.18px),linear-gradient(116deg,#17454a,#0c3235 55%,#08282b);color:var(--bg);padding:clamp(20px,3vw,36px);border-radius:12px;box-shadow:0 3px 0 #072326,0 12px 22px -18px #0e323588;display:flex;flex-direction:column;justify-content:space-between}
+.rail{color:#c3dfd8;font-size:12px}
+.rail i{height:1px;flex:1;background:currentColor;opacity:.32}
+.slip{display:grid;grid-template-columns:1fr 1fr;align-items:center;margin:28px auto 14px;width:94%;min-height:150px;background:linear-gradient(100deg,#f0e8d4,#fffbed 47%,#e9e0cd 50%,#fff7e5 51%,#f4ecd9);color:var(--ink);border-radius:3px;box-shadow:0 10px 24px #071d2066;transform:rotate(-1.35deg);position:relative}
+.slip:after,.slip:before{content:'';position:absolute;left:0;right:0;border-top:1px solid #b6b6a7;top:13px}
+.slip:after{top:auto;bottom:13px}
+.slip strong{text-align:center;font:normal clamp(44px,7vw,83px) var(--book);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.04em}
+.slip[data-size=long] strong{font-size:clamp(26px,4vw,44px)}
+.slip strong.small{color:var(--red)}
+.tape{display:flex;align-items:center;justify-content:center;gap:clamp(3px,.65vw,9px);height:62px;font:24px var(--digits);color:var(--mint)}
+.tape b,.hand b{color:var(--honey)}
+.tape span{color:#dae6dd9c}
+.tape small{font:15px var(--book);font-style:italic;color:#c3dfd8}
+#word{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0 18px}
+#word span{height:62px;text-align:center;border-bottom:2px solid var(--line);font:44px/1.3 var(--book)}
+#word span.filled{border-color:var(--red)}
+.keys button{flex:1;font:26px var(--book);padding:11px}
+.keys button small{font:15px var(--digits);color:var(--red);margin-left:9px}
+.extra{margin:22px 0;font-size:15px}
+.extra label{flex:1}
+.extra button{width:38px;height:38px;padding:0;font-size:20px}
+.extra output{font:20px var(--digits)}
+.foot{font-size:14px;color:var(--muted);margin:25px 0;flex-wrap:wrap}
+details{border-top:1px solid var(--line);padding:16px 0 0}
+summary{cursor:pointer;font-weight:600}
+details p,#challenge{color:var(--muted);max-width:76ch;margin:13px 0}
+footer{margin:30px 0 20px;padding-top:18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+footer a{text-transform:none;letter-spacing:0;font:14px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.center{text-align:center;align-items:center;min-height:340px;gap:18px}
+.center .rail{width:100%}
+#number{font:clamp(40px,6vw,78px)/1.1 var(--book);color:var(--honey);letter-spacing:-.04em;overflow-wrap:anywhere}
+#detail{max-width:52ch;font-size:18px;white-space:pre-line;overflow-wrap:anywhere}
+#actions,.choices{flex-wrap:wrap;justify-content:center}
+#actions button,.hand button{border-color:#698880}
+#actions button:first-child{background:var(--honey);color:var(--ink);border-color:var(--honey)}
+.choices{justify-content:flex-start;margin-bottom:18px;gap:8px}
+.hand{padding:16px 0;justify-content:space-between;flex-wrap:wrap}
+.hand strong{min-width:5em;font:clamp(21px,3.1vw,36px) var(--book)}
+.hand span{font:clamp(16px,2vw,24px) var(--digits);color:var(--mint);letter-spacing:2px;flex:1;overflow-wrap:anywhere}
+.hand div{display:flex;gap:5px}
+#equation{border-top:1px solid #698880;text-align:center;color:var(--honey);font:clamp(22px,3vw,36px) var(--book);padding:22px 0 5px;margin-top:12px}
+#challenge{margin:22px 0}
+@media(max-width:740px){
+  header{padding:14px 0;gap:4px}
+  nav button,.quiet{padding:8px 6px;font-size:13px}
+  .brand{font-size:22px;gap:3px}.brand svg{width:25px;height:25px}
+  .columns{grid-template-columns:1fr;gap:22px}
+  .headline{margin:24px 0 12px}.lead{margin-bottom:16px}
+  .slip{min-height:106px;margin:18px auto 6px}
+  .slip strong{font-size:54px}
+  .tape{height:42px;font-size:20px}
+  #word{margin:2px 0 12px}#word span{font-size:36px;height:48px}
+  .extra{margin:14px 0}.rail,.tag{font-size:10px}
+  .hand{gap:9px}.hand div{width:100%}.hand div button{flex:1;font-size:13px;padding:9px 5px}
+  .choices button{font-size:13px;padding:8px}
+  #actions button{flex:1 0 auto}
+}
+@media(max-width:475px){
+  header{flex-wrap:wrap}nav{order:3;display:flex;width:100%;margin-top:6px}nav button{flex:1}
+  .rail{letter-spacing:.045em}.tag{max-width:14ch;text-align:right}
+  .slip strong{font-size:41px}.slip[data-size=long] strong{font-size:24px}
+  .tape{gap:1px;font-size:17px}
+  .foot{gap:5px;font-size:13px}
+  footer{font-size:9px}footer a{font-size:12px}
+}
+
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../../README.md"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="13" cy="24" r="10"/><circle cx="27" cy="24" r="10"/><circle cx="20" cy="12" r="10"/></svg>Swirl</a>
+  <nav aria-label="Game"><button id="letters" aria-pressed="true">Write letters</button><button id="bench" aria-pressed="false">Try the join</button></nav>
+  <button id="reset" class="quiet">Start over ↻</button>
+</header>
+<noscript>This player needs JavaScript. <a href="../../AFTER-YOU.md">Take two slips of paper.</a></noscript>
+<main>
+<section id="game">
+  <div class="headline"><h1>After <em>you</em></h1><span class="tag" id="status"></span></div>
+  <p id="prompt" class="lead"></p>
+  <div id="editor" class="columns">
+    <div class="desk">
+      <div class="rail"><span id="start"></span><i></i><span id="total"></span></div>
+      <div class="slip" aria-live="polite" aria-label="Your two entries"><strong id="a"></strong><strong id="b"></strong></div>
+      <div id="tape" class="tape"></div>
+      <div class="rail"><span id="cost"></span><i></i><span id="moves"></span></div>
+    </div>
+    <div class="compose">
+      <div class="row"><h2>Your letter</h2><button id="undo" class="quiet">Erase ←</button></div>
+      <div id="word" aria-live="polite"></div>
+      <div class="keys"><button id="zero">0 <small>· ·</small></button><button id="one">1 <small>· + ·</small></button></div>
+      <div class="row extra"><label for="more">Further additions</label><button id="less" aria-label="One fewer addition">−</button><output id="more"></output><button id="plus" aria-label="One more addition">+</button></div>
+      <button id="seal" class="action"></button>
+    </div>
+  </div>
+  <div id="delivery" class="desk center" tabindex="-1" hidden>
+    <div class="rail"><i></i><span id="station"></span><i></i></div>
+    <div id="number"></div>
+    <p id="detail"></p>
+    <div id="actions"></div>
+  </div>
+  <div class="foot"><span id="hint">· Add normally &nbsp; + Spend a slip of ones before adding</span><button id="sample" class="link">Play a worked hand →</button></div>
+  <details>
+    <summary>How to play together</summary>
+    <p>Keep the screen to yourself. Your slip starts at (3, 5). Your partner starts at (5, 3). Replace the smaller entry by the sum. A dot does this once. A plus adds one to each entry first. Equal entries have no move.</p>
+    <p>Choose a secret word of one to four digits. The desk writes 0 as <b>· ·</b> and 1 as <b>· + ·</b>, then closes the letter with <b>+ ·</b>. You can keep adding afterwards. Fold your slip and pass the screen. Your partner writes in turn. Once both slips are folded, either can move again under the cover.</p>
+    <p>At the join we add left to left and right to right. Each of you keeps a private total. The first replacement on the joint slip is public. Try to recover the other letter from your total and that one number. Both can succeed. If nothing arrives, lift the cover to see what happened.</p>
+    <p>To read by hand, subtract your total from the public number. Split the remainder into Fibonacci numbers, taking the largest that fits each time. Each term after the first tells you where a plus went. <a href="../../AFTER-YOU.md#find-the-marks">Work a hand on paper</a>.</p>
+  </details>
+</section>
+<section id="lab" hidden>
+  <div class="headline"><h1>Try the <em>join</em></h1><span class="tag">Under the cover</span></div>
+  <p class="lead">Change either slip. The smaller entry takes the sum. When the entries agree there’s no move.</p>
+  <div class="choices" id="cases">
+    <button data-case="0">Both write eight</button><button data-case="1">One mark</button><button data-case="2">Two spellings</button><button data-case="3">The number 233</button>
+    <button data-case="4">788 with 11</button><button data-case="5">788 with 00</button>
+  </div>
+  <div class="desk">
+    <div id="hands"></div>
+    <div id="equation" aria-live="polite"></div>
+  </div>
+  <p id="challenge"></p>
+  <details><summary>What do the signs mean?</summary><p>Each dot replaces the smaller entry by the sum. Each plus first joins (1, 1) to the slip, then makes the replacement. The starting slips are mirror images. The two spellings example deliberately breaks the spacing rule. Compare the slips backwards too.</p></details>
+</section>
+</main>
+<footer><span>Swirl &nbsp; / &nbsp; A game for two</span><a href="../../AFTER-YOU.md">The arithmetic ↗</a></footer>
+<script>
+const edition = {"bits": 4, "extra": 8, "book": {"60": ["0", "..+."], "97": ["0", "..+.."], "157": ["0", "..+..."], "254": ["0", "..+...."], "411": ["0", "..+....."], "665": ["0", "..+......"], "1076": ["0", "..+......."], "1741": ["0", "..+........"], "2817": ["0", "..+........."], "107": ["1", ".+.+."], "173": ["1", ".+.+.."], "280": ["1", ".+.+..."], "453": ["1", ".+.+...."], "733": ["1", ".+.+....."], "1186": ["1", ".+.+......"], "1919": ["1", ".+.+......."], "3105": ["1", ".+.+........"], "5024": ["1", ".+.+........."], "149": ["00", "....+."], "241": ["00", "....+.."], "390": ["00", "....+..."], "631": ["00", "....+...."], "1021": ["00", "....+....."], "1652": ["00", "....+......"], "2673": ["00", "....+......."], "4325": ["00", "....+........"], "6998": ["00", "....+........."], "251": ["01", "...+.+."], "406": ["01", "...+.+.."], "657": ["01", "...+.+..."], "1063": ["01", "...+.+...."], "1720": ["01", "...+.+....."], "2783": ["01", "...+.+......"], "4503": ["01", "...+.+......."], "7286": ["01", "...+.+........"], "11789": ["01", "...+.+........."], "272": ["10", ".+...+."], "440": ["10", ".+...+.."], "712": ["10", ".+...+..."], "1152": ["10", ".+...+...."], "1864": ["10", ".+...+....."], "3016": ["10", ".+...+......"], "4880": ["10", ".+...+......."], "7896": ["10", ".+...+........"], "12776": ["10", ".+...+........."], "450": ["11", ".+..+.+."], "728": ["11", ".+..+.+.."], "1178": ["11", ".+..+.+..."], "1906": ["11", ".+..+.+...."], "3084": ["11", ".+..+.+....."], "4990": ["11", ".+..+.+......"], "8074": ["11", ".+..+.+......."], "13064": ["11", ".+..+.+........"], "21138": ["11", ".+..+.+........."], "382": ["000", "......+."], "618": ["000", "......+.."], "1000": ["000", "......+..."], "1618": ["000", "......+...."], "2618": ["000", "......+....."], "4236": ["000", "......+......"], "6854": ["000", "......+......."], "11090": ["000", "......+........"], "17944": ["000", "......+........."], "628": ["001", ".....+.+."], "1016": ["001", ".....+.+.."], "1644": ["001", ".....+.+..."], "2660": ["001", ".....+.+...."], "4304": ["001", ".....+.+....."], "6964": ["001", ".....+.+......"], "11268": ["001", ".....+.+......."], "18232": ["001", ".....+.+........"], "29500": ["001", ".....+.+........."], "649": ["010", "...+...+."], "1050": ["010", "...+...+.."], "1699": ["010", "...+...+..."], "2749": ["010", "...+...+...."], "4448": ["010", "...+...+....."], "7197": ["010", "...+...+......"], "11645": ["010", "...+...+......."], "18842": ["010", "...+...+........"], "30487": ["010", "...+...+........."], "1060": ["011", "...+..+.+."], "1715": ["011", "...+..+.+.."], "2775": ["011", "...+..+.+..."], "4490": ["011", "...+..+.+...."], "7265": ["011", "...+..+.+....."], "11755": ["011", "...+..+.+......"], "19020": ["011", "...+..+.+......."], "30775": ["011", "...+..+.+........"], "49795": ["011", "...+..+.+........."], "704": ["100", ".+.....+."], "1139": ["100", ".+.....+.."], "1843": ["100", ".+.....+..."], "2982": ["100", ".+.....+...."], "4825": ["100", ".+.....+....."], "7807": ["100", ".+.....+......"], "12632": ["100", ".+.....+......."], "20439": ["100", ".+.....+........"], "33071": ["100", ".+.....+........."], "1149": ["101", ".+....+.+."], "1859": ["101", ".+....+.+.."], "3008": ["101", ".+....+.+..."], "4867": ["101", ".+....+.+...."], "7875": ["101", ".+....+.+....."], "12742": ["101", ".+....+.+......"], "20617": ["101", ".+....+.+......."], "33359": ["101", ".+....+.+........"], "53976": ["101", ".+....+.+........."], "1170": ["110", ".+..+...+."], "1893": ["110", ".+..+...+.."], "3063": ["110", ".+..+...+..."], "4956": ["110", ".+..+...+...."], "8019": ["110", ".+..+...+....."], "12975": ["110", ".+..+...+......"], "20994": ["110", ".+..+...+......."], "33969": ["110", ".+..+...+........"], "54963": ["110", ".+..+...+........."], "1903": ["111", ".+..+..+.+."], "3079": ["111", ".+..+..+.+.."], "4982": ["111", ".+..+..+.+..."], "8061": ["111", ".+..+..+.+...."], "13043": ["111", ".+..+..+.+....."], "21104": ["111", ".+..+..+.+......"], "34147": ["111", ".+..+..+.+......."], "55251": ["111", ".+..+..+.+........"], "89398": ["111", ".+..+..+.+........."], "992": ["0000", "........+."], "1605": ["0000", "........+.."], "2597": ["0000", "........+..."], "4202": ["0000", "........+...."], "6799": ["0000", "........+....."], "11001": ["0000", "........+......"], "17800": ["0000", "........+......."], "28801": ["0000", "........+........"], "46601": ["0000", "........+........."], "1615": ["0001", ".......+.+."], "2613": ["0001", ".......+.+.."], "4228": ["0001", ".......+.+..."], "6841": ["0001", ".......+.+...."], "11069": ["0001", ".......+.+....."], "17910": ["0001", ".......+.+......"], "28979": ["0001", ".......+.+......."], "46889": ["0001", ".......+.+........"], "75868": ["0001", ".......+.+........."], "1636": ["0010", ".....+...+."], "2647": ["0010", ".....+...+.."], "4283": ["0010", ".....+...+..."], "6930": ["0010", ".....+...+...."], "11213": ["0010", ".....+...+....."], "18143": ["0010", ".....+...+......"], "29356": ["0010", ".....+...+......."], "47499": ["0010", ".....+...+........"], "76855": ["0010", ".....+...+........."], "2657": ["0011", ".....+..+.+."], "4299": ["0011", ".....+..+.+.."], "6956": ["0011", ".....+..+.+..."], "11255": ["0011", ".....+..+.+...."], "18211": ["0011", ".....+..+.+....."], "29466": ["0011", ".....+..+.+......"], "47677": ["0011", ".....+..+.+......."], "77143": ["0011", ".....+..+.+........"], "124820": ["0011", ".....+..+.+........."], "1691": ["0100", "...+.....+."], "2736": ["0100", "...+.....+.."], "4427": ["0100", "...+.....+..."], "7163": ["0100", "...+.....+...."], "11590": ["0100", "...+.....+....."], "18753": ["0100", "...+.....+......"], "30343": ["0100", "...+.....+......."], "49096": ["0100", "...+.....+........"], "79439": ["0100", "...+.....+........."], "2746": ["0101", "...+....+.+."], "4443": ["0101", "...+....+.+.."], "7189": ["0101", "...+....+.+..."], "11632": ["0101", "...+....+.+...."], "18821": ["0101", "...+....+.+....."], "30453": ["0101", "...+....+.+......"], "49274": ["0101", "...+....+.+......."], "79727": ["0101", "...+....+.+........"], "129001": ["0101", "...+....+.+........."], "2767": ["0110", "...+..+...+."], "4477": ["0110", "...+..+...+.."], "7244": ["0110", "...+..+...+..."], "11721": ["0110", "...+..+...+...."], "18965": ["0110", "...+..+...+....."], "30686": ["0110", "...+..+...+......"], "49651": ["0110", "...+..+...+......."], "80337": ["0110", "...+..+...+........"], "129988": ["0110", "...+..+...+........."], "4487": ["0111", "...+..+..+.+."], "7260": ["0111", "...+..+..+.+.."], "11747": ["0111", "...+..+..+.+..."], "19007": ["0111", "...+..+..+.+...."], "30754": ["0111", "...+..+..+.+....."], "49761": ["0111", "...+..+..+.+......"], "80515": ["0111", "...+..+..+.+......."], "130276": ["0111", "...+..+..+.+........"], "210791": ["0111", "...+..+..+.+........."], "1835": ["1000", ".+.......+."], "2969": ["1000", ".+.......+.."], "4804": ["1000", ".+.......+..."], "7773": ["1000", ".+.......+...."], "12577": ["1000", ".+.......+....."], "20350": ["1000", ".+.......+......"], "32927": ["1000", ".+.......+......."], "53277": ["1000", ".+.......+........"], "86204": ["1000", ".+.......+........."], "2979": ["1001", ".+......+.+."], "4820": ["1001", ".+......+.+.."], "7799": ["1001", ".+......+.+..."], "12619": ["1001", ".+......+.+...."], "20418": ["1001", ".+......+.+....."], "33037": ["1001", ".+......+.+......"], "53455": ["1001", ".+......+.+......."], "86492": ["1001", ".+......+.+........"], "139947": ["1001", ".+......+.+........."], "3000": ["1010", ".+....+...+."], "4854": ["1010", ".+....+...+.."], "7854": ["1010", ".+....+...+..."], "12708": ["1010", ".+....+...+...."], "20562": ["1010", ".+....+...+....."], "33270": ["1010", ".+....+...+......"], "53832": ["1010", ".+....+...+......."], "87102": ["1010", ".+....+...+........"], "140934": ["1010", ".+....+...+........."], "4864": ["1011", ".+....+..+.+."], "7870": ["1011", ".+....+..+.+.."], "12734": ["1011", ".+....+..+.+..."], "20604": ["1011", ".+....+..+.+...."], "33338": ["1011", ".+....+..+.+....."], "53942": ["1011", ".+....+..+.+......"], "87280": ["1011", ".+....+..+.+......."], "141222": ["1011", ".+....+..+.+........"], "228502": ["1011", ".+....+..+.+........."], "3055": ["1100", ".+..+.....+."], "4943": ["1100", ".+..+.....+.."], "7998": ["1100", ".+..+.....+..."], "12941": ["1100", ".+..+.....+...."], "20939": ["1100", ".+..+.....+....."], "33880": ["1100", ".+..+.....+......"], "54819": ["1100", ".+..+.....+......."], "88699": ["1100", ".+..+.....+........"], "143518": ["1100", ".+..+.....+........."], "4953": ["1101", ".+..+....+.+."], "8014": ["1101", ".+..+....+.+.."], "12967": ["1101", ".+..+....+.+..."], "20981": ["1101", ".+..+....+.+...."], "33948": ["1101", ".+..+....+.+....."], "54929": ["1101", ".+..+....+.+......"], "88877": ["1101", ".+..+....+.+......."], "143806": ["1101", ".+..+....+.+........"], "232683": ["1101", ".+..+....+.+........."], "4974": ["1110", ".+..+..+...+."], "8048": ["1110", ".+..+..+...+.."], "13022": ["1110", ".+..+..+...+..."], "21070": ["1110", ".+..+..+...+...."], "34092": ["1110", ".+..+..+...+....."], "55162": ["1110", ".+..+..+...+......"], "89254": ["1110", ".+..+..+...+......."], "144416": ["1110", ".+..+..+...+........"], "233670": ["1110", ".+..+..+...+........."], "8058": ["1111", ".+..+..+..+.+."], "13038": ["1111", ".+..+..+..+.+.."], "21096": ["1111", ".+..+..+..+.+..."], "34134": ["1111", ".+..+..+..+.+...."], "55230": ["1111", ".+..+..+..+.+....."], "89364": ["1111", ".+..+..+..+.+......"], "144594": ["1111", ".+..+..+..+.+......."], "233958": ["1111", ".+..+..+..+.+........"], "378552": ["1111", ".+..+..+..+.+........."]}};
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const set = (id, value) => { $(id).textContent = value; };
+const pair = ([a,b]) => "(" + a + ", " + b + ")";
+const sum = ([a,b]) => a + b;
+const join = ([a,b],[c,d]) => [a + c, b + d];
+const opening = [[3,5], [5,3]];
+
+function move([a,b]) {
+  if (a === b) return null;
+  return a < b ? [a+b,b] : [a,a+b];
+}
+
+function write(start, strokes) {
+  let hand = start;
+  for (const c of strokes) {
+    if (c === "+") hand = join(hand, [1,1]);
+    hand = move(hand);
+  }
+  return hand;
+}
+
+const spelling = bits => [...bits].map(b => b === "0" ? ".." : ".+.").join("") + "+.";
+const ink = text => text.replaceAll(".", "·").replaceAll("+", "<b>+</b>");
+
+let word = "", extra = 0, hands = [], receipts = [], publicNumber = null;
+const privateLimit = Math.floor(edition.extra / 2);
+const foldedLimit = edition.extra - privateLimit;
+const stages = ["First slip", "Second slip"];
+
+function title(status, prompt) {
+  set("status", status);
+  set("prompt", prompt);
+}
+
+function compose() {
+  $("editor").hidden = false;
+  $("sample").hidden = hands.length > 0;
+  $("delivery").hidden = true;
+  const first = hands.length === 0;
+  title(stages[hands.length] + " · private", first
+    ? "Write a secret word of up to four digits. Keep adding after you finish. Can your partner still read what you wrote?"
+    : "Your partner’s slip is folded. Write your own letter and choose how much further to go before you meet.");
+  set("seal", first ? "Fold & pass →" : "Fold the second slip →");
+  draw();
+}
+
+function draw() {
+  const start = opening[hands.length];
+  const marks = word ? spelling(word) : "";
+  const hand = write(start, marks + ".".repeat(extra));
+  set("start", "From " + pair(start));
+  set("total", "Total " + sum(hand));
+  set("a", hand[0]);
+  set("b", hand[1]);
+  $("a").classList.toggle("small", hand[0] < hand[1]);
+  $("b").classList.toggle("small", hand[0] > hand[1]);
+  $("a").parentElement.dataset.size = sum(hand) > 9999 ? "long" : "";
+  $("word").innerHTML = [...word.padEnd(edition.bits)].map(b =>
+      b === " " ? "<span></span>" : '<span class="filled">' + b + "</span>").join("");
+  $("tape").innerHTML = marks ? ink(marks) + "<span>" + "·".repeat(extra) + "</span>"
+    : "<small>Choose a digit to begin</small>";
+  set("cost", "Slips of ones  " + (marks.split("+").length - 1));
+  set("moves", "Moves  " + (marks.length + extra));
+  set("more", extra);
+  $("one").disabled = $("zero").disabled = word.length >= edition.bits;
+  $("undo").disabled = $("seal").disabled = !word;
+  $("less").disabled = !extra;
+  $("plus").disabled = !word || extra >= privateLimit;
+}
+
+function present(station, number, detail, buttons) {
+  $("editor").hidden = true;
+  $("sample").hidden = true;
+  $("delivery").hidden = false;
+  set("station", station);
+  set("number", number);
+  set("detail", detail);
+  $("actions").replaceChildren();
+  for (const [label, action, disabled] of buttons) {
+    const button = document.createElement("button");
+    button.textContent = label;
+    button.onclick = action;
+    button.disabled = Boolean(disabled);
+    $("actions").append(button);
+  }
+  $("delivery").focus();
+}
+
+function fold() {
+  const slip = write(opening[hands.length], spelling(word) + ".".repeat(extra));
+  // Clear the composing desk. There is no stored transcript in the folded hand.
+  word = "";
+  extra = 0;
+  draw();
+  hands.push(slip);
+  if (hands.length === 2) return folded([0, 0]);
+  title("Pass the screen", "Give the other player the screen before opening the next slip.");
+  present("First slip folded", "Over to you", "The first slip now holds just two integers.",
+          [["Open second slip →", compose]]);
+}
+
+function folded(counts) {
+  title("Together", "Both letters are folded. Can you change either calculation without changing its message?");
+  const advance = i => {
+    hands[i] = move(hands[i]);
+    counts[i]++;
+    folded(counts);
+  };
+  present("Additions under the cover", counts.join("  /  "),
+          "Give either slip up to " + foldedLimit + " more plain additions, or join them now.",
+          [["Join the slips →", meet],
+           ["Move first slip", () => advance(0), counts[0] >= foldedLimit],
+           ["Move second slip", () => advance(1), counts[1] >= foldedLimit]]);
+}
+
+function meet() {
+  receipts = hands.map(([a,b]) => join([a,b], [b,a]));
+  const replacement = move(join(...hands));
+  publicNumber = replacement && Math.max(...replacement);
+  showReply();
+}
+
+function showReply() {
+  title("Together", "At the join you keep your own total. See what reaches the two of you.");
+  if (publicNumber === null) {
+    present("Waiting", "…", "No number has arrived. Silence alone can’t tell a player why.",
+            [["Lift the cover →", reveal], ["New letters", reset]]);
+  } else {
+    present("First replacement", publicNumber, "Read in turn. Open only your own total, then cover it for your partner.",
+            [["First reader", () => read(0)], ["Second reader", () => read(1)], ["Lift the cover", reveal]]);
+  }
+}
+
+function read(i) {
+  const total = receipts[i][0];
+  title(stages[i] + " · private", "Which word did your partner send?");
+  const other = publicNumber - total;
+  present("First replacement − your total", publicNumber + " − " + total,
+          "The other slip totals " + other + ". Try reading it before turning the letter over.",
+          [["Read the letter →", () => {
+            // The public book is printed by swirl.dido, before either player writes.
+            const [message, recovered] = edition.book[other];
+            present("Your partner wrote", message,
+                    "From " + publicNumber + " and " + total + " you can recover every stroke.\n" +
+                    recovered.replaceAll(".", "·"),
+                    [["Cover & pass →", showReply]]);
+          }], ["Cover & pass", showReply]]);
+}
+
+function reveal() {
+  const joined = join(...hands);
+  title("Under the cover", "Here are both slips just before the join.");
+  const explanation = publicNumber === null
+    ? "Equal entries. Neither is smaller, so there is no legal move."
+    : "Replace the smaller entry by " + publicNumber + ". The two private totals were " +
+      hands.map(sum).join(" and ") + ".";
+  present("Left to left · right to right", pair(joined), hands.map(pair).join(" + ") + "\n" + explanation,
+          [["New letters →", reset], ["Back to the join", showReply]]);
+}
+
+function reset() {
+  word = "";
+  extra = 0;
+  hands = [];
+  receipts = [];
+  publicNumber = null;
+  $("actions").replaceChildren();
+  set("number", "");
+  set("detail", "");
+  compose();
+  mode(false);
+}
+
+$("zero").onclick = () => { word += "0"; draw(); };
+$("one").onclick = () => { word += "1"; draw(); };
+$("undo").onclick = () => { word = word.slice(0, -1); if (!word) extra = 0; draw(); };
+$("less").onclick = () => { extra--; draw(); };
+$("plus").onclick = () => { extra++; draw(); };
+$("seal").onclick = fold;
+$("reset").onclick = reset;
+$("sample").onclick = () => {
+  reset();
+  hands = [write(opening[0], spelling("0")), write(opening[1], spelling("1") + ".")];
+  meet();
+};
+
+// On the public bench both players can inspect every stroke and try illegal spellings.
+const cases = [
+  [".", ".", "You’ve both written eight. Give one slip another move. Now give the other the same move."],
+  ["+.", "..", "Only one of you spent a slip of ones. Can any number of further plain additions stop the game?"],
+  ["+..", ".++", "The entries match in reverse order. Take back the last move on each to find where the two spellings differed."],
+  ["..+.", ".+.+..", "One slip says 0. The other says 1 and goes one addition further. Try moving either again."],
+  ["..+.", ".+..+.+..", "The first slip says 0 and the second says 11. Keep the first slip’s total in mind. Now try the other way of getting 788."],
+  ["..+...", "....+....", "The first slip still says 0. The second now says 00. Even the joined entries agree with the other 788. Which private total changed?"]
+];
+let paths = [];
+
+function showCase(index) {
+  paths = cases[index].slice(0,2);
+  set("challenge", cases[index][2]);
+  for (const button of document.querySelectorAll("[data-case]")) {
+    button.setAttribute("aria-pressed", Number(button.dataset.case) === index);
+  }
+  bench();
+}
+
+function bench() {
+  const current = paths.map((path, i) => write(opening[i], path));
+  const together = join(...current);
+  const next = move(together);
+  set("equation", "Joined " + pair(together) + (next ? "   →   " + Math.max(...next) : "   ·   No move"));
+  paths.forEach((path, i) => {
+    const row = $("hands").children[i];
+    row.querySelector("strong").textContent = pair(current[i]);
+    row.querySelector("span").innerHTML = path ? ink(path) : "—";
+    for (const button of row.querySelectorAll("button")) {
+      button.disabled = button.dataset.step === "undo" ? !path : path.length >= 18;
+    }
+  });
+}
+
+for (let i = 0; i < 2; i++) {
+  const row = document.createElement("div");
+  row.className = "hand";
+  row.innerHTML = '<strong></strong><span></span><div></div>';
+  for (const [step, label] of [[".", "· Plain"], ["+", "+ Mark"], ["undo", "Undo"]]) {
+    const button = document.createElement("button");
+    button.dataset.step = step;
+    button.textContent = label;
+    button.setAttribute("aria-label", stages[i] + " " + label);
+    button.onclick = () => {
+      paths[i] = step === "undo" ? paths[i].slice(0, -1) : paths[i] + step;
+      bench();
+    };
+    row.querySelector("div").append(button);
+  }
+  $("hands").append(row);
+}
+for (const button of document.querySelectorAll("[data-case]")) {
+  button.onclick = () => showCase(Number(button.dataset.case));
+}
+function mode(lab) {
+  $("lab").hidden = !lab;
+  $("game").hidden = lab;
+  $("letters").setAttribute("aria-pressed", !lab);
+  $("bench").setAttribute("aria-pressed", lab);
+}
+$("letters").onclick = () => mode(false);
+$("bench").onclick = () => mode(true);
+showCase(0);
+reset();
+
+</script>
+</body>
+</html>

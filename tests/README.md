@@ -2,9 +2,13 @@
 
 From the root, `python3 experiments.py` plays the games and `python3 -m unittest -v` discovers the offline tests. Both use the standard library. To run a single file, try `python3 -m unittest -v tests.test_delivery`.
 
+## After you
+
+Run `python3 -m swirl` for the [two-player game](../AFTER-YOU.md) and `python3 -m unittest -v tests.test_after_you` for the [checks](test_after_you.py). Try every spaced spelling through 16 moves, every pair of words through four bits with zero to eight further moves each, and a second letter after the first. The [printer](../swirl/letterpress.py) builds the offline edition with `python3 -m swirl.letterpress`.
+
 ## Three clocks at one desk
 
-Run `python3 -m swirl` for the [opening game](../UNIVERSE.md) and `python3 -m unittest -v tests.test_universe tests.test_flight` for both openings. The [clock checks](test_universe.py) run every legal order at the two cuts, bracket the heat mode, try a late exposure and compare six-ticket verdicts across 64 settings. The sealed-box checks include every possible tally from 1 through 30 tickets. The player check compares the [single-file edition](../figures/three-clocks/index.html) with 768 freshly played encounters. Reprint it with `python3 -m swirl.universe.press` after editing the template, style, script or post.
+Run `python3 -m swirl.universe` for the [three-clock game](../UNIVERSE.md) and `python3 -m unittest -v tests.test_universe tests.test_flight` for both openings. The [clock checks](test_universe.py) run every legal order at the two cuts, bracket the heat mode, try a late exposure and compare six-ticket verdicts across 64 settings. The sealed-box checks include every possible tally from 1 through 30 tickets. The player check compares the [single-file edition](../figures/three-clocks/index.html) with 768 freshly played encounters. Reprint it with `python3 -m swirl.universe.press` after editing the template, style, script or post.
 
 The [flight checks](test_flight.py) compare the exact packet bytes for all 32 original reading orders with [digests saved before the change of opening](../reports/flight/packets.sha256).
 

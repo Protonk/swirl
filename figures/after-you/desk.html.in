@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After you · Swirl</title>
+<!-- Printed by python3 -m swirl.letterpress -->
+<style>
+/* STYLE */
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../../README.md"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="13" cy="24" r="10"/><circle cx="27" cy="24" r="10"/><circle cx="20" cy="12" r="10"/></svg>Swirl</a>
+  <nav aria-label="Game"><button id="letters" aria-pressed="true">Write letters</button><button id="bench" aria-pressed="false">Try the join</button></nav>
+  <button id="reset" class="quiet">Start over ↻</button>
+</header>
+<noscript>This player needs JavaScript. <a href="../../AFTER-YOU.md">Take two slips of paper.</a></noscript>
+<main>
+<section id="game">
+  <div class="headline"><h1>After <em>you</em></h1><span class="tag" id="status"></span></div>
+  <p id="prompt" class="lead"></p>
+  <div id="editor" class="columns">
+    <div class="desk">
+      <div class="rail"><span id="start"></span><i></i><span id="total"></span></div>
+      <div class="slip" aria-live="polite" aria-label="Your two entries"><strong id="a"></strong><strong id="b"></strong></div>
+      <div id="tape" class="tape"></div>
+      <div class="rail"><span id="cost"></span><i></i><span id="moves"></span></div>
+    </div>
+    <div class="compose">
+      <div class="row"><h2>Your letter</h2><button id="undo" class="quiet">Erase ←</button></div>
+      <div id="word" aria-live="polite"></div>
+      <div class="keys"><button id="zero">0 <small>· ·</small></button><button id="one">1 <small>· + ·</small></button></div>
+      <div class="row extra"><label for="more">Further additions</label><button id="less" aria-label="One fewer addition">−</button><output id="more"></output><button id="plus" aria-label="One more addition">+</button></div>
+      <button id="seal" class="action"></button>
+    </div>
+  </div>
+  <div id="delivery" class="desk center" tabindex="-1" hidden>
+    <div class="rail"><i></i><span id="station"></span><i></i></div>
+    <div id="number"></div>
+    <p id="detail"></p>
+    <div id="actions"></div>
+  </div>
+  <div class="foot"><span id="hint">· Add normally &nbsp; + Spend a slip of ones before adding</span><button id="sample" class="link">Play a worked hand →</button></div>
+  <details>
+    <summary>How to play together</summary>
+    <p>Keep the screen to yourself. Your slip starts at (3, 5). Your partner starts at (5, 3). Replace the smaller entry by the sum. A dot does this once. A plus adds one to each entry first. Equal entries have no move.</p>
+    <p>Choose a secret word of one to four digits. The desk writes 0 as <b>· ·</b> and 1 as <b>· + ·</b>, then closes the letter with <b>+ ·</b>. You can keep adding afterwards. Fold your slip and pass the screen. Your partner writes in turn. Once both slips are folded, either can move again under the cover.</p>
+    <p>At the join we add left to left and right to right. Each of you keeps a private total. The first replacement on the joint slip is public. Try to recover the other letter from your total and that one number. Both can succeed. If nothing arrives, lift the cover to see what happened.</p>
+    <p>To read by hand, subtract your total from the public number. Split the remainder into Fibonacci numbers, taking the largest that fits each time. Each term after the first tells you where a plus went. <a href="../../AFTER-YOU.md#find-the-marks">Work a hand on paper</a>.</p>
+  </details>
+</section>
+<section id="lab" hidden>
+  <div class="headline"><h1>Try the <em>join</em></h1><span class="tag">Under the cover</span></div>
+  <p class="lead">Change either slip. The smaller entry takes the sum. When the entries agree there’s no move.</p>
+  <div class="choices" id="cases">
+    <button data-case="0">Both write eight</button><button data-case="1">One mark</button><button data-case="2">Two spellings</button><button data-case="3">The number 233</button>
+    <button data-case="4">788 with 11</button><button data-case="5">788 with 00</button>
+  </div>
+  <div class="desk">
+    <div id="hands"></div>
+    <div id="equation" aria-live="polite"></div>
+  </div>
+  <p id="challenge"></p>
+  <details><summary>What do the signs mean?</summary><p>Each dot replaces the smaller entry by the sum. Each plus first joins (1, 1) to the slip, then makes the replacement. The starting slips are mirror images. The two spellings example deliberately breaks the spacing rule. Compare the slips backwards too.</p></details>
+</section>
+</main>
+<footer><span>Swirl &nbsp; / &nbsp; A game for two</span><a href="../../AFTER-YOU.md">The arithmetic ↗</a></footer>
+<script>
+/* READINGS */
+</script>
+<script>
+/* PLAYER */
+</script>
+</body>
+</html>

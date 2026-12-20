@@ -6,6 +6,7 @@ Choose something to take away. Each row gives a game and somewhere to look under
 
 | Game | What to try | Under the cover |
 | --- | --- | --- |
+| [After you](figures/after-you/index.html) | Write a letter. Move both slips after folding them. | [Where the words went](AFTER-YOU.md) |
 | [The sixth ticket](figures/three-clocks/index.html) | Let the clock that paid invite the next one. Lock the road. | [Three clocks at one desk](UNIVERSE.md) |
 | [Two doors, one clock](growth/returns.html) | Move Dido’s door. Wait for the six hundredth instruction. | [Two pennies](growth/RETURNS.md) and [one flow](growth/ONE-FLOW.md) |
 | [Four letters home](growth/callers.html) | Pass either caller first. Make the desk announce when the work is over. | [What the desk misses](growth/CALLERS.md) |

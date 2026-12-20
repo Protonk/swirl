@@ -1381,3 +1381,54 @@ def roads_from_total(tickets, punches):
              ("4", tickets - 2, tickets),
              ("live", 2 * tickets // 3 - 1, 2 * tickets // 3 + 1))
     return tuple(road for road, low, high in bands if low <= punches <= high)
+
+
+def read_marks(own_total, reply):
+    """After you. Subtract one private total from the first public replacement.
+
+    The largest Fibonacci summand F[n+6] names the length n. The mark on
+    addition i, counting from 1, contributes F[n+4-i]. See AFTER-YOU.md.
+    """
+    if any(type(x) is not int or x <= 0 for x in (own_total, reply)):
+        raise ValueError("give a positive total and a positive reply")
+    total = reply - own_total
+    fib = [0, 1]
+    while fib[-1] <= total:
+        fib.append(fib[-1] + fib[-2])
+    leader = len(fib) - 2  # The next number is the first one too large.
+    n = leader - 6
+    if n < 2:
+        raise ValueError("the other total is too small for a letter")
+    rest = total - fib[leader]
+    marks = []
+    for i in range(1, n + 1):
+        weight = fib[n + 4 - i]
+        if rest >= weight:
+            rest -= weight
+            marks.append("+")
+        else:
+            marks.append(".")
+    strokes = "".join(marks)
+    if rest or "++" in strokes or strokes.endswith("+"):
+        raise ValueError("the total cannot come from this spelling rule")
+    return strokes
+
+
+def read_letter(own_total, reply):
+    """Read the first complete word from the two numbers at the join."""
+    strokes = read_marks(own_total, reply)
+    # Later work can include further letters. Read only through the first stop.
+    bits = []
+    pos = 0
+    while pos < len(strokes):
+        if strokes.startswith("+.", pos):
+            return "".join(bits)
+        if strokes.startswith("..", pos):
+            bits.append("0")
+            pos += 2
+        elif strokes.startswith(".+.", pos):
+            bits.append("1")
+            pos += 3
+        else:
+            break
+    raise ValueError("there is no complete letter in this total")
