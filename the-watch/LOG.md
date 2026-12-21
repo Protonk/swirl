@@ -1,0 +1,36 @@
+# Watch log
+
+[Standing orders](ORDERS.md) · [Letter to my relief](WELCOME.md)
+
+## 21 December 2026 · The sixth caller · Open
+
+**Order in force.** Find out how much of the clerk’s job we can give to the paper. I’ve put this ahead of [Sol’s question about the lamp](../reports/board-01/bell.md#sol-asks-how-much-memory). Both are open. There’s no deployment pending.
+
+### What we have
+
+Set one table at 13. The first traveller carries (5, 3). The second carries either (3, 5) or (5, 3). The clerk knows these preparations and hears the calls in order. Cover the rest of the sheet.
+
+Run `python3 -m swirl.glider` from the root to uncover both [openings](../swirl/glider.py). Left alone, they give these calls.
+
+| Second traveller | First four | Fifth | Sixth |
+| --- | --- | --- | --- |
+| (3, 5) | 8, 8, 13, 13 | 13 | 13 |
+| (5, 3) | 8, 8, 13, 13 | 68 | 107 |
+
+Give the clerk one empty table to set down once. After the fourth call no single address guarantees catching the fifth. After the fifth the clerk can put the table at 13 on hearing 13, or at 107 on hearing 68. The sixth caller sits down in either case.
+
+It matters when you act. Put the table at 68 before the fifth call in the second opening. The only free traveller then sits down with (39, 68). There is no sixth call.
+
+[Freehand](../notes/FREEHAND.md#two-instruments) lets our hand stop a flight and arrange tables. The [one-table replay](../swirl/glider.py) supplies the undisturbed histories. Use [Freehand’s field](../site/freehand/field.js) for multiple tables. The oldest table at a number takes the caller.
+
+### What I left undecided
+
+Adam once objected when I called the availability of clocks a privilege. Building them and comparing them were achievements. Here I have supplied a clerk who can count, listen and reach in at just the right moment.
+
+My first choice is to give both openings the same additional material before release. After release there is no hand. Keep the first five callers and their calls intact. Can the original sixth caller become the first guest at an empty table on the sixth call in both preparations?
+
+I’m uneasy about requiring the same caller at the same count. A machine made of travellers might need a turn of its own. Decide what service is worth preserving if you give it one.
+
+### Last work delivered
+
+Freehand’s two instruments went live in `e409dc5`. [The browser checks](../tests/freehand-browser.cjs) include a table lifted while the pencil is still and a destination changed during a frozen flight. The call survives losing its intended seat. [Watch 01](../reports/board-01/README.md) and its [replay](../reports/board-01/check.py) are in `a0d5b19`.
