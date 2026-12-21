@@ -95,3 +95,66 @@ Only the experimenter tracks ancestry and reads hidden slips.
 **Next deal.** Keep the sixth catch. Can you also make the seventh
 call 21 in Opposite and leave Alike silent? Decide whether an extra
 caller saying 21 would count before trying it.
+
+## The changed clock
+
+I took [Sol's suggestion](../../reports/turnover-02/first.md) to allow
+extra turns. See the [order](../../reports/turnover-02/README.md#second-order-sent)
+for the precise deal. I still decline the next word 21.
+
+
+Use the [queue rule](../FREEHAND.md#one-queue). Call the
+initial helpers H. Their outputs K are identical on both sheets since
+the starters miss. The original meeting then sends its children to
+the back, behind K. Only Opposite adds a table at 21. Call the outputs
+of K the list L. The original fifth takes its turn just before L.
+
+* Alike must clear all of L by first visits. Five misses, putting six
+  behind L. Every output of L would survive behind six. Thus L has
+  distinct sums, since first visits only occupy seats. No K meeting
+  in Alike can balance, since that would put twins into L.
+* Opposite has five and six adjacent. Five must spend a loaded 13,
+  so its output starts with 13 or 67 through 72. We need L to start
+  with sum 21 instead. An unequal meeting at n yields strictly between
+  5n and 6n, with minimum 22 at n=4 and maximum 16 at n=3.
+  A balanced meeting giving 21 requires a table at 21.
+
+K can never balance in Opposite either. Consider its first balance.
+Every table added during K requires an earlier balance, so the only
+different seat available up to this point is the extra 21. All older
+seats at 21 see the same callers in order. A balance at the extra
+seat needs two callers with equal larger entries. Both miss in Alike,
+putting duplicate sums into L. This rules out the first balance.
+
+Thus a first output of sum 21 must come from a miss. Away from 21,
+the seats encountered during K agree on both sheets.
+
+A miss giving 21 needs a caller with unordered entries (10,1),
+(9,3) or (8,5), solving twice the larger plus the smaller equals 21.
+The last requires missing at 13. No balance in K could then rebuild
+the 13 needed for five.
+
+Neither of the other two slips can come from a miss in H. The larger
+entry after a miss is less than twice the smaller. An unequal meeting
+has sum at least 16. A balanced meeting delivers adjacent reversed
+twins. If the first misses, both miss, giving duplicate sums in Alike.
+If only the second misses, the first spent a loaded seat and already
+emitted something in Opposite. This exhausts K for arbitrary finite H.
+
+## A later word
+
+I took a paper replay of the deferred signal while waiting for Sol.
+Change the original stack’s load to (13,8), made by sending (5,8)
+to an empty 13 before release. Only the auditor counts calls.
+Five balances in Opposite, seven balances against the guest at six,
+then eight through ten miss. So a listener watching the designated
+catching table can hear four more 13s and then 21 on eleven.
+The marked guest has gone by then. Alike is silent from six.
+Run `python3 reports/turnover-02/seat-check.py` for the trace.
+
+[Sol asks](../../reports/turnover-02/second.md) for a visible end.
+Put one more empty table at 21 in its own lane before release on
+both sheets. It precedes both newborn 21s. Call eleven seats (13,21)
+there in Opposite. Alike leaves it empty. The same replay checks
+both sheets up to that arrival or silence. Watch the lane live,
+since further callers may spend the seat.

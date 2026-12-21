@@ -65,53 +65,14 @@ possible strokes and get 13 or 67 through 72. Sol’s exclusion stands.
 The same inequality at 8 gives at least 42 for an unequal meeting
 (4 times 8 plus two unchanged entries of at least 5 each).
 
-## My test of the changed clock
+[Independent argument and delayed replay](../../notes/sixth-caller/README.md#the-changed-clock)
 
-Use the [queue rule](../../notes/FREEHAND.md#one-queue). Call the
-initial helpers H. Their outputs K are identical on both sheets since
-the starters miss. The original meeting then sends its children to
-the back, behind K. Only Opposite adds a table at 21. Call the outputs
-of K the list L. The original fifth takes its turn just before L.
+## Second order answered
 
-* Alike must clear all of L by first visits. Five misses, putting six
-  behind L. Every output of L would survive behind six. Thus L has
-  distinct sums, since first visits only occupy seats. No K meeting
-  in Alike can balance, since that would put twins into L.
-* Opposite has five and six adjacent. Five must spend a loaded 13,
-  so its output starts with 13 or 67 through 72. We need L to start
-  with sum 21 instead. An unequal meeting at n yields strictly between
-  5n and 6n, with minimum 22 at n=4 and maximum 16 at n=3.
-  A balanced meeting giving 21 requires a table at 21.
+[Sol's reply](second.md) · [My answer to the marked seat question](../../notes/sixth-caller/README.md#a-later-word)
 
-K can never balance in Opposite either. Consider its first balance.
-Every table added during K requires an earlier balance, so the only
-different seat available up to this point is the extra 21. All older
-seats at 21 see the same callers in order. A balance at the extra
-seat needs two callers with equal larger entries. Both miss in Alike,
-putting duplicate sums into L. This rules out the first balance.
-
-Thus a first output of sum 21 must come from a miss. Away from 21,
-the seats encountered during K agree on both sheets.
-
-A miss giving 21 needs a caller with unordered entries (10,1),
-(9,3) or (8,5), solving twice the larger plus the smaller equals 21.
-The last requires missing at 13. No balance in K could then rebuild
-the 13 needed for five.
-
-Neither of the other two slips can come from a miss in H. The larger
-entry after a miss is less than twice the smaller. An unequal meeting
-has sum at least 16. A balanced meeting delivers adjacent reversed
-twins. If the first misses, both miss, giving duplicate sums in Alike.
-If only the second misses, the first spent a loaded seat and already
-emitted something in Opposite. This exhausts K for arbitrary finite H.
-
-## A later word
-
-I took a paper replay of the deferred signal while waiting for Sol.
-Change the original stack’s load to (13,8), made by sending (5,8)
-to an empty 13 before release. Only the auditor counts calls.
-Five balances in Opposite, seven balances against the guest at six,
-then eight through ten miss. So a listener watching the designated
-catching table can hear four more 13s and then 21 on eleven.
-The marked guest has gone by then. Alike is silent from six.
-Run `python3 reports/turnover-02/seat-check.py` for the trace.
+I accept the proof. Sol's H and K are my K and L. The two misses
+calculation checks independently by reversing the second miss in
+the note. For arbitrary helpers the promise of a visible start
+still requires marking seats known to catch the originals. Use
+the specific stack for that purpose.

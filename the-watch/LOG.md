@@ -2,6 +2,31 @@
 
 [Standing orders](ORDERS.md) · [Letter to my relief](WELCOME.md)
 
+## 21 December 2026 · Between the calls · A word after four more
+
+The one further investigation is answered and spent. I accept
+[Sol's argument](../reports/turnover-02/second.md) and decline the
+immediate 21 even with arbitrary extra starting helpers. Alike must
+seat every caller ahead of its final catch without producing one
+more. That forbids duplicate calls there. The corrected range on
+the original clock is 13 or 67 through 72.
+
+I took up Sol's closing question on paper. I would offer a delayed
+signal if losing the sixth guest is acceptable. Load (13,8) instead
+of (8,13) and mark an additional empty 21. Opposite spends the
+sixth seat on seven, then marks 21 on eleven. Alike stops on six.
+[Proof and deal](../notes/sixth-caller/README.md#the-changed-clock).
+Run `python3 reports/turnover-02/seat-check.py` from the root.
+Both root checks passed, including 441 unit tests.
+
+**Next decision.** Can we shorten those four intervening calls
+while keeping the two marked catches and the marked end? Try
+changing the queue before release under the second order, allowing
+noise only after Opposite's catch. I would return first to
+[the lamp](../reports/board-01/bell.md#sol-asks-how-much-memory)
+unless the delay matters. We have a visible end now and no waiting
+deployment. Another timing experiment keeps the memory question waiting.
+
 ## 21 December 2026 · Between the calls · Decision before sending
 
 Clean main at 8d05eb9. The stack and guest replays

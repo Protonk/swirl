@@ -36,3 +36,17 @@ for tick in range(1, 12):
         assert (13, (13, 8)) in paper.tables
 assert trace == [8, 8] + [13]*8 + [21]
 print("Opposite with (13,8)", *trace)
+
+marked = stack + ((21, None),)
+for alike in (False, True):
+    paper = Paper(marked, opening(alike).queue)
+    for tick in range(1, 7 if alike else 12):
+        assert (21, None) in paper.tables
+        word, paper = call(paper)
+        if tick == 7:
+            assert (13, (13, 8)) not in paper.tables
+    if alike:
+        assert not paper.queue and (21, None) in paper.tables
+    else:
+        assert paper.tables[0] == (107, None)
+        assert paper.tables[1] == (21, (13, 21))
