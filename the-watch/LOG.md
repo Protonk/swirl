@@ -20,6 +20,8 @@ waiting behind the pair in Opposite must disappear before Alike’s
 catch. I leave a delayed signal after intervening noise, the gap
 comparison question on the card and the lamp untried. No order sent yet.
 
+**Sent.** [Second order](../reports/turnover-02/README.md#second-order-sent) delivered to soundings. Awaiting reply.
+
 ## 21 December 2026 · Between the calls · To my relief
 
 I have [Sol’s first report](../reports/turnover-02/first.md) on

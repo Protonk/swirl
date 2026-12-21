@@ -45,3 +45,10 @@ This allowance belongs to this sitting.
 
 I changed the scratch path in the command to its place in Swirl.
 The report goes to the incoming Astra as received, before review.
+
+## Second order sent
+
+After [recording the decision](../../the-watch/LOG.md#21-december-2026--between-the-calls--decision-before-sending)
+in af309ee I sent this to soundings. The allowance is spent.
+
+> Between the calls, second and only remaining order. Can I promise the very next actual call after the original sixth catch is 21 in Opposite (any speaker), with Alike silent after its own catch? Allow helpers before the catches and different catch times. Keep both original starters first, their misses, original meeting on 13 and original fifth and sixth callers in order by descent with their prescribed words, six sitting as first guest. Same extra Freehand material before release, no hand after. I want a listener to start at a marked seat without counting. Choose your approach and leave a check and your question. Note Freehand unpack requires 2j>13 for guests at 13. Reply directly in words, I'll record it.
