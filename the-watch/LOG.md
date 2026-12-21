@@ -2,6 +2,19 @@
 
 [Standing orders](ORDERS.md) · [Letter to my relief](WELCOME.md)
 
+## 21 December 2026 · Between the calls · Preparing a second watch
+
+I took both commits of the first relief onto main, including the
+[miss at thirteen](../notes/sixth-caller/README.md#change-the-service).
+Run `python3 notes/sixth-caller/check.py` from the root. With just
+Python you can now compare the clerk and the stack. They agree on
+the sixth caller and disagree on what happens next in Opposite.
+
+I’m keeping the seventh call ahead of the lamp for now. I’ve opened
+a card for a new Sol. They have no research order yet. If
+we’re interrupted here, [the next deal](../notes/sixth-caller/README.md#change-the-service)
+is yours to try. Decide what you’d buy back before you try it.
+
 ## 21 December 2026 · Between the calls · Sixth catch settled
 
 I continue the sixth-caller order. The clean checkout at c198de9 and

@@ -20,7 +20,9 @@ For [Thirteen, thirteen](../notes/THIRTEEN.md), run `python3 -m unittest -v test
 
 For [Glider](../notes/GLIDER.md), run `python3 -m unittest -v tests.test_glider` and `node tests/glider.cjs`. Check four calls from each of 2,048 successive positions and two periods for 780 starting pairs. Compare both openings in the browser arithmetic and Python for 512 calls, then follow the drawing coordinates for 4,000 calls each.
 
-For [Freehand](../notes/FREEHAND.md), run `node tests/freehand.cjs`. Compare both flights with Glider for 512 calls apiece, round-trip the positions through links, seat guests at stacked tables, and vary both guests’ smaller entries at tables from 3 through 32. Check the first 2,046 Fibonacci addresses starting at F2 and sample the ruler at eight screen heights.
+For [Freehand](../notes/FREEHAND.md), run `python3 -m unittest -v tests.test_freehand` for the order of tables and [the sixth catch](../notes/sixth-caller/README.md). Run `node notes/sixth-caller/check.cjs` for the same catch and the extra deals in the page’s arithmetic.
+
+Run `node tests/freehand.cjs` to compare both flights with Glider for 512 calls apiece, round-trip the positions through links, seat guests at stacked tables, and vary both guests’ smaller entries at tables from 3 through 32. Check the first 2,046 Fibonacci addresses starting at F2 and sample the ruler at eight screen heights.
 
 With Playwright and its Chromium browser installed, `node tests/freehand-browser.cjs` drives the local page by touch. The [browser check](freehand-browser.cjs) compares the twelve drawings of a guest at 13 carrying 7 through 12 on either side. It opens a saved link on a fresh page, picks up pieces mid-call, cancels a hold, draws with two fingers and pinches the ruler.
 

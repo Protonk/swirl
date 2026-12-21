@@ -78,7 +78,13 @@ Alike      8 8 +8 13* 13 +13 68 +21 107*
 The helper tries 21 after the original pair in Opposite and between
 68 and 107 in Alike. In Opposite the helper takes the seat itself.
 
-Run `node notes/sixth-caller/check.cjs` from the root. The [replay](check.cjs)
+Run `python3 notes/sixth-caller/check.py` from the root to put the
+[clerk beside the stack](check.py) through the seventh call. The
+[Python paper](../../swirl/freehand.py) gives the oldest matching
+table to Glider. It needs only the standard library.
+
+Run `node notes/sixth-caller/check.cjs` to use the page's own arithmetic
+and check the extra deals. The [replay](check.cjs)
 checks both preparations against the bare openings, including the
 identity of the sixth slip in the stacked deal. It also keeps the
 failed attempt with (5,3) seated at 5, an empty 107 and (3,2) last.

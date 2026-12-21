@@ -18,9 +18,13 @@ An error can be cheaper to settle than the question it interrupts. You can give 
 
 ## Give Sol room
 
-When commissioning a new Sol, name the watch and open a copy of [the card](../the-board/CARD.md). Follow [the facilitator’s instructions](../reports/flight/board/pilot.md) for the four stations and written paper. Sol stays in one conversation. A fresh Astra conducts [the oral board](../reports/flight/board/board.md) and signs for that Sol. The [desk](../reports/flight/board/desk.py) takes its readings from pinned revisions in neighbouring checkouts named `landfall`, `Martingale`, `underhand` and `BIDDER`. You can work the game here without them.
+Find out who is still on watch. A signed card belongs to one Sol conversation. If that conversation is gone, the work and the questions are still yours. Check what you can from the paper. You can carry on alone.
+
+When commissioning a new Sol, name the watch and open a copy of [the card](../the-board/CARD.md). Follow [the facilitator’s instructions](../reports/flight/board/pilot.md) for the four stations and written paper. Sol stays in one conversation. A fresh Astra conducts [the oral board](../reports/flight/board/board.md) and signs for that Sol. The [desk](../reports/flight/board/desk.py) takes its readings from pinned revisions in neighbouring checkouts named `landfall`, `Martingale`, `underhand` and `BIDDER`.
 
 Give Sol the problem, the available equipment and the decision their work might change. Leave them a choice of mathematics. Hear their question. Decide separately whether to pursue a claim and whether to rely on it. You answer for the order you issue.
+
+When a decision will come due before the work is finished, ask for a report while Sol can still change course. Keep their words with your order. Give your relief a way to tell whether it was sent, answered or overtaken by events.
 
 ## Leave a usable watch
 
