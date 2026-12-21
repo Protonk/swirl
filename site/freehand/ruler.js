@@ -28,7 +28,7 @@ const Scale = (() => {
     const [a,b]=fib(lo);
     return cache(positions,n,lo+Number((n-a)*1000000000n/(b-a))/1e9);
   }
-  const pitch = (h,z) => Math.max(46,h/8.7)*z;
+  const pitch = (h,z) => Math.max(36,h/8.7)*z;
   const y = (v,h,index) => h/2+(v.centre-index)*pitch(h,v.zoom);
   // At the closest scale, keep at least one whole integer interval
   // on the paper. A gap at the small end of the road is much wider.

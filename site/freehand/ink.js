@@ -12,6 +12,8 @@ class Ink {
     this.g=canvas.getContext('2d');
     this.hits=[];
     this.feet=[];
+    this.positions=new Map();
+    this.travels=new Map();
     this.resize();
   }
   resize() {
@@ -31,9 +33,10 @@ class Ink {
     return Math.round(1000*Scale.clamp((x-this.x(0))/(this.x(1000)-this.x(0)),0,1));
   }
   y(n) { return Scale.y(this.view,this.h,Scale.rank(n)); }
-  hit(x,y) {
+  hit(x,y,tables=false) {
     let found=null, best=Math.max(21,this.r*1.18);
     for (const point of this.hits) {
+      if (tables && point.piece.pair) continue;
       const d=Math.hypot(x-point.x,y-point.y);
       if (d<best) { found=point; best=d; }
     }
@@ -63,6 +66,35 @@ class Ink {
     }
     return found || Scale.nearest(marks,y);
   }
+  pin(point) {
+    return {x:point.x/this.w,index:this.view.centre+(this.h/2-point.y)/Scale.pitch(this.h,this.view.zoom)};
+  }
+  project(point) {
+    return {x:point.x*this.w,y:Scale.y(this.view,this.h,point.index)};
+  }
+  snapshot() {
+    return {positions:new Map(this.positions),travels:new Map(this.travels)};
+  }
+  restore(state) {
+    this.positions=new Map(state?.positions);
+    this.travels=new Map(state?.travels);
+  }
+  // Retarget the remaining part of a flight from the position it has
+  // already reached. With no clock progress it cannot change position,
+  // even if a different table becomes the destination.
+  travel(previous,piece,phase,start,end,t,tx=t) {
+    const before=previous.get(piece);
+    let from=start, origin=this.pin(start), dy=t, dx=tx;
+    if (before?.phase===phase && t>=before.t) {
+      from=this.project(before.position);
+      origin=before.origin;
+      dy=before.t<1 ? (t-before.t)/(1-before.t) : 0;
+      dx=before.tx<1 ? (tx-before.tx)/(1-before.tx) : 0;
+    }
+    const pos={x:Ink.mix(from.x,end.x,dx),y:Ink.mix(from.y,end.y,dy)};
+    this.travels.set(piece,{phase,t,tx,origin,position:this.pin(pos)});
+    return pos;
+  }
   guide(marks,selected,hover,extra) {
     const {g,w,margin}=this;
     const font=Scale.clamp(w*.046,15,22);
@@ -79,7 +111,7 @@ class Ink {
       g.fillStyle=on ? '#fff' : m.n===hover ? '#e4e4df' : m.major ? '#a3a39e' : '#73736f';
       const text=m.n<100000n ? String(m.n) : m.major ? 'F'+m.index : Ink.short(m.n);
       if (!numbers.has(m.n) || !added.some(a=>Math.abs(a.y-m.y)<font)) {
-        g.fillText(text,margin*.85,m.y,margin*1.5);
+        g.fillText(text,margin*.85,Scale.clamp(m.y,font*.56,this.h-font*.56),margin*1.5);
       }
       g.globalAlpha=on ? .47 : m.major ? .24 : .17;
       for (let j=0;j<=count;j++) {
@@ -189,13 +221,16 @@ class Ink {
   pencilTable(piece,rows,strength) {
     const point={x:this.x(piece.lane),y:this.y(piece.n)};
     this.place(rows,point);
-    this.triangle(point.x,point.y,null,this.r,strength);
+    this.triangle(point.x,point.y,this.guest(point.x,point.y,piece.guest),this.r,strength);
   }
-  draw({field,view,marks,hands,pencil,step,progress,echoes,opening}) {
+  draw({field,view,marks,hands,selection,frozen,step,progress,echoes,opening}) {
     const {g,w,h,r}=this;
     this.view=view;
     this.hits=[];
     this.feet=[];
+    const previous=this.travels;
+    this.travels=new Map();
+    this.positions=new Map();
     g.clearRect(0,0,w,h);
     const seats=new Map(), desk=new Map();
     const rows=new Map();
@@ -207,13 +242,15 @@ class Ink {
       if (t.guest) this.feet.push(this.foot(point.x,t.guest));
       if (!seats.has(t.n)) seats.set(t.n,point);
     }
-    const extra=new Set(hands.flatMap(hand=>hand.draft?.pieces.flatMap(p=>p.pair || [p.n]) || []));
+    const extra=new Set();
+    for (const hand of hands) {
+      if (hand.table) extra.add(hand.table.n);
+      for (const n of hand.path || []) extra.add(n);
+      for (const p of hand.draft?.pieces || []) for (const n of p.pair) extra.add(n);
+    }
     const selected=new Set(extra);
     for (const t of field.tables) selected.add(t.n);
-    const hover=pencil ? (pencil.keyboard ? Scale.nearest(marks,pencil.y) :
-      this.origin(pencil.x,pencil.y,marks)).n : null;
-    if (hover!==null) extra.add(hover);
-    this.guide(marks,selected,hover,extra);
+    this.guide(marks,selected,selection,extra);
     const tableRows=new Map([...rows].map(([y,slots])=>[y,new Set(slots)]));
     for (const trail of echoes) {
       this.thread({x:trail.x,y:this.y(trail.from)}, {x:trail.end,y:this.y(trail.to)},false,trail.strength);
@@ -225,17 +262,27 @@ class Ink {
       const pos=this.free(p,seats), target=pos.target;
       this.place(rows,pos);
       const start={...pos};
-      if (opening?.out.includes(p)) {
-        pos.y=Ink.mix(this.y(opening.seat.n),pos.y,opening.t);
-        pos.x=Ink.mix(opening.x,pos.x,opening.t);
+      const emerging=opening?.out.includes(p);
+      if (emerging) {
+        Object.assign(pos,this.travel(previous,p,opening.seat,
+          {x:opening.x,y:this.y(opening.seat.n)},start,opening.t));
       }
       if (p===step?.source) {
         const end=step.seat ? desk.get(step.seat) : this.free(step.out[0],seats);
         route={x:start.x,from:Paper.high(p.pair),end:end.x,to:step.word};
-        const t=progress;
-        pos.y=Ink.mix(pos.y,end.y,t);
-        pos.x=Ink.mix(pos.x,end.x,t*t*(3-2*t));
-        this.thread(start,pos,false,.87);
+        if (!emerging) {
+          const t=progress;
+          Object.assign(pos,this.travel(previous,p,p,start,end,t,t*t*(3-2*t)));
+          route.x=this.project(this.travels.get(p).origin).x;
+        }
+      }
+      if (frozen?.has(p)) {
+        Object.assign(pos,this.project(frozen.get(p)));
+        if (this.travels.has(p)) this.travels.get(p).position=frozen.get(p);
+      }
+      this.positions.set(p,this.pin(pos));
+      if (p===step?.source && !emerging) {
+        this.thread(this.project(this.travels.get(p).origin),pos,false,.87);
       }
       if (target) this.thread(target,pos,true);
       else this.thread({x:this.x(p.lane),y:this.y(a<b?a:b)},pos,false,.53);
@@ -259,17 +306,14 @@ class Ink {
     // as the real queue. Retracing a lane makes another light rather
     // than painting over the first. Nothing here enters the hit map.
     for (const hand of hands) {
-      if (hand.piece) {
+      if (hand.table) this.pencilTable(hand.table,tableRows,.76);
+      else if (hand.piece) {
         const {piece,x,y}=hand;
         if (piece.pair) this.light(x,y,r*.35);
         else this.triangle(x,y,this.guest(x,y,piece.guest,r*1.24),r*1.24);
       } else if (hand.draft) {
         const {pieces,aimed}=hand.draft;
         for (const [i,piece] of pieces.entries()) {
-          if (!piece.pair) {
-            this.pencilTable(piece,tableRows,.76);
-            continue;
-          }
           const pos=this.free(piece,seats);
           this.place(rows,pos);
           const low=piece.pair[0]+piece.pair[1]-Paper.high(piece.pair);
@@ -280,9 +324,6 @@ class Ink {
           this.light(pos.x,pos.y);
         }
       }
-    }
-    if (pencil && (pencil.keyboard || !this.hit(pencil.x,pencil.y))) {
-      this.pencilTable({n:hover,lane:this.lane(pencil.x)},tableRows,.4);
     }
     return route;
   }

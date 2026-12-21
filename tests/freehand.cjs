@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const Flight = require('../site/glider/flight.js');
 const P = require('../site/freehand/field.js');
 const R = require('../site/freehand/ruler.js');
-const table = (f,n=13n,x=500) => P.write(f,[n],x);
+const table = (f,n=13n,x=500) => P.place(f,n,x);
 const stroke = (f,ns,x=500) => {
   const path=[];
   for (const n of ns) P.extend(path,n);
@@ -20,6 +20,9 @@ const start=table(P.blank());
 const both=stroke(start,[5n,5n,4n,3n,3n,4n,5n]);
 assert.deepEqual(slips(both),[[5n,3n],[3n,5n]]);
 assert.deepEqual(start,table(P.blank()));
+assert.deepEqual(P.draft([5n],500).pieces,[]);
+assert.equal(P.write(start,[5n],500),start);
+assert.deepEqual(P.relocate(P.blank(),start.tables[0],21n,90),table(P.blank(),21n,90));
 // A triangle supplies a sum for the last stretch only. The same pure
 // draft is used for the visible pencil and the released pieces.
 for (const [path,target,expected,aimed] of [
@@ -85,6 +88,7 @@ const firstGuest=half.tables[0];
 const empty=P.lift(half,firstGuest);
 assert.deepEqual(empty,P.blank());
 assert.deepEqual(P.release(empty,firstGuest,500),half);
+assert.deepEqual(P.relocate(empty,firstGuest,21n,90).tables,[{...firstGuest,lane:90}]);
 const identical=stroke(stroke(P.blank(),[3n,5n]),[3n,5n]);
 assert.equal(P.lift(identical,identical.queue[0]).queue[0],identical.queue[1]);
 

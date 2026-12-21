@@ -20,6 +20,12 @@ const Paper = ((flight) => {
     if (piece.pair && flip) return put(field,slip([piece.pair[1],piece.pair[0]],lane));
     return put(field,{...piece,lane});
   }
+  function place(field,n,lane) {
+    return put(field,table(n,lane));
+  }
+  function relocate(field,piece,n,lane) {
+    return put(field,table(piece.guest ? piece.n : n,lane,piece.guest));
+  }
 
   // Several hands can lift neighbours and be cancelled in any order.
   // Keep their places until the next call, even if more ink arrives.
@@ -60,7 +66,7 @@ const Paper = ((flight) => {
     const addend=target===null ? 0n : target-start;
     const aimed=addend>0n && addend!==start;
     const end=aimed ? addend : path[path.length-1];
-    if (path.length===1 && !aimed) return {pieces:[table(end,lane)],aimed};
+    if (path.length===1 && !aimed) return {pieces,aimed};
     for (let i=1;i<path.length-1;i++) pieces.push(slip([path[i-1],path[i]],lane));
     pieces.push(slip([start,end],lane));
     return {pieces,aimed};
@@ -68,7 +74,6 @@ const Paper = ((flight) => {
   function write(field,path,lane,target=null) {
     const {pieces}=draft(path,lane,target);
     if (!pieces.length) return field;
-    if (!pieces[0].pair) return put(field,pieces[0]);
     return {...field,queue:field.queue.concat(pieces)};
   }
 
@@ -136,6 +141,6 @@ const Paper = ((flight) => {
     if (view.length!==2 || !(centre>=2 && centre<=320000 && zoom>=.25 && zoom<=1024)) bad();
     return {field:{tables,queue},view:{centre,zoom}};
   }
-  return {blank,home,high,at,lift,release,Holds,extend,draft,write,call,pack,unpack};
+  return {blank,home,high,at,lift,release,place,relocate,Holds,extend,draft,write,call,pack,unpack};
 })(typeof module!=='undefined' ? require('../glider/flight.js') : Flight);
 if (typeof module!=='undefined') module.exports = Paper;

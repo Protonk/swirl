@@ -68,25 +68,33 @@ async function exercise(browser) {
     const {x,y}=pen.feet[0], box=pen.canvas.getBoundingClientRect();
     return {x:box.x+x,y:box.y+y,id:1};
   });
-  const draft=()=>page.evaluate(()=>drawing.hands[0].draft.pieces.map(p=>p.pair?.map(Number) || [Number(p.n)]));
+  const draft=()=>page.evaluate(()=>{
+    const hand=drawing.hands[0];
+    return hand.table ? [[Number(hand.table.n)]] : hand.draft.pieces.map(p=>p.pair.map(Number));
+  });
   const queue=()=>page.evaluate(()=>drawing.field.queue.map(p=>p.pair.map(Number)));
   async function write(numbers,x) {
     await touch('Start',await point(numbers[0],x));
     for (const n of numbers.slice(1)) await touch('Move',await point(n,x));
     await touch('End');
   }
+  async function place(n,x) {
+    await button('tables');
+    await write([n],x);
+    await button('numbers');
+  }
 
   await open(url);
-  // Hover and draw show what release would write, without changing the field.
+  // The selected instrument is visible, and neither carries a hover ghost.
+  assert.equal(await page.locator('#tables').getAttribute('aria-pressed'),'true');
   await page.locator('canvas').focus();
   await page.keyboard.press('ArrowUp');
-  assert.ok(await page.evaluate(()=>drawing.pencil.keyboard));
+  assert.equal(await page.evaluate(()=>drawing.selection),13n);
   let pt=await point(3,.25);
   await page.mouse.move(pt.x,pt.y);
-  assert.ok(await page.evaluate(()=>!drawing.pencil.keyboard));
+  assert.ok(await page.evaluate(()=>!drawing.selection));
   assert.ok(await page.evaluate(()=>!document.querySelector('#readout').textContent.includes('Enter')));
-  assert.deepEqual(await page.evaluate(()=>inked.triangles.map(t=>t.outline)),[.4]);
-  assert.ok(await page.evaluate(()=>Math.abs(inked.triangles[0].y-pen.y(3n))<1));
+  assert.equal(await page.evaluate(()=>inked.triangles.length),0);
   await page.mouse.down();
   assert.deepEqual(await draft(),[[3]]);
   assert.deepEqual(await page.evaluate(()=>inked.triangles.map(t=>t.outline)),[.76]);
@@ -104,7 +112,35 @@ async function exercise(browser) {
   await page.keyboard.press('Escape');
   assert.equal(await field(),'#1///6,1');
 
-  await button('clear');
+  // In Tables a drag places or relocates a single table, without a slip.
+  await touch('Start',await point(5,.3));
+  await touch('Move',await point(13,.6));
+  await page.waitForFunction(()=>drawing.hands[0].table.n===13n,null,{polling:25});
+  assert.deepEqual(await draft(),[[13]]);
+  assert.equal(await field(),'#1///6,1');
+  await touch('End');
+  assert.deepEqual(await page.evaluate(()=>drawing.field.tables.map(t=>t.n)),[13n]);
+  await touch('Start',await hit(0));
+  await touch('Move',await point(21,.7));
+  await page.waitForFunction(()=>drawing.hands[0].table.n===21n,null,{polling:25});
+  await touch('End');
+  assert.deepEqual(await page.evaluate(()=>drawing.field.tables.map(t=>t.n)),[21n]);
+  assert.deepEqual(await queue(),[]);
+  await button('undo');
+  assert.deepEqual(await page.evaluate(()=>drawing.field.tables.map(t=>t.n)),[13n]);
+
+  await page.goto('about:blank');
+  await open(url);
+  await button('numbers');
+  pt=await point(5,.3);
+  await page.mouse.move(pt.x,pt.y);
+  assert.equal(await page.evaluate(()=>inked.triangles.length),0);
+  await touch('Start',await point(5,.3));
+  assert.deepEqual(await draft(),[]);
+  assert.equal(await page.evaluate(()=>inked.lights.length+inked.triangles.length),0);
+  await touch('End');
+  assert.equal(await field(),'#1///6,1');
+  assert.ok(await page.locator('#undo').isDisabled());
   await touch('Start',await point(5,.3));
   await touch('Move',await point(8,.3));
   assert.deepEqual(await draft(),[[5,8]]);
@@ -123,7 +159,7 @@ async function exercise(browser) {
 
   // Draw into a real triangle to name the call, rather than the second
   // entry. The actual table stays on the paper until a caller arrives.
-  await write([13]);
+  await place(13);
   await touch('Start',await point(5,.25));
   await touch('Move',await hit(0));
   assert.deepEqual(await draft(),[[5,8]]);
@@ -144,6 +180,7 @@ async function exercise(browser) {
 
   await page.goto(url+'#1/13.500.13.8//6,1');
   await page.waitForFunction(()=>Paper.pack(drawing.field)==='#1/13.500.13.8//6,1',null,{polling:25});
+  assert.equal(await page.locator('#numbers').getAttribute('aria-pressed'),'true');
   await write([8,13],.8);
   assert.deepEqual(await queue(),[[8,13]]);
 
@@ -193,6 +230,91 @@ async function exercise(browser) {
   await touch('End');
   assert.equal(await page.evaluate(()=>drawing.field.tables.length),1);
 
+  // Change the destination in the middle of a frozen flight. The
+  // traveller must stay where it was, and spend the remaining time when
+  // Numbers resumes, even across an Undo or a pan of the ruler.
+  const approaching='#1/13.500/5.8.500/6,1';
+  await page.goto(url+approaching);
+  await page.waitForFunction(h=>Paper.pack(drawing.field)===h,approaching,{polling:25});
+  await advance(520);
+  const positions=()=>page.evaluate(()=>drawing.field.queue.map(p=>pen.positions.get(p)));
+  const near=(a,b)=>{
+    assert.equal(a.length,b.length);
+    a.forEach((p,i)=>{
+      assert.ok(Math.abs(p.x-b[i].x)<1e-9);
+      assert.ok(Math.abs(p.index-b[i].index)<1e-9);
+    });
+  };
+  const heldPositions=await positions();
+  const progress=await page.evaluate(()=>drawing.progress);
+  assert.ok(progress>0 && progress<1);
+  await button('tables');
+  await advance(5000);
+  assert.equal(await page.evaluate(()=>drawing.progress),progress);
+  near(await positions(),heldPositions);
+  assert.equal(await field(),approaching);
+  await touch('Start',await hit(1));
+  await touch('End');
+  assert.equal(await field(),approaching);
+  await touch('Start',await hit(0));
+  await touch('Move',await point(21,.75));
+  await touch('End');
+  assert.deepEqual(await page.evaluate(()=>drawing.field.tables.map(t=>t.n)),[21n]);
+  near(await positions(),heldPositions);
+  await button('mode');
+  await button('more');
+  assert.equal(await page.locator('#tables').getAttribute('aria-pressed'),'true');
+  await advance(3000);
+  near(await positions(),heldPositions);
+  await button('home');
+  await button('mode');
+  await button('undo');
+  assert.equal(await field(),approaching);
+  assert.equal(await page.evaluate(()=>drawing.progress),progress);
+  near(await positions(),heldPositions);
+  await touch('Start',await hit(0));
+  await touch('Move',await point(21,.75));
+  await touch('End');
+  await button('numbers');
+  near(await positions(),heldPositions);
+  assert.equal(await page.evaluate(()=>drawing.progress),progress);
+  await advance(400);
+  assert.deepEqual(await queue(),[[5,8]]);
+  await advance(220);
+  assert.deepEqual(await queue(),[[13,8]]);
+  assert.deepEqual(await page.evaluate(()=>drawing.field.tables.map(t=>t.n)),[21n]);
+
+  // A waiting guest takes its own number and pair along on moving a table.
+  await page.goto(url+'#1/13.500.13.8//6,1');
+  await page.waitForFunction(()=>Paper.pack(drawing.field)==='#1/13.500.13.8//6,1',null,{polling:25});
+  await button('tables');
+  await touch('Start',await hit(0));
+  await touch('Move',await point(21,.75));
+  await touch('End');
+  const occupied=await page.evaluate(()=>drawing.field.tables[0]);
+  assert.equal(occupied.n,13n);
+  assert.deepEqual(occupied.guest,[13n,8n]);
+  assert.notEqual(occupied.lane,500);
+
+  // Pause the opening of the next table, as well as a regular flight.
+  const meeting='#1/13.500.13.8/8.5.500/6,1';
+  await page.goto(url+meeting);
+  await page.waitForFunction(h=>Paper.pack(drawing.field)===h,meeting,{polling:25});
+  await advance(1240);
+  const opening=await page.evaluate(()=>drawing.opening.t);
+  assert.ok(opening>0 && opening<1);
+  const emerging=await positions();
+  await button('tables');
+  await write([34],.25);
+  await advance(5000);
+  assert.equal(await page.evaluate(()=>drawing.opening.t),opening);
+  near(await positions(),emerging);
+  await button('numbers');
+  near(await positions(),emerging);
+  assert.equal(await page.evaluate(()=>drawing.opening.t),opening);
+  await advance(800);
+  assert.equal(await page.evaluate(()=>drawing.opening),null);
+
   await button('clear');
   // No history or animation on these sheets. Each combination of side
   // and smaller entry should leave different ink, even between marks.
@@ -207,7 +329,7 @@ async function exercise(browser) {
   }
   assert.equal(portraits.size,12);
   await button('clear');
-  await write([13]);
+  await place(13);
   await write([5,8],.3);
   await advance(1150);
   await button('copy');
@@ -224,7 +346,7 @@ async function exercise(browser) {
   assert.equal(await field(),'#1/34.500/13.8.500,8.13.500/6,1');
 
   await button('clear');
-  await write([13]);
+  await place(13);
   await write([5,3,5]);
   await touch('Start',await hit(1));
   await advance(1150);
@@ -241,6 +363,7 @@ async function exercise(browser) {
   assert.equal(await field(),'#1/13.500/3.5.500,8.13.500/6,1');
 
   await button('clear');
+  await button('numbers');
   await touch('Start',await point(5,.24,1),await point(8,.73,2));
   await touch('Move',await point(8,.24,1),await point(5,.73,2));
   await touch('End');
@@ -272,6 +395,7 @@ async function exercise(browser) {
 
   // Same projection, distinct slips. Pick the newer one up first.
   await button('clear');
+  await button('numbers');
   await write([3,8],.08);
   await write([5,8],.08);
   const first=await hit(0), second=await hit(1);
@@ -285,7 +409,7 @@ async function exercise(browser) {
   // must not change when a guest can leave a meeting.
   await button('clear');
   await page.locator('canvas').focus();
-  for (const key of ['ArrowUp','Enter','Enter','ArrowDown','ArrowDown','Enter','ArrowUp','Enter']) {
+  for (const key of ['ArrowUp','Enter','Enter','n','ArrowDown','Enter','ArrowUp','Enter']) {
     await page.keyboard.press(key);
   }
   await advance(1180);

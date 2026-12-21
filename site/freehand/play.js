@@ -7,6 +7,7 @@
   const hands=new Map(), holds=new Paper.Holds(), history=[];
   const readout=el('readout'), mode=el('mode');
   let field=Paper.blank(), view=Paper.home(), marks, hover, cursor, moving=false;
+  let instrument='tables', frozen=null;
   let words=[], echoes=[], opening=null, step=null, route=null, elapsed=0, previous=null, raf=0;
   let notice='', expiry, gesture, checkpoint=null, follow=true;
   let animate=!motion.matches || new URLSearchParams(location.search).get('motion')==='on';
@@ -20,18 +21,19 @@
   function caption() {
     const lines=[];
     for (const hand of hands.values()) {
-      if (hand.piece) {
+      if (hand.table) lines.push('Table at '+short(hand.table.n));
+      else if (hand.piece) {
         const p=hand.piece;
         lines.push(p.pair ? '('+p.pair.map(short).join(', ')+')' : 'Table at '+short(p.n));
       } else if (hand.draft) {
-        lines.push(hand.draft.pieces.slice(-3).map(p=>p.pair ?
-          '('+p.pair.map(short).join(', ')+')' : 'Table at '+short(p.n)).join('　'));
+        lines.push(hand.draft.pieces.length ? hand.draft.pieces.slice(-3).map(p=>
+          '('+p.pair.map(short).join(', ')+')').join('　') : short(hand.path[0]));
       }
     }
     let message=lines.join('　') || notice;
     if (!message && moving) message='Drag to move. Pinch to zoom.';
-    if (!message && cursor && !words.length) message=short(cursor.n)+' · Enter to write';
-    if (!message && !words.length) message=field.tables.length ? 'Draw between numbers.' : 'Tap to leave a table. Draw between numbers.';
+    if (!message && cursor) message=short(cursor.n)+' · Enter to write';
+    if (!message && !words.length) message=instrument==='tables' ? 'Tap to leave a table.' : 'Draw between numbers.';
     if (message) readout.textContent=message;
     else {
       readout.replaceChildren();
@@ -46,31 +48,43 @@
   }
   function controls() {
     const busy=hands.size>0;
-    for (const id of ['copy','mode','more','less','home','above','below','about']) el(id).disabled=busy;
+    for (const id of ['copy','mode','tables','numbers','more','less','home','above','below','about']) el(id).disabled=busy;
     el('clear').disabled=busy || !(field.queue.length || field.tables.length);
     el('undo').disabled=busy || !history.length;
     el('motion').hidden=animate;
     document.body.classList.toggle('moving',moving);
+    for (const id of ['tables','numbers']) el(id).setAttribute('aria-pressed',String(instrument===id));
     mode.setAttribute('aria-pressed',String(moving));
-    mode.lastElementChild.textContent=moving ? 'Draw' : 'Move';
     caption();
   }
-  function snapshot() { return {field,view,follow,words}; }
+  function snapshot() {
+    return {field,view,follow,words,elapsed,opening:opening && {...opening},
+      echoes:echoes.map(trail=>({...trail})),motion:ink.snapshot()};
+  }
   function save(state=snapshot()) {
     history.push(state);
     if (history.length>48) history.shift();
   }
-  function restore(state) {
+  function stopClock() {
+    cancelAnimationFrame(raf);
+    raf=0;
+    previous=null;
+  }
+  function restore(state,nextInstrument=instrument) {
+    stopClock();
     field=state.field;
     view=state.view;
     follow=state.follow ?? true;
     words=state.words || [];
+    instrument=nextInstrument;
     moving=false;
     cursor=hover=notice=null;
-    step=opening=null;
-    echoes=[];
-    elapsed=0;
-    previous=null;
+    step=route=null;
+    opening=state.opening || null;
+    echoes=state.echoes || [];
+    elapsed=state.elapsed || 0;
+    ink.restore(state.motion);
+    frozen=instrument==='tables' ? new Map(ink.positions) : null;
     controls();
     paint();
   }
@@ -78,9 +92,10 @@
     if (hands.size) cancelHands();
     history.length=0;
     try {
-      restore(location.hash ? Paper.unpack(location.hash) : {field:Paper.blank(),view:Paper.home()});
+      restore(location.hash ? Paper.unpack(location.hash) : {field:Paper.blank(),view:Paper.home()},
+        location.hash ? 'numbers' : 'tables');
     } catch (error) {
-      restore({field:Paper.blank(),view:Paper.home()});
+      restore({field:Paper.blank(),view:Paper.home()},'tables');
       tell(error.message);
     }
   }
@@ -128,15 +143,15 @@
     view=Scale.fit(view,ink.h);
     marks=Scale.marks(view,ink.h);
     if (!step && field.queue.length) step=Paper.call(field);
-    const t=animate ? Scale.clamp((elapsed-.17)/.82,0,1) : 0;
-    const pencil=!moving && !hands.size && (cursor ? {x:ink.w/2,y:cursor.y,keyboard:true} : hover);
-    route=ink.draw({field,view,marks,hands:[...hands.values()],pencil,
+    const t=animate ? Scale.clamp((elapsed-.17)/.83,0,1) : 0;
+    route=ink.draw({field,view,marks,hands:[...hands.values()],selection:cursor?.n,instrument,frozen,
                     step,progress:t*t*(3-2*t),echoes,opening:animate ? opening : null});
-    if (!moving && !hands.size) canvas.style.cursor=hover && ink.hit(hover.x,hover.y) ? 'grab' : '';
+    if (!moving && !hands.size) cursorStyle();
     if (field.queue.length || echoes.length || opening) request();
   }
   function tick(now) {
     raf=0;
+    if (instrument==='tables') { previous=null; return; }
     const dt=previous===null ? 0 : Math.max(0,Math.min(.1,(now-previous)/1000));
     previous=now;
     for (const trail of echoes) trail.strength-=dt*.17;
@@ -152,7 +167,7 @@
     if (!raf) previous=null;
   }
   function request() {
-    if (!raf && !document.hidden) raf=requestAnimationFrame(tick);
+    if (instrument==='numbers' && !raf && !document.hidden) raf=requestAnimationFrame(tick);
   }
 
   function point(e) {
@@ -160,19 +175,28 @@
     return {x:e.clientX-box.left,y:e.clientY-box.top};
   }
   function nearest(y) { return Scale.nearest(marks,y); }
+  function cursorStyle() {
+    canvas.style.cursor=hover && ink.hit(hover.x,hover.y,instrument==='tables') ? 'grab' : '';
+  }
   function beginEdit() {
     if (!checkpoint) checkpoint=snapshot();
   }
   function start(id,x,y,pan) {
     hover=notice=null;
-    const hit=pan || id==='keys' ? null : ink.hit(x,y);
+    const tables=instrument==='tables';
+    const hit=pan || id==='keys' ? null : ink.hit(x,y,tables);
     const hand={x,y,startX:x,startY:y,time:performance.now(),pan,keyboard:id==='keys'};
     if (hit) {
       beginEdit();
       hand.piece=hit.piece;
       if (hit.piece===field.queue[0]) hand.elapsed=elapsed;
       setField(holds.take(field,hit.piece));
-    } else if (!pan) {
+    }
+    if (!pan && tables) {
+      if (hit || hand.keyboard || !ink.hit(x,y)) {
+        hand.table=hit ? {...hit.piece} : {n:nearest(y).n,lane:ink.lane(x),guest:null};
+      }
+    } else if (!pan && !hit) {
       hand.path=[(hand.keyboard ? nearest(y) : ink.origin(x,y,marks)).n];
       hand.lane=ink.lane(x);
       hand.draft=Paper.draft(hand.path,hand.lane);
@@ -197,6 +221,12 @@
       view=Scale.move(gesture.view,ink.h,gesture.mid,mid,span/gesture.span);
       follow=false;
       marks=Scale.marks(view,ink.h);
+    } else if (hand.table && changed && (!hand.piece || hand.dragged)) {
+      const origin=hand.piece;
+      const row=origin ? ink.y(origin.n)+y-hand.startY : y;
+      const n=nearest(row);
+      if (!hand.table.guest && Math.abs(n.y-row)+4<Math.abs(ink.y(hand.table.n)-row)) hand.table.n=n.n;
+      hand.table.lane=ink.lane(origin ? ink.x(origin.lane)+x-hand.startX : x);
     } else if (hand.path && changed) {
       const n=nearest(y);
       const last=hand.path[hand.path.length-1];
@@ -214,6 +244,17 @@
     if (!hand) return;
     hands.delete(id);
     if (hand.pan) anchor();
+    else if (hand.table) {
+      const piece=hand.piece;
+      const {n,lane}=hand.table;
+      if (piece) {
+        if (cancel || (piece.n===n && piece.lane===lane)) setField(holds.cancel(field,piece));
+        else setField(Paper.relocate(field,piece,n,lane));
+      } else if (!cancel) {
+        beginEdit();
+        setField(Paper.place(field,n,lane));
+      }
+    }
     else if (hand.piece) {
       const tap=!hand.dragged && performance.now()-hand.time<350;
       if (cancel || (tap && !hand.piece.pair)) {
@@ -224,7 +265,7 @@
         const lane=hand.dragged ? ink.lane(hand.x) : hand.piece.lane;
         setField(Paper.release(field,hand.piece,lane,tap));
       }
-    } else if (!cancel) {
+    } else if (!cancel && hand.draft?.pieces.length) {
       beginEdit();
       setField(Paper.write(field,hand.path,hand.lane,hand.target?.piece.n ?? null));
     }
@@ -262,8 +303,8 @@
         const keyboard=cursor!==null;
         cursor=null;
         hover=point(e);
-        if (keyboard) caption();
-        paint();
+        if (keyboard) { caption(); paint(); }
+        else cursorStyle();
       }
       return;
     }
@@ -320,7 +361,21 @@
     controls();
     paint();
   };
-  el('clear').onclick=()=>{save(); restore({field:Paper.blank(),view:Paper.home()});};
+  function select(next) {
+    if (hands.size) return;
+    if (next!==instrument) {
+      stopClock();
+      instrument=next;
+      frozen=next==='tables' ? new Map(ink.positions) : null;
+    }
+    moving=false;
+    cursor=hover=null;
+    canvas.style.cursor='';
+    controls();
+    paint();
+  }
+  for (const id of ['tables','numbers']) el(id).onclick=()=>select(id);
+  el('clear').onclick=()=>{save(); restore({field:Paper.blank(),view:Paper.home()},'tables');};
   el('undo').onclick=()=>{if (history.length) restore(history.pop());};
   el('about').onclick=()=>el('guide').showModal();
   el('copy').onclick=async()=>{
@@ -344,6 +399,11 @@
     if (e.key==='Escape') {cancelHands();controls();paint();return;}
     if (e.key==='Home') {el('home').click();return;}
     if ('+-='.includes(e.key)) {zoom(e.key==='-' ? 1/1.7 : 1.7);return;}
+    if (!hands.size && !e.ctrlKey && !e.metaKey && !e.altKey && /^[tn]$/i.test(e.key)) {
+      e.preventDefault();
+      select(e.key.toLowerCase()==='t' ? 'tables' : 'numbers');
+      return;
+    }
     if (!['ArrowUp','ArrowDown','Enter'].includes(e.key)) return;
     e.preventDefault();
     if (moving) { moving=false; controls(); }

@@ -26,38 +26,51 @@
       </button>
     </header>
     <section id="paper" aria-label="Paper">
-      <canvas tabindex="0" aria-label="Numbered paper. Use up and down to choose a number. Enter starts and finishes a stroke. Press Enter twice on a number to leave a table." aria-describedby="readout"></canvas>
+      <canvas tabindex="0" aria-label="Numbered paper. Choose Tables or Numbers. Use up and down to select a number. Enter starts and finishes a placement or a stroke." aria-describedby="readout"></canvas>
       <button id="above" hidden title="Go to the nearest piece above"></button>
       <button id="below" hidden title="Go to the nearest piece below"></button>
       <noscript>Turn on JavaScript to write on the paper.</noscript>
     </section>
-    <p id="readout">Tap to leave a table. Draw between numbers.</p>
+    <p id="readout">Tap to leave a table.</p>
     <footer>
+      <div class="edits">
       <button id="undo" disabled title="Return to the last time you touched the paper">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5-5 5 5 5M3 10h11a6 6 0 0 1 6 6v2"/></svg>Undo
       </button>
       <button id="clear" disabled title="Clear the paper">Clear</button>
-      <button id="mode" aria-pressed="false" title="Switch between drawing and moving the paper">
+      </div>
+      <div class="instruments" role="group" aria-label="Instruments">
+        <button id="tables" aria-pressed="true" title="Tables · arrange the still paper" aria-keyshortcuts="T">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 20H2Z"/></svg>Tables
+        </button>
+        <button id="numbers" aria-pressed="false" title="Numbers · draw slips and let them travel" aria-keyshortcuts="N">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14C7 14 7 6 12 6S17 18 22 18"/></svg>Numbers
+        </button>
+      </div>
+      <div class="navigation">
+      <button id="mode" aria-pressed="false" title="Move the paper without changing instruments">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M8 6l4-4 4 4M8 18l4 4 4-4M2 12h20M6 8l-4 4 4 4m12-8 4 4-4 4"/></svg>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 21 1-5L17 3a2.8 2.8 0 0 1 4 4L8 20ZM15 5l4 4"/></svg><span>Move</span>
+        <span>Move</span>
       </button>
       <button id="less" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
       <button id="home" aria-label="Home" title="Return to the first numbers"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg></button>
       <button id="more" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+      </div>
     </footer>
   </main>
   <dialog id="guide" aria-labelledby="title">
     <form method="dialog"><button aria-label="Close">×</button></form>
     <h2 id="title">Freehand</h2>
-    <p>Tap anywhere along a number to leave a table. Draw from 5 to 8 to write (5, 8). Come back to 5 in the same stroke to add (8, 5). Lift to send them out. You can also draw from 5 into a table at 13 to write (5, 8).</p>
+    <p>Choose <i>Tables</i> to stop the travellers while you arrange their tables. Tap along a number to leave a table. Drag an empty table to another number or slide a table with a guest along its own number.</p>
+    <p>Choose <i>Numbers</i> to let the travellers move and draw more slips. Draw from 5 to 8 to write (5, 8). Come back to 5 in the same stroke to add (8, 5). Lift to send them out. You can also draw from 5 into a table at 13 to write (5, 8).</p>
     <p>Each light replaces its smaller number with the sum. If a table is there, the light sits down. The oldest table at that number gets the next guest.</p>
     <p>Two guests settle the meeting. If their columns add up to the same number, they become a table there. The old table splits into two lights. Otherwise all three go on as one.</p>
-    <p>Tap a light to turn it over. Hold a light or a table to take it out of play. Let go to return it at the back of the line. A seated guest stays with its table.</p>
-    <p>Several hands can draw at once. Choose <i>Move</i> to drag or pinch the ruler, then <i>Draw</i> to write again. Zoom in for the numbers between marks.</p>
+    <p>In Numbers, tap a light to turn it over or hold a light or table to take it out of play. Let go to return it at the back of the line. A seated guest stays with its table.</p>
+    <p>Several hands can draw at once. Choose <i>Move</i> to drag or pinch the ruler. Tap Move again, or choose an instrument, to return to writing. The travellers stay still in Tables and keep travelling in Numbers. Zoom in for the numbers between marks.</p>
     <p>Copy a link to give someone their own copy of this moment. The two sheets can go on separately.</p>
     <details>
       <summary>Keyboard and mouse</summary>
-      <p>Focus the paper. Up and down choose a number. Enter starts and ends a stroke. Escape cancels it. Scroll to move, or use + and − to zoom. Home brings back the first numbers.</p>
+      <p>Focus the paper. T chooses Tables and N chooses Numbers. Up and down choose a number. Enter starts and ends a placement or stroke. Escape cancels it. Scroll to move, or use + and − to zoom. Home brings back the first numbers.</p>
     </details>
     <button id="motion" hidden>Show the flights</button>
     <a href="../glider/index.html">Visit Glider</a>
