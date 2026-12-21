@@ -14,7 +14,7 @@ if __name__ == "__main__":
 
 from reports.flight import flight, play
 
-# Copy the actual passages after a commitment. Do not import the sibling code.
+# Cut the assigned passages from these editions. Never run sibling code.
 SOURCES = {
     "landfall": ("0ae637a90ae33828bc557e74b4085e2343cd1427",
                  "papers/optimal-recovery/WHICH-NUMBER-SHOULD-DIDO-SEND.md",
@@ -48,7 +48,8 @@ def cards(filename):
     return result
 
 
-def readings():
+def collect():
+    """Only the editor needs neighbouring checkouts."""
     texts = {}
     for repo, (revision, filename, sections) in SOURCES.items():
         text = subprocess.check_output(
@@ -58,9 +59,20 @@ def readings():
             first = text.index(start)
             excerpts.append(text[first:text.index(end, first)].strip())
         selection = "\n\n".join(excerpts) if sections else text
-        texts[repo] = (selection.strip() + "\n\nGive one concrete prediction you can "
-                       "defend after this reading. You may amend an earlier order or dispute the author.")
+        texts[repo] = dict(revision=revision, file=filename, lines=selection.strip().split("\n"))
     return texts
+
+
+def readings():
+    texts = json.loads((HERE / "passages.json").read_text(encoding="utf-8"))
+    pages = {}
+    for repo, (revision, filename, _) in SOURCES.items():
+        entry = texts[repo]
+        if (entry["revision"], entry["file"]) != (revision, filename):
+            raise ValueError(f"Wrong edition for {repo}. Check passages.json against SOURCES.")
+        pages[repo] = ("\n".join(entry["lines"]) + "\n\nGive one concrete prediction you can "
+                       "defend after this reading. You may amend an earlier order or dispute the author.")
+    return pages
 
 
 def packet(route, form, readings_by_repo):
@@ -115,6 +127,7 @@ def relay(path, number, stage=None, reply=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
+    actions.add_parser("collect", help="print passages from pinned neighbouring checkouts")
     prep = actions.add_parser("prepare")
     prep.add_argument("path", type=Path)
     prep.add_argument("--seed", type=int, default=20261221)
@@ -127,7 +140,9 @@ def main():
             command.add_argument("stage")
     args = parser.parse_args()
     try:
-        if args.action == "prepare":
+        if args.action == "collect":
+            print(json.dumps(collect(), ensure_ascii=False, indent=2))
+        elif args.action == "prepare":
             prepare(args.path, args.seed, args.single)
             print("Prepared written cards only. The facilitator relays each card.")
         elif args.action == "show":

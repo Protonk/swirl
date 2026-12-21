@@ -9,9 +9,20 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from reports.flight import flight, play, review
+from reports.flight.board import desk
 
 
 class FlightTests(unittest.TestCase):
+    def test_watch_packet(self):
+        # The complete packet handed to the second watch from four Git checkouts.
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "watch"
+            desk.prepare(path, 20261221, "B")
+            (row, _, steps), = flight.sessions(path)
+            self.assertEqual(len(steps), 20)
+            self.assertEqual(row["sha256"],
+                             "f1b7ce3471ded799f2bfa9093907335935f5e2412dc37c450d05fca95b790315")
+
     def test_original_packets(self):
         # The exact cards.json bytes received in each order before the new opening.
         original = (flight.HERE / "packets.sha256").read_text().splitlines()

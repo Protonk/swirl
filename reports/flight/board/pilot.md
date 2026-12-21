@@ -2,7 +2,7 @@
 
 This is a proposed trial. The scripts prepare local papers and record public replies. The facilitator runs both conversations. No agent is launched or qualified by the scripts.
 
-From Swirl with the four sibling checkouts present, prepare one seat. Keep the scratch directory with the facilitator.
+From a Git checkout of Swirl, prepare one seat with Python 3. The [assigned passages](passages.json) travel with the desk. Keep the scratch directory with the facilitator.
 
 ~~~sh
 work=$(mktemp -d)
@@ -27,6 +27,10 @@ python3 reports/flight/flight.py status "$work/run"
 Repeat through written-3. Keep the Sol conversation open. The inherited play.py has its own end message, so use desk.py throughout. This is a procedural separation. Anyone with the whole checkout could see later cards.
 
 Open a fresh Astra conversation for this seat. Give Astra only [the oral guide](board.md), the assigned written questions and the anonymous answers at first. Ask Astra to conduct the exam one exchange at a time. Relay verbatim in both directions. Save the first attempts at the additional join before showing Astra any coaching, station record, [key](key.md) or route. Log any accidental disclosure. For a lookup during the oral the facilitator can supply just the passage Astra authorized. Save the question that prompted it and whether Sol or Astra chose the address. Preserve Sol's question, Astra's prediction, their actual test and the ruling in [the examiner’s notes](qualification.md) alongside Sol’s card. Keep these alongside the scratch desk. Only public exchanges are needed.
+
+## Check the editions
+
+The [desk](desk.py) names the commits, files and cuts. The readings come from Adam Hyland’s [Landfall](https://github.com/Protonk/landfall), [Martingale](https://github.com/Protonk/Martingale), [Underhand](https://github.com/Protonk/underhand) and [BIDDER](https://github.com/Protonk/BIDDER). Only the editor needs the four checkouts beside Swirl. To compare every passage against those commits, run `python3 reports/flight/board/check.py --sources`. To prepare a new edition after changing the cuts, run `python3 reports/flight/board/desk.py collect` and review its output before replacing `passages.json`.
 
 ## Test the course
 

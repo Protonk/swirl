@@ -206,7 +206,8 @@ def packets():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--desk", action="store_true", help="also test the four local checkouts")
+    parser.add_argument("--desk", action="store_true", help="also prepare and replay the written packets")
+    parser.add_argument("--sources", action="store_true", help="compare passages with the four sibling checkouts")
     args = parser.parse_args()
     if not __debug__:
         parser.error("Run without -O to enable assertions.")
@@ -216,3 +217,7 @@ if __name__ == "__main__":
     if args.desk:
         packets()
         print("Single watch, twelve written packets, mock replies and archive passed")
+    if args.sources:
+        from reports.flight.board import desk
+        assert desk.collect() == json.loads((desk.HERE / "passages.json").read_text(encoding="utf-8"))
+        print("All four passages agree with the pinned editions")
