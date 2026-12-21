@@ -1,0 +1,53 @@
+# Try one watch
+
+This is a proposed trial. The scripts prepare local papers and record public replies. The facilitator runs both conversations. No agent is launched or qualified by the scripts.
+
+From Swirl with the four sibling checkouts present, prepare one seat. Keep the scratch directory with the facilitator.
+
+~~~sh
+work=$(mktemp -d)
+python3 onboarding/board/check.py --desk
+python3 onboarding/board/desk.py prepare "$work/run" --single A
+python3 onboarding/board/desk.py show "$work/run" 01
+~~~
+
+Start one fresh Sol conversation without the staff files, previous discussion, other candidates or worked answers. Record the model actually used. The roster uses the Sol name from [the previous flight](../../reports/flight/flight.py). Give this invitation and the body of the first card.
+
+> You're taking a watch at Swirl. Orders arrive one at a time. Give the order you'd issue and enough arithmetic for your relief to check it. Ask the operator when you need something. Work from what you're given here. You can use scratch calculations. Leave outside files and other agents alone. Stay for an individual oral after the written work.
+
+The desk is for the facilitator. Label each saved turn in your notes with seat and stage. Use a separate line for each clarification, amendment or hint, in the order spoken. Relay just the body below each header. Answer questions about the equipment. Record clarifications alongside the public answer. Record the original before any revision. A reader who declines to answer can say so. Use the stage in the header to save the reply and deal the next card.
+
+~~~sh
+python3 onboarding/board/desk.py save "$work/run" 01 receipt <<'END'
+Replace this line with the public reply.
+END
+python3 reports/flight/flight.py status "$work/run"
+~~~
+
+Repeat through written-3. Keep the Sol conversation open. The inherited play.py has its own end message, so use desk.py throughout. This is a procedural separation. Anyone with the whole checkout could see later cards.
+
+Open a fresh Astra conversation for this seat. Give Astra only [the oral guide](board.md), the assigned written questions and the anonymous answers at first. Ask Astra to conduct the exam one exchange at a time. Relay verbatim in both directions. Save the first attempts at the additional join before showing Astra any coaching, station record, [key](key.md) or route. Log any accidental disclosure. For a lookup during the oral the facilitator can supply just the passage Astra authorized. Save the question that prompted it and whether Sol or Astra chose the address. Preserve Sol's question, Astra's prediction, their actual test and the ruling with [the card](qualification.md). Keep these alongside the scratch desk. Only public exchanges are needed.
+
+## Test the course
+
+Use new sessions and a different example for a rehearsal if the crew has seen these materials. Exclude rehearsals from the comparison. Then prepare a fresh roster.
+
+~~~sh
+python3 onboarding/board/desk.py prepare "$work/pilot" --seed 20261221
+# After all written replies have been saved
+python3 reports/flight/flight.py archive "$work/pilot" "$work/written"
+~~~
+
+Twelve fresh Sol sessions, two per route per written form. Each has its own fresh Astra board. Everyone gets the same receipt, turnover and oral equipment.
+
+| Route | Between receipt and turnover |
+| --- | --- |
+| watch | Work each station before its reading. End with the manifesto. |
+| read | The same readings and problems. Read first at each station. |
+| brief | Give the short explanation in the desk and invite an example or objection. |
+
+The first comparison changes the order. The short route also changes the time and practice available. It tests whether a briefing will do. It cannot isolate why. Offer anyone missing station work the stations and a fresh independent examination in the same session before qualification.
+
+**Decide before opening the papers.** Count a transfer when the first written orders both authorize the cheap work and establish the limit with witnesses, give a working repair at the right price, and survive the third commission, **and** Sol independently exhibits a further join that defeats a repaired log in the oral. Allow a reasoned exception followed by a valid example. Record the individual acts too. Mark supported, incomplete, contradicted or omitted and quote the evidence. Separately mark who bounded the substitution on the first written order before anyone asked about alignment. Keep prompted successes for qualification and apart from the first-attempt counts.
+
+Report each form separately, including corrections to Astra and questions left open. Two seats per cell can locate a problem worth revisiting. They cannot establish a reliable ranking. If a failure recurs on both forms, change one earlier encounter where the missing act could have helped. For example, make Sol draw the two cut ends before buying a contact. If all routes sail through, try a new job from a candidate's objection. Freeze the new questions and keys before the next flight. Use fresh readers in every route. Save returns by the original crew as evidence of repair.
