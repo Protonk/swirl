@@ -16,6 +16,8 @@ The [Openwork checks](test_openwork.py) follow 12,871 visits across 576 tables, 
 
 For [tables and travellers](../notes/TABLES.md), the [Python replay](test_passing.py) uses the slips themselves. Run `node tests/passing.cjs` to compare two replays of the browser arithmetic with the [same record](passing.json) and check every join in a pair of folds.
 
+For [Thirteen, thirteen](../notes/THIRTEEN.md), run `python3 -m unittest -v tests.test_thirteen` and `node tests/thirteen.cjs`. Compare both queues for 48 sweeps against the [full replay](test_thirteen.py), including the 255 identical words and the first disagreement. Check that both visible states recur after another 2,000 sweeps.
+
 For [the torus and the Klein bottle](../notes/IN-PASSING.md), run `node tests/trace.cjs`. The [checks](trace.cjs) follow both directions from all six seatings, then compare the two joins on samples along the moving pencil.
 
 For [In Passing](../notes/QUARTET.md), run `node tests/quartet.cjs`. The [checks](quartet.cjs) trace all the turns for three through six points, check the shared roads and the refined meshes, and follow the pencils through the common return at 120 moves.

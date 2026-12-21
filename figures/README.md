@@ -25,6 +25,7 @@ Each player in this table runs on its own. Keep the checkout if you want the lin
 | [A fifth point](five-returns/index.html) · [A sixth point](five-returns/index.html#six) | [Roads](five-returns/README.md) · [The walk that stays put](five-returns/SIX.md) |
 | [The dials](five-returns/dials.html) | [Motion and observation](five-returns/DIALS.md) |
 | [Tables and travellers](../site/tables.html) · [Two pencils](../site/pencil.html) · [In Passing](../site/index.html) | [Tables](../notes/TABLES.md) · [Torus and Klein bottle](../notes/IN-PASSING.md) · [Four drawings](../notes/QUARTET.md) |
+| [Thirteen, thirteen](../site/thirteen/index.html) | [The two roads](../notes/THIRTEEN.md) · [Watch on the web](https://protonk.github.io/swirl/thirteen/) |
 | [The growing post](../growth/index.html) · [The other lightning rod](../growth/rod/index.html) | [The post](../growth/README.md) · [Two rods](../growth/DISCHARGE.md) |
 
 ## Prints

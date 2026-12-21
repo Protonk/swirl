@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <title>Thirteen, thirteen · Swirl</title>
+  <meta name="description" content="Two travellers trade places. Watch what happens at eight. A drawing for two passes of the same arithmetic.">
+  <meta property="og:image" content="https://protonk.github.io/swirl/thirteen/print.png">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <style>
+    :root { color-scheme:dark; --ink:#f4f3ee; --paper:#090909; --soft:#b8b8b5;
+      background:var(--paper); color:var(--ink); font:16px Georgia,'Times New Roman',serif }
+    * { box-sizing:border-box }
+    body { margin:0; overflow:hidden; overscroll-behavior:none }
+    main { position:fixed; inset:0; display:grid; grid-template-rows:auto 1fr auto; user-select:none;
+      -webkit-user-select:none; padding:calc(env(safe-area-inset-top) + .8em) max(env(safe-area-inset-right),0px)
+        calc(env(safe-area-inset-bottom) + .55em) max(env(safe-area-inset-left),0px) }
+    header,footer { display:flex; align-items:center; justify-content:space-between;
+      padding:0 clamp(16px,3.25vw,82px); gap:12px }
+    h1,h2 { margin:0; font-weight:normal; font-size:clamp(28px,3.6vw,54px); line-height:1.14;
+      letter-spacing:-.048em; font-style:italic }
+    h1 { padding:.24em 0; text-wrap:nowrap }
+    button { background:none; border:0; display:inline-flex; flex:none; align-items:center; gap:9px; padding:0;
+      min-height:46px; min-width:44px; cursor:pointer; -webkit-tap-highlight-color:transparent }
+    button,a { color:var(--soft); font:400 clamp(14px,1.15vw,17px)/1.4 system-ui,sans-serif;
+      text-decoration-thickness:1px; text-underline-offset:.25em }
+    button:hover,a:hover,button:focus-visible { color:#fff }
+    :focus-visible { outline:1px solid var(--ink); outline-offset:3px }
+    svg { width:21px; height:21px; stroke:currentColor; fill:none; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round }
+    #about { justify-content:flex-end; padding:0 8px; margin-right:-8px }
+    #about svg { width:25px; height:25px; stroke-width:1.25 }
+    #field { min-width:0; min-height:0; position:relative; touch-action:none; cursor:ew-resize }
+    canvas { display:block; width:100%; height:100%; position:absolute; inset:0 }
+    #field:focus-visible { outline-offset:-4px }
+    footer { position:relative; padding-top:6px; min-height:55px }
+    #caption { text-align:center; font:normal clamp(18px,1.6vw,25px)/1.3 Georgia,'Times New Roman',serif;
+      text-wrap:balance; margin:0; letter-spacing:-.018em; color:#e5e5e1; transition:opacity .28s }
+    #replay { justify-content:flex-end }
+    #split,#replay { width:115px }
+    #split[aria-pressed=true] path:first-child, #split[aria-pressed=false] path:last-child { display:none }
+    .wide #split svg { transform:rotate(90deg) }
+    .wide #field { cursor:ns-resize }
+    #animate { font-size:17px; color:white; gap:7px; justify-self:center }
+    [hidden] { display:none!important }
+    dialog { background:#111; width:min(28em,91vw); color:var(--ink); border:1px solid #444;
+      padding:clamp(20px,4vw,38px); max-height:83vh; font-size:clamp(17px,1.5vw,20px); line-height:1.42 }
+    dialog::backdrop { background:#070707d9 }
+    dialog form { float:right; margin:-10px -12px 0 0 }
+    dialog button { justify-content:center }
+    h2 { font-size:1.7em; padding-bottom:.22em }
+    dialog p { margin:.85em 0; text-wrap:pretty }
+    dialog nav { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; margin-top:1.4em }
+    @media (max-width:750px) {
+      header,footer { padding-inline:clamp(18px,5vw,34px) }
+      footer { display:grid; grid-template-columns:1fr 1fr; row-gap:6px }
+      #caption,#animate { grid-area:1/1/2/3 }
+      #caption { font-size:clamp(16px,4.5vw,20px) }
+      #replay { justify-self:end }
+      #split,#replay { width:auto }
+    }
+    @media (max-height:500px) {
+      main { padding-block:env(safe-area-inset-top) env(safe-area-inset-bottom) }
+      header,footer { display:flex; padding:0 18px; min-height:42px }
+      h1 { font-size:25px }
+      #caption { font-size:16px }
+      #split,#replay { font-size:13px; width:96px; gap:5px }
+    }
+    @media (prefers-reduced-motion:reduce) { #caption { transition:none } }
+  </style>
+  <script defer src="road.js"></script>
+  <script defer src="draw.js"></script>
+  <script defer src="watch.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Thirteen, thirteen</h1>
+      <button id="about" aria-label="About this drawing" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M11 11h1v5m-1.2 0h2.4"/><circle cx="12" cy="7.7" r=".92" fill="currentColor" stroke="none"/></svg>
+      </button>
+    </header>
+    <div id="field" tabindex="0" role="img" aria-label="Two drawings of the same road. A wave runs down from 6,765 to eight. Drag to separate the drawings or use the arrow keys.">
+      <canvas aria-hidden="true"></canvas>
+      <noscript>Turn on JavaScript to run the two calculations.</noscript>
+    </div>
+    <footer>
+      <button id="split" aria-pressed="false" aria-controls="field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12H1m5-5-5 5 5 5m9-5h8m-5-5 5 5-5 5"/><path d="M1 12h9m-5-5 5 5-5 5m18-5h-9m5-5-5 5 5 5"/></svg>
+        <span>Separate</span>
+      </button>
+      <p id="caption" aria-live="polite" aria-atomic="true">One guest waits at each table.</p>
+      <button id="animate" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg>Animate</button>
+      <button id="replay" aria-label="Replay from the beginning">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.4 8.4 0 1 1 1.3 7.4M4 4v6h6"/></svg>Replay
+      </button>
+    </footer>
+  </main>
+  <dialog id="notes" aria-labelledby="title">
+    <form method="dialog"><button aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
+    <h2 id="title">Thirteen, thirteen</h2>
+    <p>A traveller carries two numbers. Replace the smaller with their sum. If there’s a table at that number, sit down.</p>
+    <p>Each triangle is a table. The dot marks which side of the waiting guest carries the larger number. Opposite guests keep the table going. Two alike spend it.</p>
+    <p>On the second road two travellers trade places as they reach thirteen. Watch eight.</p>
+    <p>Drag the roads apart or together, or use the arrow keys. Replay starts both roads again.</p>
+    <nav><a href="reading.html">How the tables work</a><a href="../">Swirl</a></nav>
+  </dialog>
+</body>
+</html>

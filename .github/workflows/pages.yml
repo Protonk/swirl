@@ -11,9 +11,12 @@ on:
       - 'tests/trace.cjs'
       - 'tests/quartet.cjs'
       - 'tests/test_passing.py'
+      - 'tests/test_thirteen.py'
+      - 'tests/thirteen.cjs'
       - 'swirl/openwork.py'
       - 'swirl/tables.py'
       - 'swirl/after_you.py'
+      - 'swirl/tomorrow.py'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -42,6 +45,12 @@ jobs:
           python3 -m unittest -v tests.test_passing
           node tests/passing.cjs
           node --check site/paper.js
+      - name: Compare both roads at thirteen
+        run: |
+          python3 -m unittest -v tests.test_thirteen
+          node tests/thirteen.cjs
+          node --check site/thirteen/draw.js
+          node --check site/thirteen/watch.js
       - name: Check the sky and publish the portable copy
         run: |
           python3 -m unittest -v tests.test_ant_sky

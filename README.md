@@ -21,6 +21,8 @@ Now let me start with one more slip, `(1, 1)`. It can't make a single move. I'll
 
 ## Watch
 
+[Thirteen, thirteen](https://protonk.github.io/swirl/thirteen/) · Two travellers trade places. Watch what happens at eight.
+
 [In Passing](https://protonk.github.io/swirl/) · Seven pencils draw on four folded surfaces. Choose a name to bring one closer.
 
 [Do we see the same sky?](https://protonk.github.io/swirl/sky/) · Hold a finger anywhere in the sky to see what one ant sees.

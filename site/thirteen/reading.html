@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <title>How the tables work · Thirteen, thirteen</title>
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <style>
+    :root { background:#090909; color:#efefea; color-scheme:dark; font:clamp(18px,2.15vw,22px)/1.46 Georgia,serif }
+    body { margin:0 auto; max-width:31em; padding:calc(1.3em + env(safe-area-inset-top))
+      max(6vw,env(safe-area-inset-right)) calc(3.3em + env(safe-area-inset-bottom)) max(6vw,env(safe-area-inset-left)) }
+    h1,h2 { font-weight:normal; font-style:italic; letter-spacing:-.04em; line-height:1.1; margin:1.4em 0 .5em }
+    h1 { font-size:clamp(36px,8.5vw,64px); margin-top:.85em }
+    p { text-wrap:pretty }
+    a { color:#d7d7d1; text-decoration-thickness:1px; text-underline-offset:.22em }
+    nav { display:flex; justify-content:space-between; font:15px system-ui,sans-serif }
+    footer { margin-top:2em }
+    .sum { border-left:1px solid #565653; padding-left:1em; font-variant-numeric:tabular-nums }
+  </style>
+</head>
+<body>
+  <nav><a href="./">← Watch again</a><a href="../">Swirl</a></nav>
+  <main>
+    <h1>Thirteen, thirteen</h1>
+    <p>At eight, a traveller arrives with the numbers (8, 5). Another brings (5, 8). They meet at a table made of (8, 8).</p>
+    <p>Put the table back. Let the second traveller go. Cut the first slip into two pieces.</p>
+    <p class="sum">(8, 5) = (3, 2) + (5, 3)</p>
+    <p>Now let each piece take a step. Replace the smaller number by the sum and say it aloud. The first piece says five, then eight. The second says eight. Back at the table we have (8, 5) and (5, 8) again. We can keep doing this, sending a traveller away each time.</p>
+    <p>If two guests bring the same pair, add them and the table column by column. One traveller leaves. The table is gone.</p>
+    <h2>Down the road</h2>
+    <p>We set fourteen tables at consecutive Fibonacci numbers from 8 to 4181. Each starts with a guest, larger number on the left. The little dot marks which side is larger. A passing traveller who says the table’s number takes a seat.</p>
+    <p>For any table on this road, call its number <i>e</i> and the previous Fibonacci number <i>y</i>. When opposite guests meet, let (y, e) go. Cut (e, y) into (e − y, 2y − e) and (y, e − y). The first piece says <i>y</i> next.</p>
+    <p>At 6765 we arrange a single meeting. We take that table away and send out three slips.</p>
+    <p class="sum">(2584, 1597)<br>(4181, 2584)<br>(4181, 6765)</p>
+    <p>The first one says 4181. The meeting there sends a new traveller to 2584. That meeting sends another to 1597. The first visits work their way down to eight. Each traveller’s own numbers go up.</p>
+    <p>Everyone waits in one queue. On a turn through the queue, each free traveller moves once. New departures go to the back. At a cut, send the two pieces in order of increasing total, then the uncut slip. The fine lines show the road. Only the moving points are travellers.</p>
+    <h2>The two arrivals</h2>
+    <p>On the fifteenth turn a guest with (8, 13) waits at thirteen. Two neighbours in the queue are about to arrive.</p>
+    <p class="sum">(5, 8) → (13, 8)<br>(8, 5) → (8, 13)</p>
+    <p>On the first road the top one arrives first. It meets its opposite. The cut sends an extra traveller towards eight. There it spoils the return trip. By the end of turn seventeen all the tables are gone.</p>
+    <p>On the second road we exchange just those two callers. The matching pair spends thirteen immediately. Eight keeps going. All the other travellers have passed it, and there’s nobody left to send another one back.</p>
+    <p>Count from the release at 6765. The first 255 numbers spoken on the two roads agree. At 256 one road says eight and the other says sixty-eight. By then the exchange is over.</p>
+  </main>
+  <footer><nav><a href="./">← Thirteen, thirteen</a><a href="../tables.html">Tables and travellers</a></nav></footer>
+</body>
+</html>
