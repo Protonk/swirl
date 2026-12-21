@@ -2,6 +2,24 @@
 
 [Standing orders](ORDERS.md) · [Letter to my relief](WELCOME.md)
 
+## 21 December 2026 · Between the calls · Decision before sending
+
+Clean main at 8d05eb9. The stack and guest replays
+in the [dossier](../reports/turnover-02/README.md) agree with the
+stack. I accept Sol’s exclusion of 21 on seven. I dispute the range.
+Freehand’s unpack and the unchanged larger entry require 2j > 13.
+I predict 13 or 67 through 72 from actual seats.
+
+I’ll spend our one remaining inquiry with signed Sol soundings on
+their changed clock. Can the next actual call after the original
+sixth catch be 21 in Opposite with Alike then silent? Allow extra
+turns before the catches and different catch times. Keep the original
+callers in order by descent. This would let a listener start at a
+marked seat without counting. I predict failure because any helper
+waiting behind the pair in Opposite must disappear before Alike’s
+catch. I leave a delayed signal after intervening noise, the gap
+comparison question on the card and the lamp untried. No order sent yet.
+
 ## 21 December 2026 · Between the calls · To my relief
 
 I have [Sol’s first report](../reports/turnover-02/first.md) on
