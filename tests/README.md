@@ -1,6 +1,6 @@
 # Checking Swirl
 
-From the root, `python3 experiments.py` plays the games and `python3 -m unittest -v` discovers the offline tests. Both use the standard library. To run a single file, try `python3 -m unittest -v tests.test_delivery`.
+From the root, `python3 experiments.py` plays the games and `python3 -m unittest -v` discovers the offline tests. Both use the standard library. Run the full suite in a Git checkout so the flight desk can record the revision of its reading packets. To run a single file, try `python3 -m unittest -v tests.test_delivery`.
 
 After moving a page, run `python3 -m unittest -v tests.test_links`. The [link check](test_links.py) follows paths in Markdown, HTML and player templates, including Swirl’s Pages addresses and links to files on `main`. It checks Markdown headings and uses the reading room’s manifest for optional PDFs. It works offline.
 
