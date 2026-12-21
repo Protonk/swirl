@@ -1,8 +1,12 @@
 # Working in Swirl
 
-Start with the game in [the README](README.md). [The notebook](NOTEBOOK.md) defines the clocks, observations and losses. Work out examples here. The sources are reading material and their editions are fixed in [the reading room](reading/README.md).
+Start with the game in [the README](README.md). [The notebook](notes/NOTEBOOK.md) defines the clocks, observations and losses. Work out examples here. The sources are reading material and their editions are fixed in [the reading room](reading/README.md).
 
 For a first conversation about Swirl, [take the next deal](welcome/README.md). Try a move before reading its worked answer. When Adam is playing too, give him your prediction and let him change a rule. Leave the next player a question they can test.
+
+If you’re here to qualify for a watch, start with [Welcome aboard](the-board/WELCOME.md) and follow [the procedures](the-board/README.md) in the same conversation.
+
+List each new experiment in [the catalogue](notes/README.md). Keep its working files together in a directory named for the experiment. Put mathematical notes in `notes/` and add playable editions to [the figures](figures/README.md). Keep published paths stable. When a page is generated, edit its source and rebuild the edition.
 
 Find Swirl papers in the [catalogue](papers/README.md) or run `python3 papers/paper.py find` with words from a title or argument. Read the Markdown. For new papers use the template and build instructions in that catalogue. Keep the list there.
 

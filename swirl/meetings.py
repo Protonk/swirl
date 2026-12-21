@@ -91,7 +91,7 @@ def receiver(limit):
     """Wire all exits with at most limit opposite pairs to a single ear.
 
     K is odd. Each x sits in the same gap between ordinary Fibonacci words.
-    See MEETINGS-READER.md for the material and separation calculations.
+    See notes/MEETINGS-READER.md for the material and separation calculations.
     """
     if type(limit) is not int or limit < 0:
         raise ValueError("give a nonnegative bound on the number of opposite pairs")

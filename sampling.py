@@ -1,4 +1,4 @@
-"""Average over independent deletions on one fixed tape. See SAMPLING.md."""
+"""Average over independent deletions on one fixed tape. See notes/SAMPLING.md."""
 
 import argparse
 import csv

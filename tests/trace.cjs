@@ -1,5 +1,5 @@
 // node tests/trace.cjs. The quotient test uses just the two joins in
-// IN-PASSING.md. The display must keep them even inside a single stroke.
+// notes/IN-PASSING.md. The display must keep them even inside a single stroke.
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');

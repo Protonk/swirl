@@ -2,7 +2,7 @@
 
 > If you can tell me exactly what I will say next, can I still surprise you when I say it?
 
-[The slips](AFTER-YOU.md) · [The cut](MEETINGS.md#one-change-of-rule) · [Tables and travellers](TABLES.md) · [Replay](swirl/tomorrow.py) · [Checks](tests/test_tomorrow.py)
+[The slips](AFTER-YOU.md) · [The cut](MEETINGS.md#one-change-of-rule) · [Tables and travellers](TABLES.md) · [Replay](../swirl/tomorrow.py) · [Checks](../tests/test_tomorrow.py)
 
 Start with no tables. Alice has two slips. Dido knows the two openings. Alice puts one slip above the other under a cover. **Which one is on top?** That is the only choice Alice gets.
 
@@ -76,7 +76,7 @@ Each slip has now moved once since 19. Again there can be no further tie. This t
 
 ### Leave the order to Alice
 
-The first nineteen words can be any of the 27,132 interleavings of A's first six and B's first thirteen. Their two lists are disjoint. Given the opening, Dido can still put every number back on its slip. If Alice is free to move either slip after 20, the [same reader](swirl/dido.py) recognises all three answers. A different word identifies the speaker. A second 4181 puts both calculations in exactly the same state under either history.
+The first nineteen words can be any of the 27,132 interleavings of A's first six and B's first thirteen. Their two lists are disjoint. Given the opening, Dido can still put every number back on its slip. If Alice is free to move either slip after 20, the [same reader](../swirl/dido.py) recognises all three answers. A different word identifies the speaker. A second 4181 puts both calculations in exactly the same state under either history.
 
 We can insist on an answer. Agree before play to **join** the two slips just after word twenty. A join adds left to left and right to right in silence. The other slip contributes exactly 4181 to the next replacement. Dido hears 10945 or 10946. Subtract 4181 twice to recover the kept entry. We had to spend both separate calculations to guarantee this reading while allowing just one word per turn.
 
@@ -94,7 +94,7 @@ The quiet pair in the second row below would work as a table. We spend it before
 | 4181 | (6764,6765) | (9348,8362) | 17710 |
 | 4181 | **(6765,6765)** | (9348,8363) | 17711 |
 
-Dido subtracts her own total and twice 4181 from the reply. She knows the writer's left entry and that 4181 was written on the right. She can reconstruct both columns of the intermediate sum. The [reader](swirl/dido.py) takes her slip and two words. It never sees the reveal column.
+Dido subtracts her own total and twice 4181 from the reply. She knows the writer's left entry and that 4181 was written on the right. She can reconstruct both columns of the intermediate sum. The [reader](../swirl/dido.py) takes her slip and two words. It never sees the reveal column.
 
 **Now change the agreement.** Join the speaker to the unused slip first. Add Dido's slip last. The intermediate results are `(5167,5778)` and `(5167,5779)`. Neither is a table. The final slips and both replies are exactly as before, by associativity.
 
@@ -104,7 +104,7 @@ Dido can even dispense with the reflected opening. Move two copies of `(3,5)` ni
 
 ## Taking the tables away
 
-Under [the arrival rule](swirl/tables.py) a traveller can sit only at a table already present. A completed meeting spends a table and restores it, replaces it with one other table, or leaves none. The stock can never increase. With every table removed, each unequal slip can go on adding forever. Even an exact coincidence of spoken numbers causes no contact by itself.
+Under [the arrival rule](../swirl/tables.py) a traveller can sit only at a table already present. A completed meeting spends a table and restores it, replaces it with one other table, or leaves none. The stock can never increase. With every table removed, each unequal slip can go on adding forever. Even an exact coincidence of spoken numbers causes no contact by itself.
 
 Keep just 55 from [Tables and travellers](TABLES.md) and its two guests. Each cut restores 55, returns the two guests and sends away another `(34,55)`. Each departing slip says 89 next and then strictly larger numbers. The traffic continues, and all meetings are at 55.
 
@@ -148,7 +148,7 @@ There is a connection to word twenty. In the preparation of Y, let the first U m
 
 We chose a recipe. The outgoing slips have no instruction to find the other eleven or choose those joins. Let those same twelve slips run separately and they never make the next table. This is a construction the players can carry out, and a control in which it fails.
 
-The [search](swirl/tomorrow.py) minimizes the number of U slips needed to prepare each ordered pair by moves and joins alone. Both operations strictly increase the total relative to each input. At total n we need only the least costs found at smaller totals. A move keeps the cost and a join adds the two costs, even when its inputs are identical. The initial cost of U is one. Trying every last operation proves the minimum by induction.
+The [search](../swirl/tomorrow.py) minimizes the number of U slips needed to prepare each ordered pair by moves and joins alone. Both operations strictly increase the total relative to each input. At total n we need only the least costs found at smaller totals. A move keeps the cost and a join adds the two costs, even when its inputs are identical. The initial cost of U is one. Trying every last operation proves the minimum by induction.
 
 For a table at e the targets are `(e,e)`, `(x,y)` and `(y,x)` with `x+y=e` and `x<y<2x`. These are precisely the pre-arrival mirrors on which the cut returns both guests, since its condition is `0 < y−x < x`. Totals through 330 exhaust the three targets for addresses through 165. There are 839 feasible choices of address and guest pair in that range. The first is 58 and costs 20 slips. Only 165 with guests at 66 and 99 attains the least cost of twelve, split five, three and four. This bound covers separate preparations by moves and joins through address 165. No cuts are allowed during preparation.
 
@@ -167,7 +167,7 @@ Join the two to make `(15125,15125)`. Repeat for the guests. This costs 550 depa
 
 A spare traveller from a table at scale s follows the Fibonacci numbers times s. To interrupt a later table it would have to say `5 × 33^j` at unit scale for some positive j. Such a Fibonacci number would be divisible by both 3 and 11. Their zero indices are multiples of 4 and 10 respectively, hence the index would be a multiple of 20. Then 41 divides the number too, which is impossible.
 
-The [finite check](tests/test_tomorrow.py) iterates consecutive Fibonacci residues until the pair returns to `(0,1)`. Modulo 3 the period is 8 with zeros at 4 and 8. Modulo 11 it is 10 with a zero at 10. Modulo 41 it is 40 with zeros at 20 and 40. A repeated pair fixes all subsequent residues. For the bridge, 15125 lies between 10946 and 17711. All later addresses are again multiples of 3 and 11 with no factor 41.
+The [finite check](../tests/test_tomorrow.py) iterates consecutive Fibonacci residues until the pair returns to `(0,1)`. Modulo 3 the period is 8 with zeros at 4 and 8. Modulo 11 it is 10 with a zero at 10. Modulo 41 it is 40 with zeros at 20 and 40. A repeated pair fixes all subsequent residues. For the bridge, 15125 lies between 10946 and 17711. All later addresses are again multiples of 3 and 11 with no factor 41.
 
 For example, at each stage let the newest table supply the next twelve. Give each older table another round and every spare traveller already on the road another move. Each stage takes finitely many operations. No free traveller need wait forever.
 

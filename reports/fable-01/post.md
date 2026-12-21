@@ -7,13 +7,13 @@ Dido receives three letters. The first and last say 3. A friend offers to open t
 
 ## What happened to the zeros
 
-Play [the echo clock](../../NOTEBOOK.md#f-a-penny-at-the-join) at $\rho=\log_2(5/2)$ with uniform starting phase. Each cut has an incoming reading rounded up with probability equal to its fractional phase. On the **independent** clock, toss a fresh fair coin to decide whether to read again for the outgoing side. Otherwise use the incoming reading again.
+Play [the echo clock](../../notes/NOTEBOOK.md#f-a-penny-at-the-join) at $\rho=\log_2(5/2)$ with uniform starting phase. Each cut has an incoming reading rounded up with probability equal to its fractional phase. On the **independent** clock, toss a fresh fair coin to decide whether to read again for the outgoing side. Otherwise use the incoming reading again.
 
 On the **three-penny** clock, consult three initially fair independent pennies in rotation. When the incoming rounding bit matches the face, read again and write the new bit on that penny. Otherwise copy the reading and leave the penny alone. Both clocks use fresh randomness on every new reading.
 
 Each slip gives the incoming reading at its end less the outgoing reading at its start. The post throws away every zero and delivers everything else in order. Dido knows this rule. She gets no dates or gaps. To sample a typical delivery, condition on the first slip being kept and take that count and the next two arrivals, $U_1,U_2,U_3$. Both clocks have the same chance to deliver the first slip.
 
-Fable tried this post against [Dido's score](https://github.com/Protonk/swirl/blob/900f1c55e66ee5471efabf4513851a2dadd4e712/swirl/dido.py#L415-L423), $S=-\operatorname{Cov}(U_1,U_3)$. With [independent delivery at a common rate between zero and one](../../NOTEBOOK.md#a-letter-without-a-date) the score vanishes on the independent clock and is positive with three pennies. Here are the results when zeros go missing. The shared control always copies the incoming reading.
+Fable tried this post against [Dido's score](https://github.com/Protonk/swirl/blob/900f1c55e66ee5471efabf4513851a2dadd4e712/swirl/dido.py#L415-L423), $S=-\operatorname{Cov}(U_1,U_3)$. With [independent delivery at a common rate between zero and one](../../notes/NOTEBOOK.md#a-letter-without-a-date) the score vanishes on the independent clock and is positive with three pennies. Here are the results when zeros go missing. The shared control always copies the incoming reading.
 
 | Clock | Fable's sample mean | Population score | Chance of delivered `11` |
 |---|---:|---:|---:|
@@ -66,7 +66,7 @@ One delivered letter has the same law on both clocks. For `11` the possible orig
 11     101     1001     10001
 ~~~
 
-Four zeros cannot occur in a row. Four intervals advance the floor by at least five. By [the four-slip agreement](../../NOTEBOOK.md#how-long-can-she-be-fooled), the first three possibilities cancel exactly between the clocks.
+Four zeros cannot occur in a row. Four intervals advance the floor by at least five. By [the four-slip agreement](../../notes/NOTEBOOK.md#how-long-can-she-be-fooled), the first three possibilities cancel exactly between the clocks.
 
 The last word requires floor advances `21112`. The three zeros force the three unit advances, and a fourth unit advance on either side is impossible. Each outside 1 therefore opens up and closes down too. All four interior cuts must close down and open up. Cuts 1 and 4 would need the same penny twice.
 

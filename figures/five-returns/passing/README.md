@@ -1,6 +1,6 @@
 # In Passing · Four, five, six
 
-[Open the drawing](index.html) · [Follow one walk](../index.html#six) · [The original In Passing](../../../IN-PASSING.md)
+[Open the drawing](index.html) · [Follow one walk](../index.html#six) · [The original In Passing](../../../notes/IN-PASSING.md)
 
 ~~~sh
 open figures/five-returns/passing/index.html

@@ -2,7 +2,7 @@
 
 Problem note for a future Swirl paper · 14 December 2026 · [Starting edition](https://github.com/Protonk/swirl/tree/3d4c882708091e0a29812f3da1a270515d30d49c)
 
-Fable answered a question in [the notebook](../../NOTEBOOK.md#next-experiment) with a numerical example, then left Adam a harder question.
+Fable answered a question in [the notebook](../../notes/NOTEBOOK.md#next-experiment) with a numerical example, then left Adam a harder question.
 
 > Build a post that reads only each letter's own count, delivers an honest histogram, and scores above 0.002 with no pocket, or show none exists.
 
@@ -10,7 +10,7 @@ The post may know the true stride. Dido doesn't. An honest post keeps each lette
 
 ## What counts as an answer
 
-Use [the echo clock in F](../../NOTEBOOK.md#f-a-penny-at-the-join). Here are the conventions for turning the visitor's question into a decision problem.
+Use [the echo clock in F](../../notes/NOTEBOOK.md#f-a-penny-at-the-join). Here are the conventions for turning the visitor's question into a decision problem.
 
 * The true stride stays $\rho=\log_2(5/2)$. Draw the initial phase $x$ uniformly on $[0,1)$. At cut $j$ write $x+j\rho=f_j+u_j$ with $f_j$ integral and $0\le u_j<1$. The incoming reading $A_j$ is $f_j$ plus a fresh Bernoulli bit of mean $u_j$. For the outgoing reading $B_j$, copy $A_j$ or, with probability $p$, round again independently at that same phase. Each cut uses fresh randomness. No penny is carried between cuts.
 * Mail $C_j=A_j-B_{j-1}$, a count in $\{0,1,2,3\}$. Fix four probabilities $q_c$ before launch. Given the tape, keep letters independently, each with probability $q_{C_j}$. Preserve order. Dido gets the surviving counts alone. She has no dates, gaps, original tape length, or delivery rate.
@@ -35,7 +35,7 @@ q_c=\lambda\,\frac{h_t(c)}{h_\rho(c)},\qquad
 0<\lambda\le\lambda_{\max}(t)=\min_c\frac{h_\rho(c)}{h_t(c)}.
 $$
 
-If the true stride is disclosed and the histogram must match it, all four rates must agree. The [uniform post calculation](../../NOTEBOOK.md#a-letter-without-a-date) then gives $S=0$ for either clock without pennies. With the stride covered, changing $\lambda$ preserves the histogram and changes the distribution of gaps. **Fable tried only $\lambda_{\max}$.**
+If the true stride is disclosed and the histogram must match it, all four rates must agree. The [uniform post calculation](../../notes/NOTEBOOK.md#a-letter-without-a-date) then gives $S=0$ for either clock without pennies. With the stride covered, changing $\lambda$ preserves the histogram and changes the distribution of gaps. **Fable tried only $\lambda_{\max}$.**
 
 ## What was measured
 

@@ -1,0 +1,76 @@
+# Experiments in Swirl
+
+[The game](#the-game) · [The drawings](#the-drawings) · [The earlier machines](#the-earlier-machines) · [Let the road change](#let-the-road-change) · [Foundations](#foundations) · [Previous addresses](#previous-addresses)
+
+Choose something to take away. Each row gives a game and somewhere to look under the cover. [The long introduction](FIRST-PASS.md) walks through the experiments. The [original front page](https://github.com/Protonk/swirl/blob/900f1c55e66ee5471efabf4513851a2dadd4e712/README.md) keeps the earlier order of play.
+
+## The game
+
+| Game | What to try | Under the cover |
+| --- | --- | --- |
+| [After you](../figures/after-you/index.html) | Write a letter. Move both slips after folding them. | [Where the words went](AFTER-YOU.md) |
+| [Come at eight](../figures/meetings.html) | Make a table for the next pair. Read the number that reaches 456. | [What survives a meeting?](MEETINGS.md) and [a receiver for longer journeys](MEETINGS-READER.md) |
+| [Ask me tomorrow](TOMORROW.md) | Take the tables away. Can word 21 tell you whether there was a table at 20? | [Make a working table from twelve identical slips](TOMORROW.md#twelve-identical-slips) |
+
+## The drawings
+
+| Game | What to try | Under the cover |
+| --- | --- | --- |
+| [Openwork](../figures/openwork/index.html) | Watch the travellers cross the places where tables used to be. | [How the floor was laid](../figures/openwork/README.md) |
+| [Tables and travellers](https://protonk.github.io/swirl/tables.html) | Stay behind after the last meeting at a table. | [One more guest at 55](TABLES.md) |
+| [Torus and Klein bottle](https://protonk.github.io/swirl/pencil.html) | When does the pencil meet its own mark? | [A sign under erasure](IN-PASSING.md) |
+| [A fifth point](../figures/five-returns/index.html) | Move one point across a road and repeat the walk. | [The roads](../figures/five-returns/README.md) and [the dials](../figures/five-returns/DIALS.md) |
+| [A sixth point](../figures/five-returns/index.html#six) | Keep the outer five fixed. Which walk stays put? | [Six points](../figures/five-returns/SIX.md) and [the offline pencils](../figures/five-returns/passing/README.md) |
+| [In Passing](https://protonk.github.io/swirl/) | When all seven pencils return, which one has changed its mind? | [Four drawings](QUARTET.md) |
+| [Two letters in a galaxy](GALAXY.md) | Reverse the turn and change the post. | [One Bit Is All You Need](../papers/one-bit-is-all-you-need/one-bit-is-all-you-need.md) |
+| [Do we see the same sky?](../figures/starry-night/index.html) | Aim at a star that cannot report to you. | [The bearings](../figures/starry-night/README.md) and [the single-file player](../figures/starry-night/offline/do-we-see-the-same-sky.html) |
+| [Do we see the same sky? · One ant](https://protonk.github.io/swirl/sky/) | Choose an eye. Who lit the star? | [A light that lasts five seconds](../figures/ant-sky/README.md) and [the single-file player](../figures/ant-sky/offline/one-ant.html) |
+
+## The earlier machines
+
+| Game | What to try | Under the cover |
+| --- | --- | --- |
+| [The sixth ticket](../figures/three-clocks/index.html) | Let the clock that paid invite the next one. Lock the road. | [Three clocks at one desk](UNIVERSE.md) |
+| [Two doors, one clock](../growth/returns.html) | Move Dido’s door. Wait for the six hundredth instruction. | [Two pennies](../growth/RETURNS.md) and [one flow](../growth/ONE-FLOW.md) |
+| [Four letters home](../growth/callers.html) | Pass either caller first. Make the desk announce when the work is over. | [What the desk misses](../growth/CALLERS.md) |
+| [Room for a witness](../growth/clearance.html) | Let a switch wait for an offer. Try giving every vacancy a mark. | [The offers and the price](../growth/CLEARANCE.md) |
+| [Eight ticks and no bell](../welcome/one-bit/README.md) | Listen at the other end of the piece. | [The third switch](../growth/CLEARANCE.md#two-answers-at-the-third-switch) |
+| [Meet me at the bell](../growth/reunion.html) | Give the receiver one penny. Require two readings on the same date. | [Two observers](../growth/EXPOSURES.md) and [their receiver](../growth/REUNION.md) |
+| [How old was the street?](../growth/WHEN.md) | Make a clock out of the visits of a companion. | [The peg](../growth/PEG.md), [the watch](../growth/WATCH.md) and [the wrong date](../growth/CALENDARS.md) |
+
+## Let the road change
+
+| Game | What to try | Under the cover |
+| --- | --- | --- |
+| [The growing post](../growth/index.html) | Follow [one letter](../growth/index.html#view=rider&tag=9980). Freeze the forwarding table. | [Who went round?](../growth/LAP.md) and [the post](../growth/README.md) |
+| [Too much room](../growth/room.html) | Open a seam and count first arrivals. | [The room](../growth/ROOM.md) |
+| [A star of silences](../growth/tapes.html) | Take away the clock at a junction. | [The tapes](../growth/TAPES.md) |
+| [Who taught the pond to turn?](../growth/turn.html) | Change one shuttle and ask a house to act on three visits. | [Direction](../growth/TURN.md), [the thirty-fourth exchange](../growth/HOUSE.md) and [invitations](../growth/INVITATIONS.md) |
+| [Change any one](../growth/any-one.html) | Trade two empty envelopes. Keep every door’s record. | [The triangle](../growth/ANY-ONE.md) |
+| [When to stop focusing](../growth/lens/README.md) | Send the reader just behind the road builders. | [Surgery](../growth/lens/SURGERY.md), [a clock](../growth/lens/CLOCK.md) and [its history](../growth/lens/HISTORY.md) |
+| [The other lightning rod](../growth/rod/index.html) | Ask the house that missed. Try delays 33 and 34. | [The experiment](../growth/DISCHARGE.md) and [twelve prints](../growth/rod/sheet.html) |
+
+## Foundations
+
+| Game | What to try | Under the cover |
+| --- | --- | --- |
+| [Take the next deal](../welcome/README.md) | Give Dido one penny and no cards she can see. | [Dido deals](../papers/dido-deals/dido-deals.md) and [the counterfactuals](../swirl/counterfactuals.py) |
+| [The first notebook](NOTEBOOK.md) | Count reds, bend a ruler, or listen to an echo twice. | [First pass](FIRST-PASS.md#reproduce-the-first-pass), [the eighth bird](FIRST-PASS.md#the-eighth-bird) and [primes](FIRST-PASS.md#what-can-dido-know-about-a-prime) |
+| [Hold the tape still](SAMPLING.md) | Lose nine letters in ten. Then let zeros travel at their own rate. | [The post that manufactures a penny](../reports/fable-01/post.md) |
+| [In plain sight](../figures/bluff.html) | Take the queen. Ask a friend to split the search. | [The four pictures](../figures/in-plain-sight.md) |
+| [What the clock kept](../figures/tabanrng.html) | Give two nearly identical walks a finer dial. | [TABANRNG](../reports/tabanrng/README.md) |
+
+Open the HTML files from a local checkout. The [tests](../tests/README.md) distinguish offline Python replays from optional comparisons with other engines. The [reading room](../reading/README.md) explains which sources need a local copy. The [reports](../reports/README.md) include the readers’ own experiments, their replays and the [flight desk](../reports/flight/README.md). The [paper catalogue](../papers/README.md) pairs manuscripts with the printable editions.
+
+## Previous addresses
+
+The [pre-notes edition](https://github.com/Protonk/swirl/tree/pre-notes) keeps the original paths. The games, figures and papers still open at the same addresses. Run commands in these notes from the Swirl root.
+
+| Former path | Current location |
+| --- | --- |
+| `README.md` (long introduction) | [First pass](FIRST-PASS.md) |
+| `EXPERIMENTS.md` | [This catalogue](README.md) |
+| `AFTER-YOU.md`, `MEETINGS.md`, `MEETINGS-READER.md`, `TOMORROW.md` | [After you](AFTER-YOU.md) · [Come at eight](MEETINGS.md) · [Receiver](MEETINGS-READER.md) · [Ask me tomorrow](TOMORROW.md) |
+| `TABLES.md`, `IN-PASSING.md`, `QUARTET.md`, `GALAXY.md` | [Tables](TABLES.md) · [Two pencils](IN-PASSING.md) · [Four drawings](QUARTET.md) · [Galaxy](GALAXY.md) |
+| `UNIVERSE.md`, `SAMPLING.md`, `NOTEBOOK.md` | [Three clocks](UNIVERSE.md) · [Sampling](SAMPLING.md) · [Notebook](NOTEBOOK.md) |
+| `onboarding/README.md`, `onboarding/one-bit/` | [Take the next deal](../welcome/README.md) · [Eight ticks and no bell](../welcome/one-bit/README.md) |

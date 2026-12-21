@@ -10,7 +10,7 @@ Look for the small red ring. The first time the pencil gets back to it on the Kl
 
 The lines below the drawings lay out the two traces straight. One space from dot to dot is one move. The page opens partway through a stroke.
 
-[![The two pencils on the torus and the Klein bottle](site/trace.png)](https://protonk.github.io/swirl/pencil.html)
+[![The two pencils on the torus and the Klein bottle](../site/trace.png)](https://protonk.github.io/swirl/pencil.html)
 
 Drag either drawing to turn it. Pinch or scroll to zoom. When enlarged, pan with two fingers or Shift-drag. Double-tap or double-click to put it back. With a drawing focused, use the arrow keys, plus, minus and Home. The travellers keep going. With Reduce Motion enabled, choose **Animate** beside *Swirl* for this visit.
 
@@ -43,8 +43,8 @@ Put $s=6(y-1/2)$ modulo twelve. The return rules become $s+6$ and $-s$. The road
 
 The torus joins by two translations. For the bottle, put the cut at the point's row and take the signed distance from it. On crossing the strip that distance reverses. See [Toledo, Definitions 4.5 and 4.6 and Figure 4.4, page 46](https://www.math.utah.edu/~toledo/4510notes.pdf#page=46).
 
-The [journeys](site/journeys.js) follow one shared sequence. The [drawing](site/engrave.js) maps the whole pencil onto each surface, including the points between the two guests. In the three-dimensional picture the neck passes through the wall. A traveller stays on the same sheet. Ink is indexed by position along the route, so two strokes crossing on the screen cannot erase one another.
+The [journeys](../site/journeys.js) follow one shared sequence. The [drawing](../site/engrave.js) maps the whole pencil onto each surface, including the points between the two guests. In the three-dimensional picture the neck passes through the wall. A traveller stays on the same sheet. Ink is indexed by position along the route, so two strokes crossing on the screen cannot erase one another.
 
-The [browser](site/trace.js) spends 2.3 seconds showing each move. Changing that speed would leave the seating and the trace alone. One cycle of writing and rubbing takes twelve moves on the torus and six on the bottle. Open [site/pencil.html](site/pencil.html) locally with the rest of the folder beside it. Run `node tests/trace.cjs` from the root for the [checks](tests/trace.cjs).
+The [browser](../site/trace.js) spends 2.3 seconds showing each move. Changing that speed would leave the seating and the trace alone. One cycle of writing and rubbing takes twelve moves on the torus and six on the bottle. Open [site/pencil.html](../site/pencil.html) locally with the rest of the folder beside it. Run `node tests/trace.cjs` from the root for the [checks](../tests/trace.cjs).
 
 **For the next player.** Can the guests put the point's answer into their next exchange of letters?

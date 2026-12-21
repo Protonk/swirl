@@ -82,7 +82,7 @@ def record():
         elif not free:
             row.append((t, "left" if tables[e][0] == e else "right"))
         elif len(free) == 1:
-            # This exit goes on between the Fibonacci words (MEETINGS.md).
+            # This exit goes on between the Fibonacci words (notes/MEETINGS.md).
             row.append((t, "spent"))
         else:
             a, b, away = free

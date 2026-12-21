@@ -2,25 +2,27 @@
 
 From the root, `python3 experiments.py` plays the games and `python3 -m unittest -v` discovers the offline tests. Both use the standard library. To run a single file, try `python3 -m unittest -v tests.test_delivery`.
 
+After moving a page, run `python3 -m unittest -v tests.test_links`. The [link check](test_links.py) follows paths in Markdown, HTML and player templates, including Swirl’s Pages addresses and links to files on `main`. It checks Markdown headings and uses the reading room’s manifest for optional PDFs. It works offline.
+
 ## After you
 
-Run `python3 -m swirl` for the [two-player game](../AFTER-YOU.md) and `python3 -m unittest -v tests.test_after_you` for the [checks](test_after_you.py). Try every spaced spelling through 16 moves, every pair of words through four bits with zero to eight further moves each, and a second letter after the first. The [printer](../swirl/letterpress.py) builds the offline edition with `python3 -m swirl.letterpress`.
+Run `python3 -m swirl` for the [two-player game](../notes/AFTER-YOU.md) and `python3 -m unittest -v tests.test_after_you` for the [checks](test_after_you.py). Try every spaced spelling through 16 moves, every pair of words through four bits with zero to eight further moves each, and a second letter after the first. The [printer](../swirl/letterpress.py) builds the offline edition with `python3 -m swirl.letterpress`.
 
 ## Come at eight
 
-Run `python3 -m swirl.meetings --orders` to get the possible first replies with two extra right openings. The [checks](test_meetings.py) try every stock through twelve travellers and interleave all helper arrivals with the four- and six-traveller games. They also compare the first sixty words of the first seventeen exits, run the [receiver](../MEETINGS-READER.md) for all bounds through 32, and try all three orders of the [return to eight](../MEETINGS.md#one-change-of-rule).
+Run `python3 -m swirl.meetings --orders` to get the possible first replies with two extra right openings. The [checks](test_meetings.py) try every stock through twelve travellers and interleave all helper arrivals with the four- and six-traveller games. They also compare the first sixty words of the first seventeen exits, run the [receiver](../notes/MEETINGS-READER.md) for all bounds through 32, and try all three orders of the [return to eight](../notes/MEETINGS.md#one-change-of-rule).
 
 The [Openwork checks](test_openwork.py) follow 12,871 visits across 576 tables, compare the order before and after conversion to seconds, and check the [offline film](../figures/openwork/index.html) against a fresh recording. Run `python3 -m swirl.openwork` to print it again.
 
-For [tables and travellers](../TABLES.md), the [Python replay](test_passing.py) uses the slips themselves. Run `node tests/passing.cjs` to compare two replays of the browser arithmetic with the [same record](passing.json) and check every join in a pair of folds.
+For [tables and travellers](../notes/TABLES.md), the [Python replay](test_passing.py) uses the slips themselves. Run `node tests/passing.cjs` to compare two replays of the browser arithmetic with the [same record](passing.json) and check every join in a pair of folds.
 
-For [the torus and the Klein bottle](../IN-PASSING.md), run `node tests/trace.cjs`. The [checks](trace.cjs) follow both directions from all six seatings, then compare the two joins on samples along the moving pencil.
+For [the torus and the Klein bottle](../notes/IN-PASSING.md), run `node tests/trace.cjs`. The [checks](trace.cjs) follow both directions from all six seatings, then compare the two joins on samples along the moving pencil.
 
-For [In Passing](../QUARTET.md), run `node tests/quartet.cjs`. The [checks](quartet.cjs) trace all the turns for three through six points, check the shared roads and the refined meshes, and follow the pencils through the common return at 120 moves.
+For [In Passing](../notes/QUARTET.md), run `node tests/quartet.cjs`. The [checks](quartet.cjs) trace all the turns for three through six points, check the shared roads and the refined meshes, and follow the pencils through the common return at 120 moves.
 
 ## Ask me tomorrow
 
-Run `python3 -m swirl.tomorrow` to [take the tables away](../TOMORROW.md). The [checks](test_tomorrow.py) play all 27,132 orders of the first nineteen words, try both orders of the quiet joins and arrange a shared word at each position from 2 through 200. They also search for working tables through 165 and keep twelve successive tables in service.
+Run `python3 -m swirl.tomorrow` to [take the tables away](../notes/TOMORROW.md). The [checks](test_tomorrow.py) play all 27,132 orders of the first nineteen words, try both orders of the quiet joins and arrange a shared word at each position from 2 through 200. They also search for working tables through 165 and keep twelve successive tables in service.
 
 ## Do we see the same sky?
 
@@ -28,7 +30,7 @@ For [one ant](../figures/ant-sky/README.md), run `python3 -m unittest -v tests.t
 
 ## Three clocks at one desk
 
-Run `python3 -m swirl.universe` for the [three-clock game](../UNIVERSE.md) and `python3 -m unittest -v tests.test_universe tests.test_flight` for both openings. The [clock checks](test_universe.py) run every legal order at the two cuts, bracket the heat mode, try a late exposure and compare six-ticket verdicts across 64 settings. The sealed-box checks include every possible tally from 1 through 30 tickets. The player check compares the [single-file edition](../figures/three-clocks/index.html) with 768 freshly played encounters. Reprint it with `python3 -m swirl.universe.press` after editing the template, style, script or post.
+Run `python3 -m swirl.universe` for the [three-clock game](../notes/UNIVERSE.md) and `python3 -m unittest -v tests.test_universe tests.test_flight` for both openings. The [clock checks](test_universe.py) run every legal order at the two cuts, bracket the heat mode, try a late exposure and compare six-ticket verdicts across 64 settings. The sealed-box checks include every possible tally from 1 through 30 tickets. The player check compares the [single-file edition](../figures/three-clocks/index.html) with 768 freshly played encounters. Reprint it with `python3 -m swirl.universe.press` after editing the template, style, script or post.
 
 The [flight checks](test_flight.py) compare the exact packet bytes for all 32 original reading orders with [digests saved before the change of opening](../reports/flight/packets.sha256).
 

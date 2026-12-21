@@ -15,7 +15,7 @@
   <nav aria-label="Game"><button id="letters" aria-pressed="true">Write letters</button><button id="bench" aria-pressed="false">Try the join</button></nav>
   <button id="reset" class="quiet">Start over ↻</button>
 </header>
-<noscript>This player needs JavaScript. <a href="../../AFTER-YOU.md">Take two slips of paper.</a></noscript>
+<noscript>This player needs JavaScript. <a href="../../notes/AFTER-YOU.md">Take two slips of paper.</a></noscript>
 <main>
 <section id="game">
   <div class="headline"><h1>After <em>you</em></h1><span class="tag" id="status"></span></div>
@@ -47,7 +47,7 @@
     <p>Keep the screen to yourself. Your slip starts at (3, 5). Your partner starts at (5, 3). Replace the smaller entry by the sum. A dot does this once. A plus adds one to each entry first. Equal entries have no move.</p>
     <p>Choose a secret word of one to four digits. The desk writes 0 as <b>· ·</b> and 1 as <b>· + ·</b>, then closes the letter with <b>+ ·</b>. You can keep adding afterwards. Fold your slip and pass the screen. Your partner writes in turn. Once both slips are folded, either can move again under the cover.</p>
     <p>At the join we add left to left and right to right. Each of you keeps a private total. The first replacement on the joint slip is public. Try to recover the other letter from your total and that one number. Both can succeed. If nothing arrives, lift the cover to see what happened.</p>
-    <p>To read by hand, subtract your total from the public number. Split the remainder into Fibonacci numbers, taking the largest that fits each time. Each term after the first tells you where a plus went. <a href="../../AFTER-YOU.md#find-the-marks">Work a hand on paper</a>.</p>
+    <p>To read by hand, subtract your total from the public number. Split the remainder into Fibonacci numbers, taking the largest that fits each time. Each term after the first tells you where a plus went. <a href="../../notes/AFTER-YOU.md#find-the-marks">Work a hand on paper</a>.</p>
   </details>
 </section>
 <section id="lab" hidden>
@@ -65,7 +65,7 @@
   <details><summary>What do the signs mean?</summary><p>Each dot replaces the smaller entry by the sum. Each plus first joins (1, 1) to the slip, then makes the replacement. The starting slips are mirror images. The two spellings example deliberately breaks the spacing rule. Compare the slips backwards too.</p></details>
 </section>
 </main>
-<footer><span>Swirl &nbsp; / &nbsp; A game for two</span><a href="../../AFTER-YOU.md">The arithmetic ↗</a></footer>
+<footer><span>Swirl &nbsp; / &nbsp; A game for two</span><a href="../../notes/AFTER-YOU.md">The arithmetic ↗</a></footer>
 <script>
 /* READINGS */
 </script>

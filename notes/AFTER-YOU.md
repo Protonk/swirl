@@ -2,7 +2,7 @@
 
 > Can I leave you something to read while I go on with my calculation?
 
-[Play together](figures/after-you/index.html?raw=1) · [Swirl](README.md) · [The other experiments](EXPERIMENTS.md)
+[Play together](../figures/after-you/index.html?raw=1) · [Swirl](../README.md) · [The other experiments](README.md)
 
 Put two positive integers side by side. Replace the smaller by the sum. The new number is what the slip says. If the entries agree, nothing happens. We can **join** two slips by adding the corresponding entries under the cover. Play on the result.
 
@@ -154,7 +154,7 @@ python3 -m swirl 01 01 --more 2 2
 python3 -m unittest -v tests.test_after_you
 ~~~
 
-The [slips](swirl/after_you.py) pass the current two integers on after each addition. The [reader](swirl/dido.py) receives only the private total and the delivered sum. The [browser game](figures/after-you/index.html) offers one to four digits, up to four extra dots in private and four more under each cover. The [printer](swirl/letterpress.py) tabulates the reader’s answers for that range before play. Folding erases the draft. The [checks](tests/test_after_you.py) try every pair of hands in that edition. The [three-clock experiment](UNIVERSE.md) remains available with `python3 -m swirl.universe`.
+The [slips](../swirl/after_you.py) pass the current two integers on after each addition. The [reader](../swirl/dido.py) receives only the private total and the delivered sum. The [browser game](../figures/after-you/index.html) offers one to four digits, up to four extra dots in private and four more under each cover. The [printer](../swirl/letterpress.py) tabulates the reader’s answers for that range before play. Folding erases the draft. The [checks](../tests/test_after_you.py) try every pair of hands in that edition. The [three-clock experiment](UNIVERSE.md) remains available with `python3 -m swirl.universe`.
 
 The two additions come from [Martingale §6a](https://github.com/Protonk/Martingale/blob/99550588b162decf6d100a1cb38e9acade2bcc84/paper/the-masters-tools.md#6a-what-the-clock-keeps). The danger of joining two working machines comes from [Underhand §§12–15](https://github.com/Protonk/underhand/blob/c69eaa2eb7c180082600a93f8e328518caab34f1/paper/one-bit-is-all-you-need-and-you-aint-got-it.md). The rule about the smaller entry, the paper and the game of correspondence are proposals for Swirl.
 

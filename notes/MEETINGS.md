@@ -2,13 +2,13 @@
 
 > What can a succession of meetings accomplish that no participant in those meetings ever accomplishes?
 
-[**Play together**](figures/meetings.html) · [The two slips](AFTER-YOU.md) · [Fable’s visit](reports/fable-06/README.md) · [Who went round?](growth/LAP.md)
+[**Play together**](../figures/meetings.html) · [The two slips](AFTER-YOU.md) · [Fable’s visit](../reports/fable-06/README.md) · [Who went round?](../growth/LAP.md)
 
 You have three copies of `(3,5)` and one of `(5,3)`. Call them **R** and **L** according to which entry is larger. I put `(8,8)` on the table. I can make it by joining two more openings.
 
 Move any free slip. Replace its smaller entry by the sum and say the number you write. **When you say the number on a table, sit down.** At the second arrival join both guests and the table, adding the three left entries and the three right entries. Spend all three slips. An equal result serves as a new table. An unequal result is free to move.
 
-This is [Fable’s rule](reports/fable-06/README.md#a-table-for-two). We supply contact by number, a seat that holds the first arrival, and one table at most at each address. We assume a free slip eventually gets another move. You can make me wait as long as you like. We use no dates or turns of a clock.
+This is [Fable’s rule](../reports/fable-06/README.md#a-table-for-two). We supply contact by number, a seat that holds the first arrival, and one table at most at each address. We assume a free slip eventually gets another move. You can make me wait as long as you like. We use no dates or turns of a clock.
 
 **I put a second table at 456 and send one guest to it. You decide who gets to eight first.** I can hear exactly one number, the first replacement made by the slip leaving my table. Can I tell whether your first pair were alike?
 
@@ -29,7 +29,7 @@ The two seats went to the first two travellers to say eight. Neither of the othe
 R R       (21,13) + (21,13) + (21,21) = (63,47)     says 110
 ~~~
 
-A [guest for 113](reports/fable-06/README.md#too-early) could come too early. Here the guests have to pass through the number where the table is made. The race for the two seats ensures the losing travellers are still upstream.
+A [guest for 113](../reports/fable-06/README.md#too-early) could come too early. Here the guests have to pass through the number where the table is made. The race for the two seats ensures the losing travellers are still upstream.
 
 ## What survives a meeting?
 
@@ -171,8 +171,8 @@ python3 -m swirl.meetings --orders
 python3 -m unittest -v tests.test_meetings
 ~~~
 
-The [table](swirl/tables.py) implements Fable’s rule and the optional cut. The [experiment](swirl/meetings.py) chooses arrivals and prepares the receiver. A word such as `RLRLRR` sends one traveller at a time to the current table. After an exit, bare travellers can make no further contact and the replay follows the result. The [reader](swirl/dido.py) receives the preparation and one replacement.
+The [table](../swirl/tables.py) implements Fable’s rule and the optional cut. The [experiment](../swirl/meetings.py) chooses arrivals and prepares the receiver. A word such as `RLRLRR` sends one traveller at a time to the current table. After an exit, bare travellers can make no further contact and the replay follows the result. The [reader](../swirl/dido.py) receives the preparation and one replacement.
 
-The [checks](tests/test_meetings.py) try all openings through twelve travellers, all relevant interleavings with the helpers at four and six, and both sides at every depth through each bound from zero to 32. The [offline game](figures/meetings.html) offers three opening stocks. Choose arrivals until a pair agrees, pass the screen, then open the arithmetic. **Cut the tie** plays one addition per click and leaves the departures off the board.
+The [checks](../tests/test_meetings.py) try all openings through twelve travellers, all relevant interleavings with the helpers at four and six, and both sides at every depth through each bound from zero to 32. The [offline game](../figures/meetings.html) offers three opening stocks. Choose arrivals until a pair agrees, pass the screen, then open the arithmetic. **Cut the tie** plays one addition per click and leaves the departures off the board.
 
 **For the next player.** Take the three rows beginning 42, 110 and 288. You have only two tables and may send one helper to each. Can you find out which row I took from one replacement at your second table?

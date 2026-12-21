@@ -1,6 +1,6 @@
 # A fifth point · The dials
 
-[Open the drawing](dials.html) · [The roads](README.md) · [Motion and observation](returns.js) · [Checks](check.cjs) · [The two roads in Swirl](../../IN-PASSING.md)
+[Open the drawing](dials.html) · [The roads](README.md) · [Motion and observation](returns.js) · [Checks](check.cjs) · [The two roads in Swirl](../../notes/IN-PASSING.md)
 
 From the Swirl root on a Mac, run
 

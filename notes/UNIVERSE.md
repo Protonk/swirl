@@ -10,7 +10,7 @@ Dido gets a ticket when two clocks separate. An extra trip punches a hole. She c
 
 She knows the road is fixed short, fixed long, or changes length whenever somebody pays. She has never seen it. Which arrangements can she rule out? What will she learn when the sixth ticket comes?
 
-[Play at the waiting door](figures/three-clocks/index.html?raw=1). Open the saved HTML file in a browser. You can take the next ticket, call the road or lift the cover. The first deal uses the two openings below. **Deal again** draws from all eight settings, both starting roads and both positions of the lock.
+[Play at the waiting door](../figures/three-clocks/index.html?raw=1). Open the saved HTML file in a browser. You can take the next ticket, call the road or lift the cover. The first deal uses the two openings below. **Deal again** draws from all eight settings, both starting roads and both positions of the lock.
 
 ## Three coins
 
@@ -48,7 +48,7 @@ other opening    010  →  011  →  001  →  101
 
 The columns of letters agree throughout. We write `+` for the held setting `101` and `−` for `010`. Each trip of the vacancy turns a coin over.
 
-Join two clocks by exchanging the links across their cuts. With unlike openings the new circle reads `101010` or `010101`. There are six letters and nowhere to go. With like openings there are four letters and two vacancies. This is [Underhand, §§12–15, in particular Table 13][underhand]. We use the very same [copy operation](growth/callers.py) as [Four letters home](growth/CALLERS.md).
+Join two clocks by exchanging the links across their cuts. With unlike openings the new circle reads `101010` or `010101`. There are six letters and nowhere to go. With like openings there are four letters and two vacancies. This is [Underhand, §§12–15, in particular Table 13][underhand]. We use the very same [copy operation](../growth/callers.py) as [Four letters home](../growth/CALLERS.md).
 
 ### How does the desk know when to separate them?
 
@@ -60,7 +60,7 @@ On one clock the three changes above are forced. Its receipt holds the answer un
 * Each 0 needs its own 1 and the other clock’s 2. That other 2 supplies the letter across the cut.
 * A second change at a 1 would need a second change at its 2 to clear the way. A second change at a 0 would need another delivery from the far 2. Both permissions have been spent by the time both 0s report.
 
-Every permitted order therefore ends with the two receipts and all six switches reversed. Both cuts are vacant. The desk uncrosses them. [The finite check](tests/test_universe.py) follows every legal move until none remains, independently of the receipts. There are 18 orders for either common opening.
+Every permitted order therefore ends with the two receipts and all six switches reversed. Both cuts are vacant. The desk uncrosses them. [The finite check](../tests/test_universe.py) follows every legal move until none remains, independently of the receipts. There are 18 orders for either common opening.
 
 On a disagreement release just the payer first. Its **separate return** stamps the waiting ticket and operates two switches. One can change the road. The other keeps the payer at the desk for the next meeting. The latter switch begins each meeting pointing to the second seat. Both crossed returns together release the ticket, finish the exchange of seats and start the next post. A plain ticket certifies a completed meeting. Waiting a long time can never issue one.
 
@@ -91,7 +91,7 @@ Here is the allowance for everything still moving.
 2. If the magnitude just before a contact is at most $2/7$, after both contributions it is at most $2+2/7$. At the next contact it is again at most $(2+2/7)/8=2/7$.
 3. The exposure comes five or six units after preparation. The factor left lies between $1/4$ and $1/2$. Opposite contributions cancel, leaving speed at most $1/7$. Like contributions give speed at least $(2-2/7)/4=3/7$.
 
-Any absolute meter error strictly below $1/7$ preserves the decision, however long the game runs. The [integer receiver](swirl/universe/shear.py) keeps an outward enclosure in billionths. For $t=3k+r$ it divides by $2^k$ and brackets $2^{-r/3}$ by cubing the endpoints. A straddling interval earns no decision. The [player](figures/three-clocks/index.html) shows the lower bound and uses the verdict made before display rounding.
+Any absolute meter error strictly below $1/7$ preserves the decision, however long the game runs. The [integer receiver](../swirl/universe/shear.py) keeps an outward enclosure in billionths. For $t=3k+r$ it divides by $2^k$ and brackets $2^{-r/3}$ by cubing the endpoints. A straddling interval earns no decision. The [player](../figures/three-clocks/index.html) shows the lower bound and uses the verdict made before display rounding.
 
 We supplied the couplings, common phase, one-mode evolution and relative speed of heat and mail. Each new contact is an input to the flow. We have borrowed Toromi’s practice of carrying the remainder across a join. Its lifetime observable is a different measurement. Here all the unforced stretches are elementary global solutions.
 
@@ -112,7 +112,7 @@ Now give the appointment to the return wire. Put the payer first next time, with
 | BC | `+++` | 4 | — | 6 | `+--` | CA |
 | CA | `+--` | 4 | A | 9 | `+-+` | AB |
 
-Each ordered pair met once. We spent 48 switch copies. The count excludes the couriers, contacts, latches and turnout. We supplied the first pair, a distinction between the two seats and a place for the spare. The [post](swirl/universe/post.py) has no table of future meetings.
+Each ordered pair met once. We spent 48 switch copies. The count excludes the couriers, contacts, latches and turnout. We supplied the first pair, a distinction between the two seats and a place for the spare. The [post](../swirl/universe/post.py) has no table of future meetings.
 
 ### Six for the clocks, three for the tickets
 
@@ -137,7 +137,7 @@ From zero it increases strictly toward $2q^{35}/(1-q^{58})$. At every mechanical
 
 ## What reaches the waiting door?
 
-Give [Dido](swirl/dido.py) only the ordered punches on completed tickets. No letter dates, door names, identities, switch digits or view of the receiver. Her loss is one for naming the wrong installation and zero for naming it correctly. Require success on every opening.
+Give [Dido](../swirl/dido.py) only the ordered punches on completed tickets. No letter dates, door names, identities, switch digits or view of the receiver. Her loss is one for naming the wrong installation and zero for naming it correctly. Require success on every opening.
 
 Throw away the first two tickets. The next four settle it.
 
@@ -170,7 +170,7 @@ For $n\ge2$ the possible totals are every integer in the respective intervals.
 | Fixed long | $n-2$ | $n$ |
 | Moving | $\lfloor 2n/3\rfloor-1$ | $\lfloor 2n/3\rfloor+1$ |
 
-Check lengths 2 through 7 across the eight faces, two starting roads and two lock positions. From the third ticket on, every six consecutive tickets add exactly 3, 6 or 4 respectively. This proves the table by translation. The [finite check](tests/test_universe.py) also compares every possible count through 30 tickets. The first separation is at 15. All lengths from 17 on work, since 17 through 22 separate and both gaps increase on adding six.
+Check lengths 2 through 7 across the eight faces, two starting roads and two lock positions. From the third ticket on, every six consecutive tickets add exactly 3, 6 or 4 respectively. This proves the table by translation. The [finite check](../tests/test_universe.py) also compares every possible count through 30 tickets. The first separation is at 15. All lengths from 17 on work, since 17 through 22 separate and both gaps increase on adding six.
 
 This gives the old [endpoint question](NOTEBOOK.md) a new count. For example, writing $P_n$ for the number of punches on the moving road, $P_n-2n/3$ stays bounded. A single box can hide the order of every payment.
 
@@ -187,7 +187,7 @@ python3 -m swirl.universe --tally
 python3 -m unittest -v tests.test_universe
 ~~~
 
-In the [single-file player](figures/three-clocks/index.html) choose **Under the cover**, then **Try all six pairs**. Select a meeting or step one event at a time. The sleep between browser frames is for the reader. The program takes the least eligible switch in the written row. Rebuild with `python3 -m swirl.universe.press`. The [printer](swirl/universe/press.py) plays twelve meetings for each of 64 settings, including both ways of handing on the appointment. The observer receives only the tickets. The investigator can [change the order of copies](swirl/universe/rings.py) or let the post run longer.
+In the [single-file player](../figures/three-clocks/index.html) choose **Under the cover**, then **Try all six pairs**. Select a meeting or step one event at a time. The sleep between browser frames is for the reader. The program takes the least eligible switch in the written row. Rebuild with `python3 -m swirl.universe.press`. The [printer](../swirl/universe/press.py) plays twelve meetings for each of 64 settings, including both ways of handing on the appointment. The observer receives only the tickets. The investigator can [change the order of copies](../swirl/universe/rings.py) or let the post run longer.
 
 **For the next player.** Take the six tickets out of the box. Let a letter carry one mark each time it comes back to a particular clock. Can the owner of that clock alone tell whether the road is moving? Decide first which of the two returns the letter rides.
 

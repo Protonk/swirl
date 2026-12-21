@@ -85,7 +85,7 @@ Each command makes one clock history. `--clock` takes a positive penny count or 
 | `model_pooled_rate` | Both the clock and delivery, with the original length fixed |
 | `stationary_rate` | The next two deliveries after a given delivery, with no end to the tape |
 
-For the half-mark clock on [pages 3–5 of *Penny For Your Thoughts?*](papers/penny-for-your-thoughts/penny-for-your-thoughts.pdf#page=3), let $r_k$ be the probability that a closing scrap goes out as the opening scrap $k$ meetings later. For a pair with $k$ intervening slips the probability of two zeros is $(1-r_k)/16$. Thus the finite clock calculation replaces $A_k$ above by $(N-k-1)(1-r_k)/16$. Even the best choice of $q$ cannot reveal a return at delay $d$ on $d+1$ slips.
+For the half-mark clock on [pages 3–5 of *Penny For Your Thoughts?*](../papers/penny-for-your-thoughts/penny-for-your-thoughts.pdf#page=3), let $r_k$ be the probability that a closing scrap goes out as the opening scrap $k$ meetings later. For a pair with $k$ intervening slips the probability of two zeros is $(1-r_k)/16$. Thus the finite clock calculation replaces $A_k$ above by $(N-k-1)(1-r_k)/16$. Even the best choice of $q$ cannot reveal a return at delay $d$ on $d+1$ slips.
 
 With no right endpoint, given the first delivery the gap has weights $w_k=kq^2(1-q)^{k-1}$. Only the middle and last deliveries remain to be paid for. Write $R(z)=\sum_{k\ge1}r_k z^k$. The stationary mark probability $P$ satisfies
 
@@ -102,7 +102,7 @@ $$
  S(q)=\frac{d q^2(1-q)^{d-1}}{(2-(1-q)^d)^2}.
 $$
 
-The command reports $S$ directly as `stationary_return`. Try `--clock 57 --keep 1/2`. In ordinary floating point $P$ rounds to exactly $1/16$ while $S$ is about $4.94\times10^{-17}$. In Python use `clock_return_probability` and `clock_mark_rate` from [`swirl/echo_joins.py`](swirl/echo_joins.py), with `length=N` for the finite model or without it for the stationary law.
+The command reports $S$ directly as `stationary_return`. Try `--clock 57 --keep 1/2`. In ordinary floating point $P$ rounds to exactly $1/16$ while $S$ is about $4.94\times10^{-17}$. In Python use `clock_return_probability` and `clock_mark_rate` from [`swirl/echo_joins.py`](../swirl/echo_joins.py), with `length=N` for the finite model or without it for the stationary law.
 
 These predictions use independent delivery at a common rate, independent of the clock. A post that prefers zeros changes the weighting of pairs.
 
@@ -116,7 +116,7 @@ $$
  f(q)=2(2-(d+1)q)-z^d(2+(d-1)q).
 $$
 
-This starts positive and is negative at $2/(d+1)$. Also $f'(q)=(d+1)(z^{d-1}(1+(d-1)q)-2)<0$, since the product inside decreases from one. [`max_contrast_keep`](swirl/echo_joins.py) bisects that interval. Use `peak` in floating-point mode. The choice uses the investigator's knowledge of $d$.
+This starts positive and is negative at $2/(d+1)$. Also $f'(q)=(d+1)(z^{d-1}(1+(d-1)q)-2)<0$, since the product inside decreases from one. [`max_contrast_keep`](../swirl/echo_joins.py) bisects that interval. Use `peak` in floating-point mode. The choice uses the investigator's knowledge of $d$.
 
 **Why do the last two columns agree so closely at the peak?** Put $S_N=1-16M/T$ using the model's expected counts. At a finite right edge a pair spanning $k+1$ places has only $N-k-1$ possible starts when it fits. Differentiate $w_k$ to get
 
@@ -134,4 +134,4 @@ $$
 
 At the peak only the tail survives. Replacing $|r_k-S|$ by one bounds it by $T-(Nq-2)$. If $L$ letters arrive, there are $\max(0,L-2)$ triples, so this bound is exactly $2\Pr(L=0)+\Pr(L=1)=2z^N+Nqz^{N-1}$. The usual correction of order $1/N$ to the rate has disappeared. The tape itself can still fluctuate, and for a short tape the cutoff matters. Try twenty pennies and `--length 40 --keep peak 1/20`.
 
-[The checks](tests/test_sampling.py) compare every binary tape through length seven with every delivery mask at $q=0,1/3,1/2,1$. They also enumerate the original tosses and faces at lengths 3–5 for the free clock and one to three pennies, and recover the paper's three half-delivery fractions.
+[The checks](../tests/test_sampling.py) compare every binary tape through length seven with every delivery mask at $q=0,1/3,1/2,1$. They also enumerate the original tosses and faces at lengths 3–5 for the free clock and one to three pennies, and recover the paper's three half-delivery fractions.

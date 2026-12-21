@@ -1376,7 +1376,7 @@ def roads_from_total(tickets, punches):
         raise ValueError("the punch count must fit in the box")
     if tickets <= 1:
         return ("3", "4", "live")
-    # See UNIVERSE.md, The fifteenth ticket. Each full period adds a fixed sum.
+    # See notes/UNIVERSE.md, The fifteenth ticket. Each full period adds a fixed sum.
     bands = (("3", (tickets - 1) // 2, tickets // 2 + 1),
              ("4", tickets - 2, tickets),
              ("live", 2 * tickets // 3 - 1, 2 * tickets // 3 + 1))
@@ -1387,7 +1387,7 @@ def read_marks(own_total, reply):
     """After you. Subtract one private total from the first public replacement.
 
     The largest Fibonacci summand F[n+6] names the length n. The mark on
-    addition i, counting from 1, contributes F[n+4-i]. See AFTER-YOU.md.
+    addition i, counting from 1, contributes F[n+4-i]. See notes/AFTER-YOU.md.
     """
     if any(type(x) is not int or x <= 0 for x in (own_total, reply)):
         raise ValueError("give a positive total and a positive reply")

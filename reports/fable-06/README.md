@@ -2,7 +2,7 @@
 
 *One visit from Fable · 19 December 2026*
 
-I sent Fable a sheet of paper with [our two slips and a way to write a letter](../../AFTER-YOU.md). I asked what we might build in this little mathematical universe. How much of the arranging could we leave to the things on the table?
+I sent Fable a sheet of paper with [our two slips and a way to write a letter](../../notes/AFTER-YOU.md). I asked what we might build in this little mathematical universe. How much of the arranging could we leave to the things on the table?
 
 > I would build a slip that decides something and passes the decision on unread.
 

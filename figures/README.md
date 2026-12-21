@@ -1,0 +1,34 @@
+# Swirl figures
+
+Watch [In Passing](https://protonk.github.io/swirl/) or [Do we see the same sky?](https://protonk.github.io/swirl/sky/) in a browser. To play from a checkout, open the HTML file named below. On GitHub use **Download raw file** for a single-file edition.
+
+## Take one file
+
+Each player in this table runs on its own. Keep the checkout if you want the links to its notes to work offline.
+
+| Player | How it was made |
+| --- | --- |
+| [After you](after-you/index.html) | [Two slips](../notes/AFTER-YOU.md) · [Printer](../swirl/letterpress.py) |
+| [Come at eight](meetings.html) | [Meetings](../notes/MEETINGS.md) · [Receiver](../notes/MEETINGS-READER.md) |
+| [Openwork](openwork/index.html) | [How the floor was laid](openwork/README.md) · [Recorder](../swirl/openwork.py) |
+| [The sixth ticket](three-clocks/index.html) | [Three clocks](../notes/UNIVERSE.md) · [Printer](../swirl/universe/press.py) |
+| [Four, five, six](five-returns/passing/index.html) | [The pencils](five-returns/passing/README.md) · [Printer](five-returns/passing/pack.py) |
+| [Do we see the same sky?](starry-night/offline/do-we-see-the-same-sky.html) | [The star](starry-night/README.md) · [Printer](starry-night/pack.py) |
+| [One ant](ant-sky/offline/one-ant.html) | [The filaments](ant-sky/README.md) · [Printer](ant-sky/pack.py) |
+| [In plain sight](bluff.html) | [The four pictures](in-plain-sight.md) · [Census](draw_bluff.py) |
+| [What the clock kept](tabanrng.html) | [Two walks](../reports/tabanrng/README.md) · [Drawing](draw_tabanrng.py) |
+
+## Keep the neighbouring files
+
+| Open | Follow the construction |
+| --- | --- |
+| [A fifth point](five-returns/index.html) · [A sixth point](five-returns/index.html#six) | [Roads](five-returns/README.md) · [The walk that stays put](five-returns/SIX.md) |
+| [The dials](five-returns/dials.html) | [Motion and observation](five-returns/DIALS.md) |
+| [Tables and travellers](../site/tables.html) · [Two pencils](../site/pencil.html) · [In Passing](../site/index.html) | [Tables](../notes/TABLES.md) · [Torus and Klein bottle](../notes/IN-PASSING.md) · [Four drawings](../notes/QUARTET.md) |
+| [The growing post](../growth/index.html) · [The other lightning rod](../growth/rod/index.html) | [The post](../growth/README.md) · [Two rods](../growth/DISCHARGE.md) |
+
+## Prints
+
+[The eighth bird](eighth-bird.svg) · [In plain sight](in-plain-sight.jpg) · [Openwork](openwork/openwork.jpg) · [Two hands](starry-night/plates/two-hands.jpg) · [One ant](ant-sky/horizon.jpg)
+
+[All experiments](../notes/README.md) · [Replays and checks](../tests/README.md)

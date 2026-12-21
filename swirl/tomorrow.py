@@ -89,7 +89,7 @@ def build(stock):
     """Make a quiet slip and two guests from twelve separate departures.
 
     All the joins here are appointments chosen by the players. No automatic
-    table is struck during the preparation. See TOMORROW.md.
+    table is struck during the preparation. See notes/TOMORROW.md.
     """
     table = join(corner(stock), arm(stock, 3))
     a = join(steps(next(stock), 6), join(move(next(stock)), next(stock)))

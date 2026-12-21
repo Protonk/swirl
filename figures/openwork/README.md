@@ -16,7 +16,7 @@ Space plays or pauses. The arrow keys move the view. Use `+` and `−` to zoom, 
 
 ## One meeting
 
-The [cut at eight](../../MEETINGS.md#one-change-of-rule) also works at 55. Opposite guests make
+The [cut at eight](../../notes/MEETINGS.md#one-change-of-rule) also works at 55. Opposite guests make
 
 ~~~text
 (55,55) + (55,34) + (34,55) = (144,144)
@@ -31,7 +31,7 @@ Watch that sum open into four triangles.
 (34,55) → (89,55) → (89,144)      away to 144
 ~~~
 
-Both guests can come back and do this again. Elsewhere a stranger might take one of the seats first. Two alike guests spend the table and leave with an unequal pair. The film lets that calculation go [between the Fibonacci numbers](../../MEETINGS.md#what-survives-a-meeting). Later gold points can still cross the hole.
+Both guests can come back and do this again. Elsewhere a stranger might take one of the seats first. Two alike guests spend the table and leave with an unequal pair. The film lets that calculation go [between the Fibonacci numbers](../../notes/MEETINGS.md#what-survives-a-meeting). Later gold points can still cross the hole.
 
 ## How the floor was laid
 

@@ -1,6 +1,6 @@
 # One reading after any finite number of meetings
 
-[Come at eight](MEETINGS.md#give-me-one-number) · [The instrument](swirl/meetings.py) · [The reader](swirl/dido.py)
+[Come at eight](MEETINGS.md#give-me-one-number) · [The instrument](../swirl/meetings.py) · [The reader](../swirl/dido.py)
 
 Tell me a bound $D$ on how many opposite pairs can meet before the first alike pair. I will supply $D+2$ tables, one helper for each, and a single place to listen. If the alike pair occurs, one replacement at that place tells me how many opposite pairs met and whether the alike pair was RR or LL. If everybody is spent on opposite pairs I receive nothing.
 
