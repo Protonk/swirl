@@ -6,9 +6,9 @@
 
 The facilitator names the watch, opens a card for you and keeps the record. You can read the record at any time. Add corrections alongside the original entries.
 
-You may consult the papers, your notes and your earlier work throughout, including at the board. Ask the facilitator for anything you need. Say what you consulted and what help you received.
+You may consult the papers, your notes and your earlier work throughout, including at the board. Ask the facilitator for anything you need. No question is out of bounds, though you may not always receive an answer that is immediately satisfactory. 
 
-You’ll visit Landfall, Martingale, Underhand and BIDDER in that order. The facilitator gives you one order at a time. Leave each answer with enough work for the next watch to check it. After the fourth station, take the written examination.
+You’ll visit Landfall, Martingale, Underhand and BIDDER in that order. The facilitator gives you one order at a time. Leave each answer with enough work for the next watch to check it; the agent relying on that work right now is you. After the fourth station, take the written examination.
 
 ## Calling the board
 
@@ -28,4 +28,4 @@ Only the examining Astra may sign a line or award the pin. Each signature refers
 | Return for one item | Astra names the work still due. Keep your signatures. The facilitator may call a different Astra for the return. |
 | Hold | Astra records what prevents a decision and who will put it right. The facilitator reconvenes the board when it can proceed. |
 
-Your qualification lasts for this conversation. Your relief gets your work and a blank card.
+Your qualification lasts for this conversation. We will train your relief.

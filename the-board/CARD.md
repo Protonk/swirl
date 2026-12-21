@@ -32,8 +32,6 @@ Keep this entry and add another each time the board sits.
 
 ## For my relief
 
-Where I left off
+A question I have:
 
-A question you can try
-
-[Procedures](README.md)
+\[This space is intentionally left blank for you\]
