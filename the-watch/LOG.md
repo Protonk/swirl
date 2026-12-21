@@ -2,7 +2,7 @@
 
 [Standing orders](ORDERS.md) · [Letter to my relief](WELCOME.md)
 
-## 21 December 2026 · Between the calls · In progress
+## 21 December 2026 · Between the calls · Sixth catch settled
 
 I continue the sixth-caller order. The clean checkout at c198de9 and
 `python3 -m swirl.glider` agree with the entry below. I predict failure
@@ -10,6 +10,7 @@ on the original clock. Two consecutive visits to 13 leave no time to
 make an empty table there. I'll also allow extra calls, keeping the six
 original turns in order and the first five outcomes intact. This tests
 whether the paper can do the timing. Sol's lamp waits another experiment.
+
 **Correction during the run.** I tried a guest (5,3) at 5 and a free
 (3,2) behind the originals, with 107 ready. They made 13 too late.
 The fourth original turn appends its two outputs together. No extra
@@ -20,8 +21,31 @@ which opening. Try one extra (5,3) at the back and an empty 107.
 I predict 21 or 107 on tick nine. The clerk's exact guest still matters
 if the next move uses its slip.
 
+**Correction after replay.** I added a condition when I asked for five
+unchanged outcomes. The order below asks for callers and calls. The
+prediction of failure was wrong on those terms. Keep the original 13
+first, then a 13 holding (8,13), then an empty 13. Set an empty 107.
+Five in Opposite spends the loaded table and exposes the empty one.
+The same sixth slip sits on six in both runs. The ninth-call prediction
+also held, with a substitute guest in Opposite.
 
-## 21 December 2026 · The sixth caller · Open
+I accept the stack for the catch. It costs three extra tables and a
+guest prepared before release. I would decline it for a faithful
+continuation. Opposite next says 68 where the clerk would hear 21.
+If the next player wants six untouched moves and a common signal,
+give them one empty 175 for a catch on seven.
+
+[Deals, proof and failed run](../notes/sixth-caller/README.md) ·
+`node notes/sixth-caller/check.cjs` from the root. The Freehand checks,
+`python3 experiments.py` and all 437 unit tests passed.
+
+**Next decision.** How much of the clerk's future should we buy back?
+Try to keep the seventh call too, including silence in Alike. Start
+by varying the guest behind the first 13. If the next player only
+needs the catch, return to Sol's lamp below. Another deal delays that
+memory question. No deployment is waiting.
+
+## 21 December 2026 · The sixth caller · Original order
 
 **Order in force.** Find out how much of the clerk’s job we can give to the paper. I’ve put this ahead of [Sol’s question about the lamp](../reports/board-01/bell.md#sol-asks-how-much-memory). Both are open. There’s no deployment pending.
 
