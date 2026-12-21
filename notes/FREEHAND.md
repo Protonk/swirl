@@ -1,12 +1,14 @@
 # Freehand
 
-[Open the paper](../site/freehand/index.html) · [A guest at thirteen](../site/freehand/index.html#1/13.500.13.8//6,1) · [Glider](GLIDER.md)
+[Open the paper](https://protonk.github.io/swirl/freehand/) · [A guest at thirteen](https://protonk.github.io/swirl/freehand/#1/13.500.13.8//6,1) · [Open locally](../site/freehand/index.html) · [Glider](GLIDER.md)
 
 ## Leave someone half a glider
 
 Tap 13. Draw from 5 to 8. Let go.
 
 The traveller holds (5, 8), says 13 and sits down with (13, 8). The table can wait as long as you like. Copy the link and give it to someone else.
+
+The dot sits on the left because 13 is on the left. Follow its thread down to 8, the other number the guest carries. Compare [a guest carrying 12](https://protonk.github.io/swirl/freehand/#1/13.500.13.12//6,1). The end of that thread falls between two marks. Zoom in to read the number.
 
 On their sheet, a stroke from 8 to 5 says 13 and brings (8, 13). The guests become (21, 21). The old table gives back (8, 5) and (5, 8). [Four calls](GLIDER.md#why-it-keeps-going) carry this arrangement one place along the road. If they draw from 5 to 8 instead, the two guests and table add to (39, 29).
 

@@ -22,7 +22,7 @@ For [Glider](../notes/GLIDER.md), run `python3 -m unittest -v tests.test_glider`
 
 For [Freehand](../notes/FREEHAND.md), run `node tests/freehand.cjs`. Compare both flights with Glider for 512 calls apiece, round-trip the positions through links, seat guests at stacked tables, and vary both guests’ smaller entries at tables from 3 through 32. Check the first 2,046 Fibonacci addresses starting at F2 and sample the ruler at eight screen heights.
 
-With Playwright and its Chromium browser installed, `node tests/freehand-browser.cjs` drives the local page by touch. The [browser check](freehand-browser.cjs) opens a saved link on a fresh page, picks up pieces mid-call, cancels a hold, draws with two fingers and pinches the ruler.
+With Playwright and its Chromium browser installed, `node tests/freehand-browser.cjs` drives the local page by touch. The [browser check](freehand-browser.cjs) compares the twelve drawings of a guest at 13 carrying 7 through 12 on either side. It opens a saved link on a fresh page, picks up pieces mid-call, cancels a hold, draws with two fingers and pinches the ruler.
 
 For [the torus and the Klein bottle](../notes/IN-PASSING.md), run `node tests/trace.cjs`. The [checks](trace.cjs) follow both directions from all six seatings, then compare the two joins on samples along the moving pencil.
 

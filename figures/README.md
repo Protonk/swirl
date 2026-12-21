@@ -27,7 +27,7 @@ Each player in this table runs on its own. Keep the checkout if you want the lin
 | [Tables and travellers](../site/tables.html) · [Two pencils](../site/pencil.html) · [In Passing](../site/index.html) | [Tables](../notes/TABLES.md) · [Torus and Klein bottle](../notes/IN-PASSING.md) · [Four drawings](../notes/QUARTET.md) |
 | [Thirteen, thirteen](../site/thirteen/index.html) | [The two roads](../notes/THIRTEEN.md) · [Watch on the web](https://protonk.github.io/swirl/thirteen/) |
 | [Glider](../site/glider/index.html) | [Four calls to move one place](../notes/GLIDER.md) · [Watch on the web](https://protonk.github.io/swirl/glider/) |
-| [Freehand](../site/freehand/index.html) | [The paper](../notes/FREEHAND.md) · [A guest at thirteen](../site/freehand/index.html#1/13.500.13.8//6,1) |
+| [Freehand](../site/freehand/index.html) | [The paper](../notes/FREEHAND.md) · [Play on the web](https://protonk.github.io/swirl/freehand/) · [A guest at thirteen](https://protonk.github.io/swirl/freehand/#1/13.500.13.8//6,1) |
 | [The growing post](../growth/index.html) · [The other lightning rod](../growth/rod/index.html) | [The post](../growth/README.md) · [Two rods](../growth/DISCHARGE.md) |
 
 ## Prints

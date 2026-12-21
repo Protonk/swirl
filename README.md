@@ -19,7 +19,7 @@ Now let me start with one more slip, `(1, 1)`. It can't make a single move. I'll
 
 [Play together](figures/after-you/index.html?raw=1) · [Try it on paper](notes/AFTER-YOU.md) · [Take the next deal](welcome/README.md)
 
-[Freehand](site/freehand/index.html) · Draw on the paper or [leave someone half a glider](notes/FREEHAND.md).
+[Freehand](https://protonk.github.io/swirl/freehand/) · Draw on the paper or [leave someone half a glider](https://protonk.github.io/swirl/freehand/#1/13.500.13.8//6,1).
 
 ## Watch
 

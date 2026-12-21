@@ -72,7 +72,18 @@ class Ink {
     g.arc(x,y,r,0,2*Math.PI);
     g.fill();
   }
-  triangle(x,y,seat,r=this.r) {
+  // The dot takes the side of the larger entry. The free end stays on
+  // the smaller entry's row, even between marks or while the table is held.
+  guest(x,y,pair,r=this.r) {
+    if (!pair) return null;
+    const dx=Ink.side(pair)*r;
+    const dot={x:x+dx*.36,y:y+r*.13};
+    const lower=pair[0]<pair[1] ? pair[0] : pair[1];
+    const foot={x:Scale.clamp(x+dx*2.65,3,this.w-3),y:this.y(lower)};
+    this.thread(foot,dot,false,.82);
+    return dot;
+  }
+  triangle(x,y,dot,r=this.r) {
     const g=this.g;
     g.beginPath();
     g.moveTo(x,y-r*1.18);
@@ -84,7 +95,7 @@ class Ink {
     g.strokeStyle='#f7f7ef';
     g.lineWidth=1.5;
     g.stroke();
-    if (seat) this.light(x+Ink.side(seat)*r*.36,y+r*.13,r*.193);
+    if (dot) this.light(dot.x,dot.y,r*.193);
   }
   // A silk wing to a reachable table, a narrower thread in open space.
   thread(a,b,wing,strength=1) {
@@ -181,9 +192,14 @@ class Ink {
       else this.thread({x:this.x(p.lane),y:this.y(a<b?a:b)},pos,false,.53);
       if (pos.y>=-r && pos.y<=h+r) lights.push({...pos,piece:p});
     }
-    for (const [piece,{x,y}] of desk) {
+    // Lay down all threads before the outlines, including the ends of
+    // threads whose tables have moved just outside the window.
+    for (const [piece,point] of desk) {
+      point.dot=this.guest(point.x,point.y,piece.guest);
+    }
+    for (const [piece,{x,y,dot}] of desk) {
       if (y<-r || y>h+r) continue;
-      this.triangle(x,y,piece.guest);
+      this.triangle(x,y,dot);
       this.hits.push({x,y,piece});
     }
     for (const light of lights) {
@@ -194,7 +210,7 @@ class Ink {
       if (hand.piece) {
         const {piece,x,y}=hand;
         if (piece.pair) this.light(x,y,r*.35);
-        else this.triangle(x,y,piece.guest,r*1.24);
+        else this.triangle(x,y,this.guest(x,y,piece.guest,r*1.24),r*1.24);
       } else if (hand.path) {
         const {path,x,y}=hand;
         const end={x,y:this.y(path[path.length-1])};

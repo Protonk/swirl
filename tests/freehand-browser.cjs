@@ -61,6 +61,19 @@ async function exercise(browser) {
   }
 
   await open(url);
+  // No history or animation on these sheets. Each combination of side
+  // and smaller entry should leave different ink, even between marks.
+  const portraits=new Set();
+  for (let y=7;y<=12;y++) {
+    for (const guest of [`13.${y}`,`${y}.13`]) {
+      const hash='#1/13.500.'+guest+'//6,1';
+      await page.goto(url+hash);
+      await page.waitForFunction(h=>Paper.pack(drawing.field)===h,hash,{polling:25});
+      portraits.add(await page.evaluate(()=>pen.canvas.toDataURL()));
+    }
+  }
+  assert.equal(portraits.size,12);
+  await button('clear');
   await write([13]);
   await write([5,8],.3);
   await advance(1150);
