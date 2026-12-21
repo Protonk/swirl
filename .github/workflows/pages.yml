@@ -5,7 +5,9 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'figures/after-you/**'
       - 'figures/ant-sky/**'
+      - 'tests/test_after_you.py'
       - 'tests/test_ant_sky.py'
       - 'tests/passing.*'
       - 'tests/trace.cjs'
@@ -20,6 +22,8 @@ on:
       - 'swirl/openwork.py'
       - 'swirl/tables.py'
       - 'swirl/after_you.py'
+      - 'swirl/dido.py'
+      - 'swirl/letterpress.py'
       - 'swirl/tomorrow.py'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
@@ -38,6 +42,14 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Check and publish After you
+        run: |
+          python3 -m unittest -v tests.test_after_you
+          node --check figures/after-you/desk.js
+          mkdir -p site/after-you
+          # The offline player links to the checkout. Only site/ is published.
+          sed 's|href="\.\./\.\./|href="https://github.com/Protonk/swirl/blob/main/|g' \
+            figures/after-you/index.html > site/after-you/index.html
       - name: Check the pencil, the arrivals and the folds
         run: |
           node tests/quartet.cjs

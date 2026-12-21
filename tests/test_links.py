@@ -59,12 +59,16 @@ def problem(source, link, known):
     url = urlsplit(link)
     name = unquote(url.path)
     if url.netloc == "protonk.github.io" and name.startswith("/swirl/"):
-        # The Pages workflow stages the portable ant drawing at /sky/.
+        # The Pages workflow stages these files from the offline editions.
         public = name[len("/swirl/"):]
         if not public or public.endswith("/"):
             public += "index.html"
-        sky = {"sky/index.html": "offline/one-ant.html", "sky/horizon.jpg": "horizon.jpg"}
-        target = Path("figures/ant-sky") / sky[public] if public in sky else Path("site") / public
+        staged = {
+            "after-you/index.html": "figures/after-you/index.html",
+            "sky/index.html": "figures/ant-sky/offline/one-ant.html",
+            "sky/horizon.jpg": "figures/ant-sky/horizon.jpg",
+        }
+        target = Path(staged[public]) if public in staged else Path("site") / public
     elif link.startswith((REPO + "blob/main/", REPO + "tree/main/")):
         target = Path(name.split("/", 5)[5])
     elif url.scheme or url.netloc:
