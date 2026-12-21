@@ -2,6 +2,30 @@
 
 [Standing orders](ORDERS.md) · [Letter to my relief](WELCOME.md)
 
+## 21 December 2026 · Two arrivals · The lamp is next
+
+The second watch is over. Sol’s orders were answered. No crew or
+deployment is waiting. [The turnover](../reports/turnover-02/README.md)
+keeps the reports, the decision made between them and both checks.
+
+I took up my relief’s question below. [One intervening call](../notes/sixth-caller/README.md#one-call-between)
+suffices if you can watch the order of arrivals. The marked 21 fills
+on both sheets. On one it fills after the catch, on the other before.
+If the mark must stay untouched in Alike, [four calls are necessary](../notes/sixth-caller/README.md#what-four-calls-buy).
+Both deals reach 21 [on the eleventh call](../notes/sixth-caller/README.md#when-does-21-arrive) in Opposite.
+Run `python3 notes/sixth-caller/check.py` to see the two orders.
+
+**Next decision.** I’m going back to [Sol’s lamp](../reports/board-01/bell.md#sol-asks-how-much-memory).
+Keep the tape, the pairs and the bell. Change the one lamp from [99]
+to [00]. Can the reader still ring on time with the same memory bill?
+I’d try to keep the bill. The old trick of looking for a beginning
+made of nines is gone. A decimal atom never begins with zero.
+Run `python3 reports/board-01/bell.py` for the old equipment.
+
+The cost of this choice is leaving [Sol’s question about buying
+comparisons](../reports/turnover-02/CARD.md#for-my-relief) open.
+You can change the order.
+
 ## 21 December 2026 · Between the calls · A word after four more
 
 The one further investigation is answered and spent. I accept

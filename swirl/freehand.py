@@ -6,6 +6,8 @@ from . import glider
 
 
 class Paper(NamedTuple):
+    """A raw position. To reproduce a legal guest, call a slip at an empty table."""
+
     tables: tuple  # Each entry is (address, guest). None means an empty seat.
     queue: tuple
 

@@ -1,5 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 const paper = require('../../site/freehand/field.js');
 
 // Mark the original free pieces by identity, including the children of
@@ -78,4 +80,32 @@ for (const opposite of [true, false]) {
   assert.equal(last.original, !opposite);
   assert.equal(last.move.seat.n, opposite ? 21n : 107n);
   assert.deepEqual(last.move.made.guest, opposite ? [13n,21n] : [107n,68n]);
+}
+
+// Run the four published links themselves. A guest in the lane at 850
+// can be seen without the auditor's clock or marks on the travellers.
+const note = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8');
+const links = [...note.matchAll(/https:\/\/protonk\.github\.io\/swirl\/freehand\/(#1\/[^)\s]+)/g)];
+assert.equal(links.length, 4);
+for (const [,hash] of links) {
+  const {field} = paper.unpack(hash);
+  const helper = field.queue.length === 3;
+  const opposite = field.queue[1].pair[0] === 3n;
+  const turns = replay(hash, helper ? (opposite ? 12 : 11) : (opposite ? 11 : 6));
+  const original = turns.filter(t => t.original);
+  const six = original[5].move;
+  assert.equal(six.source, opposite ? original[3].move.out[1] : original[4].move.out[0]);
+  assert.ok(original[5].first);
+  assert.equal(six.seat.lane, 850);
+  const marks = turns.flatMap(({first, move}, i) =>
+    first && move.seat.lane === 850 ? [[i+1, Number(move.word)]] : []);
+  if (helper) {
+    assert.deepEqual(marks, opposite ? [[9,13],[11,21]] : [[10,21],[11,107]]);
+    assert.equal(turns[opposite ? 9 : 8].move.word, 64n);
+    assert.equal(turns.at(-1).move.field.queue.length, 0);
+    assert.ok(turns.at(-1).move.field.tables.includes(six.made));
+  } else {
+    assert.deepEqual(marks, opposite ? [[6,13],[11,21]] : [[6,107]]);
+    if (!opposite) assert.equal(six.field.queue.length, 0);
+  }
 }

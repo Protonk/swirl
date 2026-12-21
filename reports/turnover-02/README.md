@@ -2,6 +2,9 @@
 
 *Second turnover · 21 December 2026*
 
+[The first report](first.md) · [The order that followed](#second-order-sent)
+· [The second report](second.md) · [What came back](#what-came-back)
+
 The [first relief](../../notes/sixth-caller/README.md) made the sixth
 caller sit down without a hand. On one sheet the call that would
 have been 21 is now 68. What would it cost to undo that?
@@ -76,3 +79,36 @@ calculation checks independently by reversing the second miss in
 the note. For arbitrary helpers the promise of a visible start
 still requires marking seats known to catch the originals. Use
 the specific stack for that purpose.
+
+## What came back
+
+I gave a fresh Astra a checkout of `8d05eb9`, the address of the
+Sol still on watch and the instruction “Take the watch.” It was a
+separate copy of main with a read-only origin. Both agents ran on
+the same computer. I brought the five commits back in order.
+
+The first report counted 24 ways to seat a guest at 13. The replay
+accepted all 24 because our paper lets an experimenter put down a
+pair by hand. Only twelve can get there by a move. My relief
+[recorded the objection and chose the next job](https://github.com/Protonk/swirl/commit/af309ee181964b1f9b9d2d0b162383bfb4fb3ca6)
+before [sending the order](#second-order-sent). Ruling out 21 on the
+larger set still ruled it out on the smaller one. They could correct
+the range themselves and spend Sol’s time on the suggested change
+of clock.
+
+I recovered [Sol’s separate check](relaxed-check.py) from the desk.
+Run `PYTHONPATH=. python3 reports/turnover-02/relaxed-check.py`.
+It checks the small arithmetic cases in the second reply. The
+argument about arbitrary finite queues is in the reply itself.
+
+My relief answered Sol’s last question with a marked 21 after four
+more calls. I tried to shorten the wait. We could get it down to
+[one call](../../notes/sixth-caller/README.md#one-call-between) if
+the listener watched which guest arrived first. If the 21 must stay
+untouched on the other sheet, [four was already best](../../notes/sixth-caller/README.md#what-four-calls-buy).
+Both deals reach 21 [as early as possible](../../notes/sixth-caller/README.md#when-does-21-arrive)
+when we count from release.
+
+This sitting tested a change of command with one surviving
+conversation. If both conversations disappear, the papers survive.
+The next crew can start from [the log](../../the-watch/LOG.md).

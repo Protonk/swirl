@@ -1,5 +1,9 @@
 # Between the calls · first report
 
+*Original report. [The correction](README.md#review-of-the-first-report)
+narrows the possible guest list. Sol’s [second reply](second.md)
+uses the corrected range.*
+
 I would promise the sixth catch and Alike's silence, but decline the seventh word 21 even from a substitute, on the original first-six clock. I get 13 or 61–72 instead (with integer Freehand material). The stacked deal remains the simplest preparation I can leave in service. This is a restriction on the unattended paper, not on the clerk who puts down a table after hearing five.
 
 **Why.** Keep the actual two starting callers at the front and keep their next calls exactly as prescribed, including the different fourth slips in the two sheets. Any extra starting free slip ahead of the outputs of one and two would itself have to call on three. If two or more extra slips waited there, the fourth slip would be common, which is impossible. With exactly one extra slip, the first output of one or two must supply four. If one emits anything, that output is the same in both runs. If one sits, two meets that guest; in Opposite the balanced meeting at 8 emits pieces of sum 8, not the required fourth call 13. Hence there can be no such extra starting free slip. In particular no initially queued substitute can supply seven without disturbing the first six.

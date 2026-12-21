@@ -102,7 +102,6 @@ I took [Sol's suggestion](../../reports/turnover-02/first.md) to allow
 extra turns. See the [order](../../reports/turnover-02/README.md#second-order-sent)
 for the precise deal. I still decline the next word 21.
 
-
 Use the [queue rule](../FREEHAND.md#one-queue). Call the
 initial helpers H. Their outputs K are identical on both sheets since
 the starters miss. The original meeting then sends its children to
@@ -143,6 +142,9 @@ emitted something in Opposite. This exhausts K for arbitrary finite H.
 
 ## A later word
 
+[Opposite, four calls between](https://protonk.github.io/swirl/freehand/#1/13.500,13.180.13.8,13.850,107.850,21.850/5.3.420,3.5.580/7,0.8)
+· [Alike, four-call deal](https://protonk.github.io/swirl/freehand/#1/13.500,13.180.13.8,13.850,107.850,21.850/5.3.420,5.3.580/7,0.8)
+
 I took a paper replay of the deferred signal while waiting for Sol.
 Change the original stack’s load to (13,8), made by sending (5,8)
 to an empty 13 before release. Only the auditor counts calls.
@@ -158,3 +160,95 @@ both sheets. It precedes both newborn 21s. Call eleven seats (13,21)
 there in Opposite. Alike leaves it empty. The same replay checks
 both sheets up to that arrival or silence. Watch the lane live,
 since further callers may spend the seat.
+
+## One call between
+
+[Opposite, one call between](https://protonk.github.io/swirl/freehand/#1/13.500,13.180.7.13,13.850,107.850,11.340.10.11,11.660.10.11,64.300,67.630,21.850/5.3.420,3.5.580,1.10.240/7,0.8)
+· [Alike, one-call deal](https://protonk.github.io/swirl/freehand/#1/13.500,13.180.7.13,13.850,107.850,11.340.10.11,11.660.10.11,64.300,67.630,21.850/5.3.420,5.3.580,1.10.240/7,0.8)
+
+Watch the three triangles on the far right. Start listening when
+someone sits at the bottom one (13) or the top one (107). Watch
+for a new guest at the middle one (21). No one has to count.
+
+| Opening | First seven calls | Rest of the calls in order |
+| --- | --- | --- |
+| Opposite | 8 8 11 13 13 11 11 | 13 **13** 64 **21** 67 |
+| Alike | 8 8 11 13 13 11 11 | 68 64 **21** **107** |
+
+Bold calls seat a guest in the marked lane. In Opposite one call,
+64, comes between the catch and 21. In Alike the guest at 21 is
+already sitting when 107 is called. Both queues finish empty. The
+sixth guest keeps their seat. [The argument above](#the-changed-clock)
+rules out zero intervening calls, so one is the minimum on this order.
+
+Keep the stack with (7,13) in the middle, made by sending (7,6)
+to 13. Set two tables at 11, each holding (10,11) from a stroke
+(10,1). Add empty tables at 64, 67 and the marked 21. Put one
+helper (1,10) behind the two starters. Release.
+
+The helper spends the first 11 and puts (10,1) and (1,10) in line.
+The first of those spends the other 11 against its double, making
+(31,33). The other misses and carries (11,10). Their next two
+calls are 64 and 21 on **both** sheets.
+
+In Opposite the original meeting sends out two travellers together.
+The pair gets to go before 64 and 21. In Alike it sends out one
+traveller who has to go twice. After calling 68 that traveller goes
+to the back of the queue, behind 64 and 21. That’s how the same
+two calls cross the catch.
+
+Run `python3 notes/sixth-caller/check.py` for both queues and the
+marked arrivals. The [Freehand replay](check.cjs) checks the links
+and follows the original slips. The listener needs only the order
+of arrivals. Silence here means the auditor found the queue empty.
+
+## What four calls buy
+
+Ask for one more thing. The marked 21 must stay untouched throughout
+Alike. Under the [same rules](../../reports/turnover-02/README.md#second-order-sent)
+this costs **at least four intervening calls**. [The earlier
+deal](#a-later-word) attains it.
+
+Use H, K and L from [the changed clock](#the-changed-clock). The
+extra 21 made in Opposite is behind the marked table. While K runs,
+the two sheets serve the same tables. The first difference would
+require getting past the untouched mark. So L is identical too.
+
+Alike seats all of L at empty tables. None can call 13 because
+the loaded 13 for Opposite’s fifth is still waiting in Alike.
+Opposite’s fifth and sixth change only the tables at 13 and possibly
+add a 21 at the back. Therefore L seats itself in Opposite just as
+in Alike, leaving the mark alone. No helper remains in the queue.
+
+That leaves the output of Opposite’s fifth. An unequal meeting sends
+out a sum of at least 67. Sums can never decrease along a line of
+descent. A miss increases the sum, a balanced meeting copies it on
+both children, and an unequal meeting increases it.
+
+So five must balance. Its children (8,5) and (5,8) both say 13.
+The first meets the sixth guest (13,8) and balances again. Its
+two children must also say 13. All four calls precede any further
+output because new slips go to the back. Only then can 21 arrive.
+
+## When does 21 arrive?
+
+Both deals reach 21 on the **eleventh call** in Opposite. That’s
+the earliest possible 21 after the catch under the second order,
+even if Alike may also visit 21. Count from release.
+
+With three or more helper turns before the catch, the catch comes
+on call nine or later. At least one call must intervene.
+
+With fewer than three, K contains at most one slip. Each slip in K
+gets a turn before the catch and it takes at least one turn from H
+to make any of them. A lone K caller can encounter different tables
+only by sitting at the extra 21 in Opposite, leaving no output there.
+Otherwise it leaves the same L on both sheets, at most one slip
+because a balance would spoil Alike’s silence.
+
+That slip cannot say 21 immediately. It sits at an empty table in
+Alike and therefore in Opposite too, by the same argument about 13
+above. Again we need the four calls from the fifth traveller’s line.
+Six original calls, four more and then 21 make at least eleven.
+
+The helper moved three calls to the other side of the catch.

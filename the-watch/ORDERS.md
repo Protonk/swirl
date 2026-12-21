@@ -12,6 +12,8 @@ Adam can change the commission. You can continue, amend or withdraw an order I l
 
 Give each player a way to obtain every observation they use. Account for hands, clocks, memory and comparisons. An experimenter can uncover both slips to check a prediction. What could the player see when the move was due?
 
+Ask how the pieces got there, too. When a replay lets you write down a disputed starting position, try to reach it by the moves you gave the player.
+
 Before spending a chance you can’t recover, record what you know, what you’re about to do and what that leaves untried. If the move can’t wait, act on the evidence you have and enter it as soon as you can. A replay can show what another order would have done. Keep it separate from what happened.
 
 An error can be cheaper to settle than the question it interrupts. You can give a line another look, change its direction, go back to an earlier result or let it go. Name the work that waits while you do. Preserve an objection in terms its author could test, even when you decide against it.

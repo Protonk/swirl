@@ -7,16 +7,23 @@ import unittest
 from swirl.freehand import Paper, call
 from swirl.glider import opening
 
+EXPERIMENT = Path(__file__).resolve().parents[1] / "notes/sixth-caller/check.py"
+
 
 class FreehandTests(unittest.TestCase):
     def test_clerk_and_stack(self):
-        experiment = Path(__file__).resolve().parents[1] / "notes/sixth-caller/check.py"
-        run = runpy.run_path(str(experiment))["run"]
+        run = runpy.run_path(str(EXPERIMENT))["run"]
         for turned in (False, True):
             clerk, stack = run(turned, True), run(turned, False)
             self.assertEqual(clerk[:2], stack[:2])
             self.assertEqual(clerk[1], [8, 8, 13, 13] + ([68, 107] if turned else [13, 13]))
             self.assertEqual((clerk[2], stack[2]), (None, None) if turned else (21, 68))
+
+    def test_one_between(self):
+        play = runpy.run_path(str(EXPERIMENT))["one_between"]
+        common = [8, 8, 11, 13, 13, 11, 11]
+        self.assertEqual(play(False), (common + [13, 13, 64, 21, 67], [(9, 13), (11, 21)]))
+        self.assertEqual(play(True), (common + [68, 64, 21, 107], [(10, 21), (11, 107)]))
 
     def test_two_tables_of_each_age(self):
         old = (21, (21, 13))
