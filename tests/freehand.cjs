@@ -20,6 +20,25 @@ const start=table(P.blank());
 const both=stroke(start,[5n,5n,4n,3n,3n,4n,5n]);
 assert.deepEqual(slips(both),[[5n,3n],[3n,5n]]);
 assert.deepEqual(start,table(P.blank()));
+// A triangle supplies a sum for the last stretch only. The same pure
+// draft is used for the visible pencil and the released pieces.
+for (const [path,target,expected,aimed] of [
+  [[5n,13n],13n,[[5n,8n]],true],
+  [[8n,13n],13n,[[8n,5n]],true],
+  [[8n,13n],null,[[8n,13n]],false],
+  [[5n,8n,3n,13n],13n,[[5n,8n],[8n,3n],[3n,10n]],true],
+  [[5n,13n],11n,[[5n,6n]],true],
+  [[8n],9n,[[8n,1n]],true],
+  [[5n,10n],10n,[[5n,10n]],false],
+  [[13n,8n],8n,[[13n,8n]],false],
+]) {
+  const copy=path.slice();
+  const draft=P.draft(path,500,target);
+  assert.equal(draft.aimed,aimed);
+  assert.deepEqual(draft.pieces.map(p=>p.pair),expected);
+  assert.deepEqual(P.write(P.blank(),path,500,target).queue,draft.pieces);
+  assert.deepEqual(path,copy);
+}
 for (const turned of [false,true]) {
   const other=both.queue[1];
   let field=turned ? P.release(P.lift(both,other),other,20,true) : both;
@@ -38,9 +57,11 @@ for (const turned of [false,true]) {
 // The same half of a glider can be finished on another sheet. No move
 // occurs during the wait, however long it lasts.
 const half=calls(stroke(start,[5n,8n],20),1);
+assert.deepEqual(calls(P.write(start,[5n,13n],20,13n),1),half);
 assert.equal(P.call(half),null);
 assert.equal(P.pack(half),'#1/13.500.13.8//6,1');
 const here=calls(stroke(saved(half),[8n,5n],990),1);
+assert.deepEqual(calls(P.write(saved(half),[8n,13n],990,13n),1),here);
 assert.deepEqual(here,calls(both,4));
 assert.deepEqual(slips(calls(stroke(half,[5n,8n]),1)),[[39n,29n]]);
 // Opposite sides alone are not enough. The column sums must agree.

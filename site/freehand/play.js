@@ -23,7 +23,10 @@
       if (hand.piece) {
         const p=hand.piece;
         lines.push(p.pair ? '('+p.pair.map(short).join(', ')+')' : 'Table at '+short(p.n));
-      } else if (hand.path) lines.push(hand.path.slice(-4).map(short).join(' → '));
+      } else if (hand.draft) {
+        lines.push(hand.draft.pieces.slice(-3).map(p=>p.pair ?
+          '('+p.pair.map(short).join(', ')+')' : 'Table at '+short(p.n)).join('　'));
+      }
     }
     let message=lines.join('　') || notice;
     if (!message && moving) message='Drag to move. Pinch to zoom.';
@@ -126,8 +129,10 @@
     marks=Scale.marks(view,ink.h);
     if (!step && field.queue.length) step=Paper.call(field);
     const t=animate ? Scale.clamp((elapsed-.17)/.82,0,1) : 0;
-    route=ink.draw({field,view,marks,hands:[...hands.values()],hover:cursor?.n ?? hover,
+    const pencil=!moving && !hands.size && (cursor ? {x:ink.w/2,y:cursor.y,keyboard:true} : hover);
+    route=ink.draw({field,view,marks,hands:[...hands.values()],pencil,
                     step,progress:t*t*(3-2*t),echoes,opening:animate ? opening : null});
+    if (!moving && !hands.size) canvas.style.cursor=hover && ink.hit(hover.x,hover.y) ? 'grab' : '';
     if (field.queue.length || echoes.length || opening) request();
   }
   function tick(now) {
@@ -161,15 +166,16 @@
   function start(id,x,y,pan) {
     hover=notice=null;
     const hit=pan || id==='keys' ? null : ink.hit(x,y);
-    const hand={x,y,startX:x,startY:y,time:performance.now(),pan};
+    const hand={x,y,startX:x,startY:y,time:performance.now(),pan,keyboard:id==='keys'};
     if (hit) {
       beginEdit();
       hand.piece=hit.piece;
       if (hit.piece===field.queue[0]) hand.elapsed=elapsed;
       setField(holds.take(field,hit.piece));
     } else if (!pan) {
-      hand.path=[nearest(y).n];
-      hand.points=[[x,y]];
+      hand.path=[(hand.keyboard ? nearest(y) : ink.origin(x,y,marks)).n];
+      hand.lane=ink.lane(x);
+      hand.draft=Paper.draft(hand.path,hand.lane);
     }
     hands.set(id,hand);
     if (pan) anchor();
@@ -183,6 +189,7 @@
   }
   function anchor() { gesture={view,...measure()}; }
   function drag(hand,x,y) {
+    const changed=x!==hand.x || y!==hand.y;
     hand.x=x; hand.y=y;
     if (Math.hypot(x-hand.startX,y-hand.startY)>8) hand.dragged=true;
     if (hand.pan) {
@@ -190,13 +197,16 @@
       view=Scale.move(gesture.view,ink.h,gesture.mid,mid,span/gesture.span);
       follow=false;
       marks=Scale.marks(view,ink.h);
-    } else if (hand.path) {
+    } else if (hand.path && changed) {
       const n=nearest(y);
       const last=hand.path[hand.path.length-1];
       // Cross the midpoint decisively before adding a turn.
       if (Math.abs(n.y-y)+4<Math.abs(ink.y(last)-y)) Paper.extend(hand.path,n.n);
-      if (hand.points.length>=300) hand.points.shift();
-      hand.points.push([x,y]);
+      // A table names an exact sum, even if it lies between marks.
+      // Keep the last observed aim if the pen stays still and a second
+      // hand lifts the table. The slip calls its number regardless.
+      hand.target=hand.keyboard ? null : ink.aim(x,y);
+      hand.draft=Paper.draft(hand.path,hand.lane,hand.target?.piece.n ?? null);
     }
   }
   function finish(id,cancel=false) {
@@ -216,7 +226,7 @@
       }
     } else if (!cancel) {
       beginEdit();
-      setField(Paper.write(field,hand.path,ink.lane(hand.startX)));
+      setField(Paper.write(field,hand.path,hand.lane,hand.target?.piece.n ?? null));
     }
     if (!hands.size) {
       holds.forget();
@@ -249,9 +259,10 @@
     const hand=hands.get(e.pointerId);
     if (!hand) {
       if (!moving && !hands.size && e.pointerType==='mouse') {
-        const {x,y}=point(e);
-        hover=nearest(y).n;
-        canvas.style.cursor=ink.hit(x,y) ? 'grab' : '';
+        const keyboard=cursor!==null;
+        cursor=null;
+        hover=point(e);
+        if (keyboard) caption();
         paint();
       }
       return;
@@ -269,6 +280,7 @@
     if (!hand) return;
     const {x,y}=point(e);
     drag(hand,x,y);
+    if (e.pointerType==='mouse' && !moving && x>=0 && x<=ink.w && y>=0 && y<=ink.h) hover={x,y};
     finish(e.pointerId);
   });
   for (const type of ['pointercancel','lostpointercapture']) {
@@ -304,7 +316,7 @@
   mode.onclick=()=>{
     moving=!moving;
     canvas.style.cursor='';
-    cursor=null;
+    cursor=hover=null;
     controls();
     paint();
   };

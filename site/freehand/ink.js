@@ -11,6 +11,7 @@ class Ink {
     this.canvas=canvas;
     this.g=canvas.getContext('2d');
     this.hits=[];
+    this.feet=[];
     this.resize();
   }
   resize() {
@@ -38,18 +39,48 @@ class Ink {
     }
     return found;
   }
-  guide(marks,selected,hover) {
+  // Use the actual outline for the sum shortcut, not the generous
+  // grab radius or the guest's loose thread on a different row.
+  aim(x,y) {
+    let found=null, best=Infinity;
+    for (const point of this.hits) {
+      if (point.piece.pair) continue;
+      const dy=y-point.y, dx=Math.abs(x-point.x), r=this.r;
+      const width=r*Scale.clamp((dy/r+1.18)/1.74,0,1);
+      const distance=Math.hypot(dx,dy);
+      if (dy>=-1.18*r-3 && dy<=.56*r+3 && dx<=width+3 && distance<best) {
+        found=point;
+        best=distance;
+      }
+    }
+    return found;
+  }
+  origin(x,y,marks) {
+    let found=null, best=Math.max(8,this.r*.7);
+    for (const foot of this.feet) {
+      const d=Math.hypot(x-foot.x,y-foot.y);
+      if (d<best) { found=foot; best=d; }
+    }
+    return found || Scale.nearest(marks,y);
+  }
+  guide(marks,selected,hover,extra) {
     const {g,w,margin}=this;
-    g.font=Scale.clamp(w*.046,15,22)+'px Georgia,serif';
+    const font=Scale.clamp(w*.046,15,22);
+    g.font=font+'px Georgia,serif';
     g.textAlign='center';
     g.textBaseline='middle';
     const count=Math.max(6,Math.round((w-margin*2)/17));
-    for (const m of marks) {
+    const numbers=new Set(marks.map(m=>m.n));
+    const added=[...extra].filter(n=>!numbers.has(n)).map(n=>({n,y:this.y(n)}))
+      .filter(m=>m.y>=0 && m.y<=this.h);
+    for (const m of marks.concat(added)) {
       const on=selected.has(m.n);
       g.globalAlpha=1;
       g.fillStyle=on ? '#fff' : m.n===hover ? '#e4e4df' : m.major ? '#a3a39e' : '#73736f';
       const text=m.n<100000n ? String(m.n) : m.major ? 'F'+m.index : Ink.short(m.n);
-      g.fillText(text,margin*.85,m.y,margin*1.5);
+      if (!numbers.has(m.n) || !added.some(a=>Math.abs(a.y-m.y)<font)) {
+        g.fillText(text,margin*.85,m.y,margin*1.5);
+      }
       g.globalAlpha=on ? .47 : m.major ? .24 : .17;
       for (let j=0;j<=count;j++) {
         const x=margin*1.75+(w-margin*2.3)*j/count;
@@ -74,27 +105,33 @@ class Ink {
   }
   // The dot takes the side of the larger entry. The free end stays on
   // the smaller entry's row, even between marks or while the table is held.
+  foot(x,pair,r=this.r) {
+    const dx=Ink.side(pair)*r;
+    const n=pair[0]<pair[1] ? pair[0] : pair[1];
+    return {x:Scale.clamp(x+dx*2.65,3,this.w-3),y:this.y(n),n};
+  }
   guest(x,y,pair,r=this.r) {
     if (!pair) return null;
     const dx=Ink.side(pair)*r;
     const dot={x:x+dx*.36,y:y+r*.13};
-    const lower=pair[0]<pair[1] ? pair[0] : pair[1];
-    const foot={x:Scale.clamp(x+dx*2.65,3,this.w-3),y:this.y(lower)};
-    this.thread(foot,dot,false,.82);
+    this.thread(this.foot(x,pair,r),dot,false,.82);
     return dot;
   }
-  triangle(x,y,dot,r=this.r) {
+  triangle(x,y,dot,r=this.r,outline=null) {
     const g=this.g;
     g.beginPath();
     g.moveTo(x,y-r*1.18);
     g.lineTo(x-r,y+r*.56);
     g.lineTo(x+r,y+r*.56);
     g.closePath();
-    g.fillStyle='#090909';
-    g.fill();
+    if (outline===null) {
+      g.fillStyle='#090909';
+      g.fill();
+    } else g.globalAlpha=outline;
     g.strokeStyle='#f7f7ef';
     g.lineWidth=1.5;
     g.stroke();
+    g.globalAlpha=1;
     if (dot) this.light(dot.x,dot.y,r*.193);
   }
   // A silk wing to a reachable table, a narrower thread in open space.
@@ -149,14 +186,17 @@ class Ink {
       }
     }
   }
-  draw({field,view,marks,hands,hover,step,progress,echoes,opening}) {
+  pencilTable(piece,rows,strength) {
+    const point={x:this.x(piece.lane),y:this.y(piece.n)};
+    this.place(rows,point);
+    this.triangle(point.x,point.y,null,this.r,strength);
+  }
+  draw({field,view,marks,hands,pencil,step,progress,echoes,opening}) {
     const {g,w,h,r}=this;
     this.view=view;
     this.hits=[];
+    this.feet=[];
     g.clearRect(0,0,w,h);
-    const selected=new Set(hands.flatMap(hand=>hand.path || []));
-    for (const t of field.tables) selected.add(t.n);
-    this.guide(marks,selected,hover);
     const seats=new Map(), desk=new Map();
     const rows=new Map();
     for (const t of field.tables) {
@@ -164,8 +204,17 @@ class Ink {
       if (t===opening?.made) point.y=Ink.mix(this.y(opening.seat.n),point.y,opening.t);
       this.place(rows,point);
       desk.set(t,point);
+      if (t.guest) this.feet.push(this.foot(point.x,t.guest));
       if (!seats.has(t.n)) seats.set(t.n,point);
     }
+    const extra=new Set(hands.flatMap(hand=>hand.draft?.pieces.flatMap(p=>p.pair || [p.n]) || []));
+    const selected=new Set(extra);
+    for (const t of field.tables) selected.add(t.n);
+    const hover=pencil ? (pencil.keyboard ? Scale.nearest(marks,pencil.y) :
+      this.origin(pencil.x,pencil.y,marks)).n : null;
+    if (hover!==null) extra.add(hover);
+    this.guide(marks,selected,hover,extra);
+    const tableRows=new Map([...rows].map(([y,slots])=>[y,new Set(slots)]));
     for (const trail of echoes) {
       this.thread({x:trail.x,y:this.y(trail.from)}, {x:trail.end,y:this.y(trail.to)},false,trail.strength);
     }
@@ -206,29 +255,34 @@ class Ink {
       this.light(light.x,light.y);
       this.hits.push(light);
     }
+    // Preview the pieces themselves using the same spacing and side
+    // as the real queue. Retracing a lane makes another light rather
+    // than painting over the first. Nothing here enters the hit map.
     for (const hand of hands) {
       if (hand.piece) {
         const {piece,x,y}=hand;
         if (piece.pair) this.light(x,y,r*.35);
         else this.triangle(x,y,this.guest(x,y,piece.guest,r*1.24),r*1.24);
-      } else if (hand.path) {
-        const {path,x,y}=hand;
-        const end={x,y:this.y(path[path.length-1])};
-        let prev={x:hand.startX,y:this.y(path[0])};
-        for (let i=1;i<path.length;i++) {
-          const pt={x:Ink.mix(hand.startX,x,i/(path.length-1)),y:this.y(path[i])};
-          this.thread(prev,pt,false,.82);
-          prev=pt;
+      } else if (hand.draft) {
+        const {pieces,aimed}=hand.draft;
+        for (const [i,piece] of pieces.entries()) {
+          if (!piece.pair) {
+            this.pencilTable(piece,tableRows,.76);
+            continue;
+          }
+          const pos=this.free(piece,seats);
+          this.place(rows,pos);
+          const low=piece.pair[0]+piece.pair[1]-Paper.high(piece.pair);
+          this.thread({x:this.x(piece.lane),y:this.y(low)},pos,false,.68);
+          const target=aimed && i===pieces.length-1 ?
+            desk.get(hand.target.piece) || {x:hand.target.x,y:this.y(hand.target.piece.n)} : pos.target;
+          if (target) this.thread(target,pos,true,.78);
+          this.light(pos.x,pos.y);
         }
-        if (path.length===1) this.triangle(end.x,end.y,null);
-        else this.light(end.x,end.y);
-        g.strokeStyle='#efefef66';
-        g.lineWidth=.85;
-        g.beginPath();
-        for (const [px,py] of hand.points) g.lineTo(px,py);
-        g.lineTo(x,y);
-        g.stroke();
       }
+    }
+    if (pencil && (pencil.keyboard || !this.hit(pencil.x,pencil.y))) {
+      this.pencilTable({n:hover,lane:this.lane(pencil.x)},tableRows,.4);
     }
     return route;
   }

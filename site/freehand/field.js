@@ -51,11 +51,25 @@ const Paper = ((flight) => {
     if (i>0 && (n>path[i])===(path[i]>path[i-1])) path[i]=n;
     else path.push(n);
   }
-  function write(field,path,lane) {
-    if (path.length===1) return put(field,table(path[0],lane));
-    const queue = field.queue.slice();
-    for (let i=1;i<path.length;i++) queue.push(slip([path[i-1],path[i]],lane));
-    return {...field,queue};
+  // A triangle can name the sum of the last slip instead of its second
+  // entry. Keep the turns of the actual stroke, not of the inferred pair.
+  function draft(path,lane,target=null) {
+    const pieces=[];
+    if (!path.length) return {pieces,aimed:false};
+    const start=path[path.length-2] ?? path[0];
+    const addend=target===null ? 0n : target-start;
+    const aimed=addend>0n && addend!==start;
+    const end=aimed ? addend : path[path.length-1];
+    if (path.length===1 && !aimed) return {pieces:[table(end,lane)],aimed};
+    for (let i=1;i<path.length-1;i++) pieces.push(slip([path[i-1],path[i]],lane));
+    pieces.push(slip([start,end],lane));
+    return {pieces,aimed};
+  }
+  function write(field,path,lane,target=null) {
+    const {pieces}=draft(path,lane,target);
+    if (!pieces.length) return field;
+    if (!pieces[0].pair) return put(field,pieces[0]);
+    return {...field,queue:field.queue.concat(pieces)};
   }
 
   function call(field) {
@@ -122,6 +136,6 @@ const Paper = ((flight) => {
     if (view.length!==2 || !(centre>=2 && centre<=320000 && zoom>=.25 && zoom<=1024)) bad();
     return {field:{tables,queue},view:{centre,zoom}};
   }
-  return {blank,home,high,at,lift,release,Holds,extend,write,call,pack,unpack};
+  return {blank,home,high,at,lift,release,Holds,extend,draft,write,call,pack,unpack};
 })(typeof module!=='undefined' ? require('../glider/flight.js') : Flight);
 if (typeof module!=='undefined') module.exports = Paper;

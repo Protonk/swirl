@@ -14,7 +14,11 @@ On their sheet, a stroke from 8 to 5 says 13 and brings (8, 13). The guests beco
 
 ## A stroke
 
-Start at a number, turn as often as you like and lift. Every stretch in one direction writes an ordered pair. Drawing from 5 down through 3 and back up to 5 writes (5, 3) and (3, 5). Staying at 5 makes (5, 5), a table. You can write with several fingers at once. Each stroke enters in one piece, in the order you lift your fingers.
+Move the pencil over empty paper to see the outline of the table a tap would leave. Start at a number, turn as often as you like and lift. Each stretch in one direction draws an ordered pair as a thread and a light. Drawing from 5 down through 3 and back up to 5 draws (5, 3) and (3, 5). Staying at 5 makes (5, 5), a table. The outlined table or the lights are visible before you lift. You can write with several fingers at once. Each stroke enters in one piece, in the order you lift your fingers.
+
+You can finish the last stretch on the outline of a table. Draw from 5 into the triangle at 13 and the pencil draws (5, 8), with its first call directed towards 13. Start at 8 and draw to that same triangle to write (8, 5). Ending on blank paper beside it writes (8, 13) as usual. The rule uses the actual table's number minus the last turn's number as the second entry. A nonpositive or equal entry would give no such traveller, so the pencil shows the ordinary snapped stroke in those cases. The earlier turns are unchanged. Where the inferred number falls between the ruler's marks, its own number appears during the stroke. A guest's exposed thread end is also an exact starting number, even between marks.
+
+The pencil records the target number as the hand reaches the triangle. If someone lifts that table while the hand stays still, the slip still calls the number already shown. Moving the pencil off the triangle goes back to the ordinary stroke. The first call goes to the oldest table then available at the number, if any.
 
 Touch a light to pick it up. A short tap turns it over. Hold it longer to give someone else a turn. A table takes its guest along when lifted. Everything you put back goes to the back of its line. A brief tap on a table or an interrupted hold restores the old position if nobody has called in the meantime. Once a call has been made, the returning piece goes to the back.
 
@@ -34,7 +38,7 @@ A table made at an occupied number goes behind every table already there. Leave 
 
 Copy link records the last completed position and the view in the address after the #. It leaves behind the undo list, the recent calls and the ink of journeys already made. A traveller partway to a meeting starts that move again. Each copy can continue on its own. Links are limited to 65,536 characters in the fragment. A file link works where the same checkout is available. To transfer the position to another checkout, keep the part beginning with #.
 
-[The ruler](../site/freehand/ruler.js) spaces Fibonacci numbers equally, beginning with F2 = 1. Zooming in subdivides the gaps with integer marks. The drawn distance inside a gap is rounded down to a billionth of the interval. The pen picks the closest visible mark and allows four pixels of difference before changing marks. At six digits the ruler labels Fibonacci numbers by index. Long calls show their first and last two digits. The [drawing](../site/freehand/ink.js) threads a light to a table within its next two calls, if one exists. A later hand or an earlier arrival can change that meeting.
+[The ruler](../site/freehand/ruler.js) spaces Fibonacci numbers equally, beginning with F2 = 1. Zooming in subdivides the gaps with integer marks. The drawn distance inside a gap is rounded down to a billionth of the interval. The pen picks the closest visible mark and allows four pixels of difference before changing marks. At six digits the ruler labels Fibonacci numbers by index. Long calls show their first and last two digits. [The field's draft](../site/freehand/field.js) makes the same pieces for the live pencil and for release. The draft remains outside the field until the hand lifts. The [drawing](../site/freehand/ink.js) threads a light to a table within its next two calls, if one exists. A later hand or an earlier arrival can change that meeting.
 
 Run `node tests/freehand.cjs` for [the checks](../tests/freehand.cjs).
 

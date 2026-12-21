@@ -29,9 +29,19 @@ async function exercise(browser) {
     document.addEventListener('DOMContentLoaded',()=>{
       if (typeof Ink==='undefined') return;
       const draw=Ink.prototype.draw;
+      const triangle=Ink.prototype.triangle, light=Ink.prototype.light;
+      Ink.prototype.triangle=function(x,y,dot,r,outline) {
+        window.inked.triangles.push({x,y,outline});
+        return triangle.apply(this,arguments);
+      };
+      Ink.prototype.light=function(x,y,r) {
+        window.inked.lights.push({x,y});
+        return light.apply(this,arguments);
+      };
       Ink.prototype.draw=function(state) {
         window.drawing=state;
         window.pen=this;
+        window.inked={triangles:[],lights:[]};
         return draw.call(this,state);
       };
     });
@@ -54,6 +64,12 @@ async function exercise(browser) {
     const {x,y}=pen.hits[i], box=pen.canvas.getBoundingClientRect();
     return {x:box.x+x,y:box.y+y,id:1};
   },i);
+  const foot=()=>page.evaluate(()=>{
+    const {x,y}=pen.feet[0], box=pen.canvas.getBoundingClientRect();
+    return {x:box.x+x,y:box.y+y,id:1};
+  });
+  const draft=()=>page.evaluate(()=>drawing.hands[0].draft.pieces.map(p=>p.pair?.map(Number) || [Number(p.n)]));
+  const queue=()=>page.evaluate(()=>drawing.field.queue.map(p=>p.pair.map(Number)));
   async function write(numbers,x) {
     await touch('Start',await point(numbers[0],x));
     for (const n of numbers.slice(1)) await touch('Move',await point(n,x));
@@ -61,6 +77,123 @@ async function exercise(browser) {
   }
 
   await open(url);
+  // Hover and draw show what release would write, without changing the field.
+  await page.locator('canvas').focus();
+  await page.keyboard.press('ArrowUp');
+  assert.ok(await page.evaluate(()=>drawing.pencil.keyboard));
+  let pt=await point(3,.25);
+  await page.mouse.move(pt.x,pt.y);
+  assert.ok(await page.evaluate(()=>!drawing.pencil.keyboard));
+  assert.ok(await page.evaluate(()=>!document.querySelector('#readout').textContent.includes('Enter')));
+  assert.deepEqual(await page.evaluate(()=>inked.triangles.map(t=>t.outline)),[.4]);
+  assert.ok(await page.evaluate(()=>Math.abs(inked.triangles[0].y-pen.y(3n))<1));
+  await page.mouse.down();
+  assert.deepEqual(await draft(),[[3]]);
+  assert.deepEqual(await page.evaluate(()=>inked.triangles.map(t=>t.outline)),[.76]);
+  await page.mouse.up();
+  assert.equal(await page.evaluate(()=>drawing.field.tables[0].n),3n);
+
+  await button('clear');
+  await page.locator('canvas').focus();
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('Enter');
+  pt=await point(1,.2);
+  await page.mouse.move(pt.x,pt.y);
+  assert.ok(await page.evaluate(()=>drawing.hands[0].keyboard));
+  assert.deepEqual(await draft(),[[13]]);
+  await page.keyboard.press('Escape');
+  assert.equal(await field(),'#1///6,1');
+
+  await button('clear');
+  await touch('Start',await point(5,.3));
+  await touch('Move',await point(8,.3));
+  assert.deepEqual(await draft(),[[5,8]]);
+  assert.equal(await page.evaluate(()=>inked.lights.length),1);
+  await touch('Move',await point(5,.3));
+  await page.waitForFunction(()=>drawing.hands[0].path.length===3,null,{polling:25});
+  await touch('Move',await point(8,.3));
+  await page.waitForFunction(()=>drawing.hands[0].path.length===4,null,{polling:25});
+  assert.deepEqual(await draft(),[[5,8],[8,5],[5,8]]);
+  assert.equal(await page.evaluate(()=>new Set(inked.lights.map(p=>p.x)).size),3);
+  assert.equal(await field(),'#1///6,1');
+  await touch('End');
+  assert.deepEqual(await queue(),[[5,8],[8,5],[5,8]]);
+  await button('undo');
+  assert.equal(await field(),'#1///6,1');
+
+  // Draw into a real triangle to name the call, rather than the second
+  // entry. The actual table stays on the paper until a caller arrives.
+  await write([13]);
+  await touch('Start',await point(5,.25));
+  await touch('Move',await hit(0));
+  assert.deepEqual(await draft(),[[5,8]]);
+  assert.equal(await field(),'#1/13.500//6,1');
+  await touch('End');
+  assert.deepEqual(await queue(),[[5,8]]);
+  await advance(1150);
+  assert.equal(await field(),'#1/13.500.13.8//6,1');
+
+  await touch('Start',await foot());
+  await touch('Move',await hit(0));
+  assert.deepEqual(await draft(),[[8,5]]);
+  assert.equal(await field(),'#1/13.500.13.8//6,1');
+  await touch('End');
+  assert.deepEqual(await queue(),[[8,5]]);
+  await advance(1150);
+  assert.equal(await field(),'#1/21.500/8.5.500,5.8.500/6,1');
+
+  await page.goto(url+'#1/13.500.13.8//6,1');
+  await page.waitForFunction(()=>Paper.pack(drawing.field)==='#1/13.500.13.8//6,1',null,{polling:25});
+  await write([8,13],.8);
+  assert.deepEqual(await queue(),[[8,13]]);
+
+  // Between-mark labels remain exact when the target or the loose end
+  // is the visible number. Invalid aims leave the usual stroke intact.
+  await page.goto(url+'#1/11.500//6,1');
+  await page.waitForFunction(()=>Paper.pack(drawing.field)==='#1/11.500//6,1',null,{polling:25});
+  await touch('Start',await point(5,.3));
+  await touch('Move',await hit(0));
+  assert.deepEqual(await draft(),[[5,6]]);
+  await touch('End');
+  assert.deepEqual(await queue(),[[5,6]]);
+
+  await page.goto(url+'#1/13.500.13.9//6,1');
+  await page.waitForFunction(()=>Paper.pack(drawing.field)==='#1/13.500.13.9//6,1',null,{polling:25});
+  await touch('Start',await foot());
+  await touch('Move',await hit(0));
+  assert.deepEqual(await draft(),[[9,4]]);
+  await touch('End');
+  assert.deepEqual(await queue(),[[9,4]]);
+
+  await page.goto(url+'#1/16.500//6,1');
+  await page.waitForFunction(()=>Paper.pack(drawing.field)==='#1/16.500//6,1',null,{polling:25});
+  await touch('Start',await point(8,.3));
+  await touch('Move',await hit(0));
+  assert.ok(await page.evaluate(()=>!drawing.hands[0].draft.aimed));
+  const ordinary=await draft();
+  await touch('End');
+  assert.deepEqual(await queue(),ordinary);
+
+  // Another hand may lift the triangle during a draft. A stationary
+  // pen retains the call it already showed, even when that table is gone.
+  await page.goto(url+'#1/13.500//6,1');
+  await page.waitForFunction(()=>Paper.pack(drawing.field)==='#1/13.500//6,1',null,{polling:25});
+  const target=await hit(0), other={...target,x:target.x+5,id:2};
+  await touch('Start',await point(5,.25));
+  await touch('Move',target);
+  await page.waitForFunction(()=>drawing.hands[0].draft.aimed,null,{polling:25});
+  await touch('Start',target,other);
+  await page.waitForFunction(()=>drawing.hands.length===2 && !drawing.field.tables.length,null,{polling:25});
+  assert.deepEqual(await draft(),[[5,8]]);
+  await touch('End',target);
+  await page.waitForFunction(()=>drawing.hands.length===1,null,{polling:25});
+  assert.deepEqual(await queue(),[[5,8]]);
+  await advance(1150);
+  assert.deepEqual(await queue(),[[13,8]]);
+  await touch('End');
+  assert.equal(await page.evaluate(()=>drawing.field.tables.length),1);
+
+  await button('clear');
   // No history or animation on these sheets. Each combination of side
   // and smaller entry should leave different ink, even between marks.
   const portraits=new Set();
