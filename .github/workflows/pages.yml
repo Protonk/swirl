@@ -15,6 +15,7 @@ on:
       - 'tests/thirteen.cjs'
       - 'tests/test_glider.py'
       - 'tests/glider.cjs'
+      - 'tests/freehand.cjs'
       - 'swirl/glider.py'
       - 'swirl/openwork.py'
       - 'swirl/tables.py'
@@ -59,6 +60,11 @@ jobs:
           python3 -m unittest -v tests.test_glider
           node tests/glider.cjs
           node --check site/glider/watch.js
+      - name: Check the paper and the handoff
+        run: |
+          node tests/freehand.cjs
+          node --check site/freehand/ink.js
+          node --check site/freehand/play.js
       - name: Check the sky and publish the portable copy
         run: |
           python3 -m unittest -v tests.test_ant_sky

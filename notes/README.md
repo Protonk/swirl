@@ -20,6 +20,7 @@ Choose something to take away. Each row gives a game and somewhere to look under
 | [Tables and travellers](https://protonk.github.io/swirl/tables.html) | Stay behind after the last meeting at a table. | [One more guest at 55](TABLES.md) |
 | [Thirteen, thirteen](../site/thirteen/index.html) | Exchange two callers at thirteen. Which table keeps going? | [The two roads](THIRTEEN.md) |
 | [Glider](../site/glider/index.html) | Turn one slip over. What is the fifth call? | [Four calls to move one place](GLIDER.md) |
+| [Freehand](../site/freehand/index.html) | Leave someone half a glider. | [The paper](FREEHAND.md) |
 | [Torus and Klein bottle](https://protonk.github.io/swirl/pencil.html) | When does the pencil meet its own mark? | [A sign under erasure](IN-PASSING.md) |
 | [A fifth point](../figures/five-returns/index.html) | Move one point across a road and repeat the walk. | [The roads](../figures/five-returns/README.md) and [the dials](../figures/five-returns/DIALS.md) |
 | [A sixth point](../figures/five-returns/index.html#six) | Keep the outer five fixed. Which walk stays put? | [Six points](../figures/five-returns/SIX.md) and [the offline pencils](../figures/five-returns/passing/README.md) |

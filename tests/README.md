@@ -20,6 +20,10 @@ For [Thirteen, thirteen](../notes/THIRTEEN.md), run `python3 -m unittest -v test
 
 For [Glider](../notes/GLIDER.md), run `python3 -m unittest -v tests.test_glider` and `node tests/glider.cjs`. Check four calls from each of 2,048 successive positions and two periods for 780 starting pairs. Compare both openings in the browser arithmetic and Python for 512 calls, then follow the drawing coordinates for 4,000 calls each.
 
+For [Freehand](../notes/FREEHAND.md), run `node tests/freehand.cjs`. Compare both flights with Glider for 512 calls apiece, round-trip the positions through links, seat guests at stacked tables, and vary both guests’ smaller entries at tables from 3 through 32. Check the first 2,046 Fibonacci addresses starting at F2 and sample the ruler at eight screen heights.
+
+With Playwright and its Chromium browser installed, `node tests/freehand-browser.cjs` drives the local page by touch. The [browser check](freehand-browser.cjs) opens a saved link on a fresh page, picks up pieces mid-call, cancels a hold, draws with two fingers and pinches the ruler.
+
 For [the torus and the Klein bottle](../notes/IN-PASSING.md), run `node tests/trace.cjs`. The [checks](trace.cjs) follow both directions from all six seatings, then compare the two joins on samples along the moving pencil.
 
 For [In Passing](../notes/QUARTET.md), run `node tests/quartet.cjs`. The [checks](quartet.cjs) trace all the turns for three through six points, check the shared roads and the refined meshes, and follow the pencils through the common return at 120 moves.

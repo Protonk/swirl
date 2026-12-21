@@ -19,6 +19,8 @@ Now let me start with one more slip, `(1, 1)`. It can't make a single move. I'll
 
 [Play together](figures/after-you/index.html?raw=1) · [Try it on paper](notes/AFTER-YOU.md) · [Take the next deal](welcome/README.md)
 
+[Freehand](site/freehand/index.html) · Draw on the paper or [leave someone half a glider](notes/FREEHAND.md).
+
 ## Watch
 
 [Glider](https://protonk.github.io/swirl/glider/) · Two travellers and a table move one place together every four calls. Turn one slip over.
