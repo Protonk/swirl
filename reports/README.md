@@ -3,6 +3,7 @@
 For a first game, start at [Take the next deal](../welcome/README.md). The reports include worked answers.
 
 * [Run a flight](flight/README.md) gives the reader desk, order assignments, optional reminders and scoring procedure.
+* [Who signs for two pennies?](board-01/README.md) follows one Sol reader through the stations, a live Astra board and the first order on duty. The candidate gets to examine the examiner.
 * [A meeting at forty-five](fable-06/README.md) asks Fable what the slips can arrange for themselves. Two calculations that sound alike can build a table for the very number they never get to say.
 * [No village is a moment](fable-05/README.md) gives a mathematician and a physicist the same post. Five comparisons at one door recover a relation between marks two villages apart.
 * [A letter from the other end of time](fable-04/README.md) brings two fresh Fable visitors to the circles and the chairs. One recovers about four binary places in a trial. The other lets Alice write to Dido out of a childhood that Dido has yet to reach.

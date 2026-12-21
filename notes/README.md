@@ -60,6 +60,7 @@ Choose something to take away. Each row gives a game and somewhere to look under
 | [Take the next deal](../welcome/README.md) | Give Dido one penny and no cards she can see. | [Dido deals](../papers/dido-deals/dido-deals.md) and [the counterfactuals](../swirl/counterfactuals.py) |
 | [The first notebook](NOTEBOOK.md) | Count reds, bend a ruler, or listen to an echo twice. | [First pass](FIRST-PASS.md#reproduce-the-first-pass), [the eighth bird](FIRST-PASS.md#the-eighth-bird) and [primes](FIRST-PASS.md#what-can-dido-know-about-a-prime) |
 | [Hold the tape still](SAMPLING.md) | Lose nine letters in ten. Then let zeros travel at their own rate. | [The post that manufactures a penny](../reports/fable-01/post.md) |
+| [The third twenty-two](../reports/board-01/bell.md) | Ring when two decimal atoms meet inside one digit. Cover the dial except for a lamp that lights on 99. | [The two readers](../reports/board-01/bell.py) |
 | [In plain sight](../figures/bluff.html) | Take the queen. Ask a friend to split the search. | [The four pictures](../figures/in-plain-sight.md) |
 | [What the clock kept](../figures/tabanrng.html) | Give two nearly identical walks a finer dial. | [TABANRNG](../reports/tabanrng/README.md) |
 

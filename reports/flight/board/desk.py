@@ -24,7 +24,7 @@ SOURCES = {
     "underhand": ("c69eaa2eb7c180082600a93f8e328518caab34f1",
                   "paper/one-bit-is-all-you-need-and-you-aint-got-it.md",
                   [("## 12. The vacant place", "### Leaving"), ("## 15. The two cuts", "## 16.")]),
-    "BIDDER": ("46c652004073b6d53fc74ad1e406bb68db220571", "THE-OPEN-HEART.md", []),
+    "BIDDER": ("2ff8db236def2598c6f872064ba60fe8a5e525b9", "THE-OPEN-HEART.md", []),
 }
 ROUTE = (("landfall", "l1 l2 l3"), ("Martingale", "m1 m2"),
          ("underhand", "u1 u2 u3"), ("BIDDER", "b1 b2 b3"))
