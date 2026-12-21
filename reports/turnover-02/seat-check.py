@@ -25,3 +25,14 @@ for a in range(1, 13):
 assert len(seats) == 12 and min(map(min, seats)) == 7
 assert words == {13, *range(67, 73)}
 print(len(seats), "prepared seats. Opposite seventh words", sorted(words))
+
+stack = ((13, None), (13, (13, 8)), (13, None), (107, None))
+paper = Paper(stack, opening().queue)
+trace = []
+for tick in range(1, 12):
+    word, paper = call(paper)
+    trace.append(word)
+    if tick == 6:
+        assert (13, (13, 8)) in paper.tables
+assert trace == [8, 8] + [13]*8 + [21]
+print("Opposite with (13,8)", *trace)
