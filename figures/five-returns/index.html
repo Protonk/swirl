@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A fifth point · The roads · Swirl</title>
+<link rel="stylesheet" href="paper.css">
+<style>
+main{max-width:1200px;padding-top:clamp(20px,3vw,45px)}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.top a{font:17px Georgia,serif}
+.lede{max-width:82ch}
+.trials{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:23px 0}
+#more{margin-left:auto}
+.drawings{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding-top:13px;border-top:1px solid}
+figure>svg{height:clamp(250px,28vw,365px)}
+#boundary text,#network text{font:17px ui-monospace,monospace}
+#boundary .many{font-size:12px}
+#network .place{fill:var(--paper)}
+#network.movable{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#network.movable:active{cursor:grabbing}
+#dragHint{font-size:13px;color:var(--muted);margin:-4px 0 12px}
+#status{font:15px/1.5 ui-monospace,monospace}
+.controls{margin:12px 0 18px}
+#answer{font-size:clamp(19px,2vw,25px);font-family:Georgia,serif}
+#total{font:16px ui-monospace,monospace;color:var(--muted)}
+#log{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0 18px;min-height:43px}
+#log button{min-height:36px;min-width:32px;padding:4px;background:#eae9e3;border-color:transparent;
+  font:16px/1.25 ui-monospace,monospace}
+#log button[aria-current=true]{background:var(--red);color:white}
+#log button:hover{border-color:var(--ink)}
+#log span{font:16px ui-monospace,monospace}
+#rings{font:14px/1.6 ui-monospace,monospace;overflow:auto}
+#article{margin-block:12px 18px;max-width:76ch}
+@media(max-width:740px){
+  .drawings{gap:3%}button{font-size:14px;padding-inline:10px}
+  figure>svg{height:44vw}#status{font-size:13px}
+  .trials{gap:6px;margin:15px 0}#more{margin-left:0}
+  #network text,#boundary text{font-size:23px}
+  .drawings:has(#network:not(.movable)){display:block}
+  #network:not(.movable),.drawings:has(#network:not(.movable)) #boundary{height:78vw;max-height:340px}
+  #log{gap:3px}#log button{min-width:27px;min-height:32px}
+  .top a{font-size:15px}.top h1{font-size:clamp(29px,8vw,42px)}
+  .controls #answer{width:100%}#total{font-size:14px}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><h1>A fifth point</h1><a href="dials.html">The dials →</a></div>
+  <p class="lede" id="instruction">Look back along the road you came by. Take the next road widdershins. Reverse your sense of turning each time you travel.</p>
+  <div class="trials" role="group" aria-label="Arrange the stations">
+    <button data-trial="four">Square</button>
+    <button data-trial="five">Pentagon</button>
+    <button data-trial="inside">Two inside</button>
+    <button id="more">Nine stations</button>
+  </div>
+  <div class="drawings">
+    <figure>
+      <h2 id="roadTitle">Ten roads</h2>
+      <svg id="network" viewBox="0 0 360 320" role="img" aria-label="A traveller moves along one of the roads between numbered stations."></svg>
+    </figure>
+    <figure>
+      <h2 id="faceTitle">One boundary</h2>
+      <svg id="boundary" viewBox="0 0 360 320" role="img" aria-label="Every road appears twice around the boundaries. The current pair of sides is marked in red."></svg>
+    </figure>
+  </div>
+  <p id="dragHint"></p>
+  <div id="status"></div>
+  <div id="log" role="group" aria-label="Select a step of this walk"></div>
+  <div class="controls">
+    <div class="actions">
+      <button id="run">Play</button><button id="step">One step</button><button id="next">Next face</button><button id="reset">Reset</button>
+    </div>
+    <div id="answer"></div>
+    <div id="total"></div>
+  </div>
+  <div class="explanation">
+    <p id="article"></p>
+    <details>
+      <summary>How does a walk give us a surface?</summary>
+      <p>Put a road between each pair of stations. Crossings on the paper are not stations. At each end we know the order of the roads. On arrival we take the next one in the sense we carry. A complete return needs the same road, the same direction of travel and the same sense of turning.</p>
+      <p>Take one copy of each closed walk, counting a walk and its reverse together. Use that walk as the boundary of a disc. The same road appears on exactly two sides. Match them by their station numbers. Every station has one ring of neighbours, so the pieces around it make one disc too. This last step gives area to the walks.</p>
+      <p>The two red sides on the right are the same road. The moving point shows which visit we are watching. You can select a step from the line of numbers. With more than one face, the pencil moves to a fresh starting road when it finishes a boundary.</p>
+      <p>With reversal on every road, a trip along the three roads of any triangle reverses the sense of turning. That rules out a consistent choice of orientation. Count stations minus roads plus faces to get the Euler characteristic. Subtract that number from two for the nonorientable genus.</p>
+    </details>
+    <details>
+      <summary>What changes when a station moves?</summary>
+      <p>With the reversal rule on, drag a corner of the square into the triangle made by the other three. The two hexagons give way to three four-sided faces. The surface is now a projective plane.</p>
+      <p>Start again with five points. Bring one corner inside. The traveller still takes twenty steps. Bring a second inside the triangle of the remaining three. The walk splits in two. The drawing skips exact collinearities and keeps the stations apart.</p>
+    </details>
+    <details>
+      <summary>How can nine stations fit?</summary>
+      <p>For either five-point drawing, choose <strong>Nine stations</strong>. We keep the surface type and ask a different question. Can every pair of nine stations share a road? Here we supply the order of the roads at each station by arithmetic. The positions on the left only help us follow them.</p>
+      <p>Number a three-by-three grid from 0 through 8. Draw the twelve lines of three points, allowing wraparound. Take a second copy and replace the numbers in order with 0, 1, 3, 2, 4, 8, 7, 6, 5. At each station the two sets of lines pair its eight neighbours in two ways. Follow the pairs alternately to obtain one ring.</p>
+      <p>With two inside, the two sets give us 24 triangles. With four or five stations on the outside, change the instruction on road 01. The two triangles meeting at that road become one six-step journey. The other 22 stay put. Both drawings need nine colours. The rings below list the neighbours in order. Each sign says whether to keep (+) or reverse (−) the turning sense on the road to that neighbour.</p>
+      <pre id="rings"></pre>
+    </details>
+    <p class="more"><a href="dials.html">Try the unmarked square and pentagon with dials →</a></p>
+  </div>
+</main>
+<script src="roads.js"></script>
+<script src="travel.js"></script>
+</body>
+</html>

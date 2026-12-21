@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A fifth point · Swirl</title>
+<link rel="stylesheet" href="paper.css">
+</head>
+<body>
+<main>
+  <header>
+    <div><h1>A fifth point</h1>
+    <p class="lede">Start with a number. Change its sign at every step around the rim.</p></div>
+    <nav aria-label="Number of dials"><button id="four" aria-pressed="false">Four</button><button id="five" aria-pressed="true">Five</button></nav>
+  </header>
+  <div class="views">
+    <figure>
+      <h2><small>01</small>The turn</h2>
+      <svg id="rim" viewBox="-145 -145 290 290" role="img" aria-label="Dials turn together under a stationary window"></svg>
+      <figcaption id="rule"></figcaption>
+    </figure>
+    <figure id="journey">
+      <h2><small>02</small>One journey</h2>
+      <canvas id="trace" aria-label="The orbit of one setting. Drag sideways to turn the drawing."></canvas>
+      <figcaption id="path"></figcaption>
+    </figure>
+    <figure>
+      <h2><small>03</small>One outline</h2>
+      <svg id="slice" viewBox="-145 -145 290 290" role="img" aria-label="All possible settings at the same outline. Each path connects zero to six."></svg>
+      <figcaption id="fibre"></figcaption>
+    </figure>
+  </div>
+  <div class="controls">
+    <div class="setting">
+      <label for="phase">Start at <output id="value" for="phase">2</output></label>
+      <input id="phase" type="range" min="0" max="12" step=".1" value="2">
+      <div class="sets" aria-label="Choose a setting">
+        <button data-set="0">0</button><button data-set="2">2</button><button data-set="6">6</button>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="run">Pause</button><button id="step">Turn one place</button><button id="reset">Reset</button>
+    </div>
+  </div>
+  <div class="readout">
+    <span>At the window</span><div id="samples" role="group" aria-label="Inspect each return of the outline"></div>
+    <span id="result"></span>
+  </div>
+  <div class="explanation">
+    <details>
+      <summary>Where does the fifth reading go?</summary>
+      <p>Count on a twelve-hour dial. The negative of 2 is 10. Four dials give 2, 10, 2, 10. Turn the square one place. You get exactly the square you would have had by starting at 10. A little increase in the starting number comes back as a little decrease. Let the settings run continuously around their circle and this reversal gives a Klein bottle.</p>
+      <p>On five dials the last 2 sits next to the first 2. If we insist on a change of sign across <em>every</em> edge, only 0 and 6 work. Each gives a circle of turns. Every other setting in this drawing lets one edge miss the rule. Its two equal readings tell us how far the figure has turned.</p>
+      <p>Choose 0. Turn one place. Choose 2 again. The red edge reappears one place along. At zero the apparatus retained a distinction that the picture of the five readings had lost.</p>
+      <p>The last diagram holds the outline still and sweeps through every setting. On five dials each placement has two paths from 0 to 6, one in each direction around the dial. The ten paths meet at both ends. Only their endpoints coincide. The red dot shows the last whole step. Select a number in the window record to visit that step.</p>
+    </details>
+    <details>
+      <summary>What did the pencil measure?</summary>
+      <p>One turn in the large circle of the drawing means the outline has returned once. For the small circle, take a direction from the centre to each dial, double its angle and weight it by the sine of the dial angle. Add the five arrows. Use the same calculation with four dials. We set the scale and zero using the opening figure at 3.</p>
+      <p>During a full revolution the outline returns five times and the sum turns twice. That draws a cinquefoil. We chose the doubled angle because it can also read the square. A different pencil could draw a different knot. The order of the returns is independent of the pencil.</p>
+      <p>At 0 and 6 the arrows all vanish. The pencil draws a single circle in both cases. We keep the dial readings to distinguish those circles. Drag sideways across the trace to see it from another angle.</p>
+    </details>
+    <details id="book">
+      <summary>How many neighbours can meet here?</summary>
+      <p>Use five dials. Choose twenty positions along a short stretch of the all-zero circle. Each has ten ways to leave it. Below, each line of dots is a copy of the same twenty positions. Each arch is a journey that changes both the setting and the angle. Every pair gets one arch.</p>
+      <div id="pairs"><label for="vertex">Follow point <output id="number" for="vertex">0</output></label><input type="range" id="vertex" min="0" max="19" value="0"></div>
+      <div id="pages"></div>
+      <p>To join <i>i</i> and <i>j</i>, add their numbers modulo 20, divide by two and round down. This chooses one of the ten pages above. No two arches in the same page cross. Arches on different pages lie in distinct sets of configurations except where they touch the line of dots.</p>
+      <p>This is a drawing of the complete graph on twenty vertices in the space of visible configurations. At an all-zero vertex it treats all five placements of the hidden edge as the same point. Following an arbitrary next arch can require a different placement. A traveller who remembers her edge cannot simply assume she has that choice.</p>
+    </details>
+  </div>
+  <p class="more"><a href="index.html">← Travel between the points</a></p>
+</main>
+<script src="returns.js"></script>
+<script src="draw.js"></script>
+</body>
+</html>
