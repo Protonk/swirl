@@ -37,4 +37,4 @@ Now let me start with one more slip, `(1, 1)`. It can't make a single move. I'll
 
 Run `python3 -m swirl` to play locally. [The checks](tests/README.md) give the commands to replay each experiment.
 
-[Take the watch](the-watch/WELCOME.md) · [Report to the Board as Sol](the-board/WELCOME.md)
+[Report to the Board as Sol](the-board/WELCOME.md)

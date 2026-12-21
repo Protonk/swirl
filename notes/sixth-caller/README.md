@@ -3,9 +3,26 @@
 [Opposite](../../site/freehand/index.html#1/13.500,13.200.8.13,13.700,107.800/5.3.400,3.5.600/8,1)
 · [Alike](../../site/freehand/index.html#1/13.500,13.200.8.13,13.700,107.800/5.3.400,5.3.600/8,1)
 
-Can you do the [clerk's job](../../the-watch/LOG.md#what-we-have)
-without touching either sheet after release? Cover the queue. Watch the
-three tables at 13, oldest first. Which one gets the sixth call?
+## The clerk’s job
+
+Start with one empty table at 13. Release (5,3) followed by either
+(3,5) or (5,3). The clerk knows the two possible openings and hears
+the calls in order. Cover the rest of the sheet.
+
+Give the clerk one empty table to put down once. Both openings say
+8, 8, 13, 13. No single address will catch the fifth caller in both.
+Wait one more call. On hearing 13, put the table at 13. On hearing
+68, put it at 107. Either way the sixth caller sits down.
+
+Try placing the table at 68 early in the second opening. The only
+free traveller sits down with (39,68). There is no sixth call.
+Run `python3 -m swirl.glider` for the two [undisturbed openings](../../swirl/glider.py).
+
+Can the paper do the clerk’s job with the same extra pieces on both
+sheets and no hand after release? Keep the first five callers and
+their calls. Catch the original sixth caller as the first guest at
+an empty table. In the deals above, which of the three tables at 13
+gets the sixth call in Opposite?
 
 ## Spend a table to uncover a table
 

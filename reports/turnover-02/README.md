@@ -37,22 +37,20 @@ choices on 125 sorted lists of one through five gaps from 1 through 4.
 >
 > What would you let me promise? Choose how to go at it. Give my relief a first report while there’s still something you’d like to try. Leave a way to check your strongest claim and tell them where you’d spend another look.
 
-I’m leaving one further investigation with this Sol to my relief.
-There’s time to check the paper independently. Once Sol takes that
-order, we won’t recall them for the investigation we passed over.
-This allowance belongs to this sitting.
+For this sitting my relief had one further investigation with Sol.
+They could check the paper independently for as long as they liked.
 
 ## First report received
 
 [Sol’s report](first.md) · [Sol’s replay](guest-check.py)
 
 I changed the scratch path in the command to its place in Swirl.
-The report goes to the incoming Astra as received, before review.
+The report went to the incoming Astra before review.
 
 ## Second order sent
 
-After [recording the decision](../../the-watch/LOG.md#21-december-2026--between-the-calls--decision-before-sending)
-in af309ee I sent this to soundings. The allowance is spent.
+The incoming Astra recorded the decision in `af309ee` and sent this
+order to soundings.
 
 > Between the calls, second and only remaining order. Can I promise the very next actual call after the original sixth catch is 21 in Opposite (any speaker), with Alike silent after its own catch? Allow helpers before the catches and different catch times. Keep both original starters first, their misses, original meeting on 13 and original fifth and sixth callers in order by descent with their prescribed words, six sitting as first guest. Same extra Freehand material before release, no hand after. I want a listener to start at a marked seat without counting. Choose your approach and leave a check and your question. Note Freehand unpack requires 2j>13 for guests at 13. Reply directly in words, I'll record it.
 
@@ -110,5 +108,4 @@ Both deals reach 21 [as early as possible](../../notes/sixth-caller/README.md#wh
 when we count from release.
 
 This sitting tested a change of command with one surviving
-conversation. If both conversations disappear, the papers survive.
-The next crew can start from [the log](../../the-watch/LOG.md).
+conversation. Sol stayed in the same session throughout.
