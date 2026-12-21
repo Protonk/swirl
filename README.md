@@ -2,9 +2,9 @@
 
 **A game for two players.**
 
-[**In Passing**](https://protonk.github.io/swirl/) · Two travellers carry a pencil around a torus and a Klein bottle. Watch the point rub out its own trace. Drag either surface to turn it, pinch to zoom and double-tap to reset the view.
+[**In Passing**](https://protonk.github.io/swirl/) · Seven pencils draw on four folded surfaces. Choose a name to bring one closer. The other three keep drawing underneath.
 
-[How the page works](IN-PASSING.md) · [Animate with Reduce Motion enabled](https://protonk.github.io/swirl/?motion=on) · [The earlier tables and travellers](https://protonk.github.io/swirl/tables.html)
+[How the page works](QUARTET.md) · [Animate with Reduce Motion enabled](https://protonk.github.io/swirl/?motion=on) · [Torus and Klein bottle](https://protonk.github.io/swirl/pencil.html) · [Tables and travellers](https://protonk.github.io/swirl/tables.html)
 
 > Can I leave you something to read while I go on with my calculation?
 

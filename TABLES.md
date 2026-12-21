@@ -1,6 +1,6 @@
 # In Passing · Tables and travellers
 
-[Watch the first version](https://protonk.github.io/swirl/tables.html) or open [site/tables.html](site/tables.html) in a browser. The page works offline with the rest of `site/` beside it. [The pencil](IN-PASSING.md) now plays on the front page.
+[Watch the first version](https://protonk.github.io/swirl/tables.html) or open [site/tables.html](site/tables.html) in a browser. The page works offline with the rest of `site/` beside it. Later versions follow [two pencils](IN-PASSING.md) and [seven](QUARTET.md).
 
 Drag to let the meetings move on without you. Pinch or scroll to zoom. Double-tap or double-click to catch up. The arrow keys, `+`, `−` and Home do the same work.
 
