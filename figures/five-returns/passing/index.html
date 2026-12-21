@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- Generated from index.html.in by pack.py -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#faf8f1">
 <title>In Passing · Four, five, six · Swirl</title>
-<link rel="icon" href="../../../site/mark.svg" type="image/svg+xml">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiBmaWxsPSIjZmFmOGYxIiByeD0iNiIvPgogIDxwYXRoIGQ9Ik0xNiA0IDMgMjdoMjZaIE05LjUgMTUuNWgxM0wxNiAyN1oiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzMzMzgzNCIgc3Ryb2tlLXdpZHRoPSIxLjY1IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBmaWxsPSIjZGEzOTIyIiBjeD0iMjMiIGN5PSIyMi41IiByPSI0LjMiLz4KPC9zdmc+Cg==" type="image/svg+xml">
 <style>
 :root{color:#252a29;background:#faf8f1;--red:#c73720;--paper:#faf8f1}
 body{margin:0;font:16px Georgia,serif;overscroll-behavior:none}
@@ -63,11 +64,6 @@ main.single figcaption{margin-top:2px}
   footer{bottom:env(safe-area-inset-bottom)}
 }
 </style>
-<script defer src="../../../site/journeys.js"></script>
-<script defer src="../roads.js"></script>
-<script defer src="sheets.js"></script>
-<script defer src="impression.js"></script>
-<script defer src="passing.js"></script>
 </head>
 <body>
 <main aria-label="In Passing"></main>
@@ -102,5 +98,971 @@ main.single figcaption{margin-top:2px}
   <a href="../index.html#six">Follow the roads step by step</a>
 </dialog>
 <noscript>Enable JavaScript to draw the walks.</noscript>
+<script>
+// A lift of the seating game in When, Again? One unit is one change of seat.
+// All returns and erasures are decided here, before projecting to the page.
+const Journeys = (() => {
+  'use strict';
+  const {PI, sin, cos, floor} = Math;
+  const mod = (x,n) => x - n*floor(x/n);
+
+  // Follow the nib across the right seam until it finds its own row.
+  // One strip is three columns wide, two rows high.
+  function period(bottle) {
+    let row = .5, columns = 0;
+    do {
+      row = mod(bottle ? 1-row : row-1, 2);
+      columns += 3;
+    } while (row!==.5);
+    return columns;
+  }
+
+  function seat(move) {
+    const n = floor(move), f = move-n, pair = 2*floor(n/2);
+    // One end stays put. The other moves two columns, carrying the middle one.
+    return n%2 ? [pair+2, pair+1+2*f] : [pair+2*f, pair+1];
+  }
+
+  function mark(bottle, move) {
+    const p = period(bottle);
+    return {distance:mod(move,p), rubbing:mod(move,2*p)>=p};
+  }
+
+  // x is the column and y is the row. Horizontal travel by three columns
+  // shifts a row on the torus and reverses the rows on the Klein bottle.
+  function torus(x,y) {
+    const t = (x-.5)/3;
+    const u = 2*PI*t - 1.16, v = PI*(y-.5-t)+2.14;
+    const r = 1.48+.61*cos(v);
+    return [r*cos(u),r*sin(u),.61*sin(v)];
+  }
+
+  // Cross-sections of the immersion. Follow the outside up, around the
+  // crook, through the wall, down the inside and back over the bottom lip.
+  // The radial frame has made HALF a turn when it reaches the first ring.
+  function tube(t) {
+    let cx, cy, r, dx, dy;
+    if (t < .265) {
+      const s = t/.265;
+      cx = -.38*s*s*(3-2*s);
+      cy = -1.28+2.75*s;
+      r = .36 + 1.24*(1-s*s*(3-2*s));
+      dx = -2.28*s*(1-s);
+      dy = 2.75;
+    } else if (t < .54) {
+      const a = PI*(t-.265)/.275;
+      cx = .62-cos(a);
+      cy = 1.47+sin(a);
+      r = .36;
+      dx = sin(a);
+      dy = cos(a);
+    } else if (t < .82) {
+      const s = (t-.54)/.28;
+      cx = 1.62*(1-s*s*(3-2*s));
+      cy = 1.47-2.75*s;
+      r = .36+.07*s*s*(3-2*s);
+      dx = -9.72*s*(1-s);
+      dy = -2.75;
+    } else {
+      const a = PI*(t-.82)/.18;
+      cx = 0;
+      cy = -1.28-.585*sin(a);
+      r = 1.015-.585*cos(a);
+      dx = 0;
+      dy = -1;
+    }
+    const d = Math.hypot(dx,dy);
+    return [cx,cy,r,dy/d,-dx/d];
+  }
+
+  function klein(x,y) {
+    const t = (x-.5)/3 + .085;
+    const [cx,cy,r,nx,ny] = tube(mod(t,1));
+    const v = PI*(y-.5);
+    const across = (floor(t)%2 ? -1 : 1)*r*sin(v);
+    return [cx+nx*across,cy+ny*across,r*cos(v)];
+  }
+
+  // The parameter passes right through the seam, even halfway along a
+  // pencil. Taking a chord between the projected dots would cut the surface.
+  function pencil(move, fraction) {
+    const [a,d] = seat(move);
+    return [a+(d-a)*fraction, fraction];
+  }
+
+  return {seat, pencil, mark, period, torus, klein};
+})();
+</script>
+<script>
+// A flag [i, j, s] means arrival from i at j with turning sense s.
+// Each road has one sign, used in both directions. All decisions are discrete.
+const Roads=(()=>{
+  'use strict';
+  const range=n=>Array.from({length:n},(_,i)=>i);
+  function complete(order,sign){
+    const n=order.length;
+    const transport=range(n).map(i=>range(n).map(j=>i===j?0:sign(i,j)));
+    const next=([i,j,s])=>{
+      const ring=order[j], at=ring.indexOf(i);
+      const k=ring[(at+s+ring.length)%ring.length];
+      return [j,k,s*transport[j][k]];
+    };
+    const reverse=([i,j,s])=>[j,i,-s*transport[i][j]];
+    // Each boundary is read twice, once in each direction.
+    const faces=[], used=new Set();
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j)for(const s of [1,-1]){
+      const start=[i,j,s];
+      if(used.has(start.join()))continue;
+      const face=[];
+      let flag=start;
+      do{
+        if(used.has(flag.join()))throw Error('A boundary closed on the wrong flag');
+        face.push(flag);
+        used.add(flag.join());used.add(reverse(flag).join());
+        flag=next(flag);
+      }while(flag.join()!==start.join());
+      faces.push(face);
+    }
+    // A consistent frame at 0 forces a frame at every other vertex.
+    const frame=range(n).map(i=>i===0?1:transport[0][i]);
+    const orientable=frame.every((a,i)=>frame.every((b,j)=>i===j||a*b===transport[i][j]));
+    const e=n*(n-1)/2, chi=n-e+faces.length;
+    return {n,e,chi,orientable,faces,order,transport,next,reverse};
+  }
+
+  function convex(n,sign=-1){
+    // On the boundary of a convex polygon the radial order at j is
+    // the order around the polygon with j itself omitted.
+    return complete(range(n).map(j=>range(n).filter(i=>i!==j)),()=>sign);
+  }
+  function plane(points){
+    // Sort integer vectors by half-plane and determinant. A ray crossing
+    // in the picture does not give the traveller another station.
+    const order=points.map(([x,y],j)=>{
+      const rays=points.map(([a,b],i)=>({i,x:a-x,y:b-y})).filter(v=>v.i!==j);
+      const half=v=>Number(v.y<0 || v.y===0&&v.x<0);
+      const det=(a,b)=>a.x*b.y-a.y*b.x;
+      for(const a of rays)for(const b of rays)
+        if(a!==b&&det(a,b)===0)throw Error('Three points on a line');
+      return rays.sort((a,b)=>half(a)-half(b)||det(b,a)).map(v=>v.i);
+    });
+    const map=complete(order,()=>-1);
+    // A directed support line has every other point strictly to its left.
+    map.hull=0;
+    for(const [x,y] of points)for(const [a,b] of points) {
+      if(a===x&&b===y)continue;
+      if(points.every(([u,v])=>(a-x)*(v-y) >= (b-y)*(u-x)))map.hull++;
+    }
+    return map;
+  }
+
+  // Two copies of the nine-point affine plane, with the second relabelled.
+  // For each pair, the third point on the line is -u-v in each coordinate.
+  function nine(change){
+    const V=range(9), p=[0,1,3,2,4,8,7,6,5];
+    const A=(i,j)=>3*((6-Math.floor(i/3)-Math.floor(j/3))%3)+(6-i%3-j%3)%3;
+    const B=(i,j)=>p[A(p.indexOf(i),p.indexOf(j))];
+    const order=V.map(i=>{
+      const ring=[i===0?1:0];
+      for(let k=0;k<7;k++)ring.push((k%2?B:A)(i,ring[k]));
+      if(new Set(ring).size!==8||B(i,ring[7])!==ring[0])throw Error('Broken link');
+      return ring;
+    });
+    const sense=(i,j)=>order[i].indexOf(j)%2?-1:1;
+    return complete(order,(i,j)=>(change && i+j===1 ? 1:-1)*sense(i,j)*sense(j,i));
+  }
+  // Two crossings. Each comparison moves just one station.
+  const pentagon=[[0,10],[-10,0],[-6,-9],[6,-9],[10,0]];
+  const sameWalk=y=>[[-13,-9],[-7,-2],[3,y],[0,2],[13,-9],[0,11]];
+  const quad=[[-11,10],[-12,-10],[12,-10],[11,10]];
+  const triangle=[[0,11],[-13,-10],[13,-10]];
+  const six=[
+    [...pentagon,[5,8]], [...pentagon,[5,2]], [...pentagon,[5,-2]],
+    sameWalk(-7), sameWalk(-11),
+    [...quad,[-1,-6],[0,6]], [...quad,[0,-3],[-8,-3]], [...quad,[0,-7],[8,0]],
+    [...triangle,[5,-6],[0,3],[-4,-6]],
+    [...triangle,[-4,-1],[0,-7],[4,0]]
+  ];
+
+  // Recover signed turns from a list of polygons. At j each corner i,j,k
+  // joins i to k in the link of j. Walk that link to read the local order.
+  function fromPolygons(n,words,changes){
+    const polygons=words.split(/\s+/).map(w=>Array.from(w,c=>parseInt(c,11)));
+    const links=range(n).map(()=>range(n).map(()=>[]));
+    for(const f of polygons)for(const [p,j] of f.entries()){
+      const i=f.at(p-1), k=f[(p+1)%f.length];
+      links[j][i].push(k);links[j][k].push(i);
+    }
+    const order=links.map((adj,j)=>{
+      const start=j===0?1:0, ring=[];
+      let i=start;
+      do{
+        if(i===j||ring.includes(i)||adj[i].length!==2)throw Error('Broken link');
+        const next=adj[i].find(k=>k!==ring.at(-1));
+        ring.push(i);i=next;
+      }while(i!==start);
+      if(ring.length!==n-1)throw Error('Separate links at one station');
+      return ring;
+    });
+    const signs=range(n).map(()=>[]);
+    for(const f of polygons){
+      const turns=f.map((j,p)=>{
+        const r=order[j], a=r.indexOf(f.at(p-1));
+        return r[(a+1)%r.length]===f[(p+1)%f.length]?1:-1;
+      });
+      for(const [p,j] of f.entries()){
+        const i=f.at(p-1), sign=turns.at(p-1)*turns[p];
+        if(signs[i][j]&&signs[i][j]!==sign)throw Error('Inconsistent road');
+        signs[i][j]=signs[j][i]=sign;
+      }
+    }
+    for(const [i,j] of changes)signs[i][j]=signs[j][i]=-signs[i][j];
+    return complete(order,(i,j)=>signs[i][j]);
+  }
+  // Examples for the colour question, constructed independently of the
+  // six-point drawings. A denotes the eleventh station, numbered 10.
+  const ten='012 023 034 045 056 067 078 089 091 124 139 135 146 157 168 '+
+    '178 356 579 458 258 259 489 238 247 267 269 368 347 379 469';
+  const eleven='012 023 034 045 056 067 078 089 09A 0A1 13579 134 129 '+
+    '146 156 157 178 18A 358 237 247 479 37A 67A 39A 368 369 26A 268 '+
+    '469 248 259 25A 45A 48A 589';
+  function witness(chi){
+    if(chi===-8)return fromPolygons(11,eleven,[]);
+    if(chi===-6||chi===-7)return fromPolygons(10,ten,chi===-6?[[0,1]]:[[0,1],[0,2]]);
+    throw Error('Expected a six-point surface');
+  }
+  const walk=face=>face.map(([i])=>i).concat(face[0][0]);
+  const inside=[[0,0],[8,0],[1,9],[2,2],[4,2]];
+  return {complete,convex,plane,nine,walk,inside,six,witness};
+})();
+if(typeof module!=='undefined')module.exports=Roads;
+</script>
+<script>
+// The number of moves, the two uses of a road and the sidedness of a turn
+// come from Roads. The positions below only choose a drawing in space.
+const Sheets = (roads => {
+  'use strict';
+  const {PI,sin,cos,floor}=Math;
+  const tau=2*PI;
+  const range=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+  const mod=(x,n)=>x-n*floor(x/n);
+  const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
+  const mul=(a,k)=>[k*a[0],k*a[1],k*a[2]];
+  const mix=(a,b,w)=>add(mul(a,1-w),mul(b,w));
+  const mean=ps=>mul(ps.reduce(add,[0,0,0]),1/ps.length);
+  const circle=a=>[cos(a),sin(a),0];
+  const unit=v=>mul(v,1/Math.hypot(...v));
+  const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+
+  // A single seam down the middle of each road. Both faces refer to the
+  // same vertices on that seam, even when they are the same face.
+  const divisions=6, lanes=2, fill=3;
+  function net(map) {
+    const {n,faces}=map;
+    const angle=i=>tau*i/n;
+    const points=range(n,i=>circle(angle(i)));
+    const vertex=p=>points.push(p)-1;
+    const seams=new Map();
+    const width=1.34/n;
+    // Place the rays in the prescribed cyclic order at a station.
+    const direction=(i,j)=>angle(i)+PI+tau*(mod(j-i,n)-n/2)/(n-1);
+    const bearing=(i,j)=>circle(direction(i,j));
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+      const gap=Math.min(j-i,n-j+i);
+      const a=points[i],d=points[j],arm=1.9/n+.18;
+      const b=add(a,mul(bearing(i,j),arm)),c=add(d,mul(bearing(j,i),arm));
+      // Spread diameters in depth. With a common height they would all
+      // put their midpoint and both of its neighbours in the same place.
+      const height=(gap===1?-.44:gap===2?.67:-.86)+
+        (2*gap===n?.49*(i-(gap-1)/2):0);
+      const path=t=>{
+        const u=1-t;
+        const p=add(mul(add(mul(a,u),mul(b,3*t)),u*u),mul(add(mul(d,t),mul(c,3*u)),t*t));
+        p[2]=height*16*t*t*u*u;
+        return p;
+      };
+      const line=range(divisions+1,k=>{
+        const t=k/divisions;
+        const D=unit(add(path(t+.0001),mul(path(t-.0001),-1)));
+        const side=unit(cross([0,0,1],D));
+        const above=cross(D,side);
+        // The same normal at either end, the opposite side of the road.
+        const offset=add(mul(side,cos(PI*t)),mul(above,sin(PI*t)));
+        const id=k===0?i:k===divisions?j:vertex(path(t));
+        return {id,offset};
+      });
+      seams.set(i*n+j,line);
+      seams.set(j*n+i,line.slice().reverse());
+    }
+    const rings=faces.map(face=>range(lanes+1,row=>face.flatMap(([i,j,s])=>{
+      const corner=mul(circle(direction(i,j)+s*PI/(n-1)),1/sin(PI/(n-1)));
+      return range(divisions,k=>{
+        const {id,offset}=seams.get(i*n+j)[k];
+        if(!row)return id;
+        return vertex(add(points[id],mul(k===0?corner:mul(offset,s),width*row/lanes)));
+      });
+    })));
+    const polygons=[];
+    for(const ring of rings){
+      // Bring the rim of the face gently to its centre before closing the
+      // last polygon. This keeps a many-sided cap from denting every edge.
+      const lip=ring.at(-1).map(i=>points[i]);
+      const centre=mean(lip);
+      let arc=lip;
+      for(let j=1;j<=fill;j++){
+        for(let pass=0;pass<2*j;pass++)arc=arc.map((p,i)=>
+          mix(p,mix(arc.at(i-1),arc[(i+1)%arc.length],.5),.5));
+        ring.push(arc.map(p=>vertex(mix(p,centre,[0,.18,.55,.97][j]))));
+      }
+      for(let j=0;j<lanes+fill;j++)for(let i=0;i<ring[j].length;i++){
+        const k=(i+1)%ring[j].length;
+        polygons.push([ring[j][i],ring[j][k],ring[j+1][k],ring[j+1][i]]);
+      }
+    }
+    for(const ring of rings)polygons.push(ring.at(-1));
+    return {points,polygons};
+  }
+
+  // Catmull-Clark subdivision. Adjacent patches use a single edge point,
+  // irrespective of how the patches read the shared side.
+  function refine({points,polygons}) {
+    const count=points.length,centres=polygons.map(f=>mean(f.map(i=>points[i])));
+    const stars=range(count,()=>({faces:[],edges:[]}));
+    const edges=new Map();
+    const mid=polygons.map((f,j)=>f.map((a,k)=>{
+      const b=f[(k+1)%f.length],key=Math.min(a,b)*count+Math.max(a,b);
+      if(!edges.has(key)){
+        const p=mix(points[a],points[b],.5);
+        stars[a].edges.push(p);stars[b].edges.push(p);
+        edges.set(key,{p,id:count+centres.length+edges.size,faces:[]});
+      }
+      stars[a].faces.push(centres[j]);
+      const edge=edges.get(key);
+      edge.faces.push(centres[j]);
+      return edge.id;
+    }));
+    const out=stars.map(({faces,edges},i)=>{
+      const k=edges.length;
+      if(k!==faces.length)throw Error('Open station');
+      return mul(add(add(mean(faces),mul(mean(edges),2)),mul(points[i],k-3)),1/k);
+    });
+    for(const p of centres)out.push(p);
+    for(const {faces,p} of edges.values()){
+      if(faces.length!==2)throw Error('Unpaired side');
+      out.push(mix(p,mean(faces),.5));
+    }
+    const quads=[];
+    for(let i=0;i<polygons.length;i++){
+      const f=polygons[i],m=mid[i],centre=count+i;
+      // Keep a common row/column orientation in each four-sided patch.
+      if(f.length===4){
+        quads.push([f[0],m[0],centre,m[3]],[m[0],f[1],m[1],centre],
+          [m[3],centre,m[2],f[3]],[centre,m[1],f[2],m[2]]);
+      }else{
+        for(let k=0;k<f.length;k++)quads.push([f[k],m[k],centre,m.at(k-1)]);
+      }
+    }
+    return {points:out,polygons:quads};
+  }
+
+  function model(n,levels=3){
+    const map=roads.convex(n);
+    // For even n the label shifts of the first walk give every face.
+    // Start on different rim roads so the travellers can be followed.
+    const m=map.faces.length;
+    if(m>1){
+      const first=map.faces[0];
+      map.faces=range(m,f=>{
+        const shift=f*(m%2?2:1);
+        return first.map(([a,b,s])=>[(a+shift)%n,(b+shift)%n,s]);
+      });
+    }
+    let mesh=net(map);
+    for(let k=0;k<levels;k++)mesh=refine(mesh);
+    const {points,polygons}=mesh;
+    const size=2**levels;
+    // Read one refined quad, including all four edges, as a square grid.
+    function square(index,side,put,x=0,y=0){
+      if(side===1){
+        const [a,b,c,d]=polygons[index];
+        put(x,y,a);put(x+1,y,b);put(x+1,y+1,c);put(x,y+1,d);
+        return;
+      }
+      const h=side/2;
+      for(let i=0;i<4;i++)square(index+i*h*h,h,put,x+(i%2)*h,y+(i>>1)*h);
+    }
+    let index=0;
+    const strips=map.faces.map(f=>{
+      const columns=f.length*divisions;
+      const grid=range((lanes+fill)*size+1,()=>[]);
+      for(let r=0;r<lanes+fill;r++)for(let j=0;j<columns;j++){
+        square(index,size,(x,y,id)=>{grid[r*size+y][j*size+x]=id});
+        index+=size*size;
+      }
+      return grid;
+    });
+    const caps=map.faces.map(f=>range(f.length*divisions,()=>{
+      const patch=range(size/2+1,()=>[]);
+      square(index,size/2,(x,y,id)=>{patch[y][x]=id});
+      index+=size*size/4;
+      return patch;
+    }));
+    if(index!==polygons.length)throw Error('Unvisited face');
+    // t counts roads along this face. r goes from the shared road to
+    // the lip of its cap. Interpolate before looking through the camera.
+    function place(face,t,r) {
+      const grid=strips[face],u=mod(t,map.faces[face].length)*divisions*size;
+      const v=r*lanes*size, x=Math.min(grid[0].length-2,floor(u));
+      const y=Math.min(grid.length-2,floor(v));
+      const row=j=>mix(points[grid[j][x]],points[grid[j][x+1]],u-x);
+      return mix(row(y),row(y+1),v-y);
+    }
+    const edges=new Map(),edgeOf=new Uint32Array(polygons.length*4);
+    for(const [i,f] of polygons.entries())for(const [k,a] of f.entries()){
+      const b=f[(k+1)%4],key=Math.min(a,b)*points.length+Math.max(a,b);
+      if(!edges.has(key))edges.set(key,edges.size);
+      edgeOf[i*4+k]=edges.get(key);
+    }
+    return {map,points,polygons,strips,caps,place,size,lip:lanes*size,edgeOf,edgeCount:edges.size};
+  }
+
+  function state(length,time){
+    const phase=mod(time,2*length);
+    return {distance:mod(phase,length),rubbing:phase>=length};
+  }
+  return {model,state,divisions};
+})(typeof module==='undefined'?Roads:require('../roads.js'));
+if(typeof module!=='undefined')module.exports=Sheets;
+</script>
+<script>
+// Two drawings on paper. The wirework and depth buffer change only when
+// the viewer handles a surface. The pencil and its trace move on top.
+// Drawing and camera helpers adapted locally from site/engrave.js.
+const Impression = (() => {
+  'use strict';
+  const {sin,cos,min,max,PI} = Math;
+  const paper = '#faf8f1', ink = '#262b2a', red = '#d83920';
+  const clamp = (x,a,b) => max(a,min(x,b));
+
+  // An orthographic depth buffer distinguishes two visits to the same
+  // pixel on different sheets. Even the far side shows through the paper.
+  function triangle(depth,width,height,a,b,c) {
+    const bx = b[0]-a[0], by = b[1]-a[1], cx = c[0]-a[0], cy = c[1]-a[1];
+    const det = bx*cy-cx*by;
+    if (!det) return;
+    const x0 = max(0,Math.floor(min(a[0],b[0],c[0])));
+    const x1 = min(width-1,Math.ceil(max(a[0],b[0],c[0])));
+    const y0 = max(0,Math.floor(min(a[1],b[1],c[1])));
+    const y1 = min(height-1,Math.ceil(max(a[1],b[1],c[1])));
+    for (let y=y0; y<=y1; y++) {
+      const v = y-a[1];
+      for (let x=x0; x<=x1; x++) {
+        const u = x-a[0], p = (u*cy-v*cx)/det, q = (v*bx-u*by)/det;
+        if (p>=0 && q>=0 && p+q<=1) {
+          const i=y*width+x;
+          depth[i] = max(depth[i], a[2]+p*(b[2]-a[2])+q*(c[2]-a[2]));
+        }
+      }
+    }
+  }
+
+  function stroke(c,points,width,color,back,front=1) {
+    c.lineWidth = width;
+    c.strokeStyle = color;
+    for (const visible of [false,true]) {
+      c.globalAlpha = visible ? front : back;
+      if (c.globalAlpha===0) continue;
+      c.beginPath();
+      let drawing = false;
+      for (let i=1; i<points.length; i++) {
+        const p = points[i];
+        if (p[3]!==visible) { drawing = false; continue; }
+        if (!drawing) c.moveTo(points[i-1][0], points[i-1][1]);
+        c.lineTo(p[0],p[1]);
+        drawing = true;
+      }
+      c.stroke();
+    }
+    c.globalAlpha = 1;
+  }
+
+  function circle(c,[x,y],r,fill,edge,width) {
+    c.beginPath();
+    c.arc(x,y,r,0,2*PI);
+    if (fill) { c.fillStyle=fill; c.fill(); }
+    if (edge) { c.strokeStyle=edge; c.lineWidth=width; c.stroke(); }
+  }
+
+  // A rubbed line keeps a little of its pigment. Fix the flecks to the
+  // route, so they don't dance as the nib goes over them on the next lap.
+  function residue(c,points,pen) {
+    let seed = 4510;
+    function grain() {
+      seed = Math.imul(seed,1664525)+1013904223|0;
+      return (seed>>>0)/4294967296;
+    }
+    c.fillStyle=red;
+    for (const [x,y,,front] of points) {
+      for (let k=0;k<3;k++) {
+        const r=(.34+grain()*.94)*pen, d=(grain()+grain()-1)*4.5*pen;
+        c.globalAlpha=(front ? .36 : .15)*grain();
+        c.fillRect(x+d,y+(grain()+grain()-1)*4*pen,r,r);
+      }
+    }
+    c.globalAlpha=1;
+  }
+
+  // While rubbing, dislodge crumbs at the points the pencil has just
+  // passed. Their positions depend on the stroke, never on the frame rate.
+  function crumbs(c,trail,samples,distance,pen) {
+    const now = distance*samples;
+    c.fillStyle = '#b13d24';
+    for (let i=Math.max(1,Math.ceil(now-44)); i<=now; i++) {
+      const [x,y,,front] = trail[i];
+      const age=(now-i)/44, a=2.4*i;
+      const drift = pen*(2+age*12)*(1+.5*sin(5.6*i));
+      const size = (.85+.6*cos(i*1.36))*pen;
+      c.globalAlpha=(front ? .78 : .45)*(1-age);
+      c.fillRect(x+cos(a)*drift,y+sin(a)*drift+5*age*age,size,size);
+    }
+    c.globalAlpha=1;
+  }
+
+  function rotate({pitch,yaw,roll}) {
+    const ca=cos(yaw), sa=sin(yaw), cb=cos(pitch), sb=sin(pitch);
+    const cc=cos(roll), sc=sin(roll);
+    return ([x,y,z]) => {
+      const u = ca*x+sa*z, v = ca*z-sa*x;
+      const w = cb*y-sb*v;
+      return [cc*u-sc*w,-sc*u-cc*w,sb*y+cb*v];
+    };
+  }
+
+  class Plate {
+    constructor(figure) {
+      [this.base,this.active,this.ruler]=figure.querySelectorAll('canvas');
+      this.figure=figure;
+      this.n=Number(figure.dataset.points);
+      this.solo=-1;
+      this.model=Sheets.model(this.n,this.n>6?2:3);
+      this.reset();
+    }
+
+    reset() {
+      this.angles=this.n===4?{pitch:.82,yaw:.12,roll:.42}:
+        this.n===5?{pitch:.46,yaw:1.32,roll:.38}:
+        {pitch:.23,yaw:.18,roll:.18};
+      this.zoom=1;
+      this.panX=this.panY=0;
+    }
+
+    resize() {
+      const {clientWidth:w, clientHeight:h} = this.base;
+      if (!w || !h) return;
+      this.w = w;
+      this.h = h;
+      this.unit = clamp(min(w,h)/470,.73,1.32);
+      const dpr = min(2.5,devicePixelRatio||1);
+      for (const canvas of [this.base,this.active]) {
+        canvas.width = Math.round(w*dpr);
+        canvas.height = Math.round(h*dpr);
+        const c = canvas.getContext('2d');
+        c.setTransform(dpr,0,0,dpr,0,0);
+        c.lineCap = c.lineJoin = 'round';
+      }
+      this.depth = new Float32Array(w*h);
+      this.dirty=true;
+    }
+
+    etch() {
+      const {base,w,h,model,depth} = this;
+      const c=base.getContext('2d');
+      c.clearRect(0,0,w,h);
+      const turn=rotate(this.angles);
+      let left=Infinity, right=-Infinity, top=Infinity, bottom=-Infinity;
+      const mesh=model.points.map(point=>{
+        const p=turn(point);
+        left=min(left,p[0]);right=max(right,p[0]);
+        top=min(top,p[1]);bottom=max(bottom,p[1]);
+        return p;
+      });
+      const scale=min(w/(right-left),h/(bottom-top))*this.zoom*.90;
+      const cx=(w-scale*(left+right))/2+this.panX*w;
+      const cy=(h-scale*(top+bottom))/2+this.panY*h;
+      const fit=p=>[cx+scale*p[0],cy+scale*p[1],scale*p[2]];
+      const ps=mesh.map(fit);
+      depth.fill(-Infinity);
+      const contour=[];
+      // Around each shared side, a fold appears where the two adjacent
+      // polygons project to the same side of its line.
+      const sides=new Int8Array(model.edgeCount);
+      for(let i=0;i<model.polygons.length;i++){
+        const f=model.polygons[i],a=ps[f[0]],b=ps[f[1]],d=ps[f[2]],e=ps[f[3]];
+        triangle(depth,w,h,a,b,d);
+        triangle(depth,w,h,a,d,e);
+        const area=(a[0]-d[0])*(b[1]-e[1])-(a[1]-d[1])*(b[0]-e[0]);
+        for(let k=0;k<4;k++){
+          const edge=model.edgeOf[i*4+k],u=f[k],v=f[(k+1)%4];
+          const sign=(area>=0)===(u<v)?1:-1;
+          if(sides[edge]===sign)contour.push([ps[u],ps[v]]);
+          sides[edge]=sign;
+        }
+      }
+      const see=p=>{
+        const x=Math.floor(p[0]),y=Math.floor(p[1]),i=y*w+x;
+        p[3]=x<0||x>=w-1||y<0||y>=h-1||
+          p[2]+1.55>=min(depth[i],depth[i+1],depth[i+w],depth[i+w+1]);
+        return p;
+      };
+      const view=this.view=(f,t,r)=>see(fit(turn(model.place(f,t,r))));
+      for(const p of ps)see(p);
+      const pen=this.unit,pt=i=>ps[i];
+      for(const cap of model.caps){
+        for(const [j,square] of cap.entries()){
+          if(j%6===0)stroke(c,square.map(row=>pt(row.at(-1))),.7*pen,ink,.02,.12);
+        }
+      }
+      for(const grid of model.strips){
+        const stride=model.size;
+        for(let j=0;j<grid[0].length-1;j+=stride){
+          stroke(c,grid.slice(0,model.lip+1).map(row=>pt(row[j])),.82*pen,ink,.08,.51);
+          if(j%(2*stride)===0)stroke(c,grid.slice(model.lip).map(row=>pt(row[j])),.73*pen,ink,.035,.28);
+        }
+        for(let j=stride/2;j<=model.lip;j+=stride/2){
+          stroke(c,grid[j].map(pt),.8*pen,ink,.075,.43);
+        }
+        for(let j=model.lip+stride;j<grid.length;j+=stride){
+          stroke(c,grid[j].map(pt),.72*pen,ink,.03,.26);
+        }
+        stroke(c,grid[0].map(pt),1.15*pen,ink,.1,.45);
+      }
+      c.beginPath();
+      for(const [u,v] of contour)if(u[3]||v[3]){
+        c.moveTo(u[0],u[1]);c.lineTo(v[0],v[1]);
+      }
+      c.lineWidth=1.23*pen;c.strokeStyle='#53564f';c.stroke();
+      const stations=new Set();
+      for(const grid of model.strips){
+        for(let i=0;i<grid[0].length-1;i+=Sheets.divisions*model.size)stations.add(grid[0][i]);
+      }
+      for(const i of stations){
+        const p=ps[i];c.globalAlpha=p[3]?.95:.58;
+        circle(c,p,3.3*pen,paper,ink,1.2*pen);
+      }
+      c.globalAlpha=1;
+      this.samples=Sheets.divisions*model.size*2;
+      this.trails=model.map.faces.map((walk,f)=>{
+        const line=Array.from({length:walk.length*this.samples+1},(_,i)=>view(f,.5+i/this.samples,.5));
+        stroke(c,line,2.5*pen,red,.06,.11);
+        residue(c,line,pen);
+        return line;
+      });
+      this.dirty=false;
+    }
+
+    draw(time) {
+      if(!this.view)return;
+      const {active,w,h,unit:pen,view,trails,samples,model}=this;
+      const c=active.getContext('2d');
+      c.clearRect(0,0,w,h);
+      const pencils=[];
+      for(const [f,trail] of trails.entries()){
+        if(this.solo>=0&&f!==this.solo)continue;
+        const {distance,rubbing}=Sheets.state(model.map.faces[f].length,time);
+        const link=Array.from({length:49},(_,i)=>view(f,...Journeys.pencil(distance,i/48)));
+        const nib=link[24],index=Math.floor(distance*samples);
+        const line=rubbing?[nib,...trail.slice(index+1)]:[...trail.slice(0,index+1),nib];
+        pencils.push({trail,distance,rubbing,link,nib,line});
+      }
+      // Show every back stroke before the front strokes, even at a
+      // screen crossing of two different walks.
+      for(const front of [false,true])for(const {line} of pencils){
+        stroke(c,line,5*pen,paper,front?0:.2,front?.92:0);
+        stroke(c,line,3.15*pen,red,front?0:.38,front?.99:0);
+      }
+      pencils.sort((a,b)=>a.nib[2]-b.nib[2]);
+      for(const {trail,distance,rubbing,link,nib} of pencils){
+        if(rubbing)crumbs(c,trail,samples,distance,pen);
+        const start=trail[0],pulse=max(0,1-distance/.4);
+        circle(c,start,4.5*pen,paper,red,1.25*pen);
+        if(pulse>0){
+          c.globalAlpha=pulse;
+          circle(c,start,(5+15*(1-pulse))*pen,null,red,1.1*pen);
+          c.globalAlpha=1;
+        }
+        stroke(c,link,4.8*pen,paper,.6,.95);
+        stroke(c,link,1.85*pen,ink,.75,1);
+        circle(c,link[0],5.55*pen,ink,paper,1.65*pen);
+        const [x,y]=link.at(-1),r=4.7*pen;
+        c.fillStyle=ink;c.strokeStyle=paper;c.lineWidth=1.6*pen;
+        c.fillRect(x-r,y-r,2*r,2*r);c.strokeRect(x-r,y-r,2*r,2*r);
+        circle(c,nib,7.25*pen,red,paper,1.85*pen);
+        if(rubbing)circle(c,nib,3.25*pen,paper);
+      }
+    }
+  }
+  return Plate;
+})();
+</script>
+<script>
+// One playhead for all walks. Handling a sheet never moves either guest.
+(() => {
+  'use strict';
+  const main=document.querySelector('main'),all=document.querySelector('#all');
+  const animate = document.querySelector('#animate');
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (x,a,b) => Math.max(a,Math.min(x,b));
+  let moving, previous, frame;
+  let time = 8.43;
+  const names=['Three','Four','Five','Six','Seven','Eight','Nine'];
+  function prepare(n){
+    const figure=document.querySelector('#drawing').content.firstElementChild.cloneNode(true);
+    figure.dataset.points=n;
+    main.append(figure);
+    const plate=new Impression(figure);
+    const label=figure.querySelector('.name'),name=names[n-3];
+    const {faces}=plate.model.map;
+    label.textContent=name;
+    label.title='Show '+name.toLowerCase()+' points alone';
+    plate.active.setAttribute('aria-label',name+' points. '+faces.length+
+      (faces.length===1?' walk of ':' walks of ')+faces[0].length+
+      ' steps. Drag or use the arrow keys to turn. Pinch, scroll or use plus and minus to zoom. Double tap or press Home to reset.');
+    label.onclick=()=>show(main.classList.contains('single')?null:n);
+    const prev=figure.querySelector('.prev'),next=figure.querySelector('.next');
+    prev.disabled=n===3;
+    next.disabled=n===9;
+    prev.onclick=()=>show(n-1,'.prev');
+    next.onclick=()=>show(n+1,'.next');
+    if(faces.length>1)chooseWalk(plate);
+    controls(plate);
+    return plate;
+  }
+  const plates=[4,5,6].map(prepare);
+  let visible=plates,extra;
+  function show(n,focus='.name'){
+    const single=!!n;
+    main.classList.toggle('single',single);
+    all.hidden=!single;
+    if(extra){extra.figure.remove();extra=null}
+    // Keep each of the three original cameras. Only the current extra
+    // sheet needs to be resident when looking beyond the opening spread.
+    if(single&&!plates.some(p=>p.n===n))extra=prepare(n);
+    visible=single?[extra||plates.find(p=>p.n===n)]:plates;
+    for(const p of extra?[...plates,extra]:plates){
+      p.figure.hidden=!visible.includes(p);
+      const label=p.figure.querySelector('.name');
+      label.title=single?'See all three':'Show '+label.textContent.toLowerCase()+' points alone';
+    }
+    resize();
+    const figure=visible[0].figure;
+    const target=figure.querySelector(focus);
+    (target.disabled?figure.querySelector('.name'):target).focus({preventScroll:true});
+  }
+  all.onclick=()=>show(null);
+  const notes=document.querySelector('#notes');
+  document.querySelector('#about').onclick=()=>notes.showModal();
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!notes.open&&!all.hidden)show(null);
+  });
+
+  // One row for each pen. Isolating a row only changes what's shown.
+  function chooseWalk(plate){
+    const {ruler,model}=plate,count=model.map.faces.length;
+    ruler.removeAttribute('aria-hidden');
+    ruler.tabIndex=0;
+    ruler.setAttribute('role','button');
+    ruler.title='Choose a row to follow one pencil. Choose it again to see them all.';
+    function select(index){
+      plate.solo=index;
+      const label=index<0?'All '+count+' pencils':'Pencil '+(index+1)+' of '+count;
+      ruler.setAttribute('aria-label',label+'. Press space to cycle through the pencils.');
+      queue();
+    }
+    ruler.onclick=e=>{
+      const box=ruler.getBoundingClientRect();
+      const row=clamp(Math.floor((e.clientY-box.top)*count/box.height),0,count-1);
+      select(row===plate.solo?-1:row);
+    };
+    ruler.onkeydown=e=>{
+      if(e.key!==' '&&e.key!=='Enter')return;
+      e.preventDefault();
+      select(plate.solo+1===count?-1:plate.solo+1);
+    };
+    select(-1);
+  }
+
+  function measure(plate,move) {
+    const {ruler,model}=plate;
+    const {clientWidth:w,clientHeight:h}=ruler;
+    const faces=model.map.faces;
+    const c=ruler.getContext('2d'),gap=h/faces.length;
+    c.clearRect(0,0,w,h);
+    for(const [j,f] of faces.entries()){
+      c.globalAlpha=plate.solo<0||plate.solo===j?1:.25;
+      const {distance,rubbing}=Sheets.state(f.length,move);
+      const step=(w-14)/Math.max(20,f.length);
+      const x=(w-f.length*step)*.5,y=h/2+(j-(faces.length-1)/2)*gap;
+      const tip=x+distance*step;
+      c.fillStyle='#aaa79e';
+      c.fillRect(x,y-.5,f.length*step,1);
+      c.fillStyle='#d83920';
+      c.fillRect(rubbing?tip:x,y-.85,step*(rubbing?f.length-distance:distance),1.7);
+      for(let i=0;i<=f.length;i++) {
+        c.beginPath();c.arc(x+i*step,y,Math.min(1.75,step*.28),0,2*Math.PI);
+        c.fillStyle='#383c38';c.fill();
+      }
+      c.beginPath();c.arc(tip,y,3.6,0,2*Math.PI);
+      c.fillStyle=rubbing?'#faf8f1':'#d83920';c.fill();
+      c.lineWidth=1.5;c.strokeStyle='#d83920';c.stroke();
+    }
+    c.globalAlpha=1;
+  }
+
+  function paint(now) {
+    frame=null;
+    if (moving && previous!=null) time += (now-previous)/1450;
+    previous=now;
+    const move = time-.73*Math.sin(2*Math.PI*time)/(2*Math.PI);
+    for (const plate of visible) {
+      if (plate.dirty) { plate.etch(); plate.dirty=false; }
+      plate.draw(move);
+      measure(plate,move);
+    }
+    if (moving) queue();
+  }
+  function queue() {
+    if (frame==null && !document.hidden) frame=requestAnimationFrame(paint);
+  }
+  function restart() {
+    cancelAnimationFrame(frame);
+    frame=previous=null;
+    queue();
+  }
+  function motion(allow=false) {
+    moving=allow || !preference.matches;
+    animate.hidden=moving;
+    restart();
+  }
+  function resize() {
+    for (const plate of visible) {
+      const {ruler}=plate, dpr=Math.min(devicePixelRatio||1,2.5);
+      ruler.width=Math.round(ruler.clientWidth*dpr);
+      ruler.height=Math.round(ruler.clientHeight*dpr);
+      ruler.getContext('2d').setTransform(dpr,0,0,dpr,0,0);
+      plate.resize();
+    }
+    queue();
+  }
+
+  // The same handling as the original in site/trace.js.
+  function controls(plate) {
+    const c=plate.active, touches=new Map();
+    let tap, lastTap, pinch;
+    function update(dx,dy) {
+      const a=plate.angles;
+      const scale=3.6/Math.min(plate.w,plate.h);
+      a.yaw+=dx*scale;
+      a.pitch+=dy*scale;
+      plate.dirty=true;
+      queue();
+    }
+    function magnify(factor,from,to=from) {
+      const box=c.getBoundingClientRect();
+      const zoom=clamp(plate.zoom*factor,.58,2.6), ratio=zoom/plate.zoom;
+      const limit=Math.max(0,(zoom-1)/2);
+      function pan(offset,centre,extent,k) {
+        const a = from ? (from[k]-centre)/extent : 0;
+        const b = to ? (to[k]-centre)/extent : 0;
+        return clamp(b+(offset-a)*ratio,-limit,limit);
+      }
+      plate.panX=pan(plate.panX,box.left+box.width/2,box.width,'clientX');
+      plate.panY=pan(plate.panY,box.top+box.height/2,box.height,'clientY');
+      plate.zoom=zoom;
+      update(0,0);
+    }
+    function reset() {
+      plate.reset();
+      update(0,0);
+    }
+    function fingers() {
+      const [a,b]=touches.values();
+      return {clientX:(a.clientX+b.clientX)/2,clientY:(a.clientY+b.clientY)/2,
+        span:Math.max(8,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY))};
+    }
+    c.addEventListener('pointerdown',e=>{
+      if (e.button!==0 || touches.size>=2) return;
+      c.setPointerCapture(e.pointerId);
+      touches.set(e.pointerId,e);
+      tap=touches.size===1 ? e : null;
+      if (!tap) lastTap=null;
+    });
+    c.addEventListener('pointermove',e=>{
+      const old=touches.get(e.pointerId);
+      if (!old) return;
+      const dx=e.clientX-old.clientX, dy=e.clientY-old.clientY;
+      if (tap && Math.hypot(dx,dy)<4) return;
+      tap=null;
+      const start=touches.size===2 && fingers();
+      touches.set(e.pointerId,e);
+      if (start) {
+        const end=fingers();
+        magnify(end.span/start.span,start,end);
+      }
+      else if (e.shiftKey) magnify(1,old,e);
+      else update(dx,dy);
+    });
+    for (const event of ['pointerup','pointercancel','lostpointercapture']) {
+      c.addEventListener(event,e=>{
+        if (!touches.delete(e.pointerId)) return;
+        if (tap && event==='pointerup' && e.timeStamp-tap.timeStamp<350) {
+          if (lastTap && e.timeStamp-lastTap.timeStamp<350 &&
+              Math.hypot(e.clientX-lastTap.clientX,e.clientY-lastTap.clientY)<30) {
+            reset();
+            lastTap=null;
+          } else lastTap=e;
+        } else lastTap=null;
+        tap=null;
+      });
+    }
+    c.addEventListener('wheel',e=>{
+      e.preventDefault();
+      const delta=e.deltaY*(e.deltaMode===1 ? 16 : e.deltaMode===2 ? plate.h : 1);
+      magnify(Math.exp(clamp(-delta*(e.ctrlKey ? .01 : .002),-.65,.65)),e);
+    },{passive:false});
+    c.addEventListener('gesturestart',e=>{e.preventDefault(); pinch=e.scale;});
+    c.addEventListener('gesturechange',e=>{
+      e.preventDefault();
+      if (!touches.size && pinch && e.scale>0) {
+        magnify(e.scale/pinch, Number.isFinite(e.clientX) ? e : null);
+      }
+      pinch=e.scale;
+    });
+    c.addEventListener('keydown',e=>{
+      if (e.metaKey || e.altKey || e.ctrlKey) return;
+      switch (e.key) {
+        case 'ArrowLeft': update(-20,0); break;
+        case 'ArrowRight': update(20,0); break;
+        case 'ArrowUp': update(0,-20); break;
+        case 'ArrowDown': update(0,20); break;
+        case '+': case '=': magnify(1.17); break;
+        case '-': magnify(1/1.17); break;
+        case '0': case 'Home': reset(); break;
+        default: return;
+      }
+      e.preventDefault();
+    });
+  }
+
+  document.addEventListener('visibilitychange',restart);
+  preference.addEventListener('change',()=>motion());
+  animate.addEventListener('click',e=>{
+    motion(true);
+    if (e.detail===0) visible[0].active.focus({preventScroll:true});
+  });
+  window.addEventListener('resize',resize);
+  resize();
+  motion(new URLSearchParams(location.search).get('motion')==='on');
+})();
+</script>
 </body>
 </html>

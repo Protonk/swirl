@@ -14,7 +14,9 @@ Watch Five. When it has written its line once, Six has already written its three
 * Drag to turn. Scroll or pinch to zoom. When enlarged, pan with two fingers or Shift-drag. Double-tap to reset the camera. With the drawing focused, use the arrow keys, plus, minus and Home.
 * **Swirl** opens a short guide. With Reduce Motion enabled, choose **Animate** for this visit.
 
-The page runs offline from this checkout. It reads the local [road rules](../roads.js) and the original [pencil calculation](../../../site/journeys.js).
+The drawing runs offline from `index.html` alone. The guide links to a separate step-by-step drawing in this checkout.
+
+To edit the page, change [the template](index.html.in) or its scripts, then run `python3 figures/five-returns/passing/pack.py` from the repository root. This includes the [road rules](../roads.js), the original [pencil calculation](../../../site/journeys.js) and the other drawing files in the HTML. A browser opening a local file can restrict access to folders above it.
 
 ## What returns
 

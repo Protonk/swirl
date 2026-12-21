@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf8f1">
+<title>In Passing · Four, five, six · Swirl</title>
+<link rel="icon" href="../../../site/mark.svg" type="image/svg+xml">
+<style>
+:root{color:#252a29;background:#faf8f1;--red:#c73720;--paper:#faf8f1}
+body{margin:0;font:16px Georgia,serif;overscroll-behavior:none}
+main{position:fixed;inset:0;display:flex;gap:1vw;padding:max(4vh,env(safe-area-inset-top)) max(2vw,env(safe-area-inset-right))
+  max(9vh,calc(52px + env(safe-area-inset-bottom))) max(2vw,env(safe-area-inset-left))}
+figure{display:flex;flex:1;min-width:0;min-height:0;margin:0;align-items:center;justify-content:center;flex-direction:column}
+.page{position:relative;flex:1;width:100%;min-width:0;min-height:0;max-height:36vw}
+canvas{display:block}
+.page canvas{position:absolute;inset:0;width:100%;height:100%}
+.page canvas[tabindex]{touch-action:none;cursor:grab;outline-offset:-4px}
+.page canvas[tabindex]:active{cursor:grabbing}
+figcaption{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:1.8vh}
+button,a{background:none;padding:0;border:none;color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+figcaption button{position:relative;min-height:40px;min-width:84px;font:italic clamp(23px,2.05vw,36px)/1.1 Georgia,serif;letter-spacing:-.04em}
+.ruler{width:clamp(194px,19vw,348px);height:47px}
+.ruler[role=button]{cursor:pointer;touch-action:manipulation}
+.count{display:flex;align-items:center;justify-content:center}
+.count .change{display:none;color:#64655d;font:26px Georgia,serif;min-width:44px;min-height:44px}
+.single .change{display:block}
+.change:disabled{visibility:hidden}
+dialog{max-width:min(33rem,72vw);max-height:78vh;padding:clamp(23px,4vw,45px);
+  color:inherit;background:var(--paper);border:1px solid #b8b7af;font:18px/1.45 Georgia,serif}
+dialog::backdrop{background:#faf8f1c9}
+dialog h1{font:italic 38px/1 Georgia,serif;letter-spacing:-.04em;margin:0}
+dialog a,dialog button{font:15px system-ui,sans-serif;color:#a1321c;text-underline-offset:.2em}
+dialog a{text-decoration:underline}
+dialog form{float:right}
+footer{position:fixed;bottom:max(12px,1.6vh,env(safe-area-inset-bottom));left:max(2vw,env(safe-area-inset-left));
+  right:max(2vw,env(safe-area-inset-right));display:flex;align-items:center;pointer-events:none}
+footer button,footer a{min-height:44px;display:flex;align-items:center;padding-inline:10px;pointer-events:auto}
+#about{font:italic clamp(23px,2.15vw,33px)/1 Georgia,serif;letter-spacing:-.045em}
+#animate,#all{font:14px system-ui,sans-serif;color:#ac321c}
+#all{margin-left:auto}
+button:hover,button:focus-visible,a:hover{color:var(--red)}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+main.single .page{max-height:100%}
+main.single .ruler{width:min(86vw,520px);height:56px}
+main.single figcaption{margin-top:2px}
+[hidden]{display:none}
+@media(max-aspect-ratio:6/5) {
+  main{padding-top:max(2vh,env(safe-area-inset-top));flex-direction:column;gap:1vh;
+    padding-bottom:max(47px,calc(43px + env(safe-area-inset-bottom)))}
+  main:not(.single) figure{flex-direction:row}
+  main:not(.single) .page{height:100%;max-height:100%;max-width:62vw}
+  main:not(.single) figcaption{width:34%;gap:3px;margin:0}
+  main:not(.single) .ruler{width:100%;max-width:245px}
+  footer{bottom:max(0px,env(safe-area-inset-bottom))}
+}
+@media(max-height:540px) and (orientation:landscape){
+  main{padding-top:1vh;padding-bottom:42px}
+  figcaption{margin-top:0;gap:0}
+  main.single .ruler{height:42px}
+  figcaption button,#about{font-size:19px;min-height:32px}
+  .ruler{height:35px;width:min(25vw,220px)}
+  footer{bottom:env(safe-area-inset-bottom)}
+}
+</style>
+</head>
+<body>
+<main aria-label="In Passing"></main>
+<template id="drawing">
+  <figure>
+    <div class="page">
+      <canvas aria-hidden="true"></canvas>
+      <canvas tabindex="0" role="img"></canvas>
+    </div>
+    <figcaption>
+      <div class="count">
+        <button class="change prev" aria-label="One fewer point">‹</button>
+        <button class="name"></button>
+        <button class="change next" aria-label="One more point">›</button>
+      </div>
+      <canvas class="ruler" aria-hidden="true"></canvas>
+    </figcaption>
+  </figure>
+</template>
+<footer>
+  <button id="about" title="How to watch In Passing" aria-haspopup="dialog">Swirl</button>
+  <button id="animate" hidden>Animate</button>
+  <button id="all" hidden>All three</button>
+</footer>
+<dialog id="notes" aria-labelledby="title">
+  <form method="dialog"><button>Close</button></form>
+  <h1 id="title">In Passing</h1>
+  <p>Watch Five and Six. Six goes round twice in the time Five takes to go round once. When Five starts rubbing out its mark, what is Six doing?</p>
+  <p>Each row of dots follows one pencil. Its ends take turns moving. The red point writes on one lap and rubs on the next. Tap a row to follow a single pencil. Tap it again to see them all.</p>
+  <p>Every pair of stations shares a road. At each arrival, take the next road in the order around the station. Reverse your sense of turning each time you travel. Each closed walk gets its own pencil.</p>
+  <p>Drag to turn a drawing. Pinch or scroll to zoom. Double-tap to reset. Select a name to see one drawing and change the number of points.</p>
+  <a href="../index.html#six">Follow the roads step by step</a>
+</dialog>
+<noscript>Enable JavaScript to draw the walks.</noscript>
+<script src="../../../site/journeys.js"></script>
+<script src="../roads.js"></script>
+<script src="sheets.js"></script>
+<script src="impression.js"></script>
+<script src="passing.js"></script>
+</body>
+</html>
