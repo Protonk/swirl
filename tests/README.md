@@ -14,7 +14,9 @@ The [Openwork checks](test_openwork.py) follow 12,871 visits across 576 tables, 
 
 For [tables and travellers](../TABLES.md), the [Python replay](test_passing.py) uses the slips themselves. Run `node tests/passing.cjs` to compare two replays of the browser arithmetic with the [same record](passing.json) and check every join in a pair of folds.
 
-For [In Passing](../IN-PASSING.md), run `node tests/trace.cjs`. The [checks](trace.cjs) follow both directions from all six seatings, then compare the two joins on samples along the moving pencil. The Pages workflow checks both versions of the page.
+For [the torus and the Klein bottle](../IN-PASSING.md), run `node tests/trace.cjs`. The [checks](trace.cjs) follow both directions from all six seatings, then compare the two joins on samples along the moving pencil.
+
+For [In Passing](../QUARTET.md), run `node tests/quartet.cjs`. The [checks](quartet.cjs) trace all the turns for three through six points, check the shared roads and the refined meshes, and follow the pencils through the common return at 120 moves.
 
 ## Do we see the same sky?
 
