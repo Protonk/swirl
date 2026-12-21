@@ -75,8 +75,68 @@ const Roads=(()=>{
     const sense=(i,j)=>order[i].indexOf(j)%2?-1:1;
     return complete(order,(i,j)=>(change && i+j===1 ? 1:-1)*sense(i,j)*sense(j,i));
   }
+  // Two crossings. Each comparison moves just one station.
+  const pentagon=[[0,10],[-10,0],[-6,-9],[6,-9],[10,0]];
+  const sameWalk=y=>[[-13,-9],[-7,-2],[3,y],[0,2],[13,-9],[0,11]];
+  const quad=[[-11,10],[-12,-10],[12,-10],[11,10]];
+  const triangle=[[0,11],[-13,-10],[13,-10]];
+  const six=[
+    [...pentagon,[5,8]], [...pentagon,[5,2]], [...pentagon,[5,-2]],
+    sameWalk(-7), sameWalk(-11),
+    [...quad,[-1,-6],[0,6]], [...quad,[0,-3],[-8,-3]], [...quad,[0,-7],[8,0]],
+    [...triangle,[5,-6],[0,3],[-4,-6]],
+    [...triangle,[-4,-1],[0,-7],[4,0]]
+  ];
+
+  // Recover signed turns from a list of polygons. At j each corner i,j,k
+  // joins i to k in the link of j. Walk that link to read the local order.
+  function fromPolygons(n,words,changes){
+    const polygons=words.split(/\s+/).map(w=>Array.from(w,c=>parseInt(c,11)));
+    const links=range(n).map(()=>range(n).map(()=>[]));
+    for(const f of polygons)for(const [p,j] of f.entries()){
+      const i=f.at(p-1), k=f[(p+1)%f.length];
+      links[j][i].push(k);links[j][k].push(i);
+    }
+    const order=links.map((adj,j)=>{
+      const start=j===0?1:0, ring=[];
+      let i=start;
+      do{
+        if(i===j||ring.includes(i)||adj[i].length!==2)throw Error('Broken link');
+        const next=adj[i].find(k=>k!==ring.at(-1));
+        ring.push(i);i=next;
+      }while(i!==start);
+      if(ring.length!==n-1)throw Error('Separate links at one station');
+      return ring;
+    });
+    const signs=range(n).map(()=>[]);
+    for(const f of polygons){
+      const turns=f.map((j,p)=>{
+        const r=order[j], a=r.indexOf(f.at(p-1));
+        return r[(a+1)%r.length]===f[(p+1)%f.length]?1:-1;
+      });
+      for(const [p,j] of f.entries()){
+        const i=f.at(p-1), sign=turns.at(p-1)*turns[p];
+        if(signs[i][j]&&signs[i][j]!==sign)throw Error('Inconsistent road');
+        signs[i][j]=signs[j][i]=sign;
+      }
+    }
+    for(const [i,j] of changes)signs[i][j]=signs[j][i]=-signs[i][j];
+    return complete(order,(i,j)=>signs[i][j]);
+  }
+  // Examples for the colour question, constructed independently of the
+  // six-point drawings. A denotes the eleventh station, numbered 10.
+  const ten='012 023 034 045 056 067 078 089 091 124 139 135 146 157 168 '+
+    '178 356 579 458 258 259 489 238 247 267 269 368 347 379 469';
+  const eleven='012 023 034 045 056 067 078 089 09A 0A1 13579 134 129 '+
+    '146 156 157 178 18A 358 237 247 479 37A 67A 39A 368 369 26A 268 '+
+    '469 248 259 25A 45A 48A 589';
+  function witness(chi){
+    if(chi===-8)return fromPolygons(11,eleven,[]);
+    if(chi===-6||chi===-7)return fromPolygons(10,ten,chi===-6?[[0,1]]:[[0,1],[0,2]]);
+    throw Error('Expected a six-point surface');
+  }
   const walk=face=>face.map(([i])=>i).concat(face[0][0]);
   const inside=[[0,0],[8,0],[1,9],[2,2],[4,2]];
-  return {complete,convex,plane,nine,walk,inside};
+  return {complete,convex,plane,nine,walk,inside,six,witness};
 })();
 if(typeof module!=='undefined')module.exports=Roads;

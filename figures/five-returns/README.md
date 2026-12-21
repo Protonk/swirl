@@ -1,6 +1,6 @@
 # A fifth point
 
-[The travelling pencil](index.html) · [The other experiment with the five dials](DIALS.md) · [Rules](roads.js) · [Checks](check.cjs)
+[The travelling pencil](index.html) · [A sixth point](SIX.md) · [The dials](DIALS.md) · [Rules](roads.js) · [Checks](check.cjs)
 
 ~~~sh
 open figures/five-returns/index.html
@@ -8,6 +8,8 @@ node figures/five-returns/check.cjs
 ~~~
 
 On the square, try **Keep the same sense**. Then put out the pentagon. Drag one point inside the other four. What happens when you bring a second point into the triangle left over? **Two inside** gives a worked example. The numbers below the drawings let you select an individual step.
+
+Choose **Six points** for [a walk through every station that stays the same when the surface changes](SIX.md). The six-point note also gives the length of the walks for any number of points in convex position.
 
 ## What we supplied
 

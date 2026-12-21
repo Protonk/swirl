@@ -21,19 +21,22 @@ const Returns = (() => {
   }
 
   // A drawing instrument. Read only positions and dial values in the room.
-  // Normalise by the doubled directions for a unit alternating pattern
-  // in the opening pose. No dial carries a name into the observation.
-  function measure(dials) {
-    const n=dials.length;
+  // Normalise by the reading of a unit alternating pattern in the opening
+  // pose. Opposite dials cancel for doubled angles on the hexagon.
+  function measure(dials, double=false) {
+    const n=dials.length, harmonic=n===6&&!double?3:2;
     let a=0,b=0,x=0,y=0,z=0;
     for(let j=0;j<n;j++) {
-      const v=(j%2 ? -1:1), q=-2*tau*j/n;
+      const v=(j%2 ? -1:1), q=-harmonic*tau*j/n;
       a+=v*Math.cos(q); b+=v*Math.sin(q);
       const {angle,value}=dials[j], s=tau*value/12;
-      x+=Math.sin(s)*Math.cos(2*angle);
-      y+=Math.sin(s)*Math.sin(2*angle);
+      x+=Math.sin(s)*Math.cos(harmonic*angle);
+      y+=Math.sin(s)*Math.sin(harmonic*angle);
       z+=Math.cos(s);
     }
+    // The doubled-angle calibration is exactly zero on a hexagon.
+    // Show the uncalibrated mean in that experiment, including at 3.
+    if(n===6&&double)return {x:x/n,y:y/n,z:z/n};
     const r=a*a+b*b;
     return {x:(a*x+b*y)/r,y:(a*y-b*x)/r,z:z/n};
   }

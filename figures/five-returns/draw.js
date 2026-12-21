@@ -4,7 +4,7 @@
   const $=id=>document.getElementById(id);
   const ink='#1f292b',paper='#f8f6f0',red='#ac361d';
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  let n=5,t=0,setting=20,playing=!motion.matches;
+  let n=location.hash==='#six'?6:location.hash==='#four'?4:5,t=0,setting=20,playing=!motion.matches;
   let k=0,lap,section,windowRecord,previous=null,frame=null;
   let rotation=-.24,drag=null,segments=[],width,height,scale;
   const canvas=$('trace'), c=canvas.getContext('2d');
@@ -25,13 +25,19 @@
     $('phase').value=setting/10;
     $('four').setAttribute('aria-pressed',n===4);
     $('five').setAttribute('aria-pressed',n===5);
+    $('six').setAttribute('aria-pressed',n===6);
+    $('pencil').hidden=n!==6;
+    document.querySelector('h1').textContent=n===6?'A sixth point':'A fifth point';
+    document.title=document.querySelector('h1').textContent+' · The dials · Swirl';
+    document.querySelector('.more a').href='index.html'+(n===6?'#six':n===4?'#four':'');
     $('rule').textContent=lap===1?'Every dial agrees. The window stays at '+format(windowRecord[0])+'.':
-      n===4?'Each neighbour has the opposite reading. One turn of the outline reverses the setting.':
+      n!==5?'Each neighbour has the opposite reading. One turn of the outline reverses the setting.':
       'The equal pair gives away one edge. The red line marks where the sign rule fails.';
     $('path').textContent=lap===1?'The pencil comes home with the outline. It draws the same circle at 0 and 6.':
-      n===4?'The pencil goes twice around the large circle and once around its waist.':
+      n===6&&$('double').checked?'Opposite arrows cancel. The pencil draws one circle twice while the readings exchange.':
+      n!==5?'The pencil goes twice around the large circle and once around its waist.':
       'Five times around the large circle and twice around its waist. The trace is a cinquefoil.';
-    $('fibre').textContent=n===4?'The two ways from 0 to 6 make a circle. A quarter-turn exchanges them.':
+    $('fibre').textContent=n!==5?'The two ways from 0 to 6 make a circle. Turning one place exchanges them.':
       'Five placements of the equal pair. Two ways from 0 to 6 for each. All ten paths share their ends.';
     $('result').textContent='All readings return after '+lap+(lap===1?' place.':' places.');
     prepare();
@@ -88,7 +94,7 @@
   // Put the outline angle on the large circle. The measured vector
   // controls the small circle. Only the drawing uses floating point.
   function project(step,dials){
-    const {x,y}=R.measure(dials),a=tau*step+rotation;
+    const {x,y}=R.measure(dials,$('double').checked),a=tau*step+rotation;
     const radius=1+.52*x;
     const u=radius*Math.cos(a),v=radius*Math.sin(a),z=.52*y;
     const unit=.30*Math.min(width,height*1.06);
@@ -165,8 +171,9 @@
   function visit(i){run(false);t=i;paint()}
   $('step').onclick=()=>visit(k===n?1:k+1);
   $('run').onclick=()=>run(!playing);
-  $('reset').onclick=()=>{t=0;rotation=-.24;setting=20;configure()};
-  for(const [id,num] of [['four',4],['five',5]]) $(id).onclick=()=>{
+  $('reset').onclick=()=>{t=0;rotation=-.24;setting=20;$('double').checked=false;configure()};
+  $('double').onchange=configure;
+  for(const [id,num] of [['four',4],['five',5],['six',6]]) $(id).onclick=()=>{
     n=num;t=0;configure();
   };
   function setDial(v){

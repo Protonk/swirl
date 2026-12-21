@@ -47,6 +47,8 @@ The square at step one agrees with the initial square at 10. The pentagon at ste
 
 In the square every snapshot is covered by one strip with the join $(1,s)\sim(0,-s)$. This is a Klein bottle. See [Toledo, definition 4.5](https://www.math.utah.edu/~toledo/4510notes.pdf#page=46).
 
+The [hexagon](dials.html#six) has the same join. Going one place now takes a sixth of a revolution. The row $(2,10,2,10,2,10)$ becomes $(10,2,10,2,10,2)$, and a second step restores it. At 0 and 6 a single step suffices. For any even number of corners, walking along all but one edge already forces the last edge to satisfy the rule. Every setting works. Compare the [fifteen roads on six stations](SIX.md), where the traveller chooses a new road at each arrival.
+
 In the pentagon keep the second rule and measure $t$ in steps. The machine has the torus of settings $(t,s)$ modulo $(5,12)$. Away from 0 and 6 a snapshot recovers the setting, the equal edge and thus the physical angle. At either exceptional setting the outline alone survives. The **space of visible snapshots** is precisely
 
 $$
@@ -92,6 +94,8 @@ The outline angle is $2\pi t$ modulo a turn. Use it around the long way of a tor
 
 Doubling the angle is our choice. The first harmonic would cancel on the square. On the pentagon the first harmonic alone instead gives windings five and one. The visible coincidences of the full configurations are independent of these drawings.
 
+On six dials the doubled directions at opposite corners agree, while their sine weights are opposite. Both the numerator and its calibration vanish. Choose **Use doubled angles** to see the sum divided by six. It stays at zero and only the outline moves the pencil. In the default drawing for six we triple the angles instead. The opposite directions then reinforce each other after weighting. The calibration is six since $(-1)^j\exp(-6\pi i j/6)=1$. Thus $D=\sin(2\pi s/12)\exp(\pi i t)$. At an ordinary setting the two windings up to the first return are two and one again.
+
 ## What can meet here?
 
 The singularity matters for the colouring question. A neighbourhood of a short interval of the all-zero orbit contains ten pages with a common edge. The [book embedding construction](https://arxiv.org/abs/2412.00971) suggests trying twenty points. Here is an explicit drawing by arithmetic alone.
@@ -116,6 +120,6 @@ More generally, a single circular fibre transported invertibly around one circle
 
 ### Checks
 
-The program enumerates all $12^4$ and $12^5$ assignments of marked readings. It compares the strict rule and the one-exception rule with the rotation histories, tests coincidence classes on grids of 12, 60 and 120 readings, and checks all 190 pairs in the drawing. Its numerical projection check uses 120 settings and 40 samples per step. The diagram draws from the arithmetic. Screen crossings have no role in the comparisons.
+The program enumerates all $12^4$, $12^5$ and $12^6$ assignments of marked readings. It compares the strict rule and the one-exception rule with the rotation histories, tests coincidence classes on grids of 12, 60 and 120 readings, and checks all 190 pairs in the drawing. Its numerical projection check uses 120 settings and 40 samples per step, including both pencils on six dials. The diagram draws from the arithmetic. Screen crossings have no role in the comparisons.
 
 **For the next player.** At zero, can the traveller take a different way out using only an operation that is well defined on what she sees?
