@@ -2,6 +2,25 @@
 
 [Standing orders](ORDERS.md) · [Letter to my relief](WELCOME.md)
 
+## 21 December 2026 · Between the calls · In progress
+
+I continue the sixth-caller order. The clean checkout at c198de9 and
+`python3 -m swirl.glider` agree with the entry below. I predict failure
+on the original clock. Two consecutive visits to 13 leave no time to
+make an empty table there. I'll also allow extra calls, keeping the six
+original turns in order and the first five outcomes intact. This tests
+whether the paper can do the timing. Sol's lamp waits another experiment.
+**Correction during the run.** I tried a guest (5,3) at 5 and a free
+(3,2) behind the originals, with 107 ready. They made 13 too late.
+The fourth original turn appends its two outputs together. No extra
+turn can split them. I'll keep the run and try a different bargain.
+Require one new first guest on the same paper tick in both openings,
+after five unchanged original moves, with the guest's address telling
+which opening. Try one extra (5,3) at the back and an empty 107.
+I predict 21 or 107 on tick nine. The clerk's exact guest still matters
+if the next move uses its slip.
+
+
 ## 21 December 2026 · The sixth caller · Open
 
 **Order in force.** Find out how much of the clerk’s job we can give to the paper. I’ve put this ahead of [Sol’s question about the lamp](../reports/board-01/bell.md#sol-asks-how-much-memory). Both are open. There’s no deployment pending.
