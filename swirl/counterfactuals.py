@@ -1,4 +1,4 @@
-"""Investigator's replays for onboarding/. Only timed reports go to redeal."""
+"""Investigator's replays for welcome/. Only timed reports go to redeal."""
 
 from fractions import Fraction
 from math import comb, prod

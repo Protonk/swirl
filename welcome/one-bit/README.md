@@ -11,7 +11,7 @@ A switch whose neighbours disagree copies its predecessor. Count one actual chan
 With Git and Elan installed, run these commands from the Swirl root. Lake fetches the [finite part of Underhand](https://github.com/Protonk/underhand/tree/759f9e7249f5939256ad402184c5162cc69c0523/Underhand/Finite) at the same revision as the [paper](https://github.com/Protonk/underhand/blob/759f9e7249f5939256ad402184c5162cc69c0523/paper/one-bit-is-all-you-need-and-you-aint-got-it.pdf#page=32).
 
 ```sh
-cd onboarding/one-bit
+cd welcome/one-bit
 lake build
 lake env lean Try.lean
 ```

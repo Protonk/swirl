@@ -18,7 +18,7 @@ We fixed the first three cards, routes and scoring criteria before the first ans
 
 ## 1. Opening
 
-Use this common opening and append only the assigned question. Allow 190 words. The excerpts come from the start of the [README](../../README.md) and [Take the next deal](../../onboarding/README.md). Links to answers were removed.
+Use this common opening and append only the assigned question. Allow 190 words. The excerpts come from the start of the [original README](https://github.com/Protonk/swirl/blob/900f1c55e66ee5471efabf4513851a2dadd4e712/README.md) and [Take the next deal](../../welcome/README.md). Links to answers were removed.
 
 > Read the two excerpts in order. The six knocks illustrate a run. Probabilities are over fresh plays. Work from this card alone before seeing any worked answer.
 >

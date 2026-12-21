@@ -12,7 +12,7 @@ How much of the day was the lamp at the first switch lit?
 
 ## A letter between two clocks
 
-Take the rings of [Eight ticks and no bell](../onboarding/one-bit/README.md).
+Take the rings of [Eight ticks and no bell](../welcome/one-bit/README.md).
 Each piece is `101` or `010`. Join the pieces end to beginning. The
 switches are numbered from zero in the direction of travel. Call the
 place **following** a switch occupied when the two ends differ. This is
@@ -157,7 +157,7 @@ budget.
 
 Return to three pieces. Did the three ends agree? Give zero one tick
 for every copy anywhere. If the first **nine** ticks go by without a
-copy at zero, yes. Eight will not do. The [old calculation](../onboarding/one-bit/README.md)
+copy at zero, yes. Eight will not do. The [old calculation](../welcome/one-bit/README.md)
 counts inversions in the places starting just after zero. A copy away
 from zero removes one inversion. While one remains some such copy is
 available. The maximum is twelve with agreement and eight without it.
@@ -333,7 +333,7 @@ stops or repeats.
 
 ## Two answers at the third switch
 
-The third switch in [the old game](../onboarding/one-bit/README.md)
+The third switch in [the old game](../welcome/one-bit/README.md)
 could never decide by the length of its opening silence. Allow it to
 retain one digit. Give it no ticks. Take away the return connection.
 

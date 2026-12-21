@@ -12,7 +12,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 if __name__ == "__main__":
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from swirl.after_you import join, move
 
@@ -160,7 +160,7 @@ def oral():
 
 
 def packets():
-    from onboarding.board import desk
+    from reports.flight.board import desk
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
         path = root / "pilot"

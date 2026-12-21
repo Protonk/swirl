@@ -1,6 +1,6 @@
 # Swirl reading reports
 
-For a first game, start at [Take the next deal](../onboarding/README.md). The reports include worked answers.
+For a first game, start at [Take the next deal](../welcome/README.md). The reports include worked answers.
 
 * [Run a flight](flight/README.md) gives the reader desk, order assignments, optional reminders and scoring procedure.
 * [A meeting at forty-five](fable-06/README.md) asks Fable what the slips can arrange for themselves. Two calculations that sound alike can build a table for the very number they never get to say.

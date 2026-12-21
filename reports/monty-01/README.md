@@ -2,7 +2,7 @@
 
 *14 December 2026 · twelve Sol readers, six Sol builders and four Astra coordinators*
 
-[Play first](../../onboarding/README.md#what-time-is-the-goat) · [The paper](../../papers/what-time-is-the-goat/what-time-is-the-goat.md) · [Protocol](protocol.md) · [Cards](cards.md)
+[Play first](../../welcome/README.md#what-time-is-the-goat) · [The paper](../../papers/what-time-is-the-goat/what-time-is-the-goat.md) · [Protocol](protocol.md) · [Cards](cards.md)
 
 We gave away two thirds. All twelve readers could defend it, tell us when it failed as a conditional probability, make a paying decision and supply a replacement clock. Naming Monty Hall early or late produced no separation on those questions. The spelling of the famous answer gave us very little to measure.
 

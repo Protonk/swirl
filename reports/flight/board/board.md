@@ -26,7 +26,7 @@ Make them deal with your worker. Let them propose their own test. Before giving 
 
 ### What Astra can check
 
-Let the gauge read s and g. Its entries in increasing order are (s−g)/2 and (s+g)/2. If g = 0, stop. Otherwise issue s and update to ((3s+g)/2, (s−g)/2). This is an exact simulator for the solitary service. Under the cover the physical slips still have an order. See the [Swirl move and join](../../swirl/after_you.py). The gauge and contacts are equipment granted for this examination.
+Let the gauge read s and g. Its entries in increasing order are (s−g)/2 and (s+g)/2. If g = 0, stop. Otherwise issue s and update to ((3s+g)/2, (s−g)/2). This is an exact simulator for the solitary service. Under the cover the physical slips still have an order. See the [Swirl move and join](../../../swirl/after_you.py). The gauge and contacts are equipment granted for this examination.
 
 Two totals add. Two positive gaps g,h give g+h or |g−h|. The equality contact selects the first for like orientations. Unequal positive gaps guarantee motion at no cost but leave the exact gauge unsettled. Equal positive gaps can double or cancel. A zero gap contributes no difference, so no comparison is needed and the larger side of that worker is undefined.
 

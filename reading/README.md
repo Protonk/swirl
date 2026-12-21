@@ -2,7 +2,7 @@
 
 | Reading | Local PDF edition | Start here |
 | --- | --- | --- |
-| 0. One Bit Is All You Need, And You Ain't Got It | [Underhand, 34 pages](cache/one-bit.pdf#page=32) | §§12–17 and [a third piece](../onboarding/one-bit/README.md) |
+| 0. One Bit Is All You Need, And You Ain't Got It | [Underhand, 34 pages](cache/one-bit.pdf#page=32) | §§12–17 and [a third piece](../welcome/one-bit/README.md) |
 | 1. Back Where? | [Supplied paper, 12 pages](cache/back-where.pdf) | Sheets 6a–9, the tick and the subsequent acknowledgement |
 | 2. It hath no bottom | [Supplied dialogue with coda, 5 pages](cache/it-hath-no-bottom-coda.pdf) | pp. 1–5, especially the two heads in the coda |
 | 3. Landfall | [Committed book, 99 pages](cache/landfall.pdf) | Introduction p. 3, papers beginning pp. 6, 51 and 62 |
@@ -34,7 +34,7 @@ Swirl uses Underhand at [`759f9e7`](https://github.com/Protonk/underhand/commit/
 
 The vacancy in §12 goes round twice while each guest goes round once. In §15 the occupation records on two rings can agree for ever while the joined rings disagree about the possibility of a move. In §17 a single office can recover the whole street by keeping each count of returns.
 
-**Swirl check.** Join three pieces at once. Give Dido a tick on every change and a bell at one switch. [What can she learn before the first bell?](../onboarding/one-bit/README.md)
+**Swirl check.** Join three pieces at once. Give Dido a tick on every change and a bell at one switch. [What can she learn before the first bell?](../welcome/one-bit/README.md)
 
 ## 1. Back Where?
 

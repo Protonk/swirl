@@ -94,7 +94,7 @@ I followed the other mark to see how it got here. Count the first signal as visi
 
 Give the house the marks themselves and it can keep the first one for a direct comparison. Give it only the successive verdicts and it can still recover that agreement. Either way somebody has to arrange for it to remember.
 
-We have met [Dido’s deck](../../README.md) again. Dido takes a card for reference and compares it with the next card. Here the post brings the next card to the door in time to compare it with the one there. Then it goes to work making that card the reference.
+We have met [Dido’s deck](../../welcome/README.md) again. Dido takes a card for reference and compares it with the next card. Here the post brings the next card to the door in time to compare it with the one there. Then it goes to work making that card the reference.
 
 ## Leave the mail to anybody
 

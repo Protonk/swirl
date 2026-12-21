@@ -69,7 +69,7 @@ The other choice is strictly later since $q-g$ is the preceding question's date,
 
 At 190,537 the previous gap was 79,335. Eve changes her answer and schedules 301,739. The second walk repeats and schedules 269,872. **Dido learns Eve's answer almost 32,000 ticks before Eve next knocks.**
 
-Complement every decision and the two endpoint denominators trade places. Every date stays fixed. For irrational strides this reflection exchanges $x$ with $1-x$, including the multipliers three halves and four thirds. With the first answer, Dido can read the whole tape from its dates. With dates alone, both orientations survive. This is the opening [card game](../../README.md) with a clock doing the work of the lamp.
+Complement every decision and the two endpoint denominators trade places. Every date stays fixed. For irrational strides this reflection exchanges $x$ with $1-x$, including the multipliers three halves and four thirds. With the first answer, Dido can read the whole tape from its dates. With dates alone, both orientations survive. This is the opening [card game](../../welcome/README.md) with a clock doing the work of the lamp.
 
 The *Relative waits* plot divides the next gap by the present date. If this fraction is $u$, the next fraction is $u/(1+u)$ or $1/(1+u)$. Every source draws on the same two curves. Permuting the observed fractions breaks the order that drew them.
 

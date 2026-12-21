@@ -6,19 +6,19 @@ From Swirl with the four sibling checkouts present, prepare one seat. Keep the s
 
 ~~~sh
 work=$(mktemp -d)
-python3 onboarding/board/check.py --desk
-python3 onboarding/board/desk.py prepare "$work/run" --single A
-python3 onboarding/board/desk.py show "$work/run" 01
+python3 reports/flight/board/check.py --desk
+python3 reports/flight/board/desk.py prepare "$work/run" --single A
+python3 reports/flight/board/desk.py show "$work/run" 01
 ~~~
 
-Start one fresh Sol conversation without the staff files, previous discussion, other candidates or worked answers. Record the model actually used. The roster uses the Sol name from [the previous flight](../../reports/flight/flight.py). Give this invitation and the body of the first card.
+Start one fresh Sol conversation. Leave the staff files, previous discussion and other candidates’ replies with the facilitator. Record the model actually used. The roster uses the Sol name from [the previous flight](../flight.py).
 
-> You're taking a watch at Swirl. Orders arrive one at a time. Give the order you'd issue and enough arithmetic for your relief to check it. Ask the operator when you need something. Work from what you're given here. You can use scratch calculations. Leave outside files and other agents alone. Stay for an individual oral after the written work.
+Give Sol [the welcome](../../../the-board/WELCOME.md), [the procedures](../../../the-board/README.md) and [a blank card](../../../the-board/CARD.md). When Sol asks for the first order, relay the first card. The board is open book. Supply requested readings and keep the record available to Sol. If a worked answer has already been seen, give Sol another problem for that signature.
 
 The desk is for the facilitator. Label each saved turn in your notes with seat and stage. Use a separate line for each clarification, amendment or hint, in the order spoken. Relay just the body below each header. Answer questions about the equipment. Record clarifications alongside the public answer. Record the original before any revision. A reader who declines to answer can say so. Use the stage in the header to save the reply and deal the next card.
 
 ~~~sh
-python3 onboarding/board/desk.py save "$work/run" 01 receipt <<'END'
+python3 reports/flight/board/desk.py save "$work/run" 01 receipt <<'END'
 Replace this line with the public reply.
 END
 python3 reports/flight/flight.py status "$work/run"
@@ -26,14 +26,14 @@ python3 reports/flight/flight.py status "$work/run"
 
 Repeat through written-3. Keep the Sol conversation open. The inherited play.py has its own end message, so use desk.py throughout. This is a procedural separation. Anyone with the whole checkout could see later cards.
 
-Open a fresh Astra conversation for this seat. Give Astra only [the oral guide](board.md), the assigned written questions and the anonymous answers at first. Ask Astra to conduct the exam one exchange at a time. Relay verbatim in both directions. Save the first attempts at the additional join before showing Astra any coaching, station record, [key](key.md) or route. Log any accidental disclosure. For a lookup during the oral the facilitator can supply just the passage Astra authorized. Save the question that prompted it and whether Sol or Astra chose the address. Preserve Sol's question, Astra's prediction, their actual test and the ruling with [the card](qualification.md). Keep these alongside the scratch desk. Only public exchanges are needed.
+Open a fresh Astra conversation for this seat. Give Astra only [the oral guide](board.md), the assigned written questions and the anonymous answers at first. Ask Astra to conduct the exam one exchange at a time. Relay verbatim in both directions. Save the first attempts at the additional join before showing Astra any coaching, station record, [key](key.md) or route. Log any accidental disclosure. For a lookup during the oral the facilitator can supply just the passage Astra authorized. Save the question that prompted it and whether Sol or Astra chose the address. Preserve Sol's question, Astra's prediction, their actual test and the ruling in [the examiner’s notes](qualification.md) alongside Sol’s card. Keep these alongside the scratch desk. Only public exchanges are needed.
 
 ## Test the course
 
 Use new sessions and a different example for a rehearsal if the crew has seen these materials. Exclude rehearsals from the comparison. Then prepare a fresh roster.
 
 ~~~sh
-python3 onboarding/board/desk.py prepare "$work/pilot" --seed 20261221
+python3 reports/flight/board/desk.py prepare "$work/pilot" --seed 20261221
 # After all written replies have been saved
 python3 reports/flight/flight.py archive "$work/pilot" "$work/written"
 ~~~

@@ -17,7 +17,7 @@ Choose something to take away. Each row gives a game and somewhere to look under
 | [Two doors, one clock](growth/returns.html) | Move Dido’s door. Wait for the six hundredth instruction. | [Two pennies](growth/RETURNS.md) and [one flow](growth/ONE-FLOW.md) |
 | [Four letters home](growth/callers.html) | Pass either caller first. Make the desk announce when the work is over. | [What the desk misses](growth/CALLERS.md) |
 | [Room for a witness](growth/clearance.html) | Let a switch wait for an offer. Try giving every vacancy a mark. | [The offers and the price](growth/CLEARANCE.md) |
-| [Eight ticks and no bell](onboarding/one-bit/README.md) | Listen at the other end of the piece. | [The third switch](growth/CLEARANCE.md#two-answers-at-the-third-switch) |
+| [Eight ticks and no bell](welcome/one-bit/README.md) | Listen at the other end of the piece. | [The third switch](growth/CLEARANCE.md#two-answers-at-the-third-switch) |
 | [Meet me at the bell](growth/reunion.html) | Give the receiver one penny. Require two readings on the same date. | [Two observers](growth/EXPOSURES.md) and [their receiver](growth/REUNION.md) |
 | [How old was the street?](growth/WHEN.md) | Make a clock out of the visits of a companion. | [The peg](growth/PEG.md), [the watch](growth/WATCH.md) and [the wrong date](growth/CALENDARS.md) |
 
@@ -37,7 +37,7 @@ Choose something to take away. Each row gives a game and somewhere to look under
 
 | Game | What to try | Under the cover |
 | --- | --- | --- |
-| [Take the next deal](onboarding/README.md) | Give Dido one penny and no cards she can see. | [Dido deals](papers/dido-deals/dido-deals.md) and [the counterfactuals](swirl/counterfactuals.py) |
+| [Take the next deal](welcome/README.md) | Give Dido one penny and no cards she can see. | [Dido deals](papers/dido-deals/dido-deals.md) and [the counterfactuals](swirl/counterfactuals.py) |
 | [The first notebook](NOTEBOOK.md) | Count reds, bend a ruler, or listen to an echo twice. | [First pass](README.md#reproduce-the-first-pass), [the eighth bird](README.md#the-eighth-bird) and [primes](README.md#what-can-dido-know-about-a-prime) |
 | [Hold the tape still](SAMPLING.md) | Lose nine letters in ten. Then let zeros travel at their own rate. | [The post that manufactures a penny](reports/fable-01/post.md) |
 | [Two letters in a galaxy](GALAXY.md) | Reverse the turn and change the post. | [One Bit Is All You Need](papers/one-bit-is-all-you-need/one-bit-is-all-you-need.md) |

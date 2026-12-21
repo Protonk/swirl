@@ -78,7 +78,7 @@ def agreement_after_silence(door, ticks):
     Door 0, 1 or 2 is a switch on the first piece. Count actual changes
     since the join, none here. This version supplies a tick for every
     change anywhere. Return True for certainty and None if
-    either answer is possible. See onboarding/one-bit/Bell.lean.
+    either answer is possible. See welcome/one-bit/Bell.lean.
     """
     if type(door) is not int or door not in (0, 1, 2):
         raise ValueError("choose a switch of the first piece")
