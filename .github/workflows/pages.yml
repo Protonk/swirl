@@ -13,6 +13,9 @@ on:
       - 'tests/test_passing.py'
       - 'tests/test_thirteen.py'
       - 'tests/thirteen.cjs'
+      - 'tests/test_glider.py'
+      - 'tests/glider.cjs'
+      - 'swirl/glider.py'
       - 'swirl/openwork.py'
       - 'swirl/tables.py'
       - 'swirl/after_you.py'
@@ -51,6 +54,11 @@ jobs:
           node tests/thirteen.cjs
           node --check site/thirteen/draw.js
           node --check site/thirteen/watch.js
+      - name: Follow the glider
+        run: |
+          python3 -m unittest -v tests.test_glider
+          node tests/glider.cjs
+          node --check site/glider/watch.js
       - name: Check the sky and publish the portable copy
         run: |
           python3 -m unittest -v tests.test_ant_sky
