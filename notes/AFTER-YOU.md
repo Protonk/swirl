@@ -2,7 +2,7 @@
 
 > Can I leave you something to read while I go on with my calculation?
 
-[Play together](../figures/after-you/index.html?raw=1) · [Swirl](../README.md) · [The other experiments](README.md)
+[Play together](https://protonk.github.io/swirl/after-you/) · [Swirl](../README.md) · [The other experiments](README.md)
 
 Put two positive integers side by side. Replace the smaller by the sum. The new number is what the slip says. If the entries agree, nothing happens. We can **join** two slips by adding the corresponding entries under the cover. Play on the result.
 

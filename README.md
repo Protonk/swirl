@@ -13,11 +13,17 @@ We can say the same numbers forever.
 
 Stop just after we both say eight. **Join** the slips. Add left to left and right to right. We've made `(13, 13)`. Neither of us can say another word.
 
-Now let me start with one more slip, `(1, 1)`. It can't make a single move. I'll join it to mine before my first addition. I now say ten. You carry on as before. We can each make as many additions as we like.
+Now let me start with one more slip, `(1, 1)`. It can't make a single move. I join it to mine. Then I make my first addition and say ten. You carry on as before. We needn't take turns.
 
-**Can you catch me at a bad moment and stop the game?**
+**Once I've said ten, can you catch me at a bad moment and stop the game?**
 
-[Play together](figures/after-you/index.html?raw=1) · [Try it on paper](notes/AFTER-YOU.md) · [Take the next deal](welcome/README.md)
+**What if you can interrupt me?**
+
+[Play together](https://protonk.github.io/swirl/after-you/) · [Try it on paper](notes/AFTER-YOU.md) · [Take the next deal](welcome/README.md)
+
+We've been deciding when to put our slips together.
+
+**Can we make the appointment out of arithmetic too?**
 
 [Freehand](https://protonk.github.io/swirl/freehand/) · Draw on the paper or [leave someone half a glider](https://protonk.github.io/swirl/freehand/#1/13.500.13.8//6,1).
 
