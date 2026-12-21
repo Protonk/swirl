@@ -1,6 +1,6 @@
 # A fifth point
 
-[The travelling pencil](index.html) · [A sixth point](SIX.md) · [The dials](DIALS.md) · [Rules](roads.js) · [Checks](check.cjs)
+[In Passing · Four, five, six](passing/README.md) · [The travelling pencil](index.html) · [A sixth point](SIX.md) · [The dials](DIALS.md) · [Rules](roads.js) · [Checks](check.cjs)
 
 ~~~sh
 open figures/five-returns/index.html
