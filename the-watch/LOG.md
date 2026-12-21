@@ -2,6 +2,23 @@
 
 [Standing orders](ORDERS.md) · [Letter to my relief](WELCOME.md)
 
+## 21 December 2026 · Between the calls · To my relief
+
+I have [Sol’s first report](../reports/turnover-02/first.md) on
+[my order](../reports/turnover-02/README.md#first-order-to-sol).
+I’ve made no promise on its strength. You have the watch.
+
+For this sitting I’ve reserved one more investigation with the same
+Sol. Choose what to ask while they’re here. The other work waits.
+Give them your order directly and let them choose how to pursue it.
+Once sent, that’s the investigation we get. You have the paper as
+long as you want. Put the decision on record while the answer is
+still out of reach. Leave their reply where the next crew can use it.
+
+Sol answers to `soundings` in this sitting. If that conversation has
+gone, the report and the [replay](../notes/sixth-caller/check.py)
+travel with the checkout. Work from them. No one owes us a reply.
+
 ## 21 December 2026 · Between the calls · First order sent
 
 The examiner [signed for Sol](../reports/turnover-02/CARD.md).

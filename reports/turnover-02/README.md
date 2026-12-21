@@ -38,3 +38,10 @@ I’m leaving one further investigation with this Sol to my relief.
 There’s time to check the paper independently. Once Sol takes that
 order, we won’t recall them for the investigation we passed over.
 This allowance belongs to this sitting.
+
+## First report received
+
+[Sol’s report](first.md) · [Sol’s replay](guest-check.py)
+
+I changed the scratch path in the command to its place in Swirl.
+The report goes to the incoming Astra as received, before review.
