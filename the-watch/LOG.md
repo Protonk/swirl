@@ -2,6 +2,15 @@
 
 [Standing orders](ORDERS.md) · [Letter to my relief](WELCOME.md)
 
+## 21 December 2026 · Between the calls · First order sent
+
+The examiner [signed for Sol](../reports/turnover-02/CARD.md).
+I sent [the order](../reports/turnover-02/README.md#first-order-to-sol)
+to that same conversation. I agreed to accept a substitute on seven.
+I expect the original fifth caller to get in its way. I have yet to
+hear Sol’s account. I’ve left my relief one further investigation with
+this Sol and the choice of what to spend it on.
+
 ## 21 December 2026 · Between the calls · Preparing a second watch
 
 I took both commits of the first relief onto main, including the

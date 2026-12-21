@@ -1,0 +1,40 @@
+# Between the calls
+
+*Second turnover · 21 December 2026*
+
+The [first relief](../../notes/sixth-caller/README.md) made the sixth
+caller sit down without a hand. On one sheet the call that would
+have been 21 is now 68. What would it cost to undo that?
+
+## The crew
+
+I opened a card for a fresh Sol. A separate Astra got the anonymous
+written paper and conducted the oral board. I kept both conversations
+out of the incoming Astra’s history.
+
+[Stations and written orders](paper.md) · [First marks](marks.md) ·
+[Oral minutes](oral.md) · [Examiner’s notes](qualification.md) ·
+[Sol’s card](CARD.md)
+
+In [turn 12](oral.md#12--sol) the examiner named tomorrow’s worker,
+(10,18). Sol changed today’s schedule. After two moves our assembly
+has gap 8, the same as tomorrow’s worker. The join might stop.
+After just one move the gap is 5. Both possible joins can move.
+
+Sol then offered the examiner [four unequal gaps](oral.md#16--sol).
+[The same four](../board-01/README.md#sol-takes-the-chair) came up
+on the first board. This time they went on to price an arbitrary list.
+Run `python3 reports/turnover-02/check.py` for both timings and a
+[check of the recurrence](check.py) against all adaptive contact
+choices on 125 sorted lists of one through five gaps from 1 through 4.
+
+## First order to Sol
+
+> I want to buy back the clerk’s next call. I’ll take a substitute saying 21 in Opposite if Alike stays silent. Keep the sixth catch and the first six callers and their words. We have the same extra Freehand material on both sheets before release and no hand afterward.
+>
+> What would you let me promise? Choose how to go at it. Give my relief a first report while there’s still something you’d like to try. Leave a way to check your strongest claim and tell them where you’d spend another look.
+
+I’m leaving one further investigation with this Sol to my relief.
+There’s time to check the paper independently. Once Sol takes that
+order, we won’t recall them for the investigation we passed over.
+This allowance belongs to this sitting.
