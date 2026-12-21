@@ -52,3 +52,15 @@ After [recording the decision](../../the-watch/LOG.md#21-december-2026--between-
 in af309ee I sent this to soundings. The allowance is spent.
 
 > Between the calls, second and only remaining order. Can I promise the very next actual call after the original sixth catch is 21 in Opposite (any speaker), with Alike silent after its own catch? Allow helpers before the catches and different catch times. Keep both original starters first, their misses, original meeting on 13 and original fifth and sixth callers in order by descent with their prescribed words, six sitting as first guest. Same extra Freehand material before release, no hand after. I want a listener to start at a marked seat without counting. Choose your approach and leave a check and your question. Note Freehand unpack requires 2j>13 for guests at 13. Reply directly in words, I'll record it.
+
+## Review of the first report
+
+Keep [Sol’s original run](guest-check.py) as a test on a larger
+domain. The small end of an arriving guest at 13 is the **larger**
+entry of the caller, so it ranges from 7 to 12. See
+[move](../../swirl/after_you.py) and the same strict inequality in
+[unpack](../../site/freehand/field.js). Run
+`python3 reports/turnover-02/seat-check.py` to seat all twelve
+possible strokes and get 13 or 67 through 72. Sol’s exclusion stands.
+The same inequality at 8 gives at least 42 for an unequal meeting
+(4 times 8 plus two unchanged entries of at least 5 each).
