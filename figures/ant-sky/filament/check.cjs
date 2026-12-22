@@ -52,7 +52,7 @@ assert.equal(scores.filter(s=>s.score===0).length,3);
 const wrap=windowOf(null,'all',0,2046,4);
 assert.deepEqual(wrap.map(r=>r.k),[2046,2047,0,1]);
 for(const r of wrap)assert.equal(r.before,AntSky.look(r.k)[255]);
-const source=Bottle.record(library[0].field);
+const source=Bottle.record(library[0].field,{alignment:'oldest'});
 for(const aim of ['ahead','inward','outward','behind']){
   const first=windowOf(source,aim,0,2047,2);
   const last=windowOf(source,aim,63,2047,2);
@@ -78,7 +78,7 @@ assert.equal(changes+(previous!==AntSky.look(0).reduce((a,b)=>a+b)),1684);
 // The direct sky has exactly one full-sky report per installed image.
 // This verifies the entire tested library, all 2048 readings per paper.
 for(const p of library){
-  const s=Bottle.record(p.field);
+  const s=Bottle.record(p.field,{alignment:'oldest'});
   for(let k=0;k<2048;k++)
     assert.equal(s.look(k).reduce((a,b)=>a+b),s.frame(k).positions.length);
 }

@@ -3,7 +3,7 @@
 const Wells=(()=>{
   'use strict';
   const ports=256,limit=192,contacts=40;
-  const stepPair=([a,b])=>a<b?[a+b,b]:[a,a+b];
+  const stepPair=(typeof module==='undefined' ? Slips : require('../../site/slips.js')).move;
   const high=([a,b])=>a>b?a:b;
   const low=([a,b])=>a<b?a:b;
   function seed(field){

@@ -6,21 +6,27 @@ const paper=require('../../../site/freehand/field.js');
 const link=require('../../../site/freehand/sky-link.js');
 const sheets=require('../../../site/sheets.js');
 const print=require('./print.js');
+const scale=require('../../../site/freehand/ruler.js');
+const eye=require('../road.js');
 const base='https://protonk.github.io/swirl/',sky=base+'sky/',draw=base+'freehand/';
 const glider='#1/13.500/5.3.400,3.5.600/6,1',guest='#1/13.500.13.8//6,1';
 const alike=glider.replace('3.5.600','5.3.600');
 const field=hash=>paper.unpack(hash).field;
-const film=hash=>bottle.record(field(hash));
+const film=(hash,alignment='oldest')=>bottle.record(field(hash),{alignment});
 for(const hash of [glider,alike,guest,'#1/13.500,13.200.8.13,13.700,107.800/5.3.400,3.5.600/8,1']){
   const canonical=link.fromPaper(draw+'?motion=on#old',hash);
-  assert.equal(canonical,sky+'?freehand='+hash);
+  assert.equal(canonical,sky+'?align=fixed&freehand='+hash);
+  assert.equal(link.alignment(canonical),'fixed');
+  assert.equal(link.alignment(sky+'?freehand='+hash),'oldest');
+  assert.equal(link.fromPaper(draw,hash,'oldest'),sky+'?align=oldest&freehand='+hash);
   const echoes=base+'wells/?freehand='+hash;
   assert.equal(link.wells(draw,hash),echoes);
   assert.equal(link.wells(canonical,link.read(canonical)),echoes);
   assert.equal(link.paper(echoes,link.read(echoes)),draw+hash);
+  assert.equal(link.sky(canonical,hash,'behind',{alignment:'meeting'}),sky+'?align=meeting&freehand='+hash);
   const facing=link.sky(canonical,hash,'inward');
-  assert.equal(facing,sky+'?view=inward&freehand='+hash);
-  for(const value of [canonical,facing,sky+'?'+draw+hash,sky+'?freehand='+hash.slice(1),
+  assert.equal(facing,sky+'?view=inward&align=fixed&freehand='+hash);
+  for(const value of [canonical,facing,sky+'?align=meeting&freehand='+hash,sky+'?'+draw+hash,sky+'?freehand='+hash.slice(1),
     sky+'?freehand='+draw+hash,sky+'?freehand='+encodeURIComponent(draw+hash),
     sky+'?ant=0&freehand='+encodeURIComponent(hash)]){
     assert.equal(link.read(value),hash);
@@ -161,3 +167,136 @@ const jump={look(k,report){
 const {ink}=print.expose(jump,print.geometry(512,320,'inward'),'inward',false);
 for(let i=0;i<ink.length;i++)assert.equal(ink[i],Number(i%1024===0||i%1024===1023));
 console.log('Guest transit, shared edges, ink per mark, 320 coincident lights and empty gaps passed.');
+
+// Same stationary lamps and two empty tables that no caller reaches.
+// The first meeting at 17 can hand over one note; reverse the queue and
+// the same call occurs after the observer has passed the table.
+const opening='#1/21.100,34.200,17.300,13.400/8.9.500,5.8.600/7,1';
+const swapped=opening.replace('21.100,34.200','34.200,21.100');
+const reverse=opening.replace('8.9.500,5.8.600','5.8.600,8.9.500');
+function ended(hash){
+  let f=field(hash),visits=[];
+  while(f.queue.length){const next=paper.call(f);visits.push(next.seat?.n);f=next.field}
+  return {f,visits};
+}
+assert.deepEqual(ended(opening).visits,[17n,13n]);
+assert.deepEqual(ended(reverse).visits,[13n,17n]);
+assert.deepEqual(ended(opening).f,ended(reverse).f);
+
+const neutral=film(opening,'fixed'),idle=film(swapped,'fixed'),missedNeutral=film(reverse,'fixed');
+const meeting=film(opening,'meeting'),idleMeeting=film(swapped,'meeting'),missed=film(reverse,'meeting');
+const prior=film(opening,'oldest'),priorSwap=film(swapped,'oldest');
+assert.deepEqual([prior.frame(0).peg,priorSwap.frame(0).peg],[2,3]);
+assert.notDeepEqual(prior.look(0),priorSwap.look(0));
+function reports(source,k,view='all'){
+  const reports=[],row=source.look(k,(...sight)=>reports.push(sight),view);
+  return {row,reports};
+}
+let shiftWitness;
+for(let k=0;k<2048;k++){
+  const now=reports(neutral,k),observed=reports(meeting,k);
+  for(const view of ['all',...views])
+    assert.deepEqual(reports(neutral,k,view),reports(idle,k,view));
+  assert.deepEqual(observed,reports(idleMeeting,k));
+  assert.deepEqual(meeting.frame(k).positions,neutral.frame(k).positions);
+  assert.equal(meeting.frame(k).peg,0);
+  assert.ok(!('word' in meeting.frame(k))&&!('calls' in meeting.frame(k))&&!('still' in meeting.frame(k)));
+  assert.equal(missed.frame(k).note,false);
+  assert.deepEqual(missed.frame(k).positions,missedNeutral.frame(k).positions);
+  assert.deepEqual(reports(missed,k),reports(missedNeutral,k));
+  assert.equal(observed.row.reduce((a,b)=>a+b,0),now.row.reduce((a,b)=>a+b,0));
+  if(k<128){
+    assert.equal(meeting.frame(k).note,false);
+    assert.deepEqual(observed,now);
+  }else{
+    assert.equal(meeting.frame(k).note,true);
+    const [x,y]=atEye(k),positions=meeting.frame(k).positions;
+    for(const [s,id,offset] of observed.reports){
+      const [u,v]=positions[id-1],dx=u-x,dy=v-y,r=Math.abs(dx)+Math.abs(dy);
+      const side=dx<0?2*r-dy:dy<0?4*r+dy:dy;
+      const q=64*side/r,whole=Math.floor(q);
+      assert.equal(s,whole%256);assert.equal(offset,q-whole);
+    }
+  }
+  if(k>=256){
+    assert.deepEqual(neutral.frame(k).positions,missedNeutral.frame(k).positions);
+    if(!shiftWitness){
+      const other=missed.look(k);
+      const mark=observed.row.findIndex((n,m)=>n!==other[m]);
+      if(mark>=0)shiftWitness=[k,mark,observed.row[mark],other[mark]];
+    }
+  }
+}
+function atEye(k){return bottle.point(origin,k/128+.5,1/8)}
+assert.deepEqual(shiftWitness,[256,0,4,3]);
+for(const observation of [meeting,missed])
+  assert.equal(observation.look(256).reduce((a,b)=>a+b,0),254);
+assert.throws(()=>meeting.look(256,null,'inward'),/whole compass/);
+console.log('Idle permutations preserve fixed and meeting reports; first contact distinction',shiftWitness);
+
+// For this second pair every table is below both opening sums. Lean's
+// below_same_words applies for every prefix. Test the finite optics too.
+const low='#1/3.100,5.200/5.3.500,5.3.600/6,1';
+const otherLow=low.replace('3.100,5.200','5.200,3.100');
+for(const alignment of ['fixed','meeting','oldest']){
+  const one=film(low,alignment),two=film(otherLow,alignment);
+  let different=0;
+  for(let k=0;k<2048;k++){
+    const row=one.look(k),other=two.look(k);
+    if(row.some((n,j)=>n!==other[j]))different++;
+    if(alignment==='meeting')assert.ok(!one.frame(k).note&&!two.frame(k).note);
+  }
+  assert.equal(different,alignment==='oldest'?2048:0);
+}
+
+// An unseated same word is no contact, and a rounded half-address cannot
+// counterfeit the exact integer midpoint.
+const unseated=film(opening.replace(',17.300',''),'meeting');
+assert.equal(paper.call(field(opening.replace(',17.300',''))).word,17n);
+assert.equal(unseated.frame(128).note,false);
+const i=49,[lo,hi]=scale.fib(i),n=(lo+hi)/2n+1n;
+assert.equal(scale.rank(n),49.5);
+assert.equal(scale.interval(n),49);
+const near=film('#1/'+n+'.500/'+(n-1n)+'.1.500/49,1','meeting');
+assert.equal(near.frame(128).note,false);
+assert.ok(!('word' in near.frame(128))&&!('calls' in near.frame(128))&&!('still' in near.frame(128)));
+
+// Creating a local exposure acquires nothing. Replaying through a cut
+// calls the source only for its prefix, and can continue without rereading.
+let worldCalls=0;
+const actualCall=paper.call;
+paper.call=field=>{worldCalls++;return actualCall(field)};
+try{
+  const lazy=film(opening,'meeting');
+  assert.equal(worldCalls,0);
+  lazy.look(127);assert.equal(worldCalls,0);
+  lazy.look(128);assert.equal(worldCalls,1);
+  lazy.look(256);assert.equal(worldCalls,2);
+  lazy.look(0);assert.equal(worldCalls,2);
+}finally{paper.call=actualCall}
+const calls=[],local={look(k,report,view){calls.push(k);return meeting.look(k,report,view)}};
+const localGrid=print.geometry(390,844,'all'),prefix=print.begin(local,localGrid,'all',false);
+assert.equal(prefix.rows.length,0);
+prefix.through(127);
+assert.deepEqual(calls,Array.from({length:128},(_,k)=>k));
+prefix.through(256);
+assert.deepEqual(calls,Array.from({length:257},(_,k)=>k));
+for(let k=0;k<prefix.rows.length;k++){
+  assert.deepEqual(prefix.rows[k],meeting.look(k));
+  assert.equal(prefix.ink.subarray(k*390,(k+1)*390).reduce((a,b)=>a+b,0),prefix.rows[k].reduce((a,b)=>a+b,0));
+}
+assert.ok(prefix.ink.subarray(257*390).every(n=>n===0));
+for(const [w,group] of [[257,false],[853,true]]){
+  const g=print.geometry(w,800,'all'),exposure=print.begin(meeting,g,'all',group);
+  exposure.through(256);
+  for(const k of [127,128,256]){
+    const exact=new Uint16Array(w);
+    meeting.look(k,(s,id,offset)=>{
+      exact[g.x[s]+Math.floor((group?.5:offset)*(g.x[s+1]-g.x[s]))]++;
+    },'all');
+    assert.deepEqual(exposure.ink.subarray(k*w,(k+1)*w),exact);
+    for(let m=0;m<256;m++)
+      assert.equal(exact.subarray(g.x[m],g.x[m+1]).reduce((a,b)=>a+b,0),exposure.rows[k][m]);
+  }
+}
+console.log('Exact local contact, rounded false contact and acquired ink prefix checked.');

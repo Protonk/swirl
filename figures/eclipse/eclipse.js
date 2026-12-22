@@ -33,7 +33,7 @@ const Eclipse=((paper,scale,bottle)=>{
     const frames=[];
     let field=opening(),step=null;
     for(let call=0;call<=end;call++){
-      const {positions}=bottle.install(field,1);
+      const {positions}=bottle.install(field,1,bottle.oldestPeg(field));
       frames.push({call,field,step,positions});
       if(call<end){
         step=paper.call(field);

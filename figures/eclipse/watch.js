@@ -20,7 +20,7 @@
     const {field}=frames[current().call];
     const hash=Paper.pack(field,Eclipse.view(field));
     el('paper').href=paperURL+hash;
-    el('sky').href=SkyLink.fromPaper(paperURL,hash);
+    el('sky').href=SkyLink.fromPaper(paperURL,hash,'oldest');
   };
 
   function picture(){

@@ -4,7 +4,7 @@
 last word was the table's address $e$ must have one entry $e$ and retained
 entry $y$ satisfying $0<e-y<y<e$. I predict these inequalities are
 sufficient as well as necessary. A positive free slip can have an
-arbitrary ratio and can even have equal entries; it need not be the
+arbitrary ratio and can even have equal entries. It need not be the
 result of a move. I predict $(5,1)$ can move but cannot already be seated
 at table 5, and $(4,4)$ is a quiet free slip.
 

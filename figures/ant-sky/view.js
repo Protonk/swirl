@@ -5,11 +5,11 @@ const View=(()=>{
   const palette=Uint32Array.from({length:256},(_,i)=>0xff000000+i*0x10101);
 
   function make(source,aim){
-    const book={source};
+    const book={source},meeting=source?.alignment==='meeting';
     let joined;
     const prints=[];
     const mode={aim,art:true,marks:false,drawing:"raw",local:true,lens:false};
-    let g,scale,raster,bytes,plain,divided,coarse,film,paper,raw;
+    let g,scale,raster,bytes,plain,divided,coarse,film,paper,raw,exposure;
 
     function resize(w,h,s){
       scale=s;
@@ -28,7 +28,8 @@ const View=(()=>{
     }
     function update(){
       if(!raw){
-        const exposure=BottlePrint.expose(source,g,mode.aim,mode.marks);
+        exposure=BottlePrint.begin(source,g,mode.aim,mode.marks);
+        if(!meeting)exposure.through(N-1);
         book.rows=exposure.rows;
         raw=exposure.ink;
       }
@@ -76,11 +77,25 @@ const View=(()=>{
       if(grouped!==mode.marks)raw=null;
       update();
     }
-    function reading(c,first,point){
+    function pick(first,point){
+      if(!meeting)return g.pick(first,point);
+      // The meeting observer sees earlier readings above her current
+      // reading. Mirror the film coordinates while keeping the mark.
+      const j=Math.min(g.h-1,Math.max(0,Math.floor(point.y*g.h)));
+      const reading=g.pick(first,{x:point.x,y:(g.h-j-.5)/g.h});
+      return {...reading,j};
+    }
+    function reading(c,first,point,time){
       const {w,h}=g;
-      const {k,s,j}=g.pick(first,point);
-      const line=book.rows[k],cuts=g.x,n=line[s];
+      const {k,s,j}=pick(first,point);
       c.fillStyle='black';c.fillRect(0,0,w,h);
+      if(meeting&&k>Math.floor(time)){
+        c.fillStyle='white';c.font=(16*scale)+'px Georgia, serif';
+        c.textAlign='center';c.textBaseline='middle';
+        c.fillText('No acquired reading here.',w/2,h/2,w-12*scale);
+        return;
+      }
+      const line=book.rows[k],cuts=g.x,n=line[s];
       const sign=j<h/2?1:-1;
       const peak=Math.max(...line);
       let pitch=Math.min(h*.006,5*scale);
@@ -98,7 +113,7 @@ const View=(()=>{
       const at=j+sign*gap;
       c.fillStyle='white';
       c.fillRect(Math.floor(x),at,Math.max(1,Math.round(scale)),sign*8*scale);
-      const where=source?'Call '+source.frame(k).calls+' · eye '+k:'Eye '+k;
+      const where=meeting?'Reading '+k:source?'Call '+source.frame(k).calls+' · eye '+k:'Eye '+k;
       const msg=where+' · mark '+s+' · '+n+(n===1?' arrival':' arrivals');
       c.font=(Math.min(16,w/scale/20)*scale)+'px Georgia, serif';
       c.textAlign='center';c.textBaseline='middle';
@@ -107,7 +122,7 @@ const View=(()=>{
       c.fillText(msg,label,at+sign*25*scale,w-12*scale);
       {
         const pixel=raw[k*w+g.column(point)];
-        const aim=mode.aim==='all'?'360°':mode.aim;
+        const aim=meeting?(source.frame(k).note?'Shifted detector':'Original detector'):mode.aim==='all'?'360°':mode.aim;
         c.fillStyle='#ffdc9d';
         c.fillText(aim+' · '+pixel+(mode.drawing==='raw'?' in this pixel':' raw sights in this pixel'),label,at+sign*46*scale,w-12*scale);
       }
@@ -127,24 +142,35 @@ const View=(()=>{
       c.strokeStyle='white';c.lineWidth=1;c.strokeRect(u-.5,v-.5,n*z+1,n*z+1);
       c.restore();
     }
-    function start(time){return mode.drawing==="raw"?g.y[Math.floor(time)]:Math.round(time*g.pitch)%g.height}
+    function start(time){
+      const k=Math.floor(time);
+      if(meeting)return (g.y[k+1]-g.h+g.height)%g.height;
+      return mode.drawing==="raw"?g.y[k]:Math.round(time*g.pitch)%g.height;
+    }
     function shift(time,point,dx,dy){
       const first=start(time);
-      g.shift(first,point,dx,dy);
+      if(meeting){
+        g.shift(first,point,dx,0);
+        point.y=Math.max(0,Math.min(1,point.y+dy*g.pitch/g.h));
+      }else g.shift(first,point,dx,dy);
       if(mode.marks&&dx){
-        const {s}=g.pick(first,point);
+        const {s}=pick(first,point);
         point.x=(Math.floor((g.x[s]+g.x[s+1])/2)+.5)/g.w;
       }
     }
     function draw(c,time,alone,point){
       const {w,h,pitch,owner}=g;
       const first=start(time);
-      if(alone){reading(c,first,point);return}
+      if(meeting)exposure.through(Math.floor(time));
+      if(alone){reading(c,first,point,time);return}
       if(mode.drawing==="plate")SkyPlate.draw(c,paper,film,first/pitch,pitch);
       else{
         const colours=mode.drawing==="raw"?(mode.art?BottlePrint.colour:BottlePrint.plain):palette;
         for(let y=0,i=0;y<h;y++){
-          const j=g.row(first,y);
+          const j=g.row(first,meeting?h-1-y:y);
+          if(meeting&&owner[j]>Math.floor(time)){
+            bytes.fill(0xff000000,i,i+w);i+=w;continue;
+          }
           let x=(mode.drawing==="raw"||mode.marks?owner[j]:j)*w,stop=x+w;
           while(x<stop)bytes[i++]=colours[film[x++]];
         }
@@ -152,7 +178,8 @@ const View=(()=>{
       }
       if(mode.lens)magnify(c,point);
     }
-    return {resize,draw,change,turn,mode,shift,pick:(time,point)=>g.pick(start(time),point)};
+    return {resize,draw,change,turn,mode,shift,pick:(time,point)=>pick(start(time),point),
+      acquired:time=>book.rows[Math.floor(time)]};
   }
   return {make};
 })();

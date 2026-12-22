@@ -1,6 +1,6 @@
 // Four in In Passing. The two boundary walks are checked against Sheets.model.
 // A lift is a hexagon centre, a face, and the images of corners zero and one.
-const Bottle=((paper,scale,eye)=>{
+const Bottle=((paper,scale,eye,slipsRule)=>{
   'use strict';
   const walks=[[0,1,2,0,3,2],[1,2,3,1,0,3]];
   const mod=n=>((n%6)+6)%6;
@@ -46,11 +46,12 @@ const Bottle=((paper,scale,eye)=>{
             (tile.y+r*(a[1]+t*(b[1]-a[1])))*root3/2];
   }
 
-  // Turn the second face relative to the numbered roads. Its corner zero
-  // meets the corner at the oldest table's Fibonacci index. All six
-  // settings are isometric as unmarked surfaces. The lamps stay on the paper.
-  function install(field,rings){
-    const peg=field.tables.length?Math.floor(scale.rank(field.tables[0].n))%6:0;
+  // Keep the installation independent of the table list. The oldest
+  // table setting is available only for the historical drawing.
+  function oldestPeg(field){
+    return field.tables.length?scale.interval(field.tables[0].n)%6:0;
+  }
+  function install(field,rings,peg=0){
     const tiles=unfold(rings,peg);
     const slips=field.queue.map(p=>p.pair);
     for(const t of field.tables)if(t.guest)slips.push(t.guest);
@@ -79,28 +80,48 @@ const Bottle=((paper,scale,eye)=>{
 
   // A finite exposure always starts at the cut in the link. Once a queue
   // empties the ant keeps walking past the last guests. Never invent a call.
-  function record(field){
+  function record(field,{alignment='fixed'}={}){
+    if(!['fixed','oldest','meeting'].includes(alignment))throw new Error('Unknown sky alignment.');
+
     const lamps=field.queue.length+field.tables.filter(t=>t.guest).length;
     let rings=8;
     while(rings>0 && lamps*(1+3*rings*(rings+1))>300)rings--;
     const origin=unfold(0)[0];
     const frames=[];
-    let word=null,calls=0;
-    for(let k=0;k<eye.size;k+=stride){
-      frames.push({...install(field,rings),word,calls,still:!field.queue.length});
-      if(!field.queue.length){
-        while(frames.length*stride<eye.size)frames.push(frames.at(-1));
-        break;
+    let word=null,calls=0,note=false;
+    function frame(k){
+      const index=Math.floor(k/stride);
+      while(frames.length<=index){
+        if(frames.length){
+          if(!field.queue.length){
+            frames.push(frames.at(-1));
+            continue;
+          }
+          const next=paper.call(field);
+          field=next.field;word=next.word;calls++;
+          if(alignment==='meeting'&&next.seat&&!note){
+            // The actual call struck a table. The observer can receive one
+            // note only at its exact folded longitudinal address, not by
+            // searching other tables or by comparing rounded ranks.
+            const i=scale.interval(word),[a,b]=scale.fib(i);
+            if(slipsRule.admits(word,calls,a,b,i))note=true;
+          }
+        }
+        const peg=alignment==='oldest'?oldestPeg(field):0;
+        const installed=install(field,rings,peg);
+        frames.push(alignment==='meeting'?{...installed,note}:
+          {...installed,word,calls,still:!field.queue.length});
       }
-      if(k+stride>=eye.size)break;
-      const next=paper.call(field);
-      field=next.field; word=next.word; calls++;
+      return frames[index];
     }
-    const frame=k=>frames[Math.floor(k/stride)];
+    // The earlier films are complete exposures. The meeting instrument
+    // unfolds its own prefix only as the observer reaches a reading.
+    if(alignment!=='meeting')frame(eye.size-1);
     function look(k,report,view){
       const [x,y]=point(origin,k/stride+.5,1/8);
-      const {positions}=frame(k);
+      const {positions,note}=frame(k);
       const aim=axis(k,view);
+      if(alignment==='meeting'&&aim)throw new Error('The meeting detector uses the whole compass.');
       const row=new Uint16Array(aim?eye.directions/4:eye.directions);
       for(let d=0;d<positions.length;d++){
         const dx=positions[d][0]-x,dy=positions[d][1]-y;
@@ -117,17 +138,25 @@ const Bottle=((paper,scale,eye)=>{
           const r=Math.abs(dx)+Math.abs(dy);
           if(!r)continue;
           const side=dx<0?2*r-dy:dy<0?4*r+dy:dy;
-          slot=eye.bearing(side,r);
-          offset=((2*side*(eye.directions/4)+r)/(2*r))%1;
+          if(alignment==='meeting'&&note){
+            // The receipt unlocks a half-mark shift of this detector
+            // only. Use the same cut for the count and the raw pixel.
+            const p=side*(eye.directions/4)/r,whole=Math.floor(p);
+            slot=whole%eye.directions;
+            offset=p-whole;
+          }else{
+            slot=eye.bearing(side,r);
+            offset=((2*side*(eye.directions/4)+r)/(2*r))%1;
+          }
         }
         row[slot]++;
         if(report)report(slot,d+1,offset);
       }
       return row;
     }
-    return {look,frame,rings,stride};
+    return {look,frame,rings,stride,alignment};
   }
-  return {walks,unfold,cross,point,install,record,marks};
-})(...(typeof module==='undefined'?[Paper,Scale,AntSky]:
-  [require('../../../site/freehand/field.js'),require('../../../site/freehand/ruler.js'),require('../road.js')]));
+  return {walks,unfold,cross,point,install,oldestPeg,record,marks};
+})(...(typeof module==='undefined'?[Paper,Scale,AntSky,Slips]:
+  [require('../../../site/freehand/field.js'),require('../../../site/freehand/ruler.js'),require('../road.js'),require('../../../site/slips.js')]));
 if(typeof module!=='undefined')module.exports=Bottle;

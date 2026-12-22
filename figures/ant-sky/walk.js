@@ -5,6 +5,7 @@
   const toggle=document.querySelector('#toggle');
   const controls=document.querySelector('#controls');
   const source=SkyPaper.setup();
+  const meeting=source?.alignment==='meeting';
   const paper=document.querySelector('#paper');
   const pause=document.querySelector('#pause');
   const switches=new Map(Array.from(controls.querySelectorAll('[data-code]'),b=>[b.dataset.code,b]));
@@ -19,9 +20,9 @@
   let selecting=false, selection=null;
   const eye=Number(params.get('ant'));
   let phase=params.has('ant') && Number.isInteger(eye) ? eye & AntSky.mask : source ? 0 : AntSky.size/2;
-  const point={x:.5,y:.5};
+  const point={x:.5,y:meeting?1:.5};
   let frame=null, pointer=null, key=false, last=null, hold=null;
-  let moving=!reduce.matches || params.get('motion')==='on';
+  let moving=params.get('motion')!=='off'&&(!reduce.matches || params.get('motion')==='on');
   const sky=document.querySelector('#sky');
   const note=document.querySelector('.note');
   const letter=document.querySelector('#apology');
@@ -57,12 +58,22 @@
     document.querySelector('.hint .touch').textContent=lens ? 'Drag to magnify · Hold to count' : 'Hold for one ant’s view';
     document.querySelector('.hint .keys').textContent=lens ? 'Move the lens · Hold Space to count' : 'Hold the sky or press Space for one ant’s view';
     controls.querySelector('.touch').textContent=lens ? 'Drag the lens. Hold still to read the counts.' : 'Hold and drag to read the counts.';
+    if(meeting){
+      document.querySelector('.hint .keys').textContent='Read up for earlier sights · Hold Space to count';
+      document.querySelector('.hint .touch').textContent='Earlier sights above · Hold to count';
+    }
   }
   for (const [code,control] of switches){
     if(source&&control.classList.contains('original-only')){control.hidden=true;switches.delete(code);continue;}
     control.addEventListener('click',()=>change(code));
   }
   if(source)document.querySelector('#filament-example').hidden=true;
+  if(meeting){
+    inspect.hidden=true;
+    document.querySelector('#eye-label').textContent='Reading';
+    document.querySelector('#advance').textContent='Next side';
+    canvas.setAttribute('aria-label','Your acquired meeting detector readings. The current reading is at the lower edge, earlier readings above. Hold to count.');
+  }
   if(source)SkyPaper.steer(aim=>{
     view.turn(aim);
     syncSwitches();
@@ -116,11 +127,11 @@
 
   function paint() {
     if (reading) return;
-    if (source) SkyPaper.caption(source,phase);
     if(document.activeElement!==eyeInput)eyeInput.value=Math.floor(phase);
     const alone=Boolean(pointer?.count) || key;
     document.body.classList.toggle('alone',alone);
     view.draw(c,phase,alone,point);
+    if (source) SkyPaper.caption(source,phase,meeting ? view.acquired(phase) : null);
     if(selecting){
       const w=canvas.width,h=canvas.height;
       const from=selection?.point||point;
@@ -146,14 +157,17 @@
     const elapsed=last===null ? 0 : Math.min(150,now-last);
     // Both skies use readings per second.
     if (last===null || elapsed>=29) {
-      phase=(phase+elapsed*Number(speed.value)/1000)%AntSky.size;
+      const next=phase+elapsed*Number(speed.value)/1000;
+      phase=meeting?Math.min(AntSky.size-1,next):next%AntSky.size;
+      if(meeting&&phase===AntSky.size-1)moving=false;
       last=now;
       paint();
     }
     schedule();
   }
   function schedule() {
-    if(pause.textContent!==(moving?'Pause':'Play'))pause.textContent=moving?'Pause':'Play';
+    const caption=moving?'Pause':meeting&&phase===AntSky.size-1?'Replay':'Play';
+    if(pause.textContent!==caption)pause.textContent=caption;
     if (moving && !document.hidden && !paper.open && !inspector.open && !reading) {
       if (frame===null) frame=requestAnimationFrame(step);
     } else {
@@ -230,7 +244,7 @@
     }
     // The fragment can change before the browser delivers hashchange.
     if (reading || location.hash==='#apology' || e.ctrlKey || e.altKey || e.metaKey) return;
-    if(e.code==='KeyI'&&!e.repeat){beginInspect();return;}
+    if(!meeting&&e.code==='KeyI'&&!e.repeat){beginInspect();return;}
     if (switches.has(e.code) && !e.repeat) {
       change(e.code);
       return;
@@ -279,6 +293,7 @@
     paint();
   }
   function beginInspect(){
+    if(meeting)return;
     if(selecting){cancelInspect();return;}
     moving=false; schedule(); release(); menu(false);
     selecting=true;
@@ -288,14 +303,15 @@
     canvas.focus({preventScroll:true});paint();
   }
   function openInspect(mark,start,length){
+    if(meeting)return;
     cancelInspect(); moving=false; schedule(); release(); menu(false);
     Filament.open({source,aim:view.mode.aim,mark,start,length});
   }
   inspect.onclick=beginInspect;
   document.querySelector('#filament-example').onclick=()=>openInspect(110,256,57);
-  pause.addEventListener('click',()=>{cancelInspect();moving=!moving;schedule();});
+  pause.addEventListener('click',()=>{cancelInspect();if(meeting&&phase===AntSky.size-1){phase=0;paint()}moving=!moving;schedule();});
   document.querySelector('#next-reading').onclick=()=>{
-    cancelInspect(); moving=false; phase=(Math.floor(phase)+1)&AntSky.mask;
+    cancelInspect(); moving=false; phase=meeting?Math.min(AntSky.size-1,Math.floor(phase)+1):(Math.floor(phase)+1)&AntSky.mask;
     schedule();paint();
   };
   eyeInput.addEventListener('focus',()=>{moving=false;schedule();});
@@ -307,7 +323,8 @@
   });
   if(source)document.querySelector('#advance').onclick=()=>{
     cancelInspect();moving=false;
-    phase=((Math.floor(phase/source.stride)+1)*source.stride)%AntSky.size;
+    const next=(Math.floor(phase/source.stride)+1)*source.stride;
+    phase=meeting?Math.min(AntSky.size-1,next):next%AntSky.size;
     schedule();
     paint();
   };
@@ -318,7 +335,7 @@
   resize();
   schedule();
   const requested=params.get('inspect');
-  if(requested&&/^\d+,\d+,\d+$/.test(requested)&&!paper.open&&!reading){
+  if(!meeting&&requested&&/^\d+,\d+,\d+$/.test(requested)&&!paper.open&&!reading){
     const [mark,start,length]=requested.split(',').map(Number);
     if(mark>=0&&mark<(source?Bottle.marks(view.mode.aim):AntSky.directions)&&
         start>=0&&start<AntSky.size&&length>=1&&length<=128)

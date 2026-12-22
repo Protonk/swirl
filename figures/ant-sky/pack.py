@@ -10,7 +10,7 @@ def standalone():
     page = (HERE / "index.html").read_text(encoding="utf8")
     ant = base64.b64encode((HERE / "ant.svg").read_bytes()).decode("ascii")
     page = page.replace('"ant.svg"', '"data:image/svg+xml;base64,' + ant + '"')
-    for name in ("../../site/glider/flight", "../../site/freehand/field",
+    for name in ("../../site/slips", "../../site/glider/flight", "../../site/freehand/field",
                  "../../site/freehand/ruler", "../../site/freehand/sky-link",
                  "road", "plate", "threads", "view", "freehand/bottle", "freehand/print", "freehand/paper", "filament/find", "filament/inspect", "walk"):
         source = (HERE / (name + ".js")).read_text(encoding="utf8")

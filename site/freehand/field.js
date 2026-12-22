@@ -2,6 +2,7 @@
 // on the paper. A hand can lift just one of two otherwise identical slips.
 const Paper = ((flight) => {
   'use strict';
+  const rules=typeof module==='undefined' ? Slips : require('../slips.js');
   const blank = () => ({tables:[],queue:[]});
   const table = (n,lane,guest=null) => ({n,lane,guest});
   const slip = (pair,lane) => ({pair,lane});
@@ -126,7 +127,7 @@ const Paper = ((flight) => {
       const n=num(row[0]), x=lane(row[1]);
       if (row.length===2) return table(n,x);
       const a=num(row[2]), b=num(row[3]), y=a<b?a:b;
-      if (high([a,b])!==n || y>=n || y*2n<=n) bad();
+      if (high([a,b])!==n || !rules.admissible(n,y)) bad();
       return table(n,x,[a,b]);
     });
     const queue = rows(parts[2]).map(row=>{

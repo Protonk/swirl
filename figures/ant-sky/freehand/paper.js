@@ -5,20 +5,24 @@ const SkyPaper=(()=>{
   const el=id=>document.getElementById(id);
   const dialog=el('paper'),input=el('address'),message=dialog.querySelector('.message');
   const directions=[...document.querySelectorAll('[data-view]')];
-  let aim='all';
+  let aim='all',alignment='fixed';
+  const alignmentControl=el('alignment');
   function select(view){
-    aim=directions.some(b=>b.dataset.view===view)?view:'all';
+    aim=alignment!=='meeting'&&directions.some(b=>b.dataset.view===view)?view:'all';
     for(const b of directions)b.setAttribute('aria-pressed',b.dataset.view===aim);
-    el('example').href=SkyLink.sky(location.href,'#1/13.500/5.3.400,3.5.600/6,1',aim);
+    el('example').href=SkyLink.sky(location.href,'#1/13.500/5.3.400,3.5.600/6,1',aim,{alignment:'fixed'});
   }
   // Share the starting eye if the sender picked one. Turning the camera
   // leaves both the current reading and the Freehand fragment alone.
   function link(hash,local=false){
     const params=new URLSearchParams(location.search);
     const ant=Number(params.get('ant'));
+    if(alignment==='meeting')return SkyLink.sky(location.href,hash,'all',{
+      ant:Number(el('eye').value),motion:'off',alignment
+    });
     return SkyLink.sky(location.href,hash,aim,{
       ant:params.has('ant')&&Number.isInteger(ant)?ant:null,
-      motion:local&&params.get('motion')==='on'
+      motion:local&&params.get('motion'),alignment
     });
   }
   function steer(turn){
@@ -46,6 +50,7 @@ const SkyPaper=(()=>{
     const original=new URL(location.href);
     original.search=original.hash='';
     el('original').href=original.href;
+    alignment=SkyLink.alignment(location.href);
     select(new URLSearchParams(location.search).get('view'));
     el('import').onclick=()=>open();
     dialog.querySelector('.close').onclick=()=>dialog.close();
@@ -55,9 +60,13 @@ const SkyPaper=(()=>{
       try{parse(hash);}
       catch(error){message.textContent=error.message;input.focus();return;}
       dialog.close();
-      location.href=SkyLink.sky(location.href,hash,aim);
+      location.href=SkyLink.sky(location.href,hash,aim,{alignment:'fixed'});
     };
     const hash=SkyLink.read(location.href);
+    const opening='#1/21.100,34.200,17.300,13.400/8.9.500,5.8.600/7,1';
+    const reverse=opening.replace('8.9.500,5.8.600','5.8.600,8.9.500');
+    el('meeting-example').href=SkyLink.sky(location.href,opening,'all',{ant:0,motion:'off',alignment:'meeting'});
+    el('miss-example').href=SkyLink.sky(location.href,reverse,'all',{ant:0,motion:'off',alignment:'meeting'});
     el('wells').onclick=()=>window.open(SkyLink.wells(location.href,hash),'_blank','noopener');
     // A pasted second paper can have exactly the same path and query.
     // Let the browser do ordinary navigation for the original sky's footnote.
@@ -69,7 +78,21 @@ const SkyPaper=(()=>{
     let field;
     try{field=parse(hash);}
     catch(error){open(error.message);return;}
-    const source=Bottle.record(field);
+    const source=Bottle.record(field,{alignment});
+    alignmentControl.hidden=false;
+    alignmentControl.value=alignment;
+    alignmentControl.onchange=()=>{
+      const next=alignmentControl.value;
+      location.href=SkyLink.sky(location.href,hash,next==='meeting'?'all':aim,{
+        ant:Number(el('eye').value),motion:'off',alignment:next
+      });
+    };
+    if(alignment==='meeting'){
+      document.body.classList.add('meeting');
+      el('directions').hidden=true;
+      el('tally').hidden=false;
+    }
+
     el('source').href=SkyLink.paper(location.href,hash);
     el('machine').hidden=false;
     document.body.classList.add('bottle');
@@ -80,7 +103,7 @@ const SkyPaper=(()=>{
     note.tabIndex=0;
     note.setAttribute('role','button');
     note.setAttribute('aria-label','How this paper makes a sky');
-    note.querySelector('.preview span').textContent='Each light belongs to a slip. The oldest table sets the join. How the bottle works →';
+    note.querySelector('.preview span').textContent=alignment==='oldest'?'Earlier drawing: the oldest table sets the join. How the bottle works →':alignment==='meeting'?'One local meeting can unlock the shifted detector. How it works →':'The two faces have a fixed alignment. How the bottle works →';
     note.onclick=()=>open('',true);
     note.onkeydown=e=>{
       if(e.key==='Enter'||e.key===' '){e.preventDefault();open('',true);}
@@ -102,8 +125,17 @@ const SkyPaper=(()=>{
     };
     return source;
   }
-  function caption(source,phase){
-    const {calls,word,still}=source.frame(Math.floor(phase));
+  function caption(source,phase,row){
+    const reading=source.frame(Math.floor(phase));
+    if(source.alignment==='meeting'){
+      const {note}=reading;
+      const text=note?'Note received · detector shifted':'No local note · detector unshifted';
+      if(el('call').textContent!==text)el('call').textContent=text;
+      const tally='Mark 0 · '+row[0]+' of '+row.reduce((a,b)=>a+b,0);
+      if(el('tally').textContent!==tally)el('tally').textContent=tally;
+      return;
+    }
+    const {calls,word,still}=reading;
     let text=calls?'Call '+calls+' · '+word:'Opening';
     if(word && String(word).length>10){
       const digits=String(word);
@@ -112,5 +144,5 @@ const SkyPaper=(()=>{
     if(still)text+=' · At rest';
     if(el('call').textContent!==text)el('call').textContent=text;
   }
-  return {setup,caption,steer,get aim(){return aim;}};
+  return {setup,caption,steer,get aim(){return aim;},get alignment(){return alignment;}};
 })();

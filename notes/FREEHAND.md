@@ -36,7 +36,7 @@ A table made at an occupied number goes behind every table already there. Leave 
 
 ## What travels in a link
 
-Choose **Sky** to send the same position to [the ant on a Klein bottle](../figures/ant-sky/freehand/README.md). The oldest table sets the join. Each traveller or seated guest supplies a light.
+Choose **Sky** to send the same position to [the ant on a Klein bottle](../figures/ant-sky/freehand/README.md). Each traveller or seated guest supplies a light. The faces stay fixed as the paper moves. Choose **Meeting detector** to [carry one bit from an encounter](CONTACT.md). **Oldest table** reproduces the earlier drawing, including old links without a named alignment. The order of the tables still determines who takes a caller at a shared address.
 
 [The field](../site/freehand/field.js) records tables, seated guests and free slips in order, plus where they were put across the paper. Each caller goes through [the same arithmetic](../site/glider/flight.js) as in Glider. The [player](../site/freehand/play.js) commits a call on arrival. In Tables, the current call spends no further time. A caller keeps its place on the ruler while its destination may change; when Numbers resumes it follows the remaining part of the journey toward the new destination. Lift the table during an approach and the caller can miss it. Pick up the caller itself in Numbers and you get the slip it carried before the move.
 

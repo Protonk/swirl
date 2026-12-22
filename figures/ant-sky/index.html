@@ -156,9 +156,19 @@
     #machine > a,#machine > output,#machine > button { background:#070707ed; padding:0 6px; }
     #machine > output { padding:7px 6px; }
     #filament-example { text-decoration:underline; text-underline-offset:3px; }
+    #alignment { pointer-events:auto; min-height:44px; background:#000e; color:#fff;
+      border:1px solid #666; font:13px system-ui,sans-serif; max-width:100%; }
+    .bottle .cue { flex-wrap:wrap; }
+    .meeting #machine output { display:flex; align-items:center; gap:20px; color:#ffdc9d; }
+    #tally { color:#fff; }
+    .alone #alignment { visibility:hidden; }
+
     @media(max-width:1000px){
       #playback { top:max(12px,env(safe-area-inset-top)); bottom:auto; left:var(--left); right:auto; }
       .bottle #playback { top:155px; }
+      .meeting #playback { top:119px; }
+      .meeting #machine output { position:absolute; top:46px; left:0; flex-direction:column;
+        gap:3px; align-items:flex-start; line-height:18px; }
       #selection-label { top:68px; }
       .bottle #selection-label { top:205px; }
     }
@@ -169,6 +179,7 @@
       .speed-label { display:none; }
       #playback label { gap:3px; }
       .cue { gap:8px; font-size:12px; }
+      .bottle .hint { flex-basis:100%; }
       .hint { padding-left:8px; }
       #machine > a,#machine > button { padding:0 3px; }
     }
@@ -180,7 +191,7 @@
     <canvas tabindex="0" role="img" aria-keyshortcuts="Space" aria-label="A moving sky made of many ants’ views. Hold the sky or press Space for one ant’s counts. Drag or use the arrow keys to change ants and directions."></canvas>
     <nav id="machine" aria-label="Freehand sky" hidden>
       <a id="source">← Freehand</a>
-      <output id="call" aria-live="off"></output>
+      <output aria-live="off"><span id="call"></span><span id="tally" hidden></span></output>
       <div id="directions" role="group" aria-label="Where to look">
         <button type="button" data-view="all" title="Whole sky with a fixed compass">360°</button>
         <button type="button" data-view="ahead" title="Look along the walk">Ahead</button>
@@ -195,7 +206,7 @@
     <nav id="playback" aria-label="Reading controls">
       <button type="button" id="pause">Pause</button>
       <button type="button" id="next-reading" title="Advance one reading">Step</button>
-      <label>Eye <input id="eye" type="number" min="0" max="2047" step="1" value="1024"></label>
+      <label><span id="eye-label">Eye</span> <input id="eye" type="number" min="0" max="2047" step="1" value="1024"></label>
       <label><span class="speed-label">Speed</span> <select id="speed" aria-label="Readings per second"><option value="4">4/s</option><option value="16" selected>16/s</option><option value="32">32/s</option><option value="64">64/s</option></select></label>
       <button type="button" id="inspect" aria-keyshortcuts="I">Inspect</button>
     </nav>
@@ -204,6 +215,11 @@
       <h1>Do we see<a class="note" href="#apology" aria-label="How we drew the sky"><span class="asterisk" aria-hidden="true">*</span><span class="preview" aria-hidden="true"><span>Each line shows what one ant sees. We stacked the lines in the order the ants walk.<i>How we drew the sky →</i></span></span></a> the <em>same sky?</em></h1>
       <div class="cue">
         <button type="button" id="toggle" aria-controls="controls" aria-expanded="false">Controls</button>
+        <select id="alignment" aria-label="Sky alignment and detector" hidden>
+          <option value="fixed">Fixed alignment</option>
+          <option value="oldest">Oldest table · earlier</option>
+          <option value="meeting">Meeting detector</option>
+        </select>
         <button type="button" id="filament-example" class="original-only" title="Inspect the example at mark 110">Mark 110</button>
         <span class="hint"><span class="keys">Hold the sky or press Space for one ant’s view</span><span class="touch">Hold for one ant’s view</span></span>
       </div>
@@ -273,15 +289,18 @@
     <details>
       <summary>How the bottle works</summary>
       <p>We run your paper from its saved position. On each of the Klein bottle’s two hexagons, every travelling or seated slip carries a light halfway between its numbers on two tracks. Empty tables stay dark.</p>
-      <p>The oldest table turns the second hexagon under its lights. At 13 the join sits one side along, at 21 two sides along. Without a table it goes back to zero.</p>
+      <p><strong>Fixed alignment</strong> uses the zero setting throughout. Empty tables only take part when actually called. <strong>Oldest table</strong> reproduces the earlier drawing, in which reading the first table turned the second hexagon under its lights. At 13 that join sits one side along, at 21 two sides along. Previously issued addresses without a setting open this earlier drawing.</p>
+      <p><strong>Meeting detector</strong> keeps the fixed world. At a call the observer is halfway along a side. If the caller strikes a table at the same exact folded ruler address, she can receive a note at that contact. The detector retains one bit saying whether a note has arrived. Her first note unlocks a shift of half a mark in her own 360° detector. Every arrival is still counted once. She can review her acquired readings. The single active bit is the only additional setting of her detector. Earlier readings are above the current one. Enter a reading to replay to that cut.</p>
+      <p><a id="meeting-example">Try meeting at table 17</a> · <a id="miss-example">Miss that meeting</a>. Choose <strong>Next side</strong> twice in each. In the first walk a note arrives at reading 128. In the other, the call to 17 comes after the ant has passed. By reading 256 the same two guests have sat down. Compare the count at mark 0 and the total across the compass.</p>
       <p>Light can come round more than once. We unfold the numbered roads of Four and count a sight towards each copy of each light.</p>
       <p><strong>360°</strong> keeps a fixed compass. The four narrower views turn with the ant at each corner. Each covers 90°. <strong>Inward</strong> looks to her left into the hexagon. <strong>Outward</strong> looks across its edge.</p>
-      <p>Read up from the bottom for later views. Each sight puts one dot in its own row. Blue dots turn pale and then warm where several sights land together. Hold to count them in a single pixel and in the surrounding mark. There are 256 marks around the compass and 64 across each narrower view.</p>
+      <p>In the full films, read up from the bottom for later views. In the meeting walk only your past is above you. Each sight puts one dot in its own row. Blue dots turn pale and then warm where several sights land together. Hold to count them in a single pixel and in the surrounding mark. There are 256 marks around the compass and 64 across each narrower view.</p>
       <p>Press D to group the dots at the middle of each mark. C switches colour on and off. P gives you plain, ungrouped points.</p>
-      <p>The ant walks the length of one side per call, starting halfway along a side. If the paper stops, she keeps walking. Next call pauses at the next call interval. Step advances by a single reading. Both skies start at sixteen readings per second. The film repeats after 16 intervals.</p>
+      <p>The ant walks the length of one side per call, starting halfway along a side. If the paper stops, she keeps walking. Next call pauses at the next call interval. Step advances by a single reading. Both skies start at sixteen readings per second. The earlier films repeat after 16 intervals. The meeting instrument stops at the last reading; choose Replay to begin afresh.</p>
     </details>
   </dialog>
   <dialog id="inspector" aria-label="Inspect a filament"></dialog>
+  <script src="../../site/slips.js"></script>
   <script src="../../site/glider/flight.js"></script>
   <script src="../../site/freehand/field.js"></script>
   <script src="../../site/freehand/ruler.js"></script>

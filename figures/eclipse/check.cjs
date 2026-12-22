@@ -81,7 +81,7 @@ for(const [call,rays,columns,marks] of [[0,7,[7,7,7],7],[42,7,[7,7,7],7],[84,140
   const angles=new Set(positions.map(([x,y])=>Math.atan2(y-here.y,x-here.x)));
   assert.equal(angles.size,rays);
   assert.deepEqual([390,730,1920].map(w=>lit(ride.expose(frames,[here],w))),columns);
-  const walk=bottle.record(field).look(0);
+  const walk=bottle.record(field,{alignment:'oldest'}).look(0);
   assert.equal(lit(walk),marks);
   assert.equal(total(walk),294);
   if(call!==84)assert.ok(walk.every(n=>!n||n===42));

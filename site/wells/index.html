@@ -250,30 +250,47 @@ dialog label>input {width:100%;margin-top:7px}
     </div>
   </dialog>
   <script>
+// Generated from Lean by formal/Emit.lean. Run python3 formal/check.py --write.
+const Slips = (() => {
+  'use strict';
+  const sub = (a, b) => a < b ? a-a : a-b;
+  const move = (s) => ((s[0] < s[1]) ? [(s[0] + s[1]), s[1]] : ((s[1] < s[0]) ? [s[0], (s[0] + s[1])] : null));
+  const join = (s, t) => [(s[0] + t[0]), (s[1] + t[1])];
+  const admissible = (e, y) => ((y < e) && (e < (y + y)));
+  const thirteenGate = (e, y) => ((0 < sub((y + y), e)) && (sub((y + y), e) < sub(e, y)));
+  const thirteenPieces = (e, y) => [[sub(e, y), sub((y + y), e)], [y, sub(e, y)], [y, e]];
+  const gliderPieces = (e, y) => [[y, sub(e, y)], [sub(e, y), y]];
+  const admits = (word, tick, lower, upper, index) => ((lower < word) && ((word < upper) && (((word + word) === (lower + upper)) && ((index % 6) === (tick % 6)))));
+  return {move, join, admissible, thirteenGate, thirteenPieces, gliderPieces, admits};
+})();
+if (typeof module !== 'undefined') module.exports = Slips;
+</script>
+  <script>
 // The whole field. No address list, clock, or knowledge of the drawing.
 const Flight = (() => {
   'use strict';
+  const rules=typeof module==='undefined' ? Slips : require('../slips.js');
   function opening(turned=false) {
     return {table:13n, seated:null, queue:[[5n,3n], turned ? [5n,3n] : [3n,5n]]};
   }
   function move(field) {
     const {table,seated,queue} = field;
     const [[a,b], ...rest] = queue;
-    if (a === b) throw new Error('An equal pair cannot move.');
+    const guest = rules.move(queue[0]);
+    if (!guest) throw new Error('An equal pair cannot move.');
     const word = a+b;
-    const guest = a < b ? [word,b] : [a,word];
     let after;
     if (word !== table) {
       after = {table,seated,queue:[...rest,guest]};
     } else if (!seated) {
       after = {table,seated:guest,queue:rest};
     } else {
-      const left = seated[0]+guest[0], right = seated[1]+guest[1];
+      const [left,right] = rules.join(seated,guest);
       if (left === right) {
         const y = a>b ? a : b;
-        after = {table:left,seated:null,queue:[...rest,[y,table-y],[table-y,y]]};
+        after = {table:left,seated:null,queue:rest.concat(rules.gliderPieces(table,y))};
       } else {
-        after = {table:null,seated:null,queue:[...rest,[left+table,right+table]]};
+        after = {table:null,seated:null,queue:[...rest,rules.join([left,right],[table,table])]};
       }
     }
     return {word,guest,after};
@@ -287,6 +304,7 @@ if (typeof module !== 'undefined') module.exports = Flight;
 // on the paper. A hand can lift just one of two otherwise identical slips.
 const Paper = ((flight) => {
   'use strict';
+  const rules=typeof module==='undefined' ? Slips : require('../slips.js');
   const blank = () => ({tables:[],queue:[]});
   const table = (n,lane,guest=null) => ({n,lane,guest});
   const slip = (pair,lane) => ({pair,lane});
@@ -411,7 +429,7 @@ const Paper = ((flight) => {
       const n=num(row[0]), x=lane(row[1]);
       if (row.length===2) return table(n,x);
       const a=num(row[2]), b=num(row[3]), y=a<b?a:b;
-      if (high([a,b])!==n || y>=n || y*2n<=n) bad();
+      if (high([a,b])!==n || !rules.admissible(n,y)) bad();
       return table(n,x,[a,b]);
     });
     const queue = rows(parts[2]).map(row=>{
@@ -438,16 +456,18 @@ const SkyLink=(()=>{
     const url=new URL(page);
     url.search='';
     if(start.ant!=null)url.searchParams.set('ant',start.ant);
-    if(start.motion)url.searchParams.set('motion','on');
-    if(view!=='all')url.searchParams.set('view',view);
+    if(start.motion)url.searchParams.set('motion',typeof start.motion==='string'?start.motion:'on');
+    const alignment=start.alignment===undefined?'fixed':start.alignment;
+    if(view!=='all'&&alignment!=='meeting')url.searchParams.set('view',view);
+    if(alignment!==null)url.searchParams.set('align',alignment);
     url.searchParams.set('freehand','');
     url.hash=hash;
     return url.href;
   }
-  function fromPaper(page,hash){
+  function fromPaper(page,hash,alignment='fixed'){
     const url=new URL(page);
     const local=url.protocol==='file:' || /\/site\/freehand\//.test(url.pathname);
-    return sky(new URL(local?'../../figures/ant-sky/offline/one-ant.html':'../sky/',url),hash);
+    return sky(new URL(local?'../../figures/ant-sky/offline/one-ant.html':'../sky/',url),hash,'all',{alignment});
   }
   function sibling(page,name){
     const url=new URL(page);
@@ -463,7 +483,7 @@ const SkyLink=(()=>{
   }
   function wells(page,hash=null){
     const url=sibling(page,'wells');
-    if(hash)return sky(url,hash);
+    if(hash)return sky(url,hash,'all',{alignment:null});
     return url.href;
   }
   // Accept a pasted link, the fragment alone or the value of ?freehand=.
@@ -482,7 +502,12 @@ const SkyLink=(()=>{
       return fragment(url.hash);
     return null;
   }
-  return {sky,fromPaper,paper,wells,fragment,read};
+  function alignment(page){
+    const value=new URL(page).searchParams.get('align');
+    // The old addresses were issued before the alignment was named.
+    return value===null?'oldest':['fixed','oldest','meeting'].includes(value)?value:'fixed';
+  }
+  return {sky,fromPaper,paper,wells,fragment,read,alignment};
 })();
 if(typeof module!=='undefined')module.exports=SkyLink;
 </script>
@@ -537,7 +562,7 @@ if (typeof module !== 'undefined') module.exports = AntSky;
 const Wells=(()=>{
   'use strict';
   const ports=256,limit=192,contacts=40;
-  const stepPair=([a,b])=>a<b?[a+b,b]:[a,a+b];
+  const stepPair=(typeof module==='undefined' ? Slips : require('../../site/slips.js')).move;
   const high=([a,b])=>a>b?a:b;
   const low=([a,b])=>a<b?a:b;
   function seed(field){

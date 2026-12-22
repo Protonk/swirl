@@ -66,7 +66,7 @@ const FilamentFind=((AntSky,Paper,Bottle,Scale)=>{
   }
   // Keep one best alignment per paper. On ties choose the earliest reading.
   function candidate(paper,aim,mark,target){
-    const source=Bottle.record(paper.field);
+    const source=Bottle.record(paper.field,{alignment:'oldest'});
     const counts=Uint16Array.from({length:AntSky.size},(_,k)=>source.look(k,null,aim)[mark]);
     let best=Infinity,start=0;
     for(let k=0;k<AntSky.size;k++){

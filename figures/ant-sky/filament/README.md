@@ -17,7 +17,7 @@ so a detector at a wall has only one neighbour.
 
 The data comes from `AntSky.look` or `Bottle.record(field).look` using integer
 reading numbers. Neither the printed ink nor its pixels enter this
-measurement. The ant can count the reports at her mark. The investigator's
+measurement. The meeting detector keeps acquired readings only and omits the full-film inspector. The ant can count the reports at her mark. The investigator's
 record also gives their bearings and identities. For the original sky the
 closest companion, who delivers the message, has fixed relative identity
 $d$, the stride. All ants advance together, so its road place is
@@ -40,7 +40,7 @@ identity changes on every occupied reading. This is a continuity of counts and
 bearings that survives in the raw reports without connecting their ink.
 
 In Freehand, place a table at 36 and draw the traveller from 5 to 31. Call
-once to seat the pair (36,31). [View that paper in the 360° sky](https://protonk.github.io/swirl/sky/?ant=684&inspect=110,684,57&freehand=#1/36.500.36.31//9,1), at mark
+once to seat the pair (36,31). [View that paper in the 360° sky](https://protonk.github.io/swirl/sky/?ant=684&align=oldest&inspect=110,684,57&freehand=#1/36.500.36.31//9,1), at mark
 110 from reading 684 through 740. [Edit the paper in Freehand](https://protonk.github.io/swirl/freehand/#1/36.500.36.31//9,1). There is the same count on each reading.
 Image #209 supplies every occupied reading and moves across the right half
 of the detector while the original ray stays in the left half. This is a
@@ -56,7 +56,7 @@ reading 685). No equivalence of their wall clocks or their wider skies follows.
 Search is on demand over the small library in `find.js`. The 31 seated
 papers are constructed with `Paper.place`, `Paper.write` and `Paper.call`.
 The remaining three start with a table and an uncalled traveller. The search
-replays all 2,048 readings for each paper using `Bottle.record`, with the
+replays all 2,048 readings for each paper in the earlier oldest-table alignment using `Bottle.record`, with the
 selected direction and mark. For each possible starting reading, including
 wraparound, it adds the absolute differences between the matching counts
 of the two windows. Retain the earliest best start per paper, sort by score,
@@ -70,7 +70,7 @@ The search is deliberately bounded to those 34 small constructions and
 all cuts, or all possible ways of rescaling a clock. It yields to the
 browser between batches of two papers and can be cancelled. The inspector
 overlays each candidate's counts and measured bearings in amber. Open
-the matching sky at its actual start or take the paper back to Freehand to
+the matching sky at its actual start in that explicit earlier alignment or take the paper back to Freehand to
 edit it. The construction hints give the steps from a blank paper.
 
 For the mark 110 example, the first three paper candidates have score zero

@@ -67,7 +67,7 @@ For [How far is a light?](../notes/WELLS.md), run `node figures/wells/check.cjs`
 
 For [one filament, two skies](../figures/ant-sky/filament/README.md) run `node figures/ant-sky/filament/check.cjs`. Compare mark 110 on the original walk with the Freehand construction, then split the mark. With Playwright and Chromium installed, `node figures/ant-sky/browser.cjs` exercises the pixel counts, mouse and keyboard selection, search and editable links. Append `--live` for the published player.
 
-For the [Freehand sky](../figures/ant-sky/freehand/README.md) run `node figures/ant-sky/freehand/check.cjs`. With Playwright and Chromium installed, `node figures/ant-sky/freehand/browser.cjs` checks sending a paper, sharing the sky and returning to Freehand.
+For the [Freehand sky](../figures/ant-sky/freehand/README.md) run `node figures/ant-sky/freehand/check.cjs`. With Playwright and Chromium installed, `node figures/ant-sky/freehand/browser.cjs` checks sending a paper, sharing the sky and returning to Freehand. The [meeting comparison](../notes/CONTACT.md) checks the two counts at mark 0, acquisition, rewind and a missed appointment. The Node replay also compares all 2,048 rows after swapping two unreachable tables.
 
 For [Eclipse](../notes/ECLIPSE.md) run `node figures/eclipse/check.cjs` to follow all 21 gliders and count their sights. Build the portable page with `python3 figures/eclipse/pack.py` and check it with `python3 -m unittest -v tests.test_eclipse`. With Playwright and Chromium installed, run `node figures/eclipse/browser.cjs` for the player or append `--live` to verify the published links.
 

@@ -7,10 +7,27 @@ const rules = require('../site/slips.js');
 const Busy = require('../figures/busy/paper.js');
 const Flight = require('../site/glider/flight.js');
 const Paper = require('../site/freehand/field.js');
+const Bottle = require('../figures/ant-sky/freehand/bottle.js');
 const Thirteen = require('../site/thirteen/road.js');
 const pair = a => a.map(BigInt);
 const numbers = value => JSON.parse(JSON.stringify(value, (_,x) => typeof x==='bigint' ? Number(x) : x));
 const project = f => [f.table, f.seated, f.queue];
+function checkPaper([tables,queue],expected) {
+  let field = {
+    tables:tables.map(([n,g])=>({n:BigInt(n),guest:g && pair(g),lane:500})),
+    queue:queue.map(p=>({pair:pair(p),lane:500}))
+  };
+  const film=Bottle.record(field,{alignment:'meeting'}), steps=[];
+  assert.equal(film.frame(0).note,false);
+  for(let k=1;k<=8;k++){
+    const next=Paper.call(field);
+    if(!next)break;
+    field=next.field;
+    const state=[field.tables.map(t=>[t.n,t.guest]),field.queue.map(p=>p.pair)];
+    steps.push([[next.word,Boolean(next.seat),state],film.frame(k*film.stride).note]);
+  }
+  assert.deepEqual(numbers(steps),expected);
+}
 function checkTrace(rule,turned,expected) {
   if (rule === 'uncut') return;
   let state = Flight.opening(turned);
@@ -35,7 +52,8 @@ function checkTrace(rule,turned,expected) {
 
 for (const line of fs.readFileSync(0,'utf8').trim().split('\n')) {
   const [kind,...args] = JSON.parse(line);
-  if (kind==='move') {
+  if (kind==='paper') checkPaper(...args);
+  else if (kind==='move') {
     const [s,after,joined] = args;
     assert.deepEqual(Busy.move(s)?.pair ?? null,after);
     assert.deepEqual(Busy.join(s,s.slice().reverse()).pair,joined);

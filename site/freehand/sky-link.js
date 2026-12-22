@@ -5,16 +5,18 @@ const SkyLink=(()=>{
     const url=new URL(page);
     url.search='';
     if(start.ant!=null)url.searchParams.set('ant',start.ant);
-    if(start.motion)url.searchParams.set('motion','on');
-    if(view!=='all')url.searchParams.set('view',view);
+    if(start.motion)url.searchParams.set('motion',typeof start.motion==='string'?start.motion:'on');
+    const alignment=start.alignment===undefined?'fixed':start.alignment;
+    if(view!=='all'&&alignment!=='meeting')url.searchParams.set('view',view);
+    if(alignment!==null)url.searchParams.set('align',alignment);
     url.searchParams.set('freehand','');
     url.hash=hash;
     return url.href;
   }
-  function fromPaper(page,hash){
+  function fromPaper(page,hash,alignment='fixed'){
     const url=new URL(page);
     const local=url.protocol==='file:' || /\/site\/freehand\//.test(url.pathname);
-    return sky(new URL(local?'../../figures/ant-sky/offline/one-ant.html':'../sky/',url),hash);
+    return sky(new URL(local?'../../figures/ant-sky/offline/one-ant.html':'../sky/',url),hash,'all',{alignment});
   }
   function sibling(page,name){
     const url=new URL(page);
@@ -30,7 +32,7 @@ const SkyLink=(()=>{
   }
   function wells(page,hash=null){
     const url=sibling(page,'wells');
-    if(hash)return sky(url,hash);
+    if(hash)return sky(url,hash,'all',{alignment:null});
     return url.href;
   }
   // Accept a pasted link, the fragment alone or the value of ?freehand=.
@@ -49,6 +51,11 @@ const SkyLink=(()=>{
       return fragment(url.hash);
     return null;
   }
-  return {sky,fromPaper,paper,wells,fragment,read};
+  function alignment(page){
+    const value=new URL(page).searchParams.get('align');
+    // The old addresses were issued before the alignment was named.
+    return value===null?'oldest':['fixed','oldest','meeting'].includes(value)?value:'fixed';
+  }
+  return {sky,fromPaper,paper,wells,fragment,read,alignment};
 })();
 if(typeof module!=='undefined')module.exports=SkyLink;

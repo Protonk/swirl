@@ -11,7 +11,31 @@ def orientations (a b : Nat) : List Slip := [(a,b), (b,a)]
 
 def send (fields : Array Json) := IO.println (Json.arr fields).compress
 
+def paperState (f : Paper.Field) : Json :=
+  Json.arr #[toJson (f.tables.map fun t => (t.word, t.guest)), toJson f.queue]
+
+def paperTrial (f : Paper.Field) : IO Unit := do
+  let mut past : List (Nat × Option Contact.Visit) := []
+  let mut expected : Array Json := #[]
+  for ((word, contact, field), i) in (Paper.trace 8 f).zipIdx do
+    let last := if contact then some (Paper.visit word (Paper.interval word)) else none
+    past := past ++ [(i+1, last)]
+    let state := Json.arr #[toJson word, toJson contact, paperState field]
+    expected := expected.push (Json.arr #[state, toJson (Contact.receiver past)])
+  send #[toJson "paper", paperState f, toJson expected]
+
+def paperTrials : IO Unit := do
+  for reverse in [false, true] do
+    for swapped in [false, true] do
+      paperTrial (Paper.opening swapped reverse)
+    let tables : List Paper.Table := [⟨13,none⟩, ⟨13,some (13,8)⟩]
+    paperTrial ⟨if reverse then tables.reverse else tables, [(8,5)]⟩
+    let low : List Paper.Table := [⟨3,none⟩, ⟨5,none⟩]
+    paperTrial ⟨if reverse then low.reverse else low, [(5,3),(5,3)]⟩
+    paperTrial ⟨[⟨13,none⟩], (opening reverse).queue⟩
+
 def trials : IO Unit := do
+  paperTrials
   for x in [1:17] do
     for y in [1:17] do
       let s := (x,y)

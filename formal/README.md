@@ -11,6 +11,7 @@ three departures can give 21.
 | [Who can sit?](Swirl/Slip.lean) | A positive move can seat exactly the pairs with high entry equal to the address and low entry strictly between half the address and the address. | The starting paper. A free traveller need never have sat anywhere. |
 | [What can leave?](Swirl/Meeting.lean) | Balanced arrivals are oppositely oriented with equal retained entries. All three completions conserve both columns **after** the caller moves, including a waiting queue. | The cut, its domain, and who goes first. A move itself increases stock. |
 | [Will the first piece come back?](Swirl/Return.lean) | For a legal arrival and a live first Thirteen piece, the gate is exactly the condition for its second word to equal the old address. | Whether it gets a second move and what it meets on the way. |
+| [Which table answers?](Swirl/Paper.lean) | If all tables lie below every queued sum, every prefix of words agrees for any two such table lists with the same queue. Order can matter at a shared reachable address. | Oldest matching table, Glider releases, append a new table last. |
 | [What can be remembered?](Swirl/Contact.lean) | An exact midpoint and clock test, and how a single bit changes on a sequence of visits. Missing a visit cannot set the bit. | Which encounters reach the receiver, the ruler, its phase, and the use of the bit. |
 
 From this directory run `lake build` and `lake env lean Audit.lean`.
@@ -45,6 +46,10 @@ table addresses, seated guests and ordered departures. Coverage includes
   and Thirteen run their own games. The latter explicitly rejects a
   balanced pair outside its cut, where Python falls back to uncut.
 * Both openings at 13 through eight calls or silence for each cut.
+* Ten ordered Freehand papers through eight calls or silence. Check
+  each queue, table list, match and bit, including two orders of
+  duplicated tables, idle tables, and the [meeting at 17](../notes/CONTACT.md).
+  The bit is compared against the actual Sky receiver in JavaScript.
 * 2,464 contact tests around the ruler marks 13 and 21, words 12 through
   22, ticks 0 through 15 and interval indices 1 through 14.
 

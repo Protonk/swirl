@@ -30,7 +30,24 @@ def export(write):
 
 def compare(ledger):
     # Import only after regeneration, including through After you.
-    from swirl import after_you, glider, slips, tables
+    from swirl import after_you, freehand, glider, slips, tables
+
+    def paper_trace(seats, queue):
+        paper = freehand.Paper(tuple((n, tuple(g) if g else None) for n, g in seats),
+                               tuple(map(tuple, queue)))
+        note = False
+        for k in range(1, 9):
+            result = freehand.call(paper)
+            if result is None:
+                break
+            word, after = result
+            contact = any(n == word for n, _ in paper.tables)
+            i, lo, hi = 2, 1, 2
+            while hi <= word:
+                i, lo, hi = i + 1, hi, lo + hi
+            note = note or (contact and slips.admits(word, k, lo, hi, i))
+            yield (word, contact, after), note
+            paper = after
 
     def step(rule, state):
         if not state.queue:
@@ -49,7 +66,10 @@ def compare(ledger):
     for line in ledger.splitlines():
         kind, *args = json.loads(line)
         counts[kind] += 1
-        if kind == "move":
+        if kind == "paper":
+            field, expected = args
+            actual = list(paper_trace(*field))
+        elif kind == "move":
             pair, *expected = args
             actual = [after_you.move(pair), after_you.join(pair, pair[::-1])]
         elif kind == "cuts":
@@ -86,7 +106,7 @@ def main():
     export(parser.parse_args().write)
     ledger = lake("--run", "Replay.lean")
     counts = compare(ledger)
-    expected = {"move": 256, "cuts": 592, "meet": 9920, "trace": 6, "note": 2464}
+    expected = {"move": 256, "cuts": 592, "meet": 9920, "trace": 6, "note": 2464, "paper": 10}
     if counts != expected:
         raise AssertionError(f"Incomplete replay: {counts}, wanted {expected}")
     subprocess.run(["node", str(HERE / "check.cjs")], text=True, input=ledger, check=True)

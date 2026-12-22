@@ -171,30 +171,47 @@ dialog p { margin:.85em 0 0 }
     <p>Use the arrows to step through calls and Space to play or pause. <strong>Freehand</strong> opens the paper at this call. <strong>Sky</strong> gives the same paper to the walking ant.</p>
   </dialog>
   <script>
+// Generated from Lean by formal/Emit.lean. Run python3 formal/check.py --write.
+const Slips = (() => {
+  'use strict';
+  const sub = (a, b) => a < b ? a-a : a-b;
+  const move = (s) => ((s[0] < s[1]) ? [(s[0] + s[1]), s[1]] : ((s[1] < s[0]) ? [s[0], (s[0] + s[1])] : null));
+  const join = (s, t) => [(s[0] + t[0]), (s[1] + t[1])];
+  const admissible = (e, y) => ((y < e) && (e < (y + y)));
+  const thirteenGate = (e, y) => ((0 < sub((y + y), e)) && (sub((y + y), e) < sub(e, y)));
+  const thirteenPieces = (e, y) => [[sub(e, y), sub((y + y), e)], [y, sub(e, y)], [y, e]];
+  const gliderPieces = (e, y) => [[y, sub(e, y)], [sub(e, y), y]];
+  const admits = (word, tick, lower, upper, index) => ((lower < word) && ((word < upper) && (((word + word) === (lower + upper)) && ((index % 6) === (tick % 6)))));
+  return {move, join, admissible, thirteenGate, thirteenPieces, gliderPieces, admits};
+})();
+if (typeof module !== 'undefined') module.exports = Slips;
+</script>
+  <script>
 // The whole field. No address list, clock, or knowledge of the drawing.
 const Flight = (() => {
   'use strict';
+  const rules=typeof module==='undefined' ? Slips : require('../slips.js');
   function opening(turned=false) {
     return {table:13n, seated:null, queue:[[5n,3n], turned ? [5n,3n] : [3n,5n]]};
   }
   function move(field) {
     const {table,seated,queue} = field;
     const [[a,b], ...rest] = queue;
-    if (a === b) throw new Error('An equal pair cannot move.');
+    const guest = rules.move(queue[0]);
+    if (!guest) throw new Error('An equal pair cannot move.');
     const word = a+b;
-    const guest = a < b ? [word,b] : [a,word];
     let after;
     if (word !== table) {
       after = {table,seated,queue:[...rest,guest]};
     } else if (!seated) {
       after = {table,seated:guest,queue:rest};
     } else {
-      const left = seated[0]+guest[0], right = seated[1]+guest[1];
+      const [left,right] = rules.join(seated,guest);
       if (left === right) {
         const y = a>b ? a : b;
-        after = {table:left,seated:null,queue:[...rest,[y,table-y],[table-y,y]]};
+        after = {table:left,seated:null,queue:rest.concat(rules.gliderPieces(table,y))};
       } else {
-        after = {table:null,seated:null,queue:[...rest,[left+table,right+table]]};
+        after = {table:null,seated:null,queue:[...rest,rules.join([left,right],[table,table])]};
       }
     }
     return {word,guest,after};
@@ -208,6 +225,7 @@ if (typeof module !== 'undefined') module.exports = Flight;
 // on the paper. A hand can lift just one of two otherwise identical slips.
 const Paper = ((flight) => {
   'use strict';
+  const rules=typeof module==='undefined' ? Slips : require('../slips.js');
   const blank = () => ({tables:[],queue:[]});
   const table = (n,lane,guest=null) => ({n,lane,guest});
   const slip = (pair,lane) => ({pair,lane});
@@ -332,7 +350,7 @@ const Paper = ((flight) => {
       const n=num(row[0]), x=lane(row[1]);
       if (row.length===2) return table(n,x);
       const a=num(row[2]), b=num(row[3]), y=a<b?a:b;
-      if (high([a,b])!==n || y>=n || y*2n<=n) bad();
+      if (high([a,b])!==n || !rules.admissible(n,y)) bad();
       return table(n,x,[a,b]);
     });
     const queue = rows(parts[2]).map(row=>{
@@ -370,8 +388,7 @@ const Scale = (() => {
     const c = a*(2n*b-a), d = a*a+b*b;
     return cache(memo,i,i%2 ? [d,c+d] : [c,d]);
   }
-  function rank(n) {
-    if (positions.has(n)) return positions.get(n);
+  function interval(n) {
     let lo=2, hi=4;
     while (fib(hi)[0]<=n) {lo=hi; hi*=2;}
     while (hi-lo>1) {
@@ -379,7 +396,11 @@ const Scale = (() => {
       if (fib(mid)[0]<=n) lo=mid;
       else hi=mid;
     }
-    const [a,b]=fib(lo);
+    return lo;
+  }
+  function rank(n) {
+    if (positions.has(n)) return positions.get(n);
+    const lo=interval(n),[a,b]=fib(lo);
     return cache(positions,n,lo+Number((n-a)*1000000000n/(b-a))/1e9);
   }
   const pitch = (h,z) => Math.max(36,h/8.7)*z;
@@ -423,7 +444,7 @@ const Scale = (() => {
     const centre=clamp(anchor-(h/2-to)/pitch(h,zoom),2,320000);
     return fit({centre,zoom},h);
   }
-  return {fib,rank,marks,nearest,move,pitch,y,fit,clamp};
+  return {fib,interval,rank,marks,nearest,move,pitch,y,fit,clamp};
 })();
 if (typeof module!=='undefined') module.exports = Scale;
 </script>
@@ -767,16 +788,18 @@ const SkyLink=(()=>{
     const url=new URL(page);
     url.search='';
     if(start.ant!=null)url.searchParams.set('ant',start.ant);
-    if(start.motion)url.searchParams.set('motion','on');
-    if(view!=='all')url.searchParams.set('view',view);
+    if(start.motion)url.searchParams.set('motion',typeof start.motion==='string'?start.motion:'on');
+    const alignment=start.alignment===undefined?'fixed':start.alignment;
+    if(view!=='all'&&alignment!=='meeting')url.searchParams.set('view',view);
+    if(alignment!==null)url.searchParams.set('align',alignment);
     url.searchParams.set('freehand','');
     url.hash=hash;
     return url.href;
   }
-  function fromPaper(page,hash){
+  function fromPaper(page,hash,alignment='fixed'){
     const url=new URL(page);
     const local=url.protocol==='file:' || /\/site\/freehand\//.test(url.pathname);
-    return sky(new URL(local?'../../figures/ant-sky/offline/one-ant.html':'../sky/',url),hash);
+    return sky(new URL(local?'../../figures/ant-sky/offline/one-ant.html':'../sky/',url),hash,'all',{alignment});
   }
   function sibling(page,name){
     const url=new URL(page);
@@ -792,7 +815,7 @@ const SkyLink=(()=>{
   }
   function wells(page,hash=null){
     const url=sibling(page,'wells');
-    if(hash)return sky(url,hash);
+    if(hash)return sky(url,hash,'all',{alignment:null});
     return url.href;
   }
   // Accept a pasted link, the fragment alone or the value of ?freehand=.
@@ -811,7 +834,12 @@ const SkyLink=(()=>{
       return fragment(url.hash);
     return null;
   }
-  return {sky,fromPaper,paper,wells,fragment,read};
+  function alignment(page){
+    const value=new URL(page).searchParams.get('align');
+    // The old addresses were issued before the alignment was named.
+    return value===null?'oldest':['fixed','oldest','meeting'].includes(value)?value:'fixed';
+  }
+  return {sky,fromPaper,paper,wells,fragment,read,alignment};
 })();
 if(typeof module!=='undefined')module.exports=SkyLink;
 </script>
@@ -1006,7 +1034,7 @@ if(typeof module!=='undefined')module.exports=Threads;
   <script>
 // Four in In Passing. The two boundary walks are checked against Sheets.model.
 // A lift is a hexagon centre, a face, and the images of corners zero and one.
-const Bottle=((paper,scale,eye)=>{
+const Bottle=((paper,scale,eye,slipsRule)=>{
   'use strict';
   const walks=[[0,1,2,0,3,2],[1,2,3,1,0,3]];
   const mod=n=>((n%6)+6)%6;
@@ -1052,11 +1080,12 @@ const Bottle=((paper,scale,eye)=>{
             (tile.y+r*(a[1]+t*(b[1]-a[1])))*root3/2];
   }
 
-  // Turn the second face relative to the numbered roads. Its corner zero
-  // meets the corner at the oldest table's Fibonacci index. All six
-  // settings are isometric as unmarked surfaces. The lamps stay on the paper.
-  function install(field,rings){
-    const peg=field.tables.length?Math.floor(scale.rank(field.tables[0].n))%6:0;
+  // Keep the installation independent of the table list. The oldest
+  // table setting is available only for the historical drawing.
+  function oldestPeg(field){
+    return field.tables.length?scale.interval(field.tables[0].n)%6:0;
+  }
+  function install(field,rings,peg=0){
     const tiles=unfold(rings,peg);
     const slips=field.queue.map(p=>p.pair);
     for(const t of field.tables)if(t.guest)slips.push(t.guest);
@@ -1085,28 +1114,48 @@ const Bottle=((paper,scale,eye)=>{
 
   // A finite exposure always starts at the cut in the link. Once a queue
   // empties the ant keeps walking past the last guests. Never invent a call.
-  function record(field){
+  function record(field,{alignment='fixed'}={}){
+    if(!['fixed','oldest','meeting'].includes(alignment))throw new Error('Unknown sky alignment.');
+
     const lamps=field.queue.length+field.tables.filter(t=>t.guest).length;
     let rings=8;
     while(rings>0 && lamps*(1+3*rings*(rings+1))>300)rings--;
     const origin=unfold(0)[0];
     const frames=[];
-    let word=null,calls=0;
-    for(let k=0;k<eye.size;k+=stride){
-      frames.push({...install(field,rings),word,calls,still:!field.queue.length});
-      if(!field.queue.length){
-        while(frames.length*stride<eye.size)frames.push(frames.at(-1));
-        break;
+    let word=null,calls=0,note=false;
+    function frame(k){
+      const index=Math.floor(k/stride);
+      while(frames.length<=index){
+        if(frames.length){
+          if(!field.queue.length){
+            frames.push(frames.at(-1));
+            continue;
+          }
+          const next=paper.call(field);
+          field=next.field;word=next.word;calls++;
+          if(alignment==='meeting'&&next.seat&&!note){
+            // The actual call struck a table. The observer can receive one
+            // note only at its exact folded longitudinal address, not by
+            // searching other tables or by comparing rounded ranks.
+            const i=scale.interval(word),[a,b]=scale.fib(i);
+            if(slipsRule.admits(word,calls,a,b,i))note=true;
+          }
+        }
+        const peg=alignment==='oldest'?oldestPeg(field):0;
+        const installed=install(field,rings,peg);
+        frames.push(alignment==='meeting'?{...installed,note}:
+          {...installed,word,calls,still:!field.queue.length});
       }
-      if(k+stride>=eye.size)break;
-      const next=paper.call(field);
-      field=next.field; word=next.word; calls++;
+      return frames[index];
     }
-    const frame=k=>frames[Math.floor(k/stride)];
+    // The earlier films are complete exposures. The meeting instrument
+    // unfolds its own prefix only as the observer reaches a reading.
+    if(alignment!=='meeting')frame(eye.size-1);
     function look(k,report,view){
       const [x,y]=point(origin,k/stride+.5,1/8);
-      const {positions}=frame(k);
+      const {positions,note}=frame(k);
       const aim=axis(k,view);
+      if(alignment==='meeting'&&aim)throw new Error('The meeting detector uses the whole compass.');
       const row=new Uint16Array(aim?eye.directions/4:eye.directions);
       for(let d=0;d<positions.length;d++){
         const dx=positions[d][0]-x,dy=positions[d][1]-y;
@@ -1123,19 +1172,27 @@ const Bottle=((paper,scale,eye)=>{
           const r=Math.abs(dx)+Math.abs(dy);
           if(!r)continue;
           const side=dx<0?2*r-dy:dy<0?4*r+dy:dy;
-          slot=eye.bearing(side,r);
-          offset=((2*side*(eye.directions/4)+r)/(2*r))%1;
+          if(alignment==='meeting'&&note){
+            // The receipt unlocks a half-mark shift of this detector
+            // only. Use the same cut for the count and the raw pixel.
+            const p=side*(eye.directions/4)/r,whole=Math.floor(p);
+            slot=whole%eye.directions;
+            offset=p-whole;
+          }else{
+            slot=eye.bearing(side,r);
+            offset=((2*side*(eye.directions/4)+r)/(2*r))%1;
+          }
         }
         row[slot]++;
         if(report)report(slot,d+1,offset);
       }
       return row;
     }
-    return {look,frame,rings,stride};
+    return {look,frame,rings,stride,alignment};
   }
-  return {walks,unfold,cross,point,install,record,marks};
-})(...(typeof module==='undefined'?[Paper,Scale,AntSky]:
-  [require('../../../site/freehand/field.js'),require('../../../site/freehand/ruler.js'),require('../road.js')]));
+  return {walks,unfold,cross,point,install,oldestPeg,record,marks};
+})(...(typeof module==='undefined'?[Paper,Scale,AntSky,Slips]:
+  [require('../../../site/freehand/field.js'),require('../../../site/freehand/ruler.js'),require('../road.js'),require('../../../site/slips.js')]));
 if(typeof module!=='undefined')module.exports=Bottle;
 </script>
   <script>
@@ -1147,21 +1204,28 @@ const BottlePrint=((eye,threads,bottle)=>{
     // Keep whole readings, even on a display taller than the walk.
     return threads.geometry(w,h,bottle.marks(view),eye.size*Math.ceil(h/eye.size));
   }
-  function expose(source,g,view,group){
+  function begin(source,g,view,group){
     // Even a full 65,536-character paper has fewer than 11,000 slips.
     // When there are more than 300, only the home face is unfolded.
     const {w,x}=g,ink=new Uint16Array(w*eye.size),rows=[];
-    for(let k=0;k<eye.size;k++){
-      const base=k*w;
-      const deposit=(s,numerator,denominator)=>{
-        const left=x[s],right=x[s+1];
-        const column=left+Math.floor(group ? (right-left)/2 : numerator*(right-left)/denominator);
-        ink[base+Math.min(right-1,column)]++;
-      };
-      rows.push(source ? source.look(k,(s,id,offset)=>deposit(s,offset,1),view) :
-        eye.look(k,(s,d,side,r)=>deposit(s,(128*side+r)%(2*r),2*r)));
+    function through(last){
+      for(let k=rows.length;k<=last&&k<eye.size;k++){
+        const base=k*w;
+        const deposit=(s,numerator,denominator)=>{
+          const left=x[s],right=x[s+1];
+          const column=left+Math.floor(group ? (right-left)/2 : numerator*(right-left)/denominator);
+          ink[base+Math.min(right-1,column)]++;
+        };
+        rows.push(source ? source.look(k,(s,id,offset)=>deposit(s,offset,1),view) :
+          eye.look(k,(s,d,side,r)=>deposit(s,(128*side+r)%(2*r),2*r)));
+      }
     }
-    return {ink,rows};
+    return {ink,rows,through};
+  }
+  function expose(source,g,view,group){
+    const exposure=begin(source,g,view,group);
+    exposure.through(eye.size-1);
+    return {ink:exposure.ink,rows:exposure.rows};
   }
 
   // Colour records how many sights land together. Keep the counts before
@@ -1177,7 +1241,7 @@ const BottlePrint=((eye,threads,bottle)=>{
     }
     return shades;
   }
-  return {geometry,expose,colour:palette(true),plain:palette(false)};
+  return {geometry,begin,expose,colour:palette(true),plain:palette(false)};
 })(...(typeof module==='undefined'?[AntSky,Threads,Bottle]:
   [require('../road.js'),require('../threads.js'),require('./bottle.js')]));
 if(typeof module!=='undefined')module.exports=BottlePrint;
@@ -1218,7 +1282,7 @@ const Eclipse=((paper,scale,bottle)=>{
     const frames=[];
     let field=opening(),step=null;
     for(let call=0;call<=end;call++){
-      const {positions}=bottle.install(field,1);
+      const {positions}=bottle.install(field,1,bottle.oldestPeg(field));
       frames.push({call,field,step,positions});
       if(call<end){
         step=paper.call(field);
@@ -1299,7 +1363,7 @@ if(typeof module!=='undefined')module.exports=Eclipse;
     const {field}=frames[current().call];
     const hash=Paper.pack(field,Eclipse.view(field));
     el('paper').href=paperURL+hash;
-    el('sky').href=SkyLink.fromPaper(paperURL,hash);
+    el('sky').href=SkyLink.fromPaper(paperURL,hash,'oldest');
   };
 
   function picture(){

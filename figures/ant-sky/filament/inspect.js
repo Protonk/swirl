@@ -24,7 +24,7 @@ const Filament=(()=>{
     return url.href;
   }
   function matchLink(match){
-    const url=new URL(SkyLink.sky(location.href,match.hash,state.aim,{ant:match.start}));
+    const url=new URL(SkyLink.sky(location.href,match.hash,state.aim,{ant:match.start,alignment:match.source.alignment}));
     const params=url.searchParams;
     params.delete('freehand');
     params.set('inspect',[state.mark,match.start,state.length].join(','));
@@ -60,7 +60,7 @@ const Filament=(()=>{
       <p id="fil-summary"></p>
       <details open><summary>Recorded reports at this reading</summary><div id="fil-reveal"></div></details>
       <section class="fil-search">
-        <h3>Find in Freehand</h3><p>Search 34 small papers, every reading in their 2,048-reading exposures. Match the counts at this mark. Compare the split and adjacent marks afterward.</p>
+        <h3>Find in Freehand</h3><p>Search 34 small papers in the earlier oldest-table drawing, every reading in their 2,048-reading exposures. Match the counts at this mark. Compare the split and adjacent marks afterward.</p>
         <div id="fil-results"></div>
       </section>`;
     el('close').onclick=()=>dialog.close();
@@ -93,10 +93,11 @@ const Filament=(()=>{
     };
   }
   function open({source,aim,mark,start,length}){
+    if(source?.alignment==='meeting')return;
     if(!dialog)build();
     state={source,aim:source?aim:'all',mark,start,length};
     const marks=source?Bottle.marks(aim):AntSky.directions;
-    el('origin').textContent=source?'Freehand · '+(aim==='all'?'360°':aim):'Original · 360°';
+    el('origin').textContent=source?'Freehand · '+(source.alignment==='oldest'?'earlier drawing':'fixed alignment')+' · '+(aim==='all'?'360°':aim):'Original · 360°';
     el('mark').max=marks-1;
     el('mark').value=mark;
     el('start').value=start;

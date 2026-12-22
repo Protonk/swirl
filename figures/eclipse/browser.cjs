@@ -39,7 +39,7 @@ async function test(browser){
   assert.ok(await columns()>70);
   const hash=paper.pack(frames[84].field,eclipse.view(frames[84].field));
   assert.equal(await p.getAttribute('#paper','href'),site+'freehand/'+hash);
-  assert.equal(await p.getAttribute('#sky','href'),site+'sky/?freehand='+hash);
+  assert.equal(await p.getAttribute('#sky','href'),site+'sky/?align=oldest&freehand='+hash);
   if(live){
     for(const [selector,ready] of [['#paper','button#sky'],['#sky','#machine']]){
       const opened=ctx.waitForEvent('page');

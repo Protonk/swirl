@@ -20,7 +20,7 @@ async function run(browser){
   await ctx.route(site+'**',async route=>{
     const path=new URL(route.request().url()).pathname.slice('/swirl/'.length);
     if(path==='sky/')return route.fulfill({path:packed});
-    if(!path.startsWith('freehand/')&&path!=='glider/flight.js'&&path!=='mark.svg')
+    if(!path.startsWith('freehand/')&&path!=='glider/flight.js'&&path!=='mark.svg'&&path!=='slips.js')
       throw new Error('Unexpected request '+path);
     return route.fulfill({path:resolve(root,'site',path.endsWith('/')?path+'index.html':path)});
   });
@@ -51,7 +51,7 @@ async function run(browser){
     await shot(view);
     assert.equal(await facing(),view);
     assert.equal(await p.textContent('#call'),'Call 4 · 13');
-    assert.equal(p.url(),sky+'?view='+view+'&freehand='+glider);
+    assert.equal(p.url(),sky+'?view='+view+'&align=oldest&freehand='+glider);
     prints.add(await film());
   }
   assert.equal(prints.size,5);
@@ -60,7 +60,7 @@ async function run(browser){
   await p.click('#advance');
   assert.equal(await p.textContent('#call'),'Call 5 · 13');
   await p.click('#share');
-  assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),sky+'?freehand='+glider);
+  assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),sky+'?align=oldest&freehand='+glider);
   await visit(sky+'?freehand='+encodeURIComponent(paper+glider),glider);
   assert.ok(await film()===light);
 
@@ -90,7 +90,7 @@ async function run(browser){
   await p.mouse.up();
   await turn('outward');await turn('inward');
   await p.click('#share');
-  assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),pass);
+  assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),pass.replace('&freehand=','&align=oldest&freehand='));
   await p.reload();
   assert.ok(await film()===transit);
   await p.keyboard.press('d');
@@ -112,7 +112,7 @@ async function run(browser){
   await p.click('#toggle');await p.click('#import');
   await p.fill('#address',paper+guest);
   await p.click('#paper .action');
-  await p.waitForURL(sky+'?freehand='+guest);
+  await p.waitForURL(sky+'?align=fixed&freehand='+guest);
   await p.waitForFunction(()=>document.querySelector('#call').textContent.includes('At rest'));
   assert.ok(await film()!==light);
   await p.setViewportSize({width:390,height:844});
@@ -127,7 +127,7 @@ async function run(browser){
   const opened=ctx.waitForEvent('page');await p.click('#sky');
   const q=await opened;
   await q.waitForLoadState('load');
-  assert.equal(q.url(),sky+'?freehand='+guest);
+  assert.equal(q.url(),sky+'?align=fixed&freehand='+guest);
   assert.ok(await q.locator('#machine').isVisible());
   await q.close();
   for(const hash of ['#1///6,1','#1/13.500.13.2//6,1','#bad']){
@@ -144,7 +144,89 @@ async function run(browser){
   await p.keyboard.press('Escape');await p.locator('#apology').waitFor({state:'hidden'});
   await p.click('#toggle');await p.click('#import');await p.click('#example');
   await p.locator('#machine').waitFor();
-  assert.equal(p.url(),sky+'?freehand='+glider);
+  assert.equal(p.url(),sky+'?align=fixed&freehand='+glider);
+  // The established construction is still the earlier drawing. The
+  // candidate's address must preserve its actual alignment and cut.
+  await p.goto(sky+'?inspect=110,256,57&motion=off');
+  await p.locator('#inspector[open]').waitFor();
+  await p.click('#fil-find');
+  const match=p.locator('#fil-active a').filter({hasText:'Open matching sky'});
+  await match.waitFor({timeout:20000});
+  const address=await match.getAttribute('href');
+  assert.equal(new URL(address).searchParams.get('align'),'oldest');
+  assert.equal(new URL(address).searchParams.get('inspect'),'110,684,57');
+  assert.equal(new URL(address).hash,'#1/36.500.36.31//9,1');
+  await p.goto(address);
+  await p.locator('#inspector[open]').waitFor();
+  assert.equal(await p.inputValue('#alignment'),'oldest');
+  assert.match(await p.textContent('#fil-summary'),/^55 arrivals in 57 readings/);
+  await p.keyboard.press('Escape');
+  // The earned detector only draws its own acquired prefix. Replaying
+  // an earlier cut must hide the future note and every later pixel.
+  const meeting='#1/21.100,34.200,17.300,13.400/8.9.500,5.8.600/7,1';
+  const missed=meeting.replace('8.9.500,5.8.600','5.8.600,8.9.500');
+  const meetingLink=hash=>sky+'?ant=0&motion=off&align=meeting&freehand='+hash;
+  await p.goto(meetingLink(meeting));
+  assert.equal(await p.inputValue('#alignment'),'meeting');
+  assert.equal(await p.textContent('#call'),'No local note · detector unshifted');
+  assert.ok(await p.locator('#directions').isHidden());
+  assert.ok(await p.locator('#inspect').isHidden());
+  await p.keyboard.press('i');
+  assert.ok(await p.locator('#inspector').isHidden());
+  const rowIsBlack=async where=>p.evaluate(where=>{
+    const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+    const y=where==='top'?0:canvas.height-1;
+    return new Uint32Array(ctx.getImageData(0,y,canvas.width,1).data.buffer).every(n=>n===0xff000000);
+  },where);
+  assert.ok(await rowIsBlack('top'));
+  // At the opening the lower edge is the only acquired eye.
+  assert.ok(!await rowIsBlack('bottom'));
+  await p.click('#advance');
+  assert.equal(await p.inputValue('#eye'),'128');
+  assert.equal(await p.textContent('#call'),'Note received · detector shifted');
+  await p.click('#advance');
+  assert.equal(await p.inputValue('#eye'),'256');
+  assert.equal(await p.textContent('#tally'),'Mark 0 · 4 of 254');
+  const shifted=await film();
+  async function readBack(readings){
+    await p.evaluate(()=>{
+      window.meetingLabels=[];
+      if(window.meetingLabelHook)return;
+      window.meetingLabelHook=true;
+      const ctx=document.querySelector('canvas').getContext('2d'),draw=ctx.fillText.bind(ctx);
+      ctx.fillText=(text,...args)=>{window.meetingLabels.push(text);draw(text,...args)};
+    });
+    const box=await p.locator('canvas').boundingBox();
+    await p.mouse.move(box.x+box.width-2,box.y+box.height-readings-.5);
+    await p.mouse.down();await p.mouse.up();
+    return p.evaluate(()=>window.meetingLabels.slice(-2));
+  }
+  let labels=await readBack(129);
+  assert.ok(labels[0].startsWith('Reading 127'),labels);
+  assert.ok(labels[1].startsWith('Original detector'),labels);
+  labels=await readBack(0);
+  assert.ok(labels[0].startsWith('Reading 256'),labels);
+  assert.ok(labels[1].startsWith('Shifted detector'),labels);
+  await p.goto(meetingLink(missed));
+  await p.click('#advance');await p.click('#advance');
+  assert.equal(await p.textContent('#call'),'No local note · detector unshifted');
+  assert.equal(await p.textContent('#tally'),'Mark 0 · 3 of 254');
+  assert.notEqual(await film(),shifted);
+  labels=await readBack(0);
+  assert.ok(labels[1].startsWith('Original detector'),labels);
+  await p.goto(meetingLink(meeting));
+  await p.click('#advance');await p.click('#advance');
+  await p.fill('#eye','127');await p.press('#eye','Tab');
+  assert.equal(await p.textContent('#call'),'No local note · detector unshifted');
+  assert.ok(await rowIsBlack('top'));
+  await p.click('#share');
+  assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),sky+'?ant=127&motion=off&align=meeting&freehand='+meeting);
+  await p.selectOption('#alignment','fixed');
+  await p.waitForURL(sky+'?ant=127&motion=off&align=fixed&freehand='+meeting);
+  assert.ok(await p.locator('#directions').isVisible());
+  await p.selectOption('#alignment','oldest');
+  await p.waitForURL(sky+'?ant=127&motion=off&align=oldest&freehand='+meeting);
+  assert.equal(await p.inputValue('#alignment'),'oldest');
   await p.goto(pathToFileURL(packed).href+'?freehand='+guest);
   await p.locator('#machine').waitFor();
   await turn('behind');
@@ -152,7 +234,7 @@ async function run(browser){
   await p.click('#source');await p.locator('#tables').waitFor();
   assert.equal(p.url(),pathToFileURL(resolve(root,'site/freehand/index.html')).href+guest);
   assert.deepEqual(errors,[]);
-  console.log('Freehand round trip, five views, pixels, sharing, errors, original sky and file links passed.');
+  console.log('Freehand round trip, five views, historical filament link, local meeting replay, pixels and sharing passed.');
   await ctx.close();
 }
 (async()=>{

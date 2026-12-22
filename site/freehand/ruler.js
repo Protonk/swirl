@@ -16,8 +16,7 @@ const Scale = (() => {
     const c = a*(2n*b-a), d = a*a+b*b;
     return cache(memo,i,i%2 ? [d,c+d] : [c,d]);
   }
-  function rank(n) {
-    if (positions.has(n)) return positions.get(n);
+  function interval(n) {
     let lo=2, hi=4;
     while (fib(hi)[0]<=n) {lo=hi; hi*=2;}
     while (hi-lo>1) {
@@ -25,7 +24,11 @@ const Scale = (() => {
       if (fib(mid)[0]<=n) lo=mid;
       else hi=mid;
     }
-    const [a,b]=fib(lo);
+    return lo;
+  }
+  function rank(n) {
+    if (positions.has(n)) return positions.get(n);
+    const lo=interval(n),[a,b]=fib(lo);
     return cache(positions,n,lo+Number((n-a)*1000000000n/(b-a))/1e9);
   }
   const pitch = (h,z) => Math.max(36,h/8.7)*z;
@@ -69,6 +72,6 @@ const Scale = (() => {
     const centre=clamp(anchor-(h/2-to)/pitch(h,zoom),2,320000);
     return fit({centre,zoom},h);
   }
-  return {fib,rank,marks,nearest,move,pitch,y,fit,clamp};
+  return {fib,interval,rank,marks,nearest,move,pitch,y,fit,clamp};
 })();
 if (typeof module!=='undefined') module.exports = Scale;

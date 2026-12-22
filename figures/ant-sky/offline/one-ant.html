@@ -157,9 +157,19 @@
     #machine > a,#machine > output,#machine > button { background:#070707ed; padding:0 6px; }
     #machine > output { padding:7px 6px; }
     #filament-example { text-decoration:underline; text-underline-offset:3px; }
+    #alignment { pointer-events:auto; min-height:44px; background:#000e; color:#fff;
+      border:1px solid #666; font:13px system-ui,sans-serif; max-width:100%; }
+    .bottle .cue { flex-wrap:wrap; }
+    .meeting #machine output { display:flex; align-items:center; gap:20px; color:#ffdc9d; }
+    #tally { color:#fff; }
+    .alone #alignment { visibility:hidden; }
+
     @media(max-width:1000px){
       #playback { top:max(12px,env(safe-area-inset-top)); bottom:auto; left:var(--left); right:auto; }
       .bottle #playback { top:155px; }
+      .meeting #playback { top:119px; }
+      .meeting #machine output { position:absolute; top:46px; left:0; flex-direction:column;
+        gap:3px; align-items:flex-start; line-height:18px; }
       #selection-label { top:68px; }
       .bottle #selection-label { top:205px; }
     }
@@ -170,6 +180,7 @@
       .speed-label { display:none; }
       #playback label { gap:3px; }
       .cue { gap:8px; font-size:12px; }
+      .bottle .hint { flex-basis:100%; }
       .hint { padding-left:8px; }
       #machine > a,#machine > button { padding:0 3px; }
     }
@@ -240,7 +251,7 @@
     <canvas tabindex="0" role="img" aria-keyshortcuts="Space" aria-label="A moving sky made of many ants’ views. Hold the sky or press Space for one ant’s counts. Drag or use the arrow keys to change ants and directions."></canvas>
     <nav id="machine" aria-label="Freehand sky" hidden>
       <a id="source">← Freehand</a>
-      <output id="call" aria-live="off"></output>
+      <output aria-live="off"><span id="call"></span><span id="tally" hidden></span></output>
       <div id="directions" role="group" aria-label="Where to look">
         <button type="button" data-view="all" title="Whole sky with a fixed compass">360°</button>
         <button type="button" data-view="ahead" title="Look along the walk">Ahead</button>
@@ -255,7 +266,7 @@
     <nav id="playback" aria-label="Reading controls">
       <button type="button" id="pause">Pause</button>
       <button type="button" id="next-reading" title="Advance one reading">Step</button>
-      <label>Eye <input id="eye" type="number" min="0" max="2047" step="1" value="1024"></label>
+      <label><span id="eye-label">Eye</span> <input id="eye" type="number" min="0" max="2047" step="1" value="1024"></label>
       <label><span class="speed-label">Speed</span> <select id="speed" aria-label="Readings per second"><option value="4">4/s</option><option value="16" selected>16/s</option><option value="32">32/s</option><option value="64">64/s</option></select></label>
       <button type="button" id="inspect" aria-keyshortcuts="I">Inspect</button>
     </nav>
@@ -264,6 +275,11 @@
       <h1>Do we see<a class="note" href="#apology" aria-label="How we drew the sky"><span class="asterisk" aria-hidden="true">*</span><span class="preview" aria-hidden="true"><span>Each line shows what one ant sees. We stacked the lines in the order the ants walk.<i>How we drew the sky →</i></span></span></a> the <em>same sky?</em></h1>
       <div class="cue">
         <button type="button" id="toggle" aria-controls="controls" aria-expanded="false">Controls</button>
+        <select id="alignment" aria-label="Sky alignment and detector" hidden>
+          <option value="fixed">Fixed alignment</option>
+          <option value="oldest">Oldest table · earlier</option>
+          <option value="meeting">Meeting detector</option>
+        </select>
         <button type="button" id="filament-example" class="original-only" title="Inspect the example at mark 110">Mark 110</button>
         <span class="hint"><span class="keys">Hold the sky or press Space for one ant’s view</span><span class="touch">Hold for one ant’s view</span></span>
       </div>
@@ -333,40 +349,59 @@
     <details>
       <summary>How the bottle works</summary>
       <p>We run your paper from its saved position. On each of the Klein bottle’s two hexagons, every travelling or seated slip carries a light halfway between its numbers on two tracks. Empty tables stay dark.</p>
-      <p>The oldest table turns the second hexagon under its lights. At 13 the join sits one side along, at 21 two sides along. Without a table it goes back to zero.</p>
+      <p><strong>Fixed alignment</strong> uses the zero setting throughout. Empty tables only take part when actually called. <strong>Oldest table</strong> reproduces the earlier drawing, in which reading the first table turned the second hexagon under its lights. At 13 that join sits one side along, at 21 two sides along. Previously issued addresses without a setting open this earlier drawing.</p>
+      <p><strong>Meeting detector</strong> keeps the fixed world. At a call the observer is halfway along a side. If the caller strikes a table at the same exact folded ruler address, she can receive a note at that contact. The detector retains one bit saying whether a note has arrived. Her first note unlocks a shift of half a mark in her own 360° detector. Every arrival is still counted once. She can review her acquired readings. The single active bit is the only additional setting of her detector. Earlier readings are above the current one. Enter a reading to replay to that cut.</p>
+      <p><a id="meeting-example">Try meeting at table 17</a> · <a id="miss-example">Miss that meeting</a>. Choose <strong>Next side</strong> twice in each. In the first walk a note arrives at reading 128. In the other, the call to 17 comes after the ant has passed. By reading 256 the same two guests have sat down. Compare the count at mark 0 and the total across the compass.</p>
       <p>Light can come round more than once. We unfold the numbered roads of Four and count a sight towards each copy of each light.</p>
       <p><strong>360°</strong> keeps a fixed compass. The four narrower views turn with the ant at each corner. Each covers 90°. <strong>Inward</strong> looks to her left into the hexagon. <strong>Outward</strong> looks across its edge.</p>
-      <p>Read up from the bottom for later views. Each sight puts one dot in its own row. Blue dots turn pale and then warm where several sights land together. Hold to count them in a single pixel and in the surrounding mark. There are 256 marks around the compass and 64 across each narrower view.</p>
+      <p>In the full films, read up from the bottom for later views. In the meeting walk only your past is above you. Each sight puts one dot in its own row. Blue dots turn pale and then warm where several sights land together. Hold to count them in a single pixel and in the surrounding mark. There are 256 marks around the compass and 64 across each narrower view.</p>
       <p>Press D to group the dots at the middle of each mark. C switches colour on and off. P gives you plain, ungrouped points.</p>
-      <p>The ant walks the length of one side per call, starting halfway along a side. If the paper stops, she keeps walking. Next call pauses at the next call interval. Step advances by a single reading. Both skies start at sixteen readings per second. The film repeats after 16 intervals.</p>
+      <p>The ant walks the length of one side per call, starting halfway along a side. If the paper stops, she keeps walking. Next call pauses at the next call interval. Step advances by a single reading. Both skies start at sixteen readings per second. The earlier films repeat after 16 intervals. The meeting instrument stops at the last reading; choose Replay to begin afresh.</p>
     </details>
   </dialog>
   <dialog id="inspector" aria-label="Inspect a filament"></dialog>
   <script>
+// Generated from Lean by formal/Emit.lean. Run python3 formal/check.py --write.
+const Slips = (() => {
+  'use strict';
+  const sub = (a, b) => a < b ? a-a : a-b;
+  const move = (s) => ((s[0] < s[1]) ? [(s[0] + s[1]), s[1]] : ((s[1] < s[0]) ? [s[0], (s[0] + s[1])] : null));
+  const join = (s, t) => [(s[0] + t[0]), (s[1] + t[1])];
+  const admissible = (e, y) => ((y < e) && (e < (y + y)));
+  const thirteenGate = (e, y) => ((0 < sub((y + y), e)) && (sub((y + y), e) < sub(e, y)));
+  const thirteenPieces = (e, y) => [[sub(e, y), sub((y + y), e)], [y, sub(e, y)], [y, e]];
+  const gliderPieces = (e, y) => [[y, sub(e, y)], [sub(e, y), y]];
+  const admits = (word, tick, lower, upper, index) => ((lower < word) && ((word < upper) && (((word + word) === (lower + upper)) && ((index % 6) === (tick % 6)))));
+  return {move, join, admissible, thirteenGate, thirteenPieces, gliderPieces, admits};
+})();
+if (typeof module !== 'undefined') module.exports = Slips;
+</script>
+  <script>
 // The whole field. No address list, clock, or knowledge of the drawing.
 const Flight = (() => {
   'use strict';
+  const rules=typeof module==='undefined' ? Slips : require('../slips.js');
   function opening(turned=false) {
     return {table:13n, seated:null, queue:[[5n,3n], turned ? [5n,3n] : [3n,5n]]};
   }
   function move(field) {
     const {table,seated,queue} = field;
     const [[a,b], ...rest] = queue;
-    if (a === b) throw new Error('An equal pair cannot move.');
+    const guest = rules.move(queue[0]);
+    if (!guest) throw new Error('An equal pair cannot move.');
     const word = a+b;
-    const guest = a < b ? [word,b] : [a,word];
     let after;
     if (word !== table) {
       after = {table,seated,queue:[...rest,guest]};
     } else if (!seated) {
       after = {table,seated:guest,queue:rest};
     } else {
-      const left = seated[0]+guest[0], right = seated[1]+guest[1];
+      const [left,right] = rules.join(seated,guest);
       if (left === right) {
         const y = a>b ? a : b;
-        after = {table:left,seated:null,queue:[...rest,[y,table-y],[table-y,y]]};
+        after = {table:left,seated:null,queue:rest.concat(rules.gliderPieces(table,y))};
       } else {
-        after = {table:null,seated:null,queue:[...rest,[left+table,right+table]]};
+        after = {table:null,seated:null,queue:[...rest,rules.join([left,right],[table,table])]};
       }
     }
     return {word,guest,after};
@@ -380,6 +415,7 @@ if (typeof module !== 'undefined') module.exports = Flight;
 // on the paper. A hand can lift just one of two otherwise identical slips.
 const Paper = ((flight) => {
   'use strict';
+  const rules=typeof module==='undefined' ? Slips : require('../slips.js');
   const blank = () => ({tables:[],queue:[]});
   const table = (n,lane,guest=null) => ({n,lane,guest});
   const slip = (pair,lane) => ({pair,lane});
@@ -504,7 +540,7 @@ const Paper = ((flight) => {
       const n=num(row[0]), x=lane(row[1]);
       if (row.length===2) return table(n,x);
       const a=num(row[2]), b=num(row[3]), y=a<b?a:b;
-      if (high([a,b])!==n || y>=n || y*2n<=n) bad();
+      if (high([a,b])!==n || !rules.admissible(n,y)) bad();
       return table(n,x,[a,b]);
     });
     const queue = rows(parts[2]).map(row=>{
@@ -542,8 +578,7 @@ const Scale = (() => {
     const c = a*(2n*b-a), d = a*a+b*b;
     return cache(memo,i,i%2 ? [d,c+d] : [c,d]);
   }
-  function rank(n) {
-    if (positions.has(n)) return positions.get(n);
+  function interval(n) {
     let lo=2, hi=4;
     while (fib(hi)[0]<=n) {lo=hi; hi*=2;}
     while (hi-lo>1) {
@@ -551,7 +586,11 @@ const Scale = (() => {
       if (fib(mid)[0]<=n) lo=mid;
       else hi=mid;
     }
-    const [a,b]=fib(lo);
+    return lo;
+  }
+  function rank(n) {
+    if (positions.has(n)) return positions.get(n);
+    const lo=interval(n),[a,b]=fib(lo);
     return cache(positions,n,lo+Number((n-a)*1000000000n/(b-a))/1e9);
   }
   const pitch = (h,z) => Math.max(36,h/8.7)*z;
@@ -595,7 +634,7 @@ const Scale = (() => {
     const centre=clamp(anchor-(h/2-to)/pitch(h,zoom),2,320000);
     return fit({centre,zoom},h);
   }
-  return {fib,rank,marks,nearest,move,pitch,y,fit,clamp};
+  return {fib,interval,rank,marks,nearest,move,pitch,y,fit,clamp};
 })();
 if (typeof module!=='undefined') module.exports = Scale;
 </script>
@@ -607,16 +646,18 @@ const SkyLink=(()=>{
     const url=new URL(page);
     url.search='';
     if(start.ant!=null)url.searchParams.set('ant',start.ant);
-    if(start.motion)url.searchParams.set('motion','on');
-    if(view!=='all')url.searchParams.set('view',view);
+    if(start.motion)url.searchParams.set('motion',typeof start.motion==='string'?start.motion:'on');
+    const alignment=start.alignment===undefined?'fixed':start.alignment;
+    if(view!=='all'&&alignment!=='meeting')url.searchParams.set('view',view);
+    if(alignment!==null)url.searchParams.set('align',alignment);
     url.searchParams.set('freehand','');
     url.hash=hash;
     return url.href;
   }
-  function fromPaper(page,hash){
+  function fromPaper(page,hash,alignment='fixed'){
     const url=new URL(page);
     const local=url.protocol==='file:' || /\/site\/freehand\//.test(url.pathname);
-    return sky(new URL(local?'../../figures/ant-sky/offline/one-ant.html':'../sky/',url),hash);
+    return sky(new URL(local?'../../figures/ant-sky/offline/one-ant.html':'../sky/',url),hash,'all',{alignment});
   }
   function sibling(page,name){
     const url=new URL(page);
@@ -632,7 +673,7 @@ const SkyLink=(()=>{
   }
   function wells(page,hash=null){
     const url=sibling(page,'wells');
-    if(hash)return sky(url,hash);
+    if(hash)return sky(url,hash,'all',{alignment:null});
     return url.href;
   }
   // Accept a pasted link, the fragment alone or the value of ?freehand=.
@@ -651,7 +692,12 @@ const SkyLink=(()=>{
       return fragment(url.hash);
     return null;
   }
-  return {sky,fromPaper,paper,wells,fragment,read};
+  function alignment(page){
+    const value=new URL(page).searchParams.get('align');
+    // The old addresses were issued before the alignment was named.
+    return value===null?'oldest':['fixed','oldest','meeting'].includes(value)?value:'fixed';
+  }
+  return {sky,fromPaper,paper,wells,fragment,read,alignment};
 })();
 if(typeof module!=='undefined')module.exports=SkyLink;
 </script>
@@ -1031,11 +1077,11 @@ const View=(()=>{
   const palette=Uint32Array.from({length:256},(_,i)=>0xff000000+i*0x10101);
 
   function make(source,aim){
-    const book={source};
+    const book={source},meeting=source?.alignment==='meeting';
     let joined;
     const prints=[];
     const mode={aim,art:true,marks:false,drawing:"raw",local:true,lens:false};
-    let g,scale,raster,bytes,plain,divided,coarse,film,paper,raw;
+    let g,scale,raster,bytes,plain,divided,coarse,film,paper,raw,exposure;
 
     function resize(w,h,s){
       scale=s;
@@ -1054,7 +1100,8 @@ const View=(()=>{
     }
     function update(){
       if(!raw){
-        const exposure=BottlePrint.expose(source,g,mode.aim,mode.marks);
+        exposure=BottlePrint.begin(source,g,mode.aim,mode.marks);
+        if(!meeting)exposure.through(N-1);
         book.rows=exposure.rows;
         raw=exposure.ink;
       }
@@ -1102,11 +1149,25 @@ const View=(()=>{
       if(grouped!==mode.marks)raw=null;
       update();
     }
-    function reading(c,first,point){
+    function pick(first,point){
+      if(!meeting)return g.pick(first,point);
+      // The meeting observer sees earlier readings above her current
+      // reading. Mirror the film coordinates while keeping the mark.
+      const j=Math.min(g.h-1,Math.max(0,Math.floor(point.y*g.h)));
+      const reading=g.pick(first,{x:point.x,y:(g.h-j-.5)/g.h});
+      return {...reading,j};
+    }
+    function reading(c,first,point,time){
       const {w,h}=g;
-      const {k,s,j}=g.pick(first,point);
-      const line=book.rows[k],cuts=g.x,n=line[s];
+      const {k,s,j}=pick(first,point);
       c.fillStyle='black';c.fillRect(0,0,w,h);
+      if(meeting&&k>Math.floor(time)){
+        c.fillStyle='white';c.font=(16*scale)+'px Georgia, serif';
+        c.textAlign='center';c.textBaseline='middle';
+        c.fillText('No acquired reading here.',w/2,h/2,w-12*scale);
+        return;
+      }
+      const line=book.rows[k],cuts=g.x,n=line[s];
       const sign=j<h/2?1:-1;
       const peak=Math.max(...line);
       let pitch=Math.min(h*.006,5*scale);
@@ -1124,7 +1185,7 @@ const View=(()=>{
       const at=j+sign*gap;
       c.fillStyle='white';
       c.fillRect(Math.floor(x),at,Math.max(1,Math.round(scale)),sign*8*scale);
-      const where=source?'Call '+source.frame(k).calls+' · eye '+k:'Eye '+k;
+      const where=meeting?'Reading '+k:source?'Call '+source.frame(k).calls+' · eye '+k:'Eye '+k;
       const msg=where+' · mark '+s+' · '+n+(n===1?' arrival':' arrivals');
       c.font=(Math.min(16,w/scale/20)*scale)+'px Georgia, serif';
       c.textAlign='center';c.textBaseline='middle';
@@ -1133,7 +1194,7 @@ const View=(()=>{
       c.fillText(msg,label,at+sign*25*scale,w-12*scale);
       {
         const pixel=raw[k*w+g.column(point)];
-        const aim=mode.aim==='all'?'360°':mode.aim;
+        const aim=meeting?(source.frame(k).note?'Shifted detector':'Original detector'):mode.aim==='all'?'360°':mode.aim;
         c.fillStyle='#ffdc9d';
         c.fillText(aim+' · '+pixel+(mode.drawing==='raw'?' in this pixel':' raw sights in this pixel'),label,at+sign*46*scale,w-12*scale);
       }
@@ -1153,24 +1214,35 @@ const View=(()=>{
       c.strokeStyle='white';c.lineWidth=1;c.strokeRect(u-.5,v-.5,n*z+1,n*z+1);
       c.restore();
     }
-    function start(time){return mode.drawing==="raw"?g.y[Math.floor(time)]:Math.round(time*g.pitch)%g.height}
+    function start(time){
+      const k=Math.floor(time);
+      if(meeting)return (g.y[k+1]-g.h+g.height)%g.height;
+      return mode.drawing==="raw"?g.y[k]:Math.round(time*g.pitch)%g.height;
+    }
     function shift(time,point,dx,dy){
       const first=start(time);
-      g.shift(first,point,dx,dy);
+      if(meeting){
+        g.shift(first,point,dx,0);
+        point.y=Math.max(0,Math.min(1,point.y+dy*g.pitch/g.h));
+      }else g.shift(first,point,dx,dy);
       if(mode.marks&&dx){
-        const {s}=g.pick(first,point);
+        const {s}=pick(first,point);
         point.x=(Math.floor((g.x[s]+g.x[s+1])/2)+.5)/g.w;
       }
     }
     function draw(c,time,alone,point){
       const {w,h,pitch,owner}=g;
       const first=start(time);
-      if(alone){reading(c,first,point);return}
+      if(meeting)exposure.through(Math.floor(time));
+      if(alone){reading(c,first,point,time);return}
       if(mode.drawing==="plate")SkyPlate.draw(c,paper,film,first/pitch,pitch);
       else{
         const colours=mode.drawing==="raw"?(mode.art?BottlePrint.colour:BottlePrint.plain):palette;
         for(let y=0,i=0;y<h;y++){
-          const j=g.row(first,y);
+          const j=g.row(first,meeting?h-1-y:y);
+          if(meeting&&owner[j]>Math.floor(time)){
+            bytes.fill(0xff000000,i,i+w);i+=w;continue;
+          }
           let x=(mode.drawing==="raw"||mode.marks?owner[j]:j)*w,stop=x+w;
           while(x<stop)bytes[i++]=colours[film[x++]];
         }
@@ -1178,7 +1250,8 @@ const View=(()=>{
       }
       if(mode.lens)magnify(c,point);
     }
-    return {resize,draw,change,turn,mode,shift,pick:(time,point)=>g.pick(start(time),point)};
+    return {resize,draw,change,turn,mode,shift,pick:(time,point)=>pick(start(time),point),
+      acquired:time=>book.rows[Math.floor(time)]};
   }
   return {make};
 })();
@@ -1186,7 +1259,7 @@ const View=(()=>{
   <script>
 // Four in In Passing. The two boundary walks are checked against Sheets.model.
 // A lift is a hexagon centre, a face, and the images of corners zero and one.
-const Bottle=((paper,scale,eye)=>{
+const Bottle=((paper,scale,eye,slipsRule)=>{
   'use strict';
   const walks=[[0,1,2,0,3,2],[1,2,3,1,0,3]];
   const mod=n=>((n%6)+6)%6;
@@ -1232,11 +1305,12 @@ const Bottle=((paper,scale,eye)=>{
             (tile.y+r*(a[1]+t*(b[1]-a[1])))*root3/2];
   }
 
-  // Turn the second face relative to the numbered roads. Its corner zero
-  // meets the corner at the oldest table's Fibonacci index. All six
-  // settings are isometric as unmarked surfaces. The lamps stay on the paper.
-  function install(field,rings){
-    const peg=field.tables.length?Math.floor(scale.rank(field.tables[0].n))%6:0;
+  // Keep the installation independent of the table list. The oldest
+  // table setting is available only for the historical drawing.
+  function oldestPeg(field){
+    return field.tables.length?scale.interval(field.tables[0].n)%6:0;
+  }
+  function install(field,rings,peg=0){
     const tiles=unfold(rings,peg);
     const slips=field.queue.map(p=>p.pair);
     for(const t of field.tables)if(t.guest)slips.push(t.guest);
@@ -1265,28 +1339,48 @@ const Bottle=((paper,scale,eye)=>{
 
   // A finite exposure always starts at the cut in the link. Once a queue
   // empties the ant keeps walking past the last guests. Never invent a call.
-  function record(field){
+  function record(field,{alignment='fixed'}={}){
+    if(!['fixed','oldest','meeting'].includes(alignment))throw new Error('Unknown sky alignment.');
+
     const lamps=field.queue.length+field.tables.filter(t=>t.guest).length;
     let rings=8;
     while(rings>0 && lamps*(1+3*rings*(rings+1))>300)rings--;
     const origin=unfold(0)[0];
     const frames=[];
-    let word=null,calls=0;
-    for(let k=0;k<eye.size;k+=stride){
-      frames.push({...install(field,rings),word,calls,still:!field.queue.length});
-      if(!field.queue.length){
-        while(frames.length*stride<eye.size)frames.push(frames.at(-1));
-        break;
+    let word=null,calls=0,note=false;
+    function frame(k){
+      const index=Math.floor(k/stride);
+      while(frames.length<=index){
+        if(frames.length){
+          if(!field.queue.length){
+            frames.push(frames.at(-1));
+            continue;
+          }
+          const next=paper.call(field);
+          field=next.field;word=next.word;calls++;
+          if(alignment==='meeting'&&next.seat&&!note){
+            // The actual call struck a table. The observer can receive one
+            // note only at its exact folded longitudinal address, not by
+            // searching other tables or by comparing rounded ranks.
+            const i=scale.interval(word),[a,b]=scale.fib(i);
+            if(slipsRule.admits(word,calls,a,b,i))note=true;
+          }
+        }
+        const peg=alignment==='oldest'?oldestPeg(field):0;
+        const installed=install(field,rings,peg);
+        frames.push(alignment==='meeting'?{...installed,note}:
+          {...installed,word,calls,still:!field.queue.length});
       }
-      if(k+stride>=eye.size)break;
-      const next=paper.call(field);
-      field=next.field; word=next.word; calls++;
+      return frames[index];
     }
-    const frame=k=>frames[Math.floor(k/stride)];
+    // The earlier films are complete exposures. The meeting instrument
+    // unfolds its own prefix only as the observer reaches a reading.
+    if(alignment!=='meeting')frame(eye.size-1);
     function look(k,report,view){
       const [x,y]=point(origin,k/stride+.5,1/8);
-      const {positions}=frame(k);
+      const {positions,note}=frame(k);
       const aim=axis(k,view);
+      if(alignment==='meeting'&&aim)throw new Error('The meeting detector uses the whole compass.');
       const row=new Uint16Array(aim?eye.directions/4:eye.directions);
       for(let d=0;d<positions.length;d++){
         const dx=positions[d][0]-x,dy=positions[d][1]-y;
@@ -1303,19 +1397,27 @@ const Bottle=((paper,scale,eye)=>{
           const r=Math.abs(dx)+Math.abs(dy);
           if(!r)continue;
           const side=dx<0?2*r-dy:dy<0?4*r+dy:dy;
-          slot=eye.bearing(side,r);
-          offset=((2*side*(eye.directions/4)+r)/(2*r))%1;
+          if(alignment==='meeting'&&note){
+            // The receipt unlocks a half-mark shift of this detector
+            // only. Use the same cut for the count and the raw pixel.
+            const p=side*(eye.directions/4)/r,whole=Math.floor(p);
+            slot=whole%eye.directions;
+            offset=p-whole;
+          }else{
+            slot=eye.bearing(side,r);
+            offset=((2*side*(eye.directions/4)+r)/(2*r))%1;
+          }
         }
         row[slot]++;
         if(report)report(slot,d+1,offset);
       }
       return row;
     }
-    return {look,frame,rings,stride};
+    return {look,frame,rings,stride,alignment};
   }
-  return {walks,unfold,cross,point,install,record,marks};
-})(...(typeof module==='undefined'?[Paper,Scale,AntSky]:
-  [require('../../../site/freehand/field.js'),require('../../../site/freehand/ruler.js'),require('../road.js')]));
+  return {walks,unfold,cross,point,install,oldestPeg,record,marks};
+})(...(typeof module==='undefined'?[Paper,Scale,AntSky,Slips]:
+  [require('../../../site/freehand/field.js'),require('../../../site/freehand/ruler.js'),require('../road.js'),require('../../../site/slips.js')]));
 if(typeof module!=='undefined')module.exports=Bottle;
 </script>
   <script>
@@ -1327,21 +1429,28 @@ const BottlePrint=((eye,threads,bottle)=>{
     // Keep whole readings, even on a display taller than the walk.
     return threads.geometry(w,h,bottle.marks(view),eye.size*Math.ceil(h/eye.size));
   }
-  function expose(source,g,view,group){
+  function begin(source,g,view,group){
     // Even a full 65,536-character paper has fewer than 11,000 slips.
     // When there are more than 300, only the home face is unfolded.
     const {w,x}=g,ink=new Uint16Array(w*eye.size),rows=[];
-    for(let k=0;k<eye.size;k++){
-      const base=k*w;
-      const deposit=(s,numerator,denominator)=>{
-        const left=x[s],right=x[s+1];
-        const column=left+Math.floor(group ? (right-left)/2 : numerator*(right-left)/denominator);
-        ink[base+Math.min(right-1,column)]++;
-      };
-      rows.push(source ? source.look(k,(s,id,offset)=>deposit(s,offset,1),view) :
-        eye.look(k,(s,d,side,r)=>deposit(s,(128*side+r)%(2*r),2*r)));
+    function through(last){
+      for(let k=rows.length;k<=last&&k<eye.size;k++){
+        const base=k*w;
+        const deposit=(s,numerator,denominator)=>{
+          const left=x[s],right=x[s+1];
+          const column=left+Math.floor(group ? (right-left)/2 : numerator*(right-left)/denominator);
+          ink[base+Math.min(right-1,column)]++;
+        };
+        rows.push(source ? source.look(k,(s,id,offset)=>deposit(s,offset,1),view) :
+          eye.look(k,(s,d,side,r)=>deposit(s,(128*side+r)%(2*r),2*r)));
+      }
     }
-    return {ink,rows};
+    return {ink,rows,through};
+  }
+  function expose(source,g,view,group){
+    const exposure=begin(source,g,view,group);
+    exposure.through(eye.size-1);
+    return {ink:exposure.ink,rows:exposure.rows};
   }
 
   // Colour records how many sights land together. Keep the counts before
@@ -1357,7 +1466,7 @@ const BottlePrint=((eye,threads,bottle)=>{
     }
     return shades;
   }
-  return {geometry,expose,colour:palette(true),plain:palette(false)};
+  return {geometry,begin,expose,colour:palette(true),plain:palette(false)};
 })(...(typeof module==='undefined'?[AntSky,Threads,Bottle]:
   [require('../road.js'),require('../threads.js'),require('./bottle.js')]));
 if(typeof module!=='undefined')module.exports=BottlePrint;
@@ -1370,20 +1479,24 @@ const SkyPaper=(()=>{
   const el=id=>document.getElementById(id);
   const dialog=el('paper'),input=el('address'),message=dialog.querySelector('.message');
   const directions=[...document.querySelectorAll('[data-view]')];
-  let aim='all';
+  let aim='all',alignment='fixed';
+  const alignmentControl=el('alignment');
   function select(view){
-    aim=directions.some(b=>b.dataset.view===view)?view:'all';
+    aim=alignment!=='meeting'&&directions.some(b=>b.dataset.view===view)?view:'all';
     for(const b of directions)b.setAttribute('aria-pressed',b.dataset.view===aim);
-    el('example').href=SkyLink.sky(location.href,'#1/13.500/5.3.400,3.5.600/6,1',aim);
+    el('example').href=SkyLink.sky(location.href,'#1/13.500/5.3.400,3.5.600/6,1',aim,{alignment:'fixed'});
   }
   // Share the starting eye if the sender picked one. Turning the camera
   // leaves both the current reading and the Freehand fragment alone.
   function link(hash,local=false){
     const params=new URLSearchParams(location.search);
     const ant=Number(params.get('ant'));
+    if(alignment==='meeting')return SkyLink.sky(location.href,hash,'all',{
+      ant:Number(el('eye').value),motion:'off',alignment
+    });
     return SkyLink.sky(location.href,hash,aim,{
       ant:params.has('ant')&&Number.isInteger(ant)?ant:null,
-      motion:local&&params.get('motion')==='on'
+      motion:local&&params.get('motion'),alignment
     });
   }
   function steer(turn){
@@ -1411,6 +1524,7 @@ const SkyPaper=(()=>{
     const original=new URL(location.href);
     original.search=original.hash='';
     el('original').href=original.href;
+    alignment=SkyLink.alignment(location.href);
     select(new URLSearchParams(location.search).get('view'));
     el('import').onclick=()=>open();
     dialog.querySelector('.close').onclick=()=>dialog.close();
@@ -1420,9 +1534,13 @@ const SkyPaper=(()=>{
       try{parse(hash);}
       catch(error){message.textContent=error.message;input.focus();return;}
       dialog.close();
-      location.href=SkyLink.sky(location.href,hash,aim);
+      location.href=SkyLink.sky(location.href,hash,aim,{alignment:'fixed'});
     };
     const hash=SkyLink.read(location.href);
+    const opening='#1/21.100,34.200,17.300,13.400/8.9.500,5.8.600/7,1';
+    const reverse=opening.replace('8.9.500,5.8.600','5.8.600,8.9.500');
+    el('meeting-example').href=SkyLink.sky(location.href,opening,'all',{ant:0,motion:'off',alignment:'meeting'});
+    el('miss-example').href=SkyLink.sky(location.href,reverse,'all',{ant:0,motion:'off',alignment:'meeting'});
     el('wells').onclick=()=>window.open(SkyLink.wells(location.href,hash),'_blank','noopener');
     // A pasted second paper can have exactly the same path and query.
     // Let the browser do ordinary navigation for the original sky's footnote.
@@ -1434,7 +1552,21 @@ const SkyPaper=(()=>{
     let field;
     try{field=parse(hash);}
     catch(error){open(error.message);return;}
-    const source=Bottle.record(field);
+    const source=Bottle.record(field,{alignment});
+    alignmentControl.hidden=false;
+    alignmentControl.value=alignment;
+    alignmentControl.onchange=()=>{
+      const next=alignmentControl.value;
+      location.href=SkyLink.sky(location.href,hash,next==='meeting'?'all':aim,{
+        ant:Number(el('eye').value),motion:'off',alignment:next
+      });
+    };
+    if(alignment==='meeting'){
+      document.body.classList.add('meeting');
+      el('directions').hidden=true;
+      el('tally').hidden=false;
+    }
+
     el('source').href=SkyLink.paper(location.href,hash);
     el('machine').hidden=false;
     document.body.classList.add('bottle');
@@ -1445,7 +1577,7 @@ const SkyPaper=(()=>{
     note.tabIndex=0;
     note.setAttribute('role','button');
     note.setAttribute('aria-label','How this paper makes a sky');
-    note.querySelector('.preview span').textContent='Each light belongs to a slip. The oldest table sets the join. How the bottle works →';
+    note.querySelector('.preview span').textContent=alignment==='oldest'?'Earlier drawing: the oldest table sets the join. How the bottle works →':alignment==='meeting'?'One local meeting can unlock the shifted detector. How it works →':'The two faces have a fixed alignment. How the bottle works →';
     note.onclick=()=>open('',true);
     note.onkeydown=e=>{
       if(e.key==='Enter'||e.key===' '){e.preventDefault();open('',true);}
@@ -1467,8 +1599,17 @@ const SkyPaper=(()=>{
     };
     return source;
   }
-  function caption(source,phase){
-    const {calls,word,still}=source.frame(Math.floor(phase));
+  function caption(source,phase,row){
+    const reading=source.frame(Math.floor(phase));
+    if(source.alignment==='meeting'){
+      const {note}=reading;
+      const text=note?'Note received · detector shifted':'No local note · detector unshifted';
+      if(el('call').textContent!==text)el('call').textContent=text;
+      const tally='Mark 0 · '+row[0]+' of '+row.reduce((a,b)=>a+b,0);
+      if(el('tally').textContent!==tally)el('tally').textContent=tally;
+      return;
+    }
+    const {calls,word,still}=reading;
     let text=calls?'Call '+calls+' · '+word:'Opening';
     if(word && String(word).length>10){
       const digits=String(word);
@@ -1477,7 +1618,7 @@ const SkyPaper=(()=>{
     if(still)text+=' · At rest';
     if(el('call').textContent!==text)el('call').textContent=text;
   }
-  return {setup,caption,steer,get aim(){return aim;}};
+  return {setup,caption,steer,get aim(){return aim;},get alignment(){return alignment;}};
 })();
 </script>
   <script>
@@ -1549,7 +1690,7 @@ const FilamentFind=((AntSky,Paper,Bottle,Scale)=>{
   }
   // Keep one best alignment per paper. On ties choose the earliest reading.
   function candidate(paper,aim,mark,target){
-    const source=Bottle.record(paper.field);
+    const source=Bottle.record(paper.field,{alignment:'oldest'});
     const counts=Uint16Array.from({length:AntSky.size},(_,k)=>source.look(k,null,aim)[mark]);
     let best=Infinity,start=0;
     for(let k=0;k<AntSky.size;k++){
@@ -1601,7 +1742,7 @@ const Filament=(()=>{
     return url.href;
   }
   function matchLink(match){
-    const url=new URL(SkyLink.sky(location.href,match.hash,state.aim,{ant:match.start}));
+    const url=new URL(SkyLink.sky(location.href,match.hash,state.aim,{ant:match.start,alignment:match.source.alignment}));
     const params=url.searchParams;
     params.delete('freehand');
     params.set('inspect',[state.mark,match.start,state.length].join(','));
@@ -1637,7 +1778,7 @@ const Filament=(()=>{
       <p id="fil-summary"></p>
       <details open><summary>Recorded reports at this reading</summary><div id="fil-reveal"></div></details>
       <section class="fil-search">
-        <h3>Find in Freehand</h3><p>Search 34 small papers, every reading in their 2,048-reading exposures. Match the counts at this mark. Compare the split and adjacent marks afterward.</p>
+        <h3>Find in Freehand</h3><p>Search 34 small papers in the earlier oldest-table drawing, every reading in their 2,048-reading exposures. Match the counts at this mark. Compare the split and adjacent marks afterward.</p>
         <div id="fil-results"></div>
       </section>`;
     el('close').onclick=()=>dialog.close();
@@ -1670,10 +1811,11 @@ const Filament=(()=>{
     };
   }
   function open({source,aim,mark,start,length}){
+    if(source?.alignment==='meeting')return;
     if(!dialog)build();
     state={source,aim:source?aim:'all',mark,start,length};
     const marks=source?Bottle.marks(aim):AntSky.directions;
-    el('origin').textContent=source?'Freehand · '+(aim==='all'?'360°':aim):'Original · 360°';
+    el('origin').textContent=source?'Freehand · '+(source.alignment==='oldest'?'earlier drawing':'fixed alignment')+' · '+(aim==='all'?'360°':aim):'Original · 360°';
     el('mark').max=marks-1;
     el('mark').value=mark;
     el('start').value=start;
@@ -1939,6 +2081,7 @@ const Filament=(()=>{
   const toggle=document.querySelector('#toggle');
   const controls=document.querySelector('#controls');
   const source=SkyPaper.setup();
+  const meeting=source?.alignment==='meeting';
   const paper=document.querySelector('#paper');
   const pause=document.querySelector('#pause');
   const switches=new Map(Array.from(controls.querySelectorAll('[data-code]'),b=>[b.dataset.code,b]));
@@ -1953,9 +2096,9 @@ const Filament=(()=>{
   let selecting=false, selection=null;
   const eye=Number(params.get('ant'));
   let phase=params.has('ant') && Number.isInteger(eye) ? eye & AntSky.mask : source ? 0 : AntSky.size/2;
-  const point={x:.5,y:.5};
+  const point={x:.5,y:meeting?1:.5};
   let frame=null, pointer=null, key=false, last=null, hold=null;
-  let moving=!reduce.matches || params.get('motion')==='on';
+  let moving=params.get('motion')!=='off'&&(!reduce.matches || params.get('motion')==='on');
   const sky=document.querySelector('#sky');
   const note=document.querySelector('.note');
   const letter=document.querySelector('#apology');
@@ -1991,12 +2134,22 @@ const Filament=(()=>{
     document.querySelector('.hint .touch').textContent=lens ? 'Drag to magnify · Hold to count' : 'Hold for one ant’s view';
     document.querySelector('.hint .keys').textContent=lens ? 'Move the lens · Hold Space to count' : 'Hold the sky or press Space for one ant’s view';
     controls.querySelector('.touch').textContent=lens ? 'Drag the lens. Hold still to read the counts.' : 'Hold and drag to read the counts.';
+    if(meeting){
+      document.querySelector('.hint .keys').textContent='Read up for earlier sights · Hold Space to count';
+      document.querySelector('.hint .touch').textContent='Earlier sights above · Hold to count';
+    }
   }
   for (const [code,control] of switches){
     if(source&&control.classList.contains('original-only')){control.hidden=true;switches.delete(code);continue;}
     control.addEventListener('click',()=>change(code));
   }
   if(source)document.querySelector('#filament-example').hidden=true;
+  if(meeting){
+    inspect.hidden=true;
+    document.querySelector('#eye-label').textContent='Reading';
+    document.querySelector('#advance').textContent='Next side';
+    canvas.setAttribute('aria-label','Your acquired meeting detector readings. The current reading is at the lower edge, earlier readings above. Hold to count.');
+  }
   if(source)SkyPaper.steer(aim=>{
     view.turn(aim);
     syncSwitches();
@@ -2050,11 +2203,11 @@ const Filament=(()=>{
 
   function paint() {
     if (reading) return;
-    if (source) SkyPaper.caption(source,phase);
     if(document.activeElement!==eyeInput)eyeInput.value=Math.floor(phase);
     const alone=Boolean(pointer?.count) || key;
     document.body.classList.toggle('alone',alone);
     view.draw(c,phase,alone,point);
+    if (source) SkyPaper.caption(source,phase,meeting ? view.acquired(phase) : null);
     if(selecting){
       const w=canvas.width,h=canvas.height;
       const from=selection?.point||point;
@@ -2080,14 +2233,17 @@ const Filament=(()=>{
     const elapsed=last===null ? 0 : Math.min(150,now-last);
     // Both skies use readings per second.
     if (last===null || elapsed>=29) {
-      phase=(phase+elapsed*Number(speed.value)/1000)%AntSky.size;
+      const next=phase+elapsed*Number(speed.value)/1000;
+      phase=meeting?Math.min(AntSky.size-1,next):next%AntSky.size;
+      if(meeting&&phase===AntSky.size-1)moving=false;
       last=now;
       paint();
     }
     schedule();
   }
   function schedule() {
-    if(pause.textContent!==(moving?'Pause':'Play'))pause.textContent=moving?'Pause':'Play';
+    const caption=moving?'Pause':meeting&&phase===AntSky.size-1?'Replay':'Play';
+    if(pause.textContent!==caption)pause.textContent=caption;
     if (moving && !document.hidden && !paper.open && !inspector.open && !reading) {
       if (frame===null) frame=requestAnimationFrame(step);
     } else {
@@ -2164,7 +2320,7 @@ const Filament=(()=>{
     }
     // The fragment can change before the browser delivers hashchange.
     if (reading || location.hash==='#apology' || e.ctrlKey || e.altKey || e.metaKey) return;
-    if(e.code==='KeyI'&&!e.repeat){beginInspect();return;}
+    if(!meeting&&e.code==='KeyI'&&!e.repeat){beginInspect();return;}
     if (switches.has(e.code) && !e.repeat) {
       change(e.code);
       return;
@@ -2213,6 +2369,7 @@ const Filament=(()=>{
     paint();
   }
   function beginInspect(){
+    if(meeting)return;
     if(selecting){cancelInspect();return;}
     moving=false; schedule(); release(); menu(false);
     selecting=true;
@@ -2222,14 +2379,15 @@ const Filament=(()=>{
     canvas.focus({preventScroll:true});paint();
   }
   function openInspect(mark,start,length){
+    if(meeting)return;
     cancelInspect(); moving=false; schedule(); release(); menu(false);
     Filament.open({source,aim:view.mode.aim,mark,start,length});
   }
   inspect.onclick=beginInspect;
   document.querySelector('#filament-example').onclick=()=>openInspect(110,256,57);
-  pause.addEventListener('click',()=>{cancelInspect();moving=!moving;schedule();});
+  pause.addEventListener('click',()=>{cancelInspect();if(meeting&&phase===AntSky.size-1){phase=0;paint()}moving=!moving;schedule();});
   document.querySelector('#next-reading').onclick=()=>{
-    cancelInspect(); moving=false; phase=(Math.floor(phase)+1)&AntSky.mask;
+    cancelInspect(); moving=false; phase=meeting?Math.min(AntSky.size-1,Math.floor(phase)+1):(Math.floor(phase)+1)&AntSky.mask;
     schedule();paint();
   };
   eyeInput.addEventListener('focus',()=>{moving=false;schedule();});
@@ -2241,7 +2399,8 @@ const Filament=(()=>{
   });
   if(source)document.querySelector('#advance').onclick=()=>{
     cancelInspect();moving=false;
-    phase=((Math.floor(phase/source.stride)+1)*source.stride)%AntSky.size;
+    const next=(Math.floor(phase/source.stride)+1)*source.stride;
+    phase=meeting?Math.min(AntSky.size-1,next):next%AntSky.size;
     schedule();
     paint();
   };
@@ -2252,7 +2411,7 @@ const Filament=(()=>{
   resize();
   schedule();
   const requested=params.get('inspect');
-  if(requested&&/^\d+,\d+,\d+$/.test(requested)&&!paper.open&&!reading){
+  if(!meeting&&requested&&/^\d+,\d+,\d+$/.test(requested)&&!paper.open&&!reading){
     const [mark,start,length]=requested.split(',').map(Number);
     if(mark>=0&&mark<(source?Bottle.marks(view.mode.aim):AntSky.directions)&&
         start>=0&&start<AntSky.size&&length>=1&&length<=128)
