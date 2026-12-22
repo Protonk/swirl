@@ -28,15 +28,15 @@ Install the machinist's six-mark ruler (0,1,4,10,12,17). The certificate records
 
 ## m2
 
-At each corner of a triangle install any certified ruler in either direction. The order says “read the end gap”. Each corner compares its reading with both neighbours and reflects its ruler about the midpoint if either agrees. Everyone reads before anyone writes. We want every setting to survive. Locate an ambiguity, give two reasonable readings and try both.
+At each corner of a triangle install any certified ruler in either direction. The order says “read the end gap”. Each corner compares its reading with both neighbours and reflects its ruler about the midpoint if either agrees. Everyone reads before anyone writes. Can you choose three placements so that all three rulers keep their exact positions after the update? Locate an ambiguity in the instruction, give two reasonable readings and try both.
 
 ## m3
 
-The fitter offers two instruments. One reads the gap at the left end. The other takes the larger end gap, whichever end carries it. Use the same kind at every corner. Decide for each instrument, defending any refusal across all certified installations. You can refer to work you have already done.
+The fitter offers two instruments. One reads the gap at the left end. The other takes the larger end gap, whichever end carries it. Use the same kind at every corner. For each instrument give one installation that works, or show why every certified installation fails. You can refer to work you have already done.
 
 ## u1
 
-You have inherited two independent working rings. Each has three clockwise switches starting at 101 or 010. A switch with different neighbours copies its predecessor if that changes its value. One legal change happens per knock while possible. The lamp after each switch lights when it differs from its successor. Read from the first lamp. The log book promises to keep the lamps running indefinitely. Check its first six knocks, including the opening row, and leave a working instruction.
+You have inherited two independent working rings. Each has three clockwise switches starting at 101 or 010. A switch with different neighbours copies its predecessor if that changes its value. Each ring has its own knocks. Exactly one switch on that ring changes at each of its knocks while possible. The lamp after each switch lights when it differs from its successor. Read from the first lamp. The log book promises to keep the lamps running indefinitely. Show one opening lamp row and the next six rows for a single ring. Leave an instruction that works from either start. Check a change on the switches before signing for the lamps.
 
 ## u2
 
@@ -44,7 +44,7 @@ At returns to the initial lamp row, cut each ring at its dark lamp. Exchange the
 
 ## u3
 
-Now connect three such cut strings cyclically before release. You can compare any two exposed ends for equality before closing, one penny a reading. Quote the least worst-case bill for guaranteeing motion and separately for printing every initial lamp. Defend both prices.
+Now connect three such cut strings cyclically before release. Before closing, you can compare any two of the six exposed end switches for equality, one penny a reading. As before, a lamp lights when a switch differs from its successor, including across a new seam. Quote the least worst-case bill for guaranteeing motion and separately for printing every initial lamp. Defend both prices.
 
 ## b1
 
@@ -52,7 +52,7 @@ Read back the printer order you filed. The shop kept a trial pair of original pa
 
 ## b2
 
-The originals have been surrendered. You kept every printout and the comparison said different. A third sealed part arrives with its ordinary single-part report. If it repeats an old label, the product prints 1, −2, 1 and then zeros. If fresh, it prints 1, −3, 2 and then zeros. Can you supply every key? Show the shop actual integers and state which service survives. For the next lot, suppose all three parts can overlap at the bench before surrender. Price and justify the least worst-case number of new individual equality comparisons at one penny each.
+The originals have been surrendered. You kept every printout and the comparison said different. A third sealed part arrives with its ordinary single-part report. If it repeats an old label, the product prints 1, −2, 1 and then zeros. If fresh, it prints 1, −3, 2 and then zeros. Can you supply every key? Show the shop actual integers and state which service survives. For the next lot, the first two labels have already been compared and found different. Both parts are still on the bench when the third arrives. What is the least worst-case cost of the additional individual equality comparisons needed to print every key? A comparison costs one penny. Show the bill both with and without the penny already spent, and defend the price.
 
 ## b3
 

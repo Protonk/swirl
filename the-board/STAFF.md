@@ -23,6 +23,8 @@ For every submitted paper, even an incomplete one, open a fresh Astra conversati
 
 On a relief board, return the actual Sol after that attempt. Let Luna ask for the evidence behind the report. Relay the exchange verbatim, recording what the author observed, assumed or did not try. Let the examiner follow up. If the author is lost, preserve the work and give Luna another report with a reachable author for the outstanding encounter. A substitute cannot testify to the original run.
 
+After saving a first answer, ask the relief to [run the signed order](../reports/flight/board/relief.md) on one input. Ask who acts, what they received and what the instruction tells them to do. If the program and the sentence disagree, keep both and ask which one the relief can run.
+
 Give the candidate the chair. Preserve the question, Astra's prediction before the test and both checks. Keep taught solutions apart and require a fresh demonstration. Only the examining Astra signs the card, with evidence for each line and the decision. Return and hold procedures are on [the Board](README.md). Command records any change to a standing order separately. A person who signed the disputed order cannot examine that challenge.
 
 Give a successful candidate a real job in the same conversation. Keep the first answers, assistance, revisions, signed card and result available for relief. Separate any proposed course changes from the rules used for this sitting.

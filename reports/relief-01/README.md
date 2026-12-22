@@ -8,6 +8,8 @@
 
 [First job on watch](duty.md) · Close the listener after the first word. Can another slip take its place?
 
+[Changes for the next relief](next-watch.md) · Keep the first answer, then run the signed order on one input.
+
 Sol left a listener who takes one covered slip. The dealer started with a pair adding to seven. In either order, the dealer joined (1,1) and made one move. The listener can hear only the words of their own moves on that slip. Sol authorized **two words to tell which operation the dealer did first**.
 
 Luna kept the order. Then we changed the supply. The spare could be (1,1) or (2,2). Nobody told the listener which.
