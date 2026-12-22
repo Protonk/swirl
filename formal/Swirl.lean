@@ -6,3 +6,5 @@ import Swirl.Paper
 import Swirl.Passage
 import Swirl.Nine
 import Swirl.Penny
+import Swirl.Carry
+import Swirl.TwoWords

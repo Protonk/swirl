@@ -56,6 +56,15 @@ def trials : IO Unit := do
     for y in [1:17] do
       let s := (x,y)
       send #[toJson "move", toJson s, toJson (move s), toJson (join s (y,x))]
+      if x != y then
+        for turned in [false, true] do
+          let away := if turned then (y,x) else s
+          for crossed in [false, true] do
+            let calls := TwoWords.record s away crossed
+            let answer := if turned then none else
+              calls.map fun (i,j,k) => TwoWords.evenGaps i j k
+            send #[toJson "carry", toJson s, toJson away, toJson crossed,
+              toJson (TwoWords.deliver s away crossed), toJson (calls.map fun (i,j,k) => [i,j,k]), toJson answer]
   for e in [1:33] do
     for y in [0:e+2] do
       send #[toJson "cuts", toJson e, toJson y, toJson (admissible e y), toJson (thirteenGate e y),

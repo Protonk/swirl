@@ -8,6 +8,21 @@ from statistics import pvariance
 from typing import NamedTuple, Optional, Tuple
 
 
+def returned_reversed(words, *, matched):
+    """Read the sendoff and two calls after the return join.
+
+    The dealer guarantees two occurrences with the same ordered start,
+    one move before departure and no work on either slip until the join.
+    Without the initial alignment or all three words, withhold judgment.
+    """
+    if not matched or len(words) != 3:
+        return None
+    x, y, z = words
+    if any(type(w) is not int for w in words) or not 0 < x < y < z:
+        raise ValueError("Three increasing positive calls are required.")
+    return x + z == y + y
+
+
 def _relative_window(flashes):
     """Count the cards and sum their signs with a red reference at site 0."""
     relative_sign = 1  # choose a label for the unseen predecessor

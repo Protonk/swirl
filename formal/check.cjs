@@ -6,6 +6,10 @@ const fs = require('node:fs');
 const rules = require('../site/slips.js');
 const Busy = require('../figures/busy/paper.js');
 const Nine = require('../figures/nine/paper.js');
+const Listener = require('../figures/return-road/listen.js');
+const Corners = require('../figures/return-road/corners.js');
+const rings = require('../figures/five-returns/roads.js').nineRings();
+const road = Corners.opposite(rings,0,1);
 const Flight = require('../site/glider/flight.js');
 const Paper = require('../site/freehand/field.js');
 const Bottle = require('../figures/ant-sky/freehand/bottle.js');
@@ -67,6 +71,17 @@ for (const line of fs.readFileSync(0,'utf8').trim().split('\n')) {
     assert.deepEqual(Busy.move(s)?.pair ?? null,after);
     assert.deepEqual(Busy.join(s,s.slice().reverse()).pair,joined);
     assert.deepEqual(numbers(rules.move(pair(s))),after);
+  } else if (kind==='carry') {
+    const [home,away,crossed,delivery,calls,answer]=args;
+    const carry=s=>Corners.carry(rings,road,s,crossed?null:1);
+    assert.deepEqual(rules.join(home,carry(rules.move(away))),delivery);
+    const ear=Listener.start(home,away,carry);
+    const x=ear.move();
+    ear.join();
+    const y=ear.move();
+    const words=y===null?[x]:[x,y,ear.move()];
+    assert.deepEqual(words.length===3?words:null,calls);
+    assert.equal(Listener.read(words,home[0]===away[0]),answer);
   } else if (kind==='cuts') {
     const [e,y,legal,gate,three,two] = args;
     const n=BigInt(e),m=BigInt(y);

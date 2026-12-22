@@ -30,7 +30,7 @@ def export(write):
 
 def compare(ledger):
     # Import only after regeneration, including through After you.
-    from swirl import after_you, freehand, glider, nine, slips, tables
+    from swirl import after_you, dido, freehand, glider, nine, slips, tables
 
     def paper_trace(seats, queue):
         paper = freehand.Paper(tuple((n, tuple(g) if g else None) for n, g in seats),
@@ -80,6 +80,13 @@ def compare(ledger):
         elif kind == "move":
             pair, *expected = args
             actual = [after_you.move(pair), after_you.join(pair, pair[::-1])]
+        elif kind == "carry":
+            home, away, crossed, *expected = args
+            sent = slips.move(away)
+            delivery = slips.join(home, sent[::-1] if crossed else sent)
+            calls = (sum(away), *nine.listen(delivery, 2))
+            answer = dido.returned_reversed(calls, matched=home == away)
+            actual = [delivery, calls if len(calls) == 3 else None, answer]
         elif kind == "cuts":
             e, y, *expected = args
             actual = [slips.admissible(e, y), slips.thirteenGate(e, y),
@@ -115,7 +122,7 @@ def main():
     ledger = lake("--run", "Replay.lean")
     counts = compare(ledger)
     expected = {"move": 256, "cuts": 592, "meet": 9920, "trace": 6, "note": 2464,
-                "paper": 10, "nine": 6, "spare": 14}
+                "paper": 10, "nine": 6, "spare": 14, "carry": 960}
     if counts != expected:
         raise AssertionError(f"Incomplete replay: {counts}, wanted {expected}")
     subprocess.run(["node", str(HERE / "check.cjs")], text=True, input=ledger, check=True)

@@ -45,6 +45,29 @@ The plan and the dealer's preparations are available to the
 investigator. Only a slip changes hands. A dealer, transfer, means of
 hearing a word and memory for earlier words are separate grants.
 
+## Did we pass the other three?
+
+Two occurrences start with the same ordered entries. Keep one.
+Move the other, hear it, send it out, join it on return and hear two
+more moves. [TwoWords](Swirl/TwoWords.lean) proves that the three
+calls have equal gaps exactly when transport exchanged the two entries.
+It proves the exact exception to getting three calls and exhibits the
+counterfeit if a starting slip can be turned independently. The earlier
+contact test also requires agreement of the two clock residues. This
+listener uses only the spacing of three calls she has heard.
+
+[Carry](Swirl/Carry.lean) treats any fixed finite tree of moves, joins
+and column exchanges. Each original occurrence is spent once. If a
+dealer can independently turn those occurrences at the start, there is
+a preparation with no later exchanges that reproduces the final slip
+and all attempted calls, even recording failed attempts. The witness
+uses the whole plan in advance. Copying and splitting are outside this
+theorem.
+
+The [road and its two corner fittings](../notes/return-road/README.md)
+are experimental apparatus. The proof begins with a delivery that
+keeps or exchanges the two places.
+
 ## From a definition to a playable move
 
 From the repository root run `python3 formal/check.py` with Lake, Node
@@ -60,6 +83,9 @@ the files the games load. Readers can play offline without Lake.
 table addresses, seated guests and ordered departures. Coverage includes
 
 * All 256 ordered pairs with entries 1 through 16 and their mirror joins.
+* 960 return trials on unequal pairs in that range. Both relative starts
+  and both returns are tested. The browser replay carries the entries
+  on the actual opposite exits through one turn or four.
 * Six three-slip plans, the twelve orders on one seven with a spare,
   and both orders on a rival slip of total eight. These include false
   promises which give identical deliveries.
