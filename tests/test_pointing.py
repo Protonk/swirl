@@ -59,3 +59,18 @@ class Letters(unittest.TestCase):
             "fixed": 18066, "resolved": 1152, "unresolved": 1704,
             "copy Dido": 28040, "always one": 7872, "always both": 28264, "always dark": 5708,
         })
+
+    def test_paper_deals(self):
+        from figures.pointing.letters import detectors
+        from swirl.dido import pointing_index, pointing_word
+        road = LAP["road"]()
+        for start, mark, word, there, here in (
+            (0, 77, (2, 3, 3), [1, 0, 1], [1, 1, 0]),
+            (5, 79, (2, 2, 3), [0, 1, 1], [0, 1, 1]),
+        ):
+            alice, _ = detectors(road, start)[0]
+            self.assertEqual(pointing_word(alice, mark, neighbours=True), word)
+            dido, split = detectors(road, start+2)[1]
+            chosen, = pointing_index(dido, neighbours=True)[word]
+            self.assertEqual(split[chosen], there)
+            self.assertEqual(detectors(road, start+3)[0][1][mark], here)
