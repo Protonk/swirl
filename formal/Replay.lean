@@ -34,7 +34,23 @@ def paperTrials : IO Unit := do
     paperTrial ⟨if reverse then low.reverse else low, [(5,3),(5,3)]⟩
     paperTrial ⟨[⟨13,none⟩], (opening reverse).queue⟩
 
+-- Only the dealer gets the order. Compare deliveries and what a fresh
+-- listener can actually make them say. Include the broken promises.
+def nineTrials : IO Unit := do
+  for (a,b,c) in [((5,2),(4,3),(4,3)), ((4,3),(4,3),(5,2)), ((4,3),(4,3),(5,3))] do
+    let first := Nine.Program.join (.piece a) (.piece b)
+    for stepped in [false, true] do
+      let next := if stepped then Nine.Program.step first else first
+      let out := Nine.Program.join next (.piece c)
+      send #[toJson "nine", toJson [a,b,c], toJson stepped, toJson first.run,
+        toJson next.run, toJson out.run, toJson (out.run.bind move)]
+  for s in ((List.range 6).map fun n => (n+1,6-n)) ++ [(5,3)] do
+    for order in [false, true] do
+      send #[toJson "spare", toJson s, toJson order, toJson (Penny.paid order s),
+        toJson (Penny.receipt order s)]
+
 def trials : IO Unit := do
+  nineTrials
   paperTrials
   for x in [1:17] do
     for y in [1:17] do

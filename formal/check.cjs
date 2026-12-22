@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const rules = require('../site/slips.js');
 const Busy = require('../figures/busy/paper.js');
+const Nine = require('../figures/nine/paper.js');
 const Flight = require('../site/glider/flight.js');
 const Paper = require('../site/freehand/field.js');
 const Bottle = require('../figures/ant-sky/freehand/bottle.js');
@@ -52,7 +53,15 @@ function checkTrace(rule,turned,expected) {
 
 for (const line of fs.readFileSync(0,'utf8').trim().split('\n')) {
   const [kind,...args] = JSON.parse(line);
-  if (kind==='paper') checkPaper(...args);
+  if (kind==='nine') {
+    const [stock,stepped,...expected]=args;
+    const d=Nine.trio([0,1],stepped,stock);
+    assert.deepEqual([d.intermediate,d.afterFirst,d.final,rules.move(d.final)],expected);
+  } else if (kind==='spare') {
+    const [slip,order,...expected]=args;
+    const {final}=Nine.spare(slip,order);
+    assert.deepEqual([final,Nine.listen(final,2)],expected);
+  } else if (kind==='paper') checkPaper(...args);
   else if (kind==='move') {
     const [s,after,joined] = args;
     assert.deepEqual(Busy.move(s)?.pair ?? null,after);

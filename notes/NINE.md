@@ -76,6 +76,12 @@ and witness construction using the stated joins, optional move and
 single handed-over slip. Even the first fresh call changes the exact
 product, so keeping it untouched also rules out sounding it directly.
 
+## What could fool us?
+
+[The listener's objection](nine/README.md) gives the stranger a thirty
+without ever having written a nine. The same three slips suffice if
+the two travellers move separately before the first join.
+
 ## Pay for another trio
 
 Prepare a second physical A,B,C stock, costing three more slips with
@@ -109,3 +115,17 @@ Replay with `python3 -m swirl.nine` and check with
 `python3 -m unittest -v tests.test_nine`. The investigator's report
 retains intermediate slips, the interim word and the preparation.
 The receiver operates the slip under cover. Only the fresh word enters the record.
+
+## What the rules buy us
+
+The [small Lean account](../formal/Swirl/Nine.lean) imports only the
+slip definitions. Each leaf spends a separate occurrence. A join uses
+the two lists of materials together. A successful move strictly increases
+one column. For every such successful plan the original two column totals
+survive exactly if it uses no moves. A fixed continuation given the
+same slip or the same failure has no other input with which to tell
+the runs apart.
+
+[Let somebody say nine](nine/penny.md). With any number of the original
+sevens, no move can ever say nine. What could a single slip at rest
+possibly do about that?

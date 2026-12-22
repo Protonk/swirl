@@ -1543,3 +1543,72 @@ def pointing_count_forecast(count):
     if type(count) is not int or count < 0:
         raise ValueError("give one nonnegative arrival count")
     return min(count, 2)
+
+
+def read_nine(reply, first_total=14, partner_total=7):
+    """Read the kept entry from a last word, with two public totals.
+
+    The first join of two positive slips was allowed zero or one move
+    before the last partner joined. None means the word certifies zero
+    earlier moves, not that silence is an answer.
+    """
+    if (type(reply) is not int or type(first_total) is not int
+            or type(partner_total) is not int
+            or reply <= 0 or first_total < 4 or partner_total < 2):
+        raise ValueError("give a spoken word and the two positive input totals")
+    kept = reply - first_total - partner_total
+    if kept == 0:
+        if first_total == 4 and partner_total == 2:
+            raise ValueError("the only promised final slip is at rest")
+        return None
+    if not first_total // 2 < kept <= first_total - 2:
+        raise ValueError("word is incompatible with the promised first join")
+    return kept
+
+
+def read_nine_probe(reply, helper=(3, 1), *, first_total=14, rivals=(8, 9)):
+    """Hear only the second word after lending a fresh asymmetric slip.
+
+    The first join has already moved once, and its kept entry belongs to
+    the public rival set. Return (kept, original side) if this second
+    word determines both. Decline a collision. Refuse a setup in which
+    a promised candidate could rest before speaking.
+    """
+    helper = tuple(helper)
+    rivals = tuple(rivals)
+    if (type(reply) is not int or reply <= 0 or type(first_total) is not int
+            or first_total < 4 or len(helper) != 2
+            or any(type(n) is not int or n <= 0 for n in helper)
+            or not rivals or any(type(n) is not int
+                                 or not first_total // 2 < n <= first_total - 2
+                                 for n in rivals)):
+        raise ValueError("give a spoken word, two helper entries and promised kept entries")
+    matches = []
+    for kept in dict.fromkeys(rivals):
+        for side, (a, b) in (("left", (kept, first_total)),
+                            ("right", (first_total, kept))):
+            left, right = a + helper[0], b + helper[1]
+            if left == right:
+                raise ValueError("this helper can silence a promised slip")
+            if reply == left + right + max(left, right):
+                matches.append((kept, side))
+    if not matches:
+        raise ValueError("word is incompatible with the promised probe")
+    return matches[0] if len(matches) == 1 else None
+
+
+def heard_nine(first, second):
+    """Two fresh words from a handed-over sum-seven slip.
+
+    The sender has taken one move and joined (1, 1), in either order.
+    Return whether the join happened first, using the kept entry in the
+    two fresh words. Only a complete legal pair is a report.
+    """
+    if type(first) is not int or type(second) is not int:
+        raise ValueError("give two integer replacement words")
+    kept = second - first
+    if kept == 8 and 13 <= first <= 15:
+        return False
+    if kept == 9 and 14 <= first <= 16:
+        return True
+    raise ValueError("the words break the sum-seven preparation promise")

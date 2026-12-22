@@ -25,6 +25,26 @@ This library begins with the smaller-to-sum games. Other arithmetic in
 the repository includes the [one-bit bell](../welcome/one-bit/Bell.lean)
 and the [lens](../growth/lens/Focus.lean). Neither follows from a slip move.
 
+## How little can we give the players?
+
+[Did we pass nine?](../notes/NINE.md) starts again with only
+[`Swirl.Slip`](Swirl/Slip.lean). Neither of these clients imports
+the tables, roads, receivers or paper clock.
+
+* [Nine](Swirl/Nine.lean) indexes a finite plan by the occurrences it
+  spends. A successful delivery matches the two starting columns exactly
+  if and only if no move occurred. Two sevens can write a nine inside
+  a slip, yet no move from any stock of sevens can call nine.
+* [Penny](Swirl/Penny.lean) adds the smallest possible positive spare.
+  With one original seven, one join and one move, the receiver can
+  recover the order from two more words. A single first word is
+  insufficient. The same two words can mislead when the opening
+  promise is removed. [The price of a call](../notes/nine/penny.md)
+
+The plan and the dealer's preparations are available to the
+investigator. Only a slip changes hands. A dealer, transfer, means of
+hearing a word and memory for earlier words are separate grants.
+
 ## From a definition to a playable move
 
 From the repository root run `python3 formal/check.py` with Lake, Node
@@ -40,6 +60,9 @@ the files the games load. Readers can play offline without Lake.
 table addresses, seated guests and ordered departures. Coverage includes
 
 * All 256 ordered pairs with entries 1 through 16 and their mirror joins.
+* Six three-slip plans, the twelve orders on one seven with a spare,
+  and both orders on a rival slip of total eight. These include false
+  promises which give identical deliveries.
 * 592 candidate cuts at addresses 1 through 32, retained entry 0 through
   address plus one. Both orientations are tried by the Freehand reader.
 * All 9,920 ordered pairs of legal guests through address 32, including

@@ -19,6 +19,19 @@ python3 figures/eclipse/pack.py
 python3 figures/wells/pack.py
 ```
 
+## Did we pass nine?
+
+Run `python3 -m swirl.nine` for the two orders of joining, a paid second
+trio, and a quiet spare. Run `python3 notes/nine/listener.py` for
+[the opponent and the fresh helper](../notes/nine/README.md).
+The three suites `python3 -m unittest -v tests.test_nine tests.test_nine_spare tests.test_nine_listener`
+cover the original paper, all six sevens, both orders and the
+[listener's limits](../notes/nine/penny.md). Run `node figures/nine/check.cjs`
+to replay Python against the browser operations, including all 269 legal
+sequences of one to three actions on the original trio with both pick
+orders for a join. The [Lean replay](../formal/README.md) also checks
+deliveries in both languages.
+
 ## The two slips
 
 For [Swirl for those busy doing other things](../notes/BUSY.md), rebuild the single file with `python3 figures/busy/pack.py`. Run `python3 -m unittest -v tests.test_busy` to compare the edition and replay the examples with the original game. Run `node figures/busy/check.cjs` for all interleavings through three moves per slip, with either no turn or one turn in each possible position, and each choice of who moves again. The check tries every undo position in those 896 histories.

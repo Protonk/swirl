@@ -57,6 +57,36 @@ def paid_trios(first_product, first_witness):
     return product, witness.word, witness.successor
 
 
+def spend_spare(traveller, join_first):
+    """One private move, one quiet spare and a join. Deliver only a slip.
+
+    The caller chooses the preparation, including in the control where
+    the opening total is changed. No test of a target number is made.
+    """
+    if (type(join_first) is not bool or len(traveller) != 2
+            or any(type(n) is not int or n <= 0 for n in traveller)):
+        raise ValueError("give a positive slip and the order of operations")
+    spare = (1, 1)
+    if join_first:
+        traveller = join(traveller, spare)
+    traveller = move(traveller)
+    if traveller is None:
+        raise ValueError("a quiet slip cannot make the promised move")
+    return traveller if join_first else join(traveller, spare)
+
+
+def listen(slip, moves):
+    """Operate the closed hand. Supply only the words actually produced."""
+    if type(moves) is not int or moves < 0:
+        raise ValueError("choose a nonnegative number of attempts")
+    for _ in range(moves):
+        after = move(slip)
+        if after is None:
+            break
+        yield sum(slip)
+        slip = after
+
+
 def main():
     for first in FIRST_PAIRS:
         for stepped in (False, True):
@@ -71,6 +101,12 @@ def main():
     print("Two independent choices, same witness, different product histories")
     for first in ((0, 1), (1, 2)):
         print(first, paid_trios(first, (0, 1)))
+    print("One spare. The receiver makes two fresh moves.")
+    for traveller in ((4, 3), (5, 2), (5, 3)):
+        for order in (False, True):
+            delivered = spend_spare(traveller, order)
+            print(traveller, "join first" if order else "move first",
+                  "hand", delivered, "hear", tuple(listen(delivered, 2)))
 
 
 if __name__ == "__main__":
