@@ -40,6 +40,13 @@ It [interrupts two deals](../reports/relief-01/duty.md) that start with
 14 and checks both second words, a fresh deal, a second tab and a reload.
 Append `--live` to compare and play the published page.
 
+## How many roads at my feet?
+
+Run `node notes/triangles/check.cjs` for the [triangles](../notes/triangles/README.md)
+at nine stations. Run `node notes/triangles/frames.cjs` to change the local
+names of the two senses and check every arrival against the original roads.
+The underlying examples have their own replay in `node figures/five-returns/check.cjs`.
+
 ## The two slips
 
 For [Swirl for those busy doing other things](../notes/BUSY.md), rebuild the single file with `python3 figures/busy/pack.py`. Run `python3 -m unittest -v tests.test_busy` to compare the edition and replay the examples with the original game. Run `node figures/busy/check.cjs` for all interleavings through three moves per slip, with either no turn or one turn in each possible position, and each choice of who moves again. The check tries every undo position in those 896 histories.

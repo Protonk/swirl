@@ -34,6 +34,7 @@ Choose something to take away. Each row gives a game and somewhere to look under
 | [Who sits after thirteen?](sixth-caller/README.md) | Catch the sixth caller without a hand. | [Clerk and stack](sixth-caller/check.py) · [Freehand replay](sixth-caller/check.cjs) · [One call between](sixth-caller/README.md#one-call-between) |
 | [Torus and Klein bottle](https://protonk.github.io/swirl/pencil.html) | When does the pencil meet its own mark? | [A sign under erasure](IN-PASSING.md) |
 | [A fifth point](../figures/five-returns/index.html) | Move one point across a road and repeat the walk. | [The roads](../figures/five-returns/README.md) and [the dials](../figures/five-returns/DIALS.md) |
+| [How many roads at my feet?](triangles/README.md) | Take one question from Yoshimura's diamonds. Can the triangles and the vertices agree on a path? | [120 pairings](triangles/check.cjs) · [Alice's two readings](triangles/frames.cjs) |
 | [A sixth point](../figures/five-returns/index.html#six) | Keep the outer five fixed. Which walk stays put? | [Six points](../figures/five-returns/SIX.md) and [the offline pencils](../figures/five-returns/passing/README.md) |
 | [In Passing](https://protonk.github.io/swirl/) | When all seven pencils return, which one has changed its mind? | [Four drawings](QUARTET.md) |
 | [Two letters in a galaxy](GALAXY.md) | Reverse the turn and change the post. | [One Bit Is All You Need](../papers/one-bit-is-all-you-need/one-bit-is-all-you-need.md) |
