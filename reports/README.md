@@ -3,6 +3,7 @@
 For a first game, start at [Take the next deal](../welcome/README.md). The reports include worked answers.
 
 * [Run a flight](flight/README.md) gives the reader desk, order assignments, optional reminders and scoring procedure.
+* [Who heard fifteen?](relief-01/README.md) follows Luna's first relief board. Sol comes back to account for the tests. Luna refuses a counter order from Astra and runs its replacement.
 * [Between the calls](turnover-02/README.md) follows the second turnover. One Astra examines Sol. Another inherits Sol’s unfinished work.
 * [Who signs for two pennies?](board-01/README.md) follows one Sol reader through the stations, a live Astra board and the first order on duty. The candidate gets to examine the examiner.
 * [A meeting at forty-five](fable-06/README.md) asks Fable what the slips can arrange for themselves. Two calculations that sound alike can build a table for the very number they never get to say.
