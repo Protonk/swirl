@@ -1,5 +1,7 @@
 # Do we see the same sky?
 
+[Bring a Freehand machine](freehand/README.md) · [See the glider on a Klein bottle](https://protonk.github.io/swirl/sky/?freehand=#1/13.500/5.3.400,3.5.600/6,1)
+
 [Watch](https://protonk.github.io/swirl/sky/) · [How we drew the sky](https://protonk.github.io/swirl/sky/#apology) · [Take it away in one file](offline/one-ant.html) · [The first telescope](../starry-night/README.md#one-star)
 
 > A light lasts five seconds. Nobody who brings it to us at the start is still bringing it at the end.

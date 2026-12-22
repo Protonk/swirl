@@ -5,10 +5,11 @@ const Threads=(()=>{
 
   // Every stride d denotes the same four companions as the eye advances.
   // Keep the fraction within the detector, before the six-column print.
-  function receive(){
+  function receive(source,print){
+    const width=source?.width??N, observe=source?.look??look;
     function read(k){
-      const bearings=new Float64Array(N),marks=new Uint16Array(N);
-      const counts=look(k,(s,d,side,r)=>{
+      const bearings=new Float64Array(width),marks=new Uint16Array(width);
+      const counts=observe(k,(s,d,side,r)=>{
         marks[d]=s+1;
         bearings[d]=(((B/2)*side+r)%(2*r))/(2*r);
       });
@@ -21,17 +22,20 @@ const Threads=(()=>{
       const {marks,bearings,counts}=now;
       const buckets=new Array(B);
       rows.push(counts);
-      for(let d=1;d<N;d++) {
+      // A new call can replace both the emitters and the road pairing.
+      const left=!source||source.connects((k-1)&M,k);
+      const right=!source||source.connects(k,(k+1)&M);
+      for(let d=1;d<width;d++) {
         if(!marks[d])continue;
         const s=marks[d]-1,p=bearings[d];
-        const joinL=prev.marks[d]===s+1,joinR=next.marks[d]===s+1;
+        const joinL=left&&prev.marks[d]===s+1,joinR=right&&next.marks[d]===s+1;
         totals.arrivals++;if(joinR)totals.links++;if(!joinL&&!joinR)totals.alone++;
         if(!buckets[s])buckets[s]=[];
         // Each stop owns one step of ink. Meet the next stop at the
         // midpoint. If the delivery breaks, end at our own bearing.
         buckets[s].push(joinL?(p+prev.bearings[d])*.5:p,p,joinR?(p+next.bearings[d])*.5:p);
       }
-      paths.push(buckets);
+      if(print) print(k,buckets); else paths.push(buckets);
       prev=now;now=next;
     }
     return {paths,rows,totals};
@@ -123,9 +127,9 @@ const Threads=(()=>{
         else film.fill(colour,start+x0,start+x1);
       }
     }
-    for(k=0;k<N;k++){
+    function print(row,slots){
+      k=row;
       b=y[k];H=y[k+1]-b;
-      const slots=book.paths[k];
       for(s=0;s<B;s++){
         ink=slots[s];if(!ink)continue;
         l=x[s];W=x[s+1]-l;
@@ -133,6 +137,10 @@ const Threads=(()=>{
         tile(0,W,0,H);
       }
     }
+    // Freehand can send thousands of slips. Keep only three rows of
+    // tracks while printing, and retain the 256 counts per reading.
+    if(book.source)book.rows=receive(book.source,print).rows;
+    else book.paths.forEach((slots,i)=>print(i,slots));
     return film;
   }
   return {receive,geometry,expose,shade};

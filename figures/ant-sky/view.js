@@ -4,10 +4,10 @@ const View=(()=>{
   const {size:N,directions:B}=AntSky;
   const palette=Uint32Array.from({length:256},(_,i)=>0xff000000+i*0x10101);
 
-  function make(){
-    const book=Threads.receive();
+  function make(source){
+    const book=source?{source}:Threads.receive();
     const prints=[];
-    const mode={art:false,marks:false,local:true,lens:false};
+    const mode={art:!!source,marks:false,local:!source,lens:false};
     let g,scale,raster,bytes,plain,divided,coarse,film,paper;
 
     function resize(w,h,s){
@@ -22,7 +22,8 @@ const View=(()=>{
       if(mode.art){
         if(!paper)paper=SkyPlate.ground(g.w,g.h);
         const index=Number(mode.marks);
-        if(!prints[index])prints[index]=SkyPlate.print(SkyPlate.receive(mode.marks));
+        if(!prints[index])prints[index]=source?BottlePrint.print(book,mode.marks)
+          :SkyPlate.print(SkyPlate.receive(mode.marks));
         film=prints[index];
       }else if(mode.marks){
         if(!coarse){
@@ -70,11 +71,12 @@ const View=(()=>{
       const at=j+sign*gap;
       c.fillStyle='white';
       c.fillRect(Math.floor(x),at,Math.max(1,Math.round(scale)),sign*8*scale);
-      const msg='Eye '+k+' · mark '+s+' · '+n+(n===1?' arrival':' arrivals');
+      const where=source?'Call '+source.frame(k).calls+' · eye '+k:'Eye '+k;
+      const msg=where+' · mark '+s+' · '+n+(n===1?' arrival':' arrivals');
       c.font=(Math.min(16,w/scale/20)*scale)+'px Georgia, serif';
       c.textAlign='center';c.textBaseline='middle';
-      const pad=c.measureText(msg).width/2+scale*8;
-      c.fillText(msg,Math.max(pad,Math.min(w-pad,x)),at+sign*25*scale);
+      const pad=Math.min(w/2,c.measureText(msg).width/2+scale*8);
+      c.fillText(msg,Math.max(pad,Math.min(w-pad,x)),at+sign*25*scale,w-12*scale);
     }
     function magnify(c,point){
       const {w,h}=g;
@@ -97,7 +99,7 @@ const View=(()=>{
       const {w,h,pitch,owner}=g;
       const first=start(time);
       if(alone){reading(c,first,point);return}
-      if(mode.art)SkyPlate.draw(c,paper,film,first/pitch,pitch);
+      if(mode.art)(source?BottlePrint:SkyPlate).draw(c,paper,film,first/pitch,pitch);
       else{
         for(let y=0,i=0;y<h;y++){
           const j=g.row(first,y);

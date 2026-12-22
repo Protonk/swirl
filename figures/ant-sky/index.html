@@ -81,6 +81,38 @@
     @media (prefers-reduced-motion:no-preference) {
       footer,#animate { transition:opacity .18s ease; }
     }
+    #machine { position:absolute; inset:max(14px,env(safe-area-inset-top)) var(--left) auto;
+      display:flex; align-items:center; gap:18px; font:14px system-ui,sans-serif;
+      text-shadow:0 1px 5px #000,0 0 3px #000; }
+    #machine a,#machine button { color:white; text-decoration:none; text-shadow:inherit;
+      display:inline-flex; align-items:center; min-height:44px; }
+    #machine :is(a,button):hover { text-decoration:underline; text-underline-offset:4px; }
+    #machine output { margin-right:auto; font-variant-numeric:tabular-nums; color:#eee; }
+    #machine #share { padding:0 16px; background:#0009; border:1px solid #fff7; border-radius:32px; }
+    .alone #machine { visibility:hidden; }
+    .bottle footer { background:radial-gradient(ellipse at 15% 65%,#0008,transparent 70%); }
+    @media(max-width:560px){
+      #machine { gap:12px; font-size:13px; }
+      #machine #share { padding:0 12px; }
+      #machine output { position:absolute; top:44px; left:0; }
+      #source { margin-right:auto; }
+    }
+    #paper { box-sizing:border-box; width:min(92vw,27em); background:#101010; color:white;
+      padding:22px; max-height:84vh; border:1px solid #555; border-radius:14px;
+      font:17px/1.44 Georgia,serif; user-select:text; -webkit-user-select:text; }
+    #paper::backdrop { background:#000b; }
+    #paper h2 { font:normal 30px/1.2 Georgia,serif; letter-spacing:-.035em; margin:5px 0 18px; }
+    #paper p { margin:10px 0; }
+    #paper .close { float:right; margin:-10px -12px 0 0; width:44px; font-size:24px; }
+    #paper :is(label,a,.action,.message) { color:#eee; font:14px/1.45 system-ui,sans-serif; }
+    #paper .message { color:#ffc997; margin-top:0; }
+    #paper input { box-sizing:border-box; width:100%; background:#080808; color:white; border:1px solid #666;
+      border-radius:7px; font:16px/1.5 system-ui,sans-serif; padding:10px; margin:6px 0 12px; }
+    #paper a { display:inline-block; padding:12px 0; text-underline-offset:4px; }
+    #paper .action { background:#f4f3ee; color:#151515; padding:0 18px; border-radius:22px; }
+    #paper .links { display:flex; flex-wrap:wrap; align-items:center; gap:6px 20px; }
+    #paper details { border-top:1px solid #444; margin-top:14px; padding-top:14px; }
+    #paper summary { cursor:pointer; }
     #apology { display:none; position:fixed; inset:0; overflow:auto; background:black;
       -webkit-user-select:text; user-select:text; -webkit-touch-callout:default;
       font:clamp(19px,1.4vw,23px)/1.55 Georgia,serif; outline:0; }
@@ -104,6 +136,13 @@
 <body>
   <main id="sky">
     <canvas tabindex="0" role="img" aria-keyshortcuts="Space" aria-label="A moving sky made of many ants’ views. Hold the sky or press Space for one ant’s counts. Drag or use the arrow keys to change ants and directions."></canvas>
+    <nav id="machine" aria-label="Freehand sky" hidden>
+      <a id="source">← Freehand</a>
+      <output id="call" aria-live="off"></output>
+      <button type="button" id="pause">Pause</button>
+      <button type="button" id="advance" title="Stop at the next side">Step</button>
+      <button type="button" id="share">Copy sky</button>
+    </nav>
     <footer>
       <h1>Do we see<a class="note" href="#apology" aria-label="How we drew the sky"><span class="asterisk" aria-hidden="true">*</span><span class="preview" aria-hidden="true"><span>Each line shows what one ant sees. We stacked the lines in the order the ants walk.<i>How we drew the sky →</i></span></span></a> the <em>same sky?</em></h1>
       <div class="cue">
@@ -115,6 +154,7 @@
         <button type="button" data-code="KeyL" aria-keyshortcuts="L" aria-pressed="false"><kbd aria-hidden="true">L</kbd>6× lens</button>
         <button type="button" data-code="KeyC" aria-keyshortcuts="C" aria-pressed="false"><kbd aria-hidden="true">C</kbd>Colour print</button>
         <button type="button" data-code="KeyD" aria-keyshortcuts="D" aria-pressed="false"><kbd aria-hidden="true">D</kbd>256 directions</button>
+        <button type="button" id="import">Open a Freehand link</button>
         <p><span class="keys">Hold Space and use the arrows to read the counts.</span><span class="touch">Hold and drag to read the counts.</span></p>
       </div>
     </footer>
@@ -155,10 +195,39 @@
       </details>
     </div>
   </article>
+  <dialog id="paper" aria-labelledby="paper-title">
+    <button type="button" class="close" aria-label="Close">×</button>
+    <h2 id="paper-title">A sky from Freehand</h2>
+    <form>
+      <label for="address">Paste a Freehand link or its #1/ position</label>
+      <input id="address" type="text" autocomplete="off" autocapitalize="none" spellcheck="false"
+        placeholder="https://protonk.github.io/swirl/freehand/#1/…" required>
+      <p class="message" role="alert"></p>
+      <div class="links">
+        <button class="action" type="submit">See the sky</button>
+        <a id="example">Try a glider</a>
+        <a id="original">Original sky</a>
+      </div>
+    </form>
+    <details>
+      <summary>How the bottle works</summary>
+      <p>We run your paper from its saved position. On each of the Klein bottle’s two hexagons, every travelling or seated slip carries a light halfway between its numbers on two tracks. Empty tables stay dark.</p>
+      <p>The oldest table turns the second hexagon under its lights. At 13 the join sits one side along, at 21 two sides along. Without a table it goes back to zero.</p>
+      <p>Light can come round more than once. We unfold the numbered roads of Four and count a sight towards each copy of each light. Hold the picture to read one of the ant’s 256 directions. The colour print dims distant copies and adds grain. Press P for the plain filaments.</p>
+      <p>Read up from the bottom for later views. The ant walks one side per call. If the paper stops, she keeps walking. Step pauses at the next side. The film repeats after 16 sides.</p>
+    </details>
+  </dialog>
+  <script src="../../site/glider/flight.js"></script>
+  <script src="../../site/freehand/field.js"></script>
+  <script src="../../site/freehand/ruler.js"></script>
+  <script src="../../site/freehand/sky-link.js"></script>
   <script src="road.js"></script>
   <script src="plate.js"></script>
   <script src="threads.js"></script>
   <script src="view.js"></script>
+  <script src="freehand/bottle.js"></script>
+  <script src="freehand/print.js"></script>
+  <script src="freehand/paper.js"></script>
   <script src="walk.js"></script>
 </body>
 </html>

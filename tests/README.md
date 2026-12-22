@@ -36,6 +36,8 @@ Run `python3 -m swirl.tomorrow` to [take the tables away](../notes/TOMORROW.md).
 
 ## Do we see the same sky?
 
+For the [Freehand sky](../figures/ant-sky/freehand/README.md) run `node figures/ant-sky/freehand/check.cjs`. With Playwright and Chromium installed, `node figures/ant-sky/freehand/browser.cjs` checks sending a paper, sharing the sky and returning to Freehand.
+
 For [one ant](../figures/ant-sky/README.md), run `python3 -m unittest -v tests.test_ant_sky` to follow one light and check the portable copy. Run `node figures/ant-sky/check.cjs` to try every four-leg route, compare opposite eyes and date the peak at the eye, in the ink and on the developed plate.
 
 ## Three clocks at one desk

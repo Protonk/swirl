@@ -36,6 +36,8 @@ A table made at an occupied number goes behind every table already there. Leave 
 
 ## What travels in a link
 
+Choose **Sky** to send the same position to [the ant on a Klein bottle](../figures/ant-sky/freehand/README.md). The oldest table sets the join. Each traveller or seated guest supplies a light.
+
 [The field](../site/freehand/field.js) records tables, seated guests and free slips in order, plus where they were put across the paper. Each caller goes through [the same arithmetic](../site/glider/flight.js) as in Glider. The [player](../site/freehand/play.js) commits a call on arrival. In Tables, the current call spends no further time. A caller keeps its place on the ruler while its destination may change; when Numbers resumes it follows the remaining part of the journey toward the new destination. Lift the table during an approach and the caller can miss it. Pick up the caller itself in Numbers and you get the slip it carried before the move.
 
 Copy link records the last completed position and the view in the address after the #. It leaves behind the undo list, the recent calls and the ink of journeys already made. A traveller partway to a meeting starts that move again. A new blank paper starts in Tables. Links start in Numbers, ready to continue on their own. Links are limited to 65,536 characters in the fragment. A file link works where the same checkout is available. To transfer the position to another checkout, keep the part beginning with #.

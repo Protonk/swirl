@@ -27,6 +27,8 @@ We've been deciding when to put our slips together.
 
 [Freehand](https://protonk.github.io/swirl/freehand/) · Draw on the paper or [leave someone half a glider](https://protonk.github.io/swirl/freehand/#1/13.500.13.8//6,1).
 
+[Look up from the paper](https://protonk.github.io/swirl/sky/?freehand=#1/13.500/5.3.400,3.5.600/6,1) · Choose **Sky** in Freehand to see your machine on a Klein bottle.
+
 ## Watch
 
 [Glider](https://protonk.github.io/swirl/glider/) · Two travellers and a table move one place together every four calls. Turn one slip over.

@@ -5,12 +5,15 @@
   const button=document.querySelector('#animate');
   const toggle=document.querySelector('#toggle');
   const controls=document.querySelector('#controls');
-  const switches=new Map(Array.from(controls.querySelectorAll('button'),b=>[b.dataset.code,b]));
+  const source=SkyPaper.setup();
+  const paper=document.querySelector('#paper');
+  const pause=document.querySelector('#pause');
+  const switches=new Map(Array.from(controls.querySelectorAll('[data-code]'),b=>[b.dataset.code,b]));
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const params=new URLSearchParams(location.search);
-  const view=View.make();
+  const view=View.make(source);
   const eye=Number(params.get('ant'));
-  let phase=params.has('ant') && Number.isInteger(eye) ? eye & AntSky.mask : AntSky.size/2;
+  let phase=params.has('ant') && Number.isInteger(eye) ? eye & AntSky.mask : source ? 0 : AntSky.size/2;
   const point={x:.5,y:.5};
   let frame=null, pointer=null, key=false, last=null, hold=null;
   let moving=!reduce.matches || params.get('motion')==='on';
@@ -30,6 +33,10 @@
   });
   function change(code) {
     view.change(code);
+    syncSwitches();
+    paint();
+  }
+  function syncSwitches() {
     const {art,marks,local,lens}=view.mode;
     document.body.classList.toggle('colour',art);
     const pixels=switches.get('KeyP');
@@ -42,7 +49,6 @@
     document.querySelector('.hint .touch').textContent=lens ? 'Drag to magnify · Hold to count' : 'Hold for one ant’s view';
     document.querySelector('.hint .keys').textContent=lens ? 'Move the lens · Hold Space to count' : 'Hold the sky or press Space for one ant’s view';
     controls.querySelector('.touch').textContent=lens ? 'Drag the lens. Hold still to read the counts.' : 'Hold and drag to read the counts.';
-    paint();
   }
   for (const [code,control] of switches)
     control.addEventListener('click',()=>change(code));
@@ -92,6 +98,7 @@
 
   function paint() {
     if (reading) return;
+    if (source) SkyPaper.caption(source,phase);
     const alone=Boolean(pointer?.count) || key;
     document.body.classList.toggle('alone',alone);
     view.draw(c,phase,alone,point);
@@ -108,17 +115,18 @@
   function step(now) {
     frame=null;
     const elapsed=last===null ? 0 : Math.min(150,now-last);
-    // Sixteen steps per second. Show the tide halfway between steps too.
+    // The paper gives the ant one side every four seconds.
     if (last===null || elapsed>=29) {
-      phase=(phase+elapsed*.016)%AntSky.size;
+      phase=(phase+elapsed*(source?source.stride/4000:.016))%AntSky.size;
       last=now;
       paint();
     }
     schedule();
   }
   function schedule() {
-    button.hidden=moving;
-    if (moving && !document.hidden) {
+    button.hidden=moving||Boolean(source);
+    if(source&&pause.textContent!==(moving?'Pause':'Play'))pause.textContent=moving?'Pause':'Play';
+    if (moving && !document.hidden && !paper.open) {
       if (frame===null) frame=requestAnimationFrame(step);
     } else {
       cancelAnimationFrame(frame);
@@ -166,6 +174,7 @@
     });
   window.addEventListener('blur',release);
   window.addEventListener('keydown',e=>{
+    if(paper.open||e.defaultPrevented)return;
     if (e.code==='Escape') {
       if (reading) back();
       else if (!controls.hidden) { menu(false); toggle.focus(); }
@@ -201,8 +210,17 @@
     resizeFrame=requestAnimationFrame(resize);
   });
   document.addEventListener('visibilitychange',()=>{ if (document.hidden) release(); schedule(); });
+  pause.addEventListener('click',()=>{moving=!moving;schedule();});
+  if(source)document.querySelector('#advance').onclick=()=>{
+    moving=false;
+    phase=((Math.floor(phase/source.stride)+1)*source.stride)%AntSky.size;
+    schedule();
+    paint();
+  };
+  paper.addEventListener('close',schedule);
   button.addEventListener('click',()=>{ moving=true; schedule(); });
   reduce.addEventListener('change',()=>{ moving=!reduce.matches; paint(); schedule(); });
+  syncSwitches();
   turnPage();
   resize();
   schedule();

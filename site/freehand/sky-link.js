@@ -1,0 +1,42 @@
+// The fragment is the paper. Don't send it to the server or fetch a pasted URL.
+const SkyLink=(()=>{
+  'use strict';
+  function sky(page,hash){
+    const url=new URL(page);
+    url.search='?freehand=';
+    url.hash=hash;
+    return url.href;
+  }
+  function fromPaper(page,hash){
+    const url=new URL(page);
+    const local=url.protocol==='file:' || /\/site\/freehand\//.test(url.pathname);
+    return sky(new URL(local?'../../figures/ant-sky/offline/one-ant.html':'../sky/',url),hash);
+  }
+  function paper(page,hash){
+    const url=new URL(page);
+    const offline=url.pathname.endsWith('/offline/one-ant.html');
+    const path=offline?'../../../site/freehand/index.html':
+      url.pathname.includes('/figures/ant-sky/')?'../../site/freehand/index.html':'../freehand/';
+    const back=new URL(path,url);
+    back.hash=hash;
+    return back.href;
+  }
+  // Accept a pasted link, the fragment alone or the value of ?freehand=.
+  // Only the position goes back into the address we give to the next reader.
+  function fragment(text){
+    const value=text.trim();
+    const sep=value.indexOf('#');
+    return '#'+(sep<0?value:value.slice(sep+1));
+  }
+  function read(page){
+    const url=new URL(page);
+    const value=url.searchParams.get('freehand');
+    if(value!==null) return fragment(value.includes('#')?value:url.hash||value);
+    // A whole, unescaped Freehand address after '?' has its own #.
+    if(/^\?(?:https?:|file:)/i.test(url.search)||url.hash.startsWith('#1/'))
+      return fragment(url.hash);
+    return null;
+  }
+  return {sky,fromPaper,paper,fragment,read};
+})();
+if(typeof module!=='undefined')module.exports=SkyLink;

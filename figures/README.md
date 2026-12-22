@@ -15,6 +15,7 @@ Each player in this table runs on its own. Keep the checkout if you want the lin
 | [Four, five, six](five-returns/passing/index.html) | [The pencils](five-returns/passing/README.md) · [Printer](five-returns/passing/pack.py) |
 | [Do we see the same sky?](starry-night/offline/do-we-see-the-same-sky.html) | [The star](starry-night/README.md) · [Printer](starry-night/pack.py) |
 | [One ant](ant-sky/offline/one-ant.html) | [The filaments](ant-sky/README.md) · [Printer](ant-sky/pack.py) |
+| [A sky on the Klein bottle](ant-sky/offline/one-ant.html?freehand=#1/13.500/5.3.400,3.5.600/6,1) | [Send a Freehand link](ant-sky/freehand/README.md) · [The unfolding](ant-sky/freehand/bottle.js) |
 | [In plain sight](bluff.html) | [The four pictures](in-plain-sight.md) · [Census](draw_bluff.py) |
 | [What the clock kept](tabanrng.html) | [Two walks](../reports/tabanrng/README.md) · [Drawing](draw_tabanrng.py) |
 

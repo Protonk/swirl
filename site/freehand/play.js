@@ -378,6 +378,11 @@
   el('clear').onclick=()=>{save(); restore({field:Paper.blank(),view:Paper.home()},'tables');};
   el('undo').onclick=()=>{if (history.length) restore(history.pop());};
   el('about').onclick=()=>el('guide').showModal();
+  el('sky').onclick=()=>{
+    try {
+      window.open(SkyLink.fromPaper(location.href,Paper.pack(field,view)),'_blank','noopener');
+    } catch (error) {tell(error.message);}
+  };
   el('copy').onclick=async()=>{
     let url;
     try {
