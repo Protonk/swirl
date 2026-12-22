@@ -1,5 +1,7 @@
 # Did we pass the other three?
 
+[Play One turn or four?](https://protonk.github.io/swirl/return-road/) · [Ten or eleven?](hoop.md) · [Where the question came from](../triangles/README.md)
+
 At an eight-road station take the fourth road round. You could go across in one turn. You could go round one place at a time. You would leave by the very same road.
 
 ## What Alice heard

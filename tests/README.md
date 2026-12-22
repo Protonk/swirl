@@ -15,6 +15,7 @@ python3 formal/check.py --write
 python3 -m swirl.letterpress
 python3 figures/busy/pack.py
 python3 figures/nine/pack.py
+python3 figures/return-road/pack.py
 python3 figures/ant-sky/pack.py
 python3 figures/eclipse/pack.py
 python3 figures/wells/pack.py
@@ -46,6 +47,25 @@ Run `node notes/triangles/check.cjs` for the [triangles](../notes/triangles/READ
 at nine stations. Run `node notes/triangles/frames.cjs` to change the local
 names of the two senses and check every arrival against the original roads.
 The underlying examples have their own replay in `node figures/five-returns/check.cjs`.
+
+## One turn or four?
+
+Run `python3 -m unittest tests.test_return_road` for the [three calls](../notes/return-road/README.md),
+the [hoop](../notes/return-road/hoop.md), all 256 two-state listeners and the portable copy.
+The proofs and the 960 cross-language return trials are in `python3 formal/check.py`.
+For the separate experiments run
+
+```sh
+node figures/return-road/check.cjs
+node notes/return-road/survey.cjs
+python3 notes/return-road/listener.py
+python3 notes/return-road/hoop.py
+node figures/return-road/hoop.cjs
+```
+
+With Playwright and Chromium, `node figures/return-road/browser.cjs` tests the
+covered hands, two letters, both hoop sizes, all three stack orders and an earlier visitor.
+Append `--live` to compare and play the published edition.
 
 ## The two slips
 

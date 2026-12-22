@@ -68,6 +68,13 @@ The [road and its two corner fittings](../notes/return-road/README.md)
 are experimental apparatus. The proof begins with a delivery that
 keeps or exchanges the two places.
 
+[Hoop](Swirl/Hoop.lean) takes three successful visits to quiet slips.
+If the last two quiet additions use (b,b) and (c,c), the third call
+exceeds the sum of the first two by b + 2c. The parity of the three
+calls together therefore tells us the parity of b. The [hoop
+experiment](../notes/return-road/hoop.md) supplies the wiring, initial
+slip, stacks, observer and order to distinguish ten from eleven.
+
 ## From a definition to a playable move
 
 From the repository root run `python3 formal/check.py` with Lake, Node

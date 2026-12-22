@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e5">
+  <title>One turn or four? · Swirl</title>
+  <link rel="stylesheet" href="desk.css">
+</head>
+<body>
+  <header>
+    <a class="home" href="https://protonk.github.io/swirl/">
+      <svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65">
+        <ellipse cx="16" cy="16" rx="7" ry="14"/>
+        <ellipse cx="16" cy="16" rx="7" ry="14" transform="rotate(60 16 16)"/>
+        <ellipse cx="16" cy="16" rx="7" ry="14" transform="rotate(120 16 16)"/>
+      </svg>Swirl
+    </a>
+    <a href="#hoop">Ten or eleven?</a>
+    <button id="help">How to play</button>
+    <a class="notes" href="https://github.com/Protonk/swirl/blob/main/notes/return-road/README.md">Notebook <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="intro">
+      <h1>One turn <i>or four?</i></h1>
+      <p>A slip can take the very same roads home in two ways. Can you hear what happened at the far junction?</p>
+    </section>
+    <div class="desk">
+      <section class="homework" aria-labelledby="ear-title">
+        <div class="bar"><div class="small"><svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 7v4m4-7v10m5-13v16m5-13v10m4-7v4"/></svg>Your hand</div>
+          <button class="reset" id="fresh">Fresh deal</button>
+        </div>
+        <h2 id="ear-title">Listen from home.</h2>
+        <div class="tabs" role="group" aria-label="What the dealer promises">
+          <button id="matched" aria-pressed="true">Matched slips</button>
+          <button id="loose" aria-pressed="false">Lift the promise</button>
+        </div>
+        <p id="terms"></p>
+        <div id="words" role="group" aria-label="Your calls">
+          <div><span>Sendoff</span><b id="w0">—</b></div>
+          <div class="gap" id="g0"></div>
+          <div><span>After join</span><b id="w1">—</b></div>
+          <div class="gap" id="g1"></div>
+          <div><span>Next call</span><b id="w2">—</b></div>
+        </div>
+        <div class="reading" role="status" aria-live="polite" aria-atomic="true">
+          <h3 id="verdict" hidden></h3>
+          <p id="prompt"></p>
+        </div>
+        <div class="buttons" id="actions">
+          <button id="act" class="solid"></button>
+          <button id="auto" class="thin">Let Alice play</button>
+        </div>
+        <div id="choices" hidden>
+          <div class="buttons" role="group" aria-label="Which order fits?">
+            <button class="thin" data-choice="one">One turn</button>
+            <button class="thin" data-choice="four">Four turns</button>
+            <button class="thin" data-choice="both">Either fits</button>
+          </div>
+          <button class="link" id="ask">Let Alice decide →</button>
+        </div>
+        <details id="key"><summary>How can three calls tell me?</summary>
+          <p>Look at the two gaps. With matched slips, <strong>equal gaps mean one turn</strong>. Different gaps mean four. You can ask Alice to do the comparison.</p>
+          <p>A small example is 8, 21, 34. Both jumps are 13. Now turn one of the starting slips over. Four little turns can give you those very same calls.</p>
+        </details>
+      </section>
+      <section class="bench" aria-labelledby="practice-title">
+        <div class="bar"><h2 id="practice-title" class="small">Practice junction</h2><button id="rewind" class="reset">Reset</button></div>
+        <svg id="wheel" viewBox="-222 -162 444 324" role="img" aria-label="A model junction of eight roads with a circle and square beside one road."></svg>
+        <p id="observation" role="status"></p>
+        <div class="buttons">
+          <button id="direct">Cross in one turn</button>
+          <button id="step">Take a little turn</button>
+        </div>
+      </section>
+    </div>
+    <section class="letters" aria-labelledby="letters-title">
+      <div class="letter-intro">
+        <div class="small">A second experiment</div>
+        <h2 id="letters-title">Why send two letters?</h2>
+        <p>Six ways of pairing triangles give the same prediction for two trips. If the first exchanges the entries, the second must too. Try their prediction with fresh matched slips.</p>
+        <a href="https://github.com/Protonk/swirl/blob/main/notes/return-road/survey.md">Where did that promise come from? ↗</a>
+      </div>
+      <div class="post">
+        <div class="line"><span>First trip</span><output id="first-tape">—</output><button class="thin" id="first">Send first</button></div>
+        <div class="line"><span>Second trip</span><output id="second-tape">—</output><button class="thin" id="second" disabled>Send second</button></div>
+        <p id="postscript" role="status">Each trip costs two slips, three moves and one join. Both routes are supplied.</p>
+        <button class="link" id="again" hidden>Try both again ↻</button>
+      </div>
+    </section>
+    <section class="letters hoop" id="hoop" aria-labelledby="hoop-title">
+      <div class="letter-intro">
+        <div class="small">A listener on the move</div>
+        <h2 id="hoop-title">Ten or eleven?</h2>
+        <p>Alice travels round a ring. Nobody tells her when she’s back. Each place gives her the next slip in its stack. She joins it to hers, moves and goes on. She hears only <b>odd</b> or <b>even</b>.</p>
+        <p>She starts with (1, 2). Every stack begins with (1, 1). At which visit should each place start giving (2, 2) instead?</p>
+        <div class="tabs" role="group" aria-label="First visit with a different slip">
+          <button data-stock="0" aria-pressed="true">Second</button>
+          <button data-stock="1" aria-pressed="false">Third</button>
+          <button data-stock="2" aria-pressed="false">Never</button>
+        </div>
+        <p class="quiet">Changing the stack starts a fresh trial on the same ring.</p>
+        <a href="https://github.com/Protonk/swirl/blob/main/notes/return-road/hoop.md">What does Alice have to remember? ↗</a>
+        <details id="earlier">
+          <summary>What if somebody came through earlier?</summary>
+          <p>Try a separate ring of eleven. Each place changes on the second visit. Someone visits just the place before the start and leaves. Alice still expects fresh stacks.</p>
+          <button class="link" id="visitor">Send Alice round eleven →</button>
+          <p class="quiet" id="mistake" role="status"></p>
+        </details>
+      </div>
+      <div class="post meter">
+        <div class="bar"><h3 class="small">Last three sounds</h3><button class="reset" id="new-ring">New ring</button></div>
+        <div id="heard" role="group" aria-label="Last three sounds, oldest first"></div>
+        <div role="status" aria-live="polite" aria-atomic="true">
+          <h3 id="ring-result"></h3>
+          <p id="ring-info"></p>
+        </div>
+        <div class="buttons">
+          <button class="solid" id="one-call">Hear one</button>
+          <button class="thin" id="run">Let Alice listen</button>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <a href="https://protonk.github.io/swirl/nine/">← Did we pass nine?</a>
+      <a href="https://github.com/Protonk/swirl/blob/main/formal/Swirl/TwoWords.lean">Read the proof ↗</a>
+    </footer>
+    <noscript>The game needs JavaScript. The notebook has the same experiment on paper.</noscript>
+  </main>
+  <dialog id="rules" aria-labelledby="title">
+    <form method="dialog">
+      <div class="small">Swirl · Rules</div>
+      <h2 id="title">Two slips, one journey.</h2>
+      <p>A slip has two positive numbers. A <strong>move</strong> replaces the smaller with their sum. You hear the number written. If they agree the slip rests. A <strong>join</strong> spends two slips and adds their entries in place, left to left and right to right. It makes no sound.</p>
+      <p>Keep one slip home. Move the other, then send it. Each road carries the two entries beside its two triangles. At a turn, each entry follows its side of the junction to the exit.</p>
+      <p>At the far junction the fitter either turns straight across or takes four little turns to the same exit. Two other junctions each turn once. The last brings your slip back beside the road it left on.</p>
+      <p>Join the returned slip to its companion and move twice. Only your three calls reach you. The circle and square at the practice junction are your own markers. They never show the hidden trip.</p>
+      <p>Each tab keeps its own hand until you choose <strong>Fresh deal</strong> or reload. No opening number doubles its companion, so all three moves will speak.</p>
+      <button class="solid">Back to my hand</button>
+    </form>
+  </dialog>
+  <script src="../../site/slips.js"></script>
+  <script src="../five-returns/roads.js"></script>
+  <script src="corners.js"></script>
+  <script src="listen.js"></script>
+  <script src="hoop.js"></script>
+  <script src="desk.js"></script>
+  <script src="watch.js"></script>
+</body>
+</html>

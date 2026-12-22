@@ -23,6 +23,33 @@ def returned_reversed(words, *, matched):
     return x + z == y + y
 
 
+def hoop_listener(*, delayed=False):
+    """Hear odd (1) or even (0), starting with the promised first odd.
+
+    A fresh (1,2) in a directed hoop of ten or eleven visits identical
+    stacks. With delayed=True, one more quiet unit precedes the twos.
+    No address, call index or word enters the decision.
+    """
+    zeros, answer = 2, None
+
+    def hear(bit):
+        nonlocal zeros, answer
+        if bit not in (0, 1):
+            raise ValueError("One parity bit is required.")
+        if answer is None:
+            if bit:
+                if zeros == 1:
+                    answer = 11 if delayed else 10
+                zeros = 0
+            elif zeros == 2:
+                answer = 10 if delayed else 11
+            else:
+                zeros += 1
+        return answer
+
+    return hear
+
+
 def _relative_window(flashes):
     """Count the cards and sum their signs with a red reference at site 0."""
     relative_sign = 1  # choose a label for the unseen predecessor

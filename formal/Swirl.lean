@@ -8,3 +8,4 @@ import Swirl.Nine
 import Swirl.Penny
 import Swirl.Carry
 import Swirl.TwoWords
+import Swirl.Hoop

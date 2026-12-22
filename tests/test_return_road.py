@@ -1,8 +1,14 @@
 """Only calls delivered to Alice, including the missing ones."""
-from itertools import permutations
+from itertools import permutations, product
+from pathlib import Path
+import runpy
 import unittest
 
 from swirl import dido, nine, slips
+
+
+ROOT = Path(__file__).resolve().parents[1]
+ring = runpy.run_path(str(ROOT / 'notes/return-road/hoop.py'))['ring']
 
 
 def release(home, away, reverse):
@@ -13,6 +19,16 @@ def release(home, away, reverse):
 
 
 class ReturnRoad(unittest.TestCase):
+    def test_portable_edition(self):
+        pack = runpy.run_path(str(ROOT / 'figures/return-road/pack.py'))
+        html = pack['OUTPUT'].read_text(encoding='utf8')
+        self.assertEqual(html, pack['standalone']())
+        self.assertNotIn('<script src=', html)
+        self.assertNotIn('rel="stylesheet"', html)
+        for source in ('site/slips.js', 'figures/five-returns/roads.js',
+                       'figures/return-road/listen.js', 'figures/return-road/hoop.js'):
+            self.assertIn((ROOT / source).read_text(encoding='utf8'), html)
+
     def test_receiver_and_exact_counterfeit(self):
         for slip in permutations(range(1, 33), 2):
             for reverse in (False, True):
@@ -38,6 +54,48 @@ class ReturnRoad(unittest.TestCase):
         self.assertEqual(first, (9, 23, 37))
         self.assertEqual(second, (8, 23, 37))
         self.assertIsNone(dido.returned_reversed(second[1:], matched=True))
+
+
+class Hoop(unittest.TestCase):
+    def test_wait_and_answer(self):
+        for stack, full, parity, calls in [
+            ((1, 2, 2), 11, 12, (12, 13)),
+            ((1, 1, 2), 21, 22, (22, 24)),
+            ((1, 1, 1), None, None, (None, None)),
+        ]:
+            ten, eleven = (ring([stack] * n, 30) for n in (10, 11))
+            self.assertEqual(next((i for i, (x, y) in enumerate(zip(ten, eleven), 1)
+                                   if x != y), None), full)
+            self.assertEqual(next((i for i, (x, y) in enumerate(zip(ten, eleven), 1)
+                                   if x % 2 != y % 2), None), parity)
+            for n, words, when in zip((10, 11), (ten, eleven), calls):
+                for delayed in (False, True):
+                    hear = dido.hoop_listener(delayed=delayed)
+                    verdict = n if delayed == (stack[1] == 1) else 21 - n
+                    for i, w in enumerate(words, 1):
+                        self.assertEqual(hear(w % 2), verdict if when and i >= when else None)
+
+    def test_false_seam(self):
+        ten = ring([(1, 2, 2)] * 10, 30)
+        eleven = ring([(1, 2, 2)] * 10 + [(2, 2)], 30)
+        self.assertEqual(ten, eleven)
+        hear = dido.hoop_listener()
+        self.assertEqual([hear(w % 2) for w in eleven][-1], 10)
+
+    def test_two_waiting_states_cannot_decide_both(self):
+        # Rename the starting state 0. Each state/bit has four possible
+        # responses, two waiting states or one of two final decisions.
+        def play(rule, words):
+            state = 0
+            for word in words:
+                state = rule[2 * state + word % 2]
+                if state in (10, 11):
+                    return state
+
+        for stock in ((1, 2, 2), (1, 1, 2)):
+            a, b = (ring([stock] * n, 30) for n in (10, 11))
+            for rule in product((0, 1, 10, 11), repeat=4):
+                self.assertNotEqual((play(rule, a), play(rule, b)), (10, 11))
 
 
 if __name__ == "__main__":

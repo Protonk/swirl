@@ -25,6 +25,8 @@ Now let me start with one more slip, `(1, 1)`. It can't make a single move. I jo
 
 **Take 5 + 8 = 13. [Did we pass nine?](https://protonk.github.io/swirl/nine/)** Try two ways of making thirteen, or [listen to one covered slip](https://protonk.github.io/swirl/nine/#listen).
 
+[One turn or four?](https://protonk.github.io/swirl/return-road/) Send one slip out. Keep the other at home. Then [try ten or eleven](https://protonk.github.io/swirl/return-road/#hoop) with no bell at the end of a lap.
+
 We've been deciding when to put our slips together.
 
 **Can we make the appointment out of arithmetic too?**
