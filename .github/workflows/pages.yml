@@ -15,6 +15,7 @@ on:
       - 'notes/return-road/*.py'
       - 'notes/return-road/*.cjs'
       - 'tests/test_return_road.py'
+      - 'tests/test_agnesi.py'
       - 'notes/nine/**'
       - 'tests/test_nine*.py'
       - 'swirl/slips.py'
@@ -89,12 +90,14 @@ jobs:
           node --check figures/nine/watch.js
       - name: Carry two entries around a junction and listen for a return
         run: |
-          python3 -m unittest -v tests.test_return_road tests.test_passing_walks
+          python3 -m unittest -v tests.test_return_road tests.test_passing_walks tests.test_agnesi
           python3 notes/return-road/listener.py
           python3 notes/return-road/hoop.py
           node notes/return-road/survey.cjs
           node figures/return-road/check.cjs
           node figures/return-road/hoop.cjs
+          node figures/return-road/agnesi.cjs
+          node --check figures/return-road/five.js
           node --check figures/return-road/desk.js
           node --check figures/return-road/watch.js
       - name: Replay the two slips and their saved positions

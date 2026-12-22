@@ -77,6 +77,24 @@ async function test(browser,draw) {
   await click('new-ring');
   assert.equal(await read('heard'),'———');
   assert.equal(p.url(),url+'#hoop');
+  await p.locator('header a[href="#agnesi"]').click();
+  const five=()=>p.locator('#five b').allTextContents();
+  for(let i=0;i<5;i++)await click('a-step');
+  const before=await five();
+  assert.match(await read('a-result'),/Opposite sides/);
+  await click('a-play');
+  assert.deepEqual(await five(),before);
+  assert.match(await read('a-result'),/Opposite sides/);
+  await click('a-step');
+  assert.match(await read('a-result'),/Same side/);
+  const one=await five();
+  assert.deepEqual(one.slice(0,4),before.slice(0,4));
+  assert.notEqual(one[4],before[4]);
+  await click('a-new');
+  assert.deepEqual(await five(),Array(5).fill('—'));
+  await click('a-play');
+  assert.deepEqual(await five(),before);
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   assert.deepEqual(errors,[]);
   await p.close();
 }
@@ -84,5 +102,5 @@ async function test(browser,draw) {
   const browser=await chromium.launch({headless:true});
   try {for(const draw of [.2,.8])await test(browser,draw);}
   finally {await browser.close();}
-  console.log(live?'Published':'Offline','turns, loose hand, interruptions, two letters, ten, eleven, delayed stock and no signal passed.');
+  console.log(live?'Published':'Offline','turns, loose hand, interruptions, two letters, ten, eleven, delayed stock, earlier visitor and Agnesi passed.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

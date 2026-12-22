@@ -67,6 +67,11 @@ With Playwright and Chromium, `node figures/return-road/browser.cjs` tests the
 covered hands, two letters, both hoop sizes, all three stack orders and an earlier visitor.
 Append `--live` to compare and play the published edition.
 
+For [the Witch of Agnesi](../notes/return-road/agnesi.md) use
+`python3 -m unittest tests.test_agnesi` and `node figures/return-road/agnesi.cjs`.
+These cover every ordered pair of positive unequal slips with entries through 8.
+The same browser check plays the five calls and turns one or both slips over.
+
 ## The two slips
 
 For [Swirl for those busy doing other things](../notes/BUSY.md), rebuild the single file with `python3 figures/busy/pack.py`. Run `python3 -m unittest -v tests.test_busy` to compare the edition and replay the examples with the original game. Run `node figures/busy/check.cjs` for all interleavings through three moves per slip, with either no turn or one turn in each possible position, and each choice of who moves again. The check tries every undo position in those 896 histories.

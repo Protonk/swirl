@@ -9,3 +9,4 @@ import Swirl.Penny
 import Swirl.Carry
 import Swirl.TwoWords
 import Swirl.Hoop
+import Swirl.Agnesi

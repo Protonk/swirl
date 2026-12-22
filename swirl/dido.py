@@ -23,6 +23,29 @@ def returned_reversed(words, *, matched):
     return x + z == y + y
 
 
+def agnesi_extra(s, t):
+    """After one move apiece, move the louder slip again. Ties go to A."""
+    if any(type(w) is not int or w < 3 for w in (s, t)):
+        raise ValueError("Expected two calls from positive unequal slips.")
+    return 0 if s >= t else 1
+
+
+def agnesi_aligned(words):
+    """Did the larger entries meet? Use only a completed five-call trial.
+
+    The first two calls are from separate slips. Move the chosen slip
+    once more, join, then take two calls from the result. Compare using
+    sums alone. No order for either covered slip is given to the reader.
+    """
+    if len(words) < 5:
+        return None
+    if len(words) != 5 or any(type(w) is not int or w < 3 for w in words):
+        raise ValueError("Expected five positive move calls.")
+    s, t, extra, joined, last = words
+    other = (t, s)[agnesi_extra(s, t)]
+    return last == joined + extra + other
+
+
 def hoop_listener(*, delayed=False):
     """Hear odd (1) or even (0), starting with the promised first odd.
 

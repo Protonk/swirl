@@ -17,6 +17,7 @@
       </svg>Swirl
     </a>
     <a href="#hoop">Ten or eleven?</a>
+    <a href="#agnesi">Agnesi</a>
     <button id="help">How to play</button>
     <a class="notes" href="https://github.com/Protonk/swirl/blob/main/notes/return-road/README.md">Notebook <span aria-hidden="true">↗</span></a>
   </header>
@@ -121,9 +122,48 @@
         </div>
       </div>
     </section>
+    <section class="letters agnesi" id="agnesi" aria-labelledby="agnesi-title">
+      <div class="letter-intro">
+        <div class="small">The Witch of Agnesi</div>
+        <h2 id="agnesi-title">Which side of halfway?</h2>
+        <p>Read a slip (p, q) as a distance p/q along the ground. On this curve, the point sits above halfway if the second number is larger, below if the first is larger.</p>
+        <svg id="witch" viewBox="-32 0 430 150" role="img" aria-label="The Witch of Agnesi drops through half height at 1. At 2 the line to the top tangent meets the circle at height one fifth.">
+          <g fill="none" stroke="currentColor">
+            <circle cx="24" cy="76" r="50" opacity=".45"/>
+            <path d="M24 18V126H392 M24 26H392 M24 126L224 26V106H64" opacity=".5"/>
+            <path d="M24 76H392 M124 76V126" stroke-dasharray="4 4"/>
+            <path id="locus" stroke="#a33e26" stroke-width="3"/>
+          </g>
+          <g fill="currentColor">
+            <circle cx="64" cy="106" r="3"/><circle cx="224" cy="26" r="3"/>
+            <circle cx="124" cy="76" r="4"/><circle cx="224" cy="106" r="4"/>
+            <text x="21" y="144">0</text><text x="120" y="144">1</text><text x="220" y="144">2</text>
+            <text x="303" y="68">Half height</text><text x="230" y="99">⅕</text>
+          </g>
+        </svg>
+        <p>Two strangers meet. Can Alice tell whether they’re on the same side of halfway just as they join? Neither shows her a number on a slip.</p>
+        <a href="https://github.com/Protonk/swirl/blob/main/notes/return-road/agnesi.md">Why spend five calls? ↗</a>
+      </div>
+      <div class="post meter">
+        <div class="bar"><h3 class="small">Five calls</h3><button class="reset" id="a-new">New slips</button></div>
+        <div id="five" role="group" aria-label="The five calls">
+          <div>A<b>—</b></div><div>B<b>—</b></div><div><span id="which">Again</span><b>—</b></div>
+          <div>Joined<b>—</b></div><div>Next<b>—</b></div>
+        </div>
+        <div role="status" aria-live="polite" aria-atomic="true">
+          <h3 id="a-result"></h3>
+          <p id="a-info"></p>
+          <p class="quiet" id="paid" hidden>Try fresh copies of these openings. Turn one over or both before the first move. Watch the last call.</p>
+        </div>
+        <div class="buttons">
+          <button class="solid" id="a-step">Move A</button>
+          <button class="thin" id="a-play">Let Alice play</button>
+        </div>
+      </div>
+    </section>
     <footer>
       <a href="https://protonk.github.io/swirl/nine/">← Did we pass nine?</a>
-      <a href="https://github.com/Protonk/swirl/blob/main/formal/Swirl/TwoWords.lean">Read the proof ↗</a>
+      <a href="https://github.com/Protonk/swirl/blob/main/formal/README.md#how-little-can-we-give-the-players">Read the proofs ↗</a>
     </footer>
     <noscript>The game needs JavaScript. The notebook has the same experiment on paper.</noscript>
   </main>
@@ -146,5 +186,7 @@
   <script src="hoop.js"></script>
   <script src="desk.js"></script>
   <script src="watch.js"></script>
+  <script src="agnesi.js"></script>
+  <script src="five.js"></script>
 </body>
 </html>

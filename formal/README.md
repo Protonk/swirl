@@ -75,6 +75,13 @@ calls together therefore tells us the parity of b. The [hoop
 experiment](../notes/return-road/hoop.md) supplies the wiring, initial
 slip, stacks, observer and order to distinguish ten from eleven.
 
+In [Agnesi](Swirl/Agnesi.lean) the two originals can be any positive
+unequal slips. The larger first call earns one extra move. The theorem
+`protocol` proves that all five moves succeed and gives Alice a test
+for whether the larger entries meet. [The curve, the interpretation
+of half height and the lower bound](../notes/return-road/agnesi.md)
+are arguments on paper.
+
 ## From a definition to a playable move
 
 From the repository root run `python3 formal/check.py` with Lake, Node
