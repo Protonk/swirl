@@ -89,3 +89,26 @@ console.log('At station 1 the + roads lead to', positive(first, 1), 'or', positi
 assert.deepEqual(first.next([0, 1, -1]), [1, 3, 1]);
 assert.deepEqual(second.next([0, 1, -1]), [1, 3, -1]);
 console.log('256 sign tables, 144 arrivals each. All station walks preserved.');
+
+// Luna's first reading of the order. Reverse EVERY list but use the
+// same two sign tables as before. This changes how the roads are joined.
+function reverseEveryList(signs) {
+  const order = world.order.map(([head, ...tail]) => [head, ...tail.reverse()]);
+  return Roads.complete(order, (i, j) => signs.transport[i][j]);
+}
+function control(signs, lengths, period, arrival, nextStation) {
+  const map = reverseEveryList(signs);
+  assert.deepEqual(map.faces.map(f => f.length).sort((a, b) => a - b), lengths);
+  const start = [0, 1, 1];
+  let flag = map.next(start);
+  assert.deepEqual(flag, arrival);
+  assert.equal(map.next(flag)[1], nextStation);
+  for (let step = 1; step < period; step++) {
+    assert.notDeepEqual(flag, start);
+    flag = map.next(flag);
+  }
+  assert.deepEqual(flag, start);
+  console.log('Reverse all lists. Arrival', arrival, 'period', period);
+}
+control(first, [...Array(10).fill(3), 21, 21], 3, [1, 3, -1], 0);
+control(second, [...Array(6).fill(3), 27, 27], 27, [1, 3, 1], 8);

@@ -22,7 +22,7 @@ The [Openwork camera](../../figures/openwork/README.md#how-the-floor-was-laid) c
 
 Now try to dispense with the hidden choices. A road with sign $+1$ keeps the name of the instruction on arrival. A road with sign $-1$ exchanges **next** and **previous**. Call a road special if it keeps the name. Alice can test that on each road she travels by remembering the instruction she carried from the last station. The given table fails the one-side test. In each of 156 and 178 all three roads keep the name. I doubted that changing the names could fix every triangle. I was wrong.
 
-At one station turn the list over and exchange the names **next** and **previous**. Reverse the sign on every incident road to account for that exchange. The traveller still takes exactly the same road. Repeat at any set of stations.
+At one station turn the list over and exchange the names **next** and **previous**. Reverse the sign on every incident road to account for that exchange. The traveller still takes exactly the same road. Repeat at any set of stations. **Reverse only the lists at the named stations.** A road with both ends named changes sign twice.
 
 There are six ways to get one special side on every triangle, keeping station 0's names fixed. Here are two.
 
@@ -33,7 +33,20 @@ There are six ways to get one special side on every triangle, keeping station 0'
 
 None of her three lists has changed. The whole state at 1 repeats. **Alice can now identify the special side of her triangle. She still cannot tell whether two or three such roads meet at 1.** We could manufacture a junction at her feet by changing names elsewhere.
 
-For a control, use the existing switch that reverses the sign of 01 *alone*, leaving all lists in place. After three moves she comes back along 01 carrying **previous**. If she only records stations, the two beginnings agree through `0 1 2 0 1`. Her next station is now 3 where it had been 2. This change reaches her through the ordinary move.
+## When a change reaches Alice
+
+Lark took my first order to mean “reverse every list”. She changed the signs at the named stations as I had intended. On the second row she got a walk of **27** moves where I got three.
+
+We can settle the two readings at station 1. Neither row names it. My order leaves 2 after 0. Hers puts 3 after 0. Keep her reading in both rows. Now Alice goes to 3 carrying **previous** in the first trial and **next** in the second. Even a traveller who keeps only station numbers can tell the two trials apart.
+
+~~~text
+First trial     0 1 3 0
+Second trial    0 1 3 8
+~~~
+
+She returns to her starting state after three moves in the first trial and 27 in the second. [The replay](frames.cjs) keeps both orders. Reversing every list while changing signs at only some stations alters the walks.
+
+There is a second control already on the desk. Start with the original machine and reverse the sign of 01 *alone*, leaving all lists in place. After three moves she comes back along 01 carrying **previous**. If she only records stations, the two beginnings agree through `0 1 2 0 1`. Her next station is now 3 where it had been 2.
 
 ## What the investigator can count
 
