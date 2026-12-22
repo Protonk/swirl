@@ -47,6 +47,7 @@ function matches(start,mark,neighbours){
   return Array.from({length:256},(_,j)=>j).filter(j=>key(dido,j,neighbours)===description);
 }
 const tally={unique:0,lost:0,which:0,agree:0,error:0};
+const forecasts={letter:0,local:0,letterOnly:0,lateLetter:0,kept:0,refreshed:0,repairs:0,spoils:0};
 for(let start=0;start<2048;start++){
   const alice=book[start].alice.counts;
   const dido=book[wrap(start+2)].dido;
@@ -70,11 +71,24 @@ for(let start=0;start<2048;start++){
       for(let blade=0;blade<2;blade++){
         const from=dido.sections[blade][candidates[0]],to=later.sections[blade][mark];
         tally[category(from)===category(to)?'agree':'error']++;
+        const now=Pointing.forecasts(sorted(from),book[wrap(start+2)].alice.counts[mark]);
+        const delayed=Pointing.forecasts(sorted(from),later.counts[mark]);
+        const observed=category(to),late=category(book[wrap(start+4)].alice.sections[blade][mark]);
+        forecasts.letter+=now.letter===observed;
+        forecasts.local+=now.local===observed;
+        forecasts.letterOnly+=now.letter===observed&&now.local!==observed;
+        forecasts.lateLetter+=delayed.letter===late;
+        forecasts.kept+=now.local===late;
+        forecasts.refreshed+=delayed.local===late;
+        forecasts.repairs+=delayed.local===late&&now.local!==late;
+        forecasts.spoils+=delayed.local!==late&&now.local===late;
       }
     }
   }
 }
 assert.deepEqual(tally,{unique:25224,lost:42410,which:192758,agree:34936,error:15512});
+assert.deepEqual(forecasts,{letter:34936,local:41546,letterOnly:2628,lateLetter:33394,
+  kept:39818,refreshed:41800,repairs:3292,spoils:1310});
 
 function publicQuestion(start,mark,neighbours,blade){
   const eye=Pointing.make({start,blade});
@@ -87,6 +101,7 @@ function publicQuestion(start,mark,neighbours,blade){
   assert.equal(sent.reply,null);
   assert.equal(eye.ask(mark),false);
   assert.equal(eye.fit(),false);
+  assert.equal(eye.predictWithRules(),false);
   assert.equal(eye.returnSplitter(),false);
   eye.step();
   const transit=eye.read();
@@ -186,6 +201,32 @@ const delayed=publicQuestion(0,77,true,'third').eye;
 delayed.predict('both');delayed.step();delayed.fit();delayed.step();
 assert.equal(delayed.read().check.age,4);
 assert.deepEqual(delayed.read().check.sections,book[4].alice.sections[0][77]);
+
+// Both rules commit on Alice's evidence. They spend one loan and one
+// measurement together, even when they disagree. Waiting changes the
+// forecast from the current sky. A later step cannot rewrite it.
+for(const blade of ['third','two-thirds']){
+  for(const wait of [0,1]){
+    const {eye}=publicQuestion(2,170,true,blade);
+    if(wait)eye.step();
+    const rules={letter:'one',local:wait?'one':'dark',count:wait};
+    assert.ok(eye.predictWithRules());
+    assert.equal(eye.predictWithRules(),false);
+    assert.equal(eye.predict('one'),false);
+    assert.deepEqual(eye.read().prediction,{age:2+wait,rules});
+    assert.ok(eye.fit());
+    assert.equal(eye.read().check,null);
+    eye.step();
+    const result=eye.read();
+    assert.equal(result.check.observed,wait?'dark':'one');
+    assert.deepEqual(result.check.rules,rules);
+    assert.deepEqual(result.record.map(e=>e.type),['ask','reply','predict','fit','check']);
+    eye.step();
+    assert.deepEqual(eye.read().check,result.check);
+    assert.ok(eye.returnSplitter({question:true}));
+    assert.deepEqual(eye.read().backQuestion,{age:4+wait,observed:result.check.observed});
+  }
+}
 
 // The public record contains no instrument, bearing, hidden address or
 // second observer's row. A copy cannot modify later observations.

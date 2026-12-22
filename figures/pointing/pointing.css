@@ -13,6 +13,8 @@ button,a {display:inline-flex;align-items:center;justify-content:center;min-heig
 button:not(:disabled):hover,a:hover {color:var(--gold)}
 button:disabled {opacity:.38;cursor:default}
 :focus-visible {outline:1px solid var(--gold);outline-offset:2px}
+.sample {color:var(--blue);margin-left:auto;padding:0}
+.sample:hover {text-decoration:underline;text-underline-offset:4px}
 header {display:flex;align-items:center;min-height:64px;gap:15px;border-bottom:1px solid var(--edge);padding:0 var(--gutter)}
 .home {font:italic 22px Georgia,serif;padding:0}
 .role {color:var(--muted);margin-right:auto;font-size:13px;border-left:1px solid var(--edge);padding-left:15px}
@@ -54,6 +56,20 @@ input[type=radio] {width:18px;height:18px;accent-color:var(--gold);margin:0}
 button.primary {background:var(--gold);color:#17130d;font-weight:600;border:1px solid transparent;padding:0 18px}
 button.primary:not(:disabled):hover {background:#ffe9c0;color:#17130d}
 #ask,#fit {align-self:flex-start;margin-top:4px}
+#rules h3 {margin:0 0 7px;font-size:14px;font-weight:500}
+.rule {display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--edge)}
+.rule strong {font-weight:500}
+.rule p {font-size:13px;color:var(--muted);margin:2px 0 0}
+.rule output {font:normal 20px/1.18 Georgia,serif;text-align:right;color:var(--gold);min-width:4.5em}
+.rule output small {display:block;font:13px/1.45 system-ui,sans-serif;color:var(--text)}
+#letter-guess {color:var(--blue)}
+#test-rules {justify-content:space-between;gap:14px;margin-top:6px}
+#test-rules span {font-weight:400;font-size:13px}
+summary {color:var(--text);padding:10px 0;cursor:pointer}
+summary:hover {color:var(--gold)}
+#manual[open] {padding-bottom:8px}
+#predict:not([hidden])~.post-actions {padding-top:0}
+#check-result:empty {display:none}
 #step.primary {border-color:transparent}
 #look-again {color:var(--blue)}
 fieldset {border:0;margin:0;padding:0}
@@ -76,8 +92,12 @@ dialog h2 {font-size:36px;color:var(--gold)}
 dialog p {font:17px/1.45 Georgia,serif}
 dialog .close {float:right;font-size:26px;width:44px;margin:-10px -12px 0 8px}
 @media(min-width:751px){
-  .instrument {height:clamp(550px,calc(100vh - 255px),720px);grid-template-rows:minmax(0,1fr)}
-  .post-panel {overflow:auto}
+  .instrument {min-height:clamp(580px,calc(100vh - 230px),720px)}
+  .sky-panel {contain:size}
+  .post-panel {scroll-margin-top:200px}
+}
+@media(min-width:751px) and (max-width:1100px){
+  .instrument {min-height:620px}
 }
 @media(max-width:1000px){
   .intro {display:block}

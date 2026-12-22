@@ -1528,3 +1528,18 @@ def pointing_index(counts, *, neighbours=False):
             word = pointing_word(counts, mark, neighbours=neighbours)
             index.setdefault(word, []).append(mark)
     return index
+
+
+def pointing_forecast(sections):
+    """Predict the number of lit sections from Dido's returned pair alone."""
+    sections = tuple(sections)
+    if len(sections) != 2 or any(type(n) is not int or n < 0 for n in sections):
+        raise ValueError("give two nonnegative section counts")
+    return sum(n > 0 for n in sections)
+
+
+def pointing_count_forecast(count):
+    """Before fitting, predict from Alice's own coarse count at her selected mark."""
+    if type(count) is not int or count < 0:
+        raise ValueError("give one nonnegative arrival count")
+    return min(count, 2)

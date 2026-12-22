@@ -1,9 +1,15 @@
 # Which one?
 
-[Play as Alice](https://protonk.github.io/swirl/pointing/). Leave the
-compass at 77. Send all three counts and take two steps. Commit to a
-prediction, fit the aperture and take one more step. If you send your
-finding back, how long will you have to wait for Dido's second look?
+[Start with a letter](https://protonk.github.io/swirl/pointing/#letter).
+Dido counted zero and one. One side lit for her. Your mark is dark now.
+Choose **Test both rules**. The notebook writes down the two guesses,
+fits the aperture and takes one step. [What if we wait?](POINTING-FORECAST.md)
+
+Or [play from the beginning](https://protonk.github.io/swirl/pointing/).
+Leave the compass at 77. Send all three counts and press **Take one step**
+twice. Try the two rules or choose **Make my own prediction**, fit the
+aperture and take one more step. If you send your finding back, how long
+will you have to wait for Dido's second look?
 
 Alice walks one place behind Dido. After one footfall she stands where
 Dido stood. What would it cost Alice to say what Dido saw?
@@ -185,9 +191,12 @@ test she can add a slip saying how many sides were lit. Dido tries that
 as a prediction for her own next look. Neither appointment carries the
 other ant's compass number.
 
-Use a new notebook, take **two steps** and dial **170**. Send the count
-with both neighbours. Test at the first opportunity and choose **Ask her
-to look again**. Count from the moment you sent your first letter.
+Choose **New notebook**, press **Take one step** twice and dial **170**.
+Send the count with both neighbours. Press **Take one step** twice more.
+This is where the [sample letter](https://protonk.github.io/swirl/pointing/#letter)
+opens. Choose **Test both rules** and **Ask her to look again**. Count
+from the moment you sent your first letter. Add two for the step number
+in the notebook.
 
 | Step | Alice's record |
 | ---: | --- |

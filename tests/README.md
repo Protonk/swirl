@@ -38,7 +38,9 @@ Run `python3 -m swirl.tomorrow` to [take the tables away](../notes/TOMORROW.md).
 
 For [Which one?](../notes/POINTING.md), run `python3 figures/pointing/lap.py` to make a diary with and without a compass and `python3 figures/pointing/letters.py` to count the first loans. Check all cyclic windows up to length three and both blade settings with `python3 -m unittest -v tests.test_pointing`. Run `node figures/pointing/check.cjs` to follow the mail and compare the exact splits.
 
-Rebuild with `python3 figures/pointing/pack.py`. With Playwright and Chromium installed, run `node figures/pointing/browser.cjs` to play both deals and check the compass pixels. Append `--live` to check the published copy.
+For [the two predictions](../notes/POINTING-FORECAST.md), run `python3 figures/pointing/forecast.py` and `python3 -m unittest -v tests.test_pointing_forecast`. The JavaScript check above independently counts the successes on all 50,448 trials at each timing.
+
+Rebuild with `python3 figures/pointing/pack.py`. With Playwright and Chromium installed, run `node figures/pointing/browser.cjs` to play both deals, compare the letter link with a manual walk and check the compass pixels. Append `--live` to check the published copy.
 
 For [How far is a light?](../notes/WELLS.md), run `node figures/wells/check.cjs` to compare twelve knocks with the arithmetic ledger and `node figures/wells/walk-check.cjs` to follow the appointments. Rebuild with `python3 figures/wells/pack.py`. Run `python3 -m unittest -v tests.test_wells` to check the receiver and its portable copy. With Playwright and Chromium installed, run `node figures/wells/browser.cjs` to test the instruments and their links to Freehand and Sky. Append `--live` to check the published player.
 

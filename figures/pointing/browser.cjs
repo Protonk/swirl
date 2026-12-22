@@ -19,7 +19,7 @@ async function select(p,mark){
 async function compass(p,age,mark){
   const counts=road.look(age);
   assert.equal(await p.textContent('#selected-count'),String(counts[mark]));
-  assert.equal(await p.textContent('#age'),'Footfall '+age);
+  assert.equal(await p.textContent('#age'),'Step '+age);
   const {ink,w,h,width,dpr}=await p.locator('#sky').evaluate(c=>{
     const {width,height}=c,box=c.getBoundingClientRect();
     const data=c.getContext('2d').getImageData(0,0,width,height).data;
@@ -54,7 +54,8 @@ async function resize(p,width,height){
   assert.ok(await p.evaluate(()=>{
     const box=s=>document.querySelector(s).getBoundingClientRect();
     return document.documentElement.scrollWidth<=innerWidth&&
-      box('#sky').bottom<=box('.dial').top+1&&box('.dial').bottom<=box('.notebook').top;
+      box('#sky').bottom<=box('.dial').top+1&&box('.dial').bottom<=box('.notebook').top&&
+      box('.post-actions').bottom<=box('#letter').bottom+1;
   }),'layout at '+width);
 }
 
@@ -98,7 +99,10 @@ async function deal(browser,third){
   await p.click('#ask');await save(opening);
   await next(p);await save(opening);
   await next(p);await save(opening);
-  assert.match(await p.textContent('#message-detail'),/1 and 1/);
+  assert.match(await p.textContent('#message'),/1 and 1/);
+  assert.equal(await p.textContent('#letter-guess'),'Both sides');
+  assert.equal(await p.textContent('#count-guess'),'Both sides');
+  await p.click('#manual summary');
   assert.ok(await p.isDisabled('#fit'));
   await p.check('[value=both]');await p.click('#fit');await save(opening);
   await next(p);await compass(p,3,77);
@@ -109,11 +113,16 @@ async function deal(browser,third){
   assert.doesNotMatch(await p.innerText('#entries'),/retested/);
   await next(p);
   assert.match(await p.innerText('#entries'),/retested/);
-  assert.match(await p.textContent('#costs'),/6 footfalls · 2 sent · 2 received/);
+  assert.match(await p.textContent('#costs'),/6 steps · 2 sent · 2 received/);
 
   await p.click('#reset');await next(p,2);await select(p,170);
   await p.click('#ask');await next(p,2);await save(returned);
-  await p.check('[value=one]');await p.click('#fit');await next(p);await save(returned);
+  const manualReceipt=await p.innerText('main');
+  await p.click('#test-rules');await save(returned);
+  assert.match(await p.innerText('#letter-guess'),/One side\s*Held/);
+  assert.match(await p.innerText('#count-guess'),/Dark\s*Missed/);
+  assert.doesNotMatch(await p.innerText('#entries'),/My prediction|I predicted/);
+  assert.equal(await p.textContent('#age'),'Step 5');
   await p.click('#look-again');
   for(let i=0;i<2;i++){await next(p);await save(returned)}
   await next(p);
@@ -121,13 +130,28 @@ async function deal(browser,third){
   await compass(p,8,170);
   await p.click('#reset');await next(p,5);await select(p,79);
   await p.click('#ask');await next(p,2);
-  assert.match(await p.textContent('#message-detail'),third?/0 and 2/:/1 and 1/);
+  assert.match(await p.textContent('#message'),third?/0 and 2/:/1 and 1/);
   for(const w of [320,390,768,1024,1366]){
     await resize(p,w,800);
     await compass(p,7,79);
   }
   await p.click('#return');await next(p);
   assert.match(await p.textContent('#opportunities'),/1 unused/);
+  await p.goto('about:blank');
+  await p.goto(url('pointing')+'#letter');
+  assert.equal(await p.innerText('main'),manualReceipt);
+  assert.equal(await p.textContent('#step'),'Wait one step');
+  await next(p);
+  assert.equal(await p.textContent('#count-guess'),'One side');
+  await p.click('#test-rules');
+  assert.match(await p.textContent('#message-detail'),/Both rules missed/);
+  assert.match(await p.innerText('#entries'),/count rule used 1/);
+  await compass(p,6,170);
+  await p.click('#reset');
+  assert.ok(!p.url().includes('#letter'));
+  assert.equal(await p.textContent('#step'),'Take one step');
+  await p.click('#example');
+  assert.equal(await p.innerText('main'),manualReceipt);
   assert.deepEqual(errors,[]);
   await p.close();
   return {opening,returned};
@@ -141,9 +165,13 @@ async function test(browser){
   await phone.locator('a[href*="pointing"]').tap();
   await phone.locator('#ask').waitFor();
   const opening=await compass(phone,0,77);
-  await phone.tap('#ask');await next(phone,2);await phone.check('[value=both]');
+  await phone.tap('#ask');await next(phone,2);await phone.tap('#manual summary');await phone.check('[value=both]');
   await phone.tap('#fit');await next(phone);
   await compass(phone,3,77);
+  await phone.tap('#reset');await phone.tap('#example');
+  await phone.tap('#test-rules');
+  await compass(phone,5,170);
+  assert.match(await phone.textContent('#message-detail'),/Only the letter rule held/);
   await phone.close();
   console.log('Both loans, matches, misses, late reply, mobile handoff and pixels passed on '+url('pointing'));
   console.log('Phone at opening',opening[0],'arrivals,',opening[1],'occupied pixels');

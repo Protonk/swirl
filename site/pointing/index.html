@@ -24,6 +24,8 @@ button,a {display:inline-flex;align-items:center;justify-content:center;min-heig
 button:not(:disabled):hover,a:hover {color:var(--gold)}
 button:disabled {opacity:.38;cursor:default}
 :focus-visible {outline:1px solid var(--gold);outline-offset:2px}
+.sample {color:var(--blue);margin-left:auto;padding:0}
+.sample:hover {text-decoration:underline;text-underline-offset:4px}
 header {display:flex;align-items:center;min-height:64px;gap:15px;border-bottom:1px solid var(--edge);padding:0 var(--gutter)}
 .home {font:italic 22px Georgia,serif;padding:0}
 .role {color:var(--muted);margin-right:auto;font-size:13px;border-left:1px solid var(--edge);padding-left:15px}
@@ -65,6 +67,20 @@ input[type=radio] {width:18px;height:18px;accent-color:var(--gold);margin:0}
 button.primary {background:var(--gold);color:#17130d;font-weight:600;border:1px solid transparent;padding:0 18px}
 button.primary:not(:disabled):hover {background:#ffe9c0;color:#17130d}
 #ask,#fit {align-self:flex-start;margin-top:4px}
+#rules h3 {margin:0 0 7px;font-size:14px;font-weight:500}
+.rule {display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--edge)}
+.rule strong {font-weight:500}
+.rule p {font-size:13px;color:var(--muted);margin:2px 0 0}
+.rule output {font:normal 20px/1.18 Georgia,serif;text-align:right;color:var(--gold);min-width:4.5em}
+.rule output small {display:block;font:13px/1.45 system-ui,sans-serif;color:var(--text)}
+#letter-guess {color:var(--blue)}
+#test-rules {justify-content:space-between;gap:14px;margin-top:6px}
+#test-rules span {font-weight:400;font-size:13px}
+summary {color:var(--text);padding:10px 0;cursor:pointer}
+summary:hover {color:var(--gold)}
+#manual[open] {padding-bottom:8px}
+#predict:not([hidden])~.post-actions {padding-top:0}
+#check-result:empty {display:none}
 #step.primary {border-color:transparent}
 #look-again {color:var(--blue)}
 fieldset {border:0;margin:0;padding:0}
@@ -87,8 +103,12 @@ dialog h2 {font-size:36px;color:var(--gold)}
 dialog p {font:17px/1.45 Georgia,serif}
 dialog .close {float:right;font-size:26px;width:44px;margin:-10px -12px 0 8px}
 @media(min-width:751px){
-  .instrument {height:clamp(550px,calc(100vh - 255px),720px);grid-template-rows:minmax(0,1fr)}
-  .post-panel {overflow:auto}
+  .instrument {min-height:clamp(580px,calc(100vh - 230px),720px)}
+  .sky-panel {contain:size}
+  .post-panel {scroll-margin-top:200px}
+}
+@media(min-width:751px) and (max-width:1100px){
+  .instrument {min-height:620px}
 }
 @media(max-width:1000px){
   .intro {display:block}
@@ -140,10 +160,11 @@ dialog .close {float:right;font-size:26px;width:44px;margin:-10px -12px 0 8px}
     <div class="intro">
       <h1>Which <em>one?</em></h1>
       <p>Dido walks one step ahead of you. Can you point out a light in her sky?</p>
+      <a class="sample" href="#letter" id="example">Start with a letter from Dido →</a>
     </div>
     <section class="instrument" aria-label="Alice's sky and correspondence">
       <div class="sky-panel">
-        <div class="bar"><span id="custody">Dido has the aperture</span><output id="age">Footfall 0</output></div>
+        <div class="bar"><span id="custody">Dido has the aperture</span><output id="age">Step 0</output></div>
         <canvas id="sky" tabindex="0" aria-label="Your local compass. Touch a direction, or use the arrow keys to move between marks. The radial stack counts arrivals."></canvas>
         <div class="dial">
           <label for="mark">Mark <input id="mark" type="number" min="0" max="255" step="1" value="0"></label>
@@ -153,7 +174,7 @@ dialog .close {float:right;font-size:26px;width:44px;margin:-10px -12px 0 8px}
           <span>Each stack counts arrivals.</span>
         </div>
       </div>
-      <div class="post-panel">
+      <div class="post-panel" id="letter">
         <section class="selection" aria-label="Selected mark">
           <div class="selection-main">
             <div><p class="eyebrow" id="reading-label">Your count</p><output id="selected-count">0</output></div>
@@ -170,21 +191,36 @@ dialog .close {float:right;font-size:26px;width:44px;margin:-10px -12px 0 8px}
             <label><input type="radio" name="description" value="shoulders"> Include both neighbours</label>
             <button id="ask" class="primary">Send description</button>
           </div>
+          <section id="rules" aria-labelledby="rule-title" hidden>
+            <h3 id="rule-title"></h3>
+            <div class="rule">
+              <div><strong>Copy Dido</strong><p id="from-letter"></p></div>
+              <output id="letter-guess"></output>
+            </div>
+            <div class="rule">
+              <div><strong>Use your count</strong><p id="from-count"></p></div>
+              <output id="count-guess"></output>
+            </div>
+          </section>
           <div id="predict" hidden>
-            <fieldset>
-              <legend>What will you see on your next step?</legend>
-              <label><input type="radio" name="prediction" value="one"> Light on one side</label>
-              <label><input type="radio" name="prediction" value="both"> Light on both sides</label>
-              <label><input type="radio" name="prediction" value="dark"> The light is gone</label>
-            </fieldset>
-            <button id="fit" class="primary" disabled>Fit the aperture</button>
+            <button id="test-rules" class="primary">Test both rules <span>+1 step</span></button>
+            <details id="manual">
+              <summary>Make my own prediction</summary>
+              <fieldset>
+                <legend>What will you see on the next step?</legend>
+                <label><input type="radio" name="prediction" value="one"> Light on one side</label>
+                <label><input type="radio" name="prediction" value="both"> Light on both sides</label>
+                <label><input type="radio" name="prediction" value="dark"> The light is gone</label>
+              </fieldset>
+              <button id="fit" class="primary" disabled>Fit the aperture</button>
+            </details>
           </div>
           <div id="check" hidden>
             <output id="check-result" role="status"></output>
             <p class="quiet" id="check-detail"></p>
           </div>
           <div class="post-actions">
-            <button id="step">One footfall</button>
+            <button id="step">Take one step</button>
             <button id="return" hidden>Return aperture</button>
             <button id="look-again" hidden>Ask her to look again</button>
           </div>
@@ -192,9 +228,9 @@ dialog .close {float:right;font-size:26px;width:44px;margin:-10px -12px 0 8px}
       </div>
     </section>
     <section class="notebook" aria-labelledby="notebook-title">
-      <div class="notebook-head"><h2 id="notebook-title">Your notebook</h2><output id="costs">0 envelopes · 0 footfalls</output></div>
+      <div class="notebook-head"><h2 id="notebook-title">Your notebook</h2><output id="costs">0 envelopes · 0 steps</output></div>
       <output id="opportunities" class="quiet"></output>
-      <p id="empty-notebook" class="quiet">Your descriptions, Dido’s replies and your predictions will appear here as you receive them.</p>
+      <p id="empty-notebook" class="quiet">Your descriptions, Dido’s replies and the predictions will appear here.</p>
       <ol id="entries" aria-label="Local notebook entries"></ol>
     </section>
   </main>
@@ -203,10 +239,12 @@ dialog .close {float:right;font-size:26px;width:44px;margin:-10px -12px 0 8px}
     <h2 id="help-title">Tell her what you see</h2>
     <p>You're Alice. Dido is close enough to pass you a letter. Each step brings you to the place she just left. Her compass cuts the sky a little differently from yours.</p>
     <p>Pick a mark on your ring. Each arrival puts down one pixel. White means several share it. You can send your count and the counts next door. Dido receives no mark number, left or right.</p>
-    <p>Take two steps. Your letter reaches Dido on the first. Her answer reaches you on the second. If several marks fit, she asks “Which one?” With just one match, she splits it, sends both counts in increasing order and lends you her aperture.</p>
-    <p>Both of you mount the same instrument. A hidden blade divides a mark at either one third or two thirds. Make a prediction, fit the aperture and take one step to test your mark. You can also wait before fitting it.</p>
+    <p>Choose <i>Take one step</i> twice. Your letter reaches Dido on the first step. Her answer reaches you on the second. If several marks fit, she asks “Which one?” With just one match, she splits it, sends both counts in increasing order and lends you her aperture.</p>
+    <p>A hidden blade divides a mark at one third or two thirds. Each side with at least one arrival lights up. If Dido writes “0 and 1”, one side lit for her. Will one light for you?</p>
+    <p><i>Test both rules</i> writes two guesses in the notebook, fits the aperture and takes one step. One rule copies how many sides lit for Dido. The other uses your count now. It guesses dark for zero, one side for one, both sides for two or more. Several arrivals could all land on the same side.</p>
+    <p>Both guesses face the same reading at your original mark. Either can fail. Choose <i>Wait one step</i> to change the time of the test, or <i>Make my own prediction</i> to try another idea.</p>
     <p>Send the aperture home. If you choose <i>Ask her to look again</i>, your finding goes with it. Take three steps to hear what happened at the mark she remembered.</p>
-    <p><i>New notebook</i> starts a fresh walk at the same opening with a newly drawn blade. Try the first question with only your count. On another walk, take two steps before asking about mark 170.</p>
+    <p><i>New notebook</i> starts at step 0 with a fresh blade. <i>Start with a letter from Dido</i> takes two steps, sends the count at 170 with both neighbours and walks two more steps for her reply.</p>
   </dialog>
   <script>
 // One closed walk. Every phase is occupied, including the one we look out of.
@@ -264,6 +302,12 @@ const Pointing=(AntSky=>{
   const samePair=(a,b)=>a[0]===b[0]&&a[1]===b[1];
   const occupancy=([a,b])=>a&&b?'both':a||b?'one':'dark';
   const clone=value=>JSON.parse(JSON.stringify(value));
+
+  // Browser counterparts of pointing_forecast and pointing_count_forecast.
+  // These take only what Alice has on the page before she fits the blade.
+  function forecasts(sections,count){
+    return {letter:occupancy(sections),local:count===0?'dark':count===1?'one':'both',count};
+  }
 
   // q = 64*side/r in Alice's mark units. Her slot is floor(q+1/2).
   // Dido's reflected compass reads -q+37+1/4. A tie goes to the
@@ -362,6 +406,12 @@ const Pointing=(AntSky=>{
       write('predict',{prediction});
       return true;
     }
+    function predictWithRules(){
+      if(stage!=='borrowed'||prediction)return false;
+      prediction={rules:forecasts(reply.sections,row[question.mark]),age};
+      write('predict',{prediction});
+      return true;
+    }
     function fit(){
       if(stage!=='borrowed'||owner!=='alice'||!prediction)return false;
       stage='fitted';
@@ -371,10 +421,11 @@ const Pointing=(AntSky=>{
     function test(){
       const sections=measure(place.alice,false,question.mark,splitter);
       const observed=occupancy(sections);
-      check={mark:question.mark,age,sections,predicted:prediction.value,observed,
-        agrees:prediction.value===observed,
+      check={mark:question.mark,age,sections,observed,
         exact:samePair(sortPair(...sections),reply.sections),
         didoAgrees:occupancy(reply.sections)===observed};
+      if(prediction.rules)check.rules=prediction.rules;
+      else Object.assign(check,{predicted:prediction.value,agrees:prediction.value===observed});
       stage='checked';
       write('check',{check});
     }
@@ -446,9 +497,9 @@ const Pointing=(AntSky=>{
       const custody=stage==='waiting'?'away':stage==='returning'?'toDido':owner;
       return clone({age,counts:Array.from(row),stage,custody,question,reply,prediction,check,backQuestion,backReply,record});
     }
-    return {ask,step,predict,fit,returnSplitter,read};
+    return {ask,step,predict,predictWithRules,fit,returnSplitter,read};
   }
-  return {make,marks};
+  return {make,marks,forecasts};
 })(typeof module==='undefined'?AntSky:require('../ant-sky/road.js'));
 if(typeof module!=='undefined')module.exports=Pointing;
 </script>
@@ -460,19 +511,24 @@ if(typeof module!=='undefined')module.exports=Pointing;
   const N=Pointing.marks,wrap=n=>(n+N)%N;
   const gold='#f8d697',blue='#83b6e6',background='#060708';
   const category={one:'light on one side',both:'light on both sides',dark:'darkness'};
+  const brief={one:'One side',both:'Both sides',dark:'Dark'};
   let game,state,mark;
-  function start(){
+  function start(example=false){
     game=Pointing.make({start:0});
-    state=game.read();
     // A prepared opening, dealt anew with its own opaque aperture.
-    // The observer knows only the count row at the first footfall.
-    mark=77;
-    el('mark').value=mark;
+    mark=example?170:77;
+    if(example){
+      // Pay for the walk and post. There is no special reply or blade.
+      game.step();game.step();
+      game.ask(mark,{neighbours:true});
+      game.step();game.step();
+    }
     document.querySelector('input[name=description][value=shoulders]').checked=true;
     clearPrediction();
-    paint();
+    update();
   }
   function clearPrediction(){
+    el('manual').open=false;
     for(const input of document.querySelectorAll('input[name=prediction]'))input.checked=false;
   }
   function fit(){
@@ -551,30 +607,57 @@ if(typeof module!=='undefined')module.exports=Pointing;
     if(reply.kind==='which')return 'Which one? '+reply.matches+' marks fit your description.';
     return 'None fit your description.';
   }
+  function outcome(rules,observed){
+    const letter=rules.letter===observed,local=rules.local===observed;
+    if(letter&&local)return 'Both rules held.';
+    if(!letter&&!local)return 'Both rules missed.';
+    return letter?'Only the letter rule held.':'Only the count rule held.';
+  }
+  function compare(rules,observed){
+    const {letter,local,count}=rules;
+    function label(id,guess){
+      el(id).textContent=brief[guess];
+      if(observed){
+        const result=document.createElement('small');
+        result.textContent=guess===observed?'Held':'Missed';
+        el(id).append(result);
+      }
+    }
+    el('rule-title').textContent=observed?'Two guesses made at step '+state.prediction.age:
+      'Two guesses for mark '+mark+' on step '+(state.age+1);
+    el('from-letter').textContent=state.reply.sections.join(' and ')+
+      (letter==='one'?'. One side lit.':'. Both sides lit.');
+    el('from-count').textContent=count===0?'No arrivals. Assume it stays dark.':
+      count===1?'One arrival. Assume one again.':count+' arrivals. Assume they split.';
+    label('letter-guess',letter);
+    label('count-guess',local);
+  }
   function post(){
     const {stage,question,reply,prediction,check,backQuestion,backReply}=state;
     const ready=stage==='ready',borrowed=stage==='borrowed',checked=stage==='checked';
-    el('age').textContent='Footfall '+state.age;
+    el('age').textContent='Step '+state.age;
+    el('example').hidden=state.age!==0||!ready;
     el('custody').textContent={dido:'Dido has the aperture',away:'Awaiting a reply',toDido:'Aperture sent back',
       alice:stage==='fitted'?'Aperture fitted':'You have the aperture'}[state.custody];
     el('mark').value=mark;
-    el('reading-label').textContent='Your count at mark '+mark;
+    el('reading-label').textContent='Now at mark '+mark;
     el('selected-count').textContent=state.counts[mark];
     el('shoulders').textContent=state.counts[wrap(mark-1)]+' · '+state.counts[wrap(mark+1)];
     el('selected-note').textContent=ready?
       (state.age===0&&!state.record.length&&mark===77?'A prepared opening at mark 77. Choose what to send.':
-       state.counts[mark]?'Choose what to send about this mark.':'This mark is empty. Choose a lit one or take a footfall.'):
-      'You sent '+words(question)+' at footfall '+question.age+'.';
+       state.counts[mark]?'Choose what to send about this mark.':'This mark is empty. Choose a lit one or take a step.'):
+      'You sent '+words(question)+' at step '+question.age+'.';
     for(const id of ['mark','previous-mark','next-mark','lit-mark'])el(id).disabled=!ready;
     el('describe').hidden=!ready;el('predict').hidden=!borrowed;el('check').hidden=!checked;
+    el('rules').hidden=!(borrowed||checked&&check.rules);
     el('ask').disabled=!ready||!state.counts[mark];
     el('return').hidden=!(borrowed||checked);
     el('look-again').hidden=!checked;
-    el('step').textContent=stage==='fitted'?'Take the test':'One footfall';
+    el('step').textContent=borrowed||checked?'Wait one step':'Take one step';
     el('step').classList.toggle('primary',!ready&&!borrowed&&!checked);
     el('fit').disabled=!(borrowed&&document.querySelector('input[name=prediction]:checked'));
     el('post-label').textContent=ready?((backReply||reply?.kind==='which'||reply?.kind==='lost')?'Dido’s last reply':'Your envelope'):stage==='waiting'?'Letter away':
-      stage==='returning'?'Aperture away':stage==='waitingBack'?'Waiting for Dido':checked?'Your test at footfall '+check.age:stage==='fitted'?'Your test':'Dido’s reply';
+      stage==='returning'?'Aperture away':stage==='waitingBack'?'Waiting for Dido':checked?'Your test at step '+check.age:stage==='fitted'?'Your test':'Dido’s reply';
     const message=el('message'),detail=el('message-detail');
     message.classList.toggle('reply',!!reply&&stage!=='waiting'&&stage!=='returning'&&stage!=='waitingBack');
     if(stage==='waiting'){
@@ -582,16 +665,23 @@ if(typeof module!=='undefined')module.exports=Pointing;
       detail.textContent=state.age===question.age?'One step takes your letter to her. One more brings her answer.':'One more step brings her answer.';
     }else if(stage==='returning'){
       message.textContent='The aperture is on its way.';
-      detail.textContent=backQuestion?'You have sent your finding with the aperture and asked Dido to look again.':'Take one footfall to hand it back to Dido.';
+      detail.textContent=backQuestion?'You sent your finding with the aperture. Three steps bring her new reading.':'Take one step to hand it back to Dido.';
     }else if(stage==='waitingBack'){
       message.textContent='Waiting for her next look.';
       detail.textContent=state.age===backQuestion.age+1?'She can now fit the aperture to the mark she kept in her notebook.':'One more step brings her new reading.';
     }else if(stage==='fitted'){
       message.textContent='Your prediction is set.';
-      detail.textContent='You predict '+category[prediction.value]+'. Take one footfall to try the aperture at mark '+question.mark+'.';
+      detail.textContent='You predict '+category[prediction.value]+'. Take one step to try the aperture at mark '+question.mark+'.';
     }else if(borrowed){
-      message.textContent='I found one.';
-      detail.textContent='“I counted '+reply.sections.join(' and ')+'. Here, try my aperture.”';
+      message.textContent='“I counted '+reply.sections.join(' and ')+'.”';
+      detail.textContent='Dido found one match. Her aperture splits a mark in two. A zero means that side was dark.';
+      compare(Pointing.forecasts(reply.sections,state.counts[mark]));
+    }else if(checked&&check.rules){
+      message.textContent=brief[check.observed]+(check.observed==='dark'?'.':' lit.');
+      detail.textContent='At mark '+mark+' you counted '+check.sections.join(' and ')+'. '+outcome(check.rules,check.observed);
+      compare(check.rules,check.observed);
+      el('check-result').textContent='';
+      el('check-detail').textContent='Send the result back and Dido can try it at her mark.';
     }else if(checked){
       message.textContent=check.observed==='dark'?'The light has gone.':check.exact?'The section counts agree.':
         check.didoAgrees?'Same distinction, different counts.':'The sections differ.';
@@ -630,16 +720,20 @@ if(typeof module!=='undefined')module.exports=Pointing;
           text='Dido wrote “'+replyWords(event.reply)+'”';
           break;
         case 'predict':
-          text='I predicted '+category[event.prediction.value]+'.';
+          if(event.prediction.rules){
+            const {letter,local,count}=event.prediction.rules;
+            text='The letter rule predicted '+category[letter]+'. The count rule used '+count+' and predicted '+category[local]+'.';
+          }else text='I predicted '+category[event.prediction.value]+'.';
           break;
         case 'fit':
-          text='Fitted the borrowed aperture for my next footfall.';
+          text='Fitted the borrowed aperture for my next step.';
           break;
         case 'check':
           tested=true;
           if(event.check.observed==='dark')empty++;
-          text='I counted '+event.check.sections.join(' and ')+'. My prediction '+(event.check.agrees?'held':'missed')+
-            '. We lit '+(event.check.didoAgrees?'the same number of sides.':'different numbers of sides.');
+          text='I counted '+event.check.sections.join(' and ')+'. '+
+            (event.check.rules?outcome(event.check.rules,event.check.observed):'My prediction '+(event.check.agrees?'held.':'missed.'))+
+            ' We lit '+(event.check.didoAgrees?'the same number of sides.':'different numbers of sides.');
           break;
         case 'return':
           sent++;
@@ -658,12 +752,12 @@ if(typeof module!=='undefined')module.exports=Pointing;
       }
       if(text)items.push({text,age:event.age,type:event.type});
     }
-    el('costs').textContent=age+' footfalls · '+sent+' sent · '+received+' received · '+numbers+' numbers described';
+    el('costs').textContent=age+(age===1?' step':' steps')+' · '+sent+' sent · '+received+' received · '+numbers+' numbers described';
     el('opportunities').textContent=ambiguous+' ambiguous · '+lost+' no match · '+empty+' empty tests · '+unused+' unused loans';
     el('empty-notebook').hidden=items.length>0;
     list.replaceChildren(...items.reverse().map(item=>{
       const li=document.createElement('li'),time=document.createElement('time'),text=document.createElement('span');
-      time.textContent='Footfall '+item.age;text.textContent=item.text;
+      time.textContent='Step '+item.age;text.textContent=item.text;
       if(item.type==='reply'||item.type==='backReply')text.className='didoreply';
       li.append(time,text);return li;
     }));
@@ -691,7 +785,20 @@ if(typeof module!=='undefined')module.exports=Pointing;
     const neighbours=document.querySelector('input[name=description]:checked').value==='shoulders';
     if(game.ask(mark,{neighbours})){clearPrediction();update();el('step').focus({preventScroll:true})}
   };
-  el('step').onclick=()=>{game.step();update()};
+  function showPost(){
+    const panel=el('letter');
+    if(panel.getBoundingClientRect().top<0||panel.getBoundingClientRect().bottom>innerHeight)
+      panel.scrollIntoView({block:'start'});
+  }
+  el('step').onclick=()=>{
+    game.step();update();
+    if(state.stage==='borrowed'||state.stage==='checked')showPost();
+  };
+  el('test-rules').onclick=()=>{
+    if(game.predictWithRules()&&game.fit()){
+      game.step();update();showPost();
+    }
+  };
   for(const input of document.querySelectorAll('input[name=prediction]'))input.onchange=post;
   el('fit').onclick=()=>{
     const choice=document.querySelector('input[name=prediction]:checked');
@@ -699,11 +806,20 @@ if(typeof module!=='undefined')module.exports=Pointing;
   };
   el('return').onclick=()=>{if(game.returnSplitter()){update();el('step').focus({preventScroll:true})}};
   el('look-again').onclick=()=>{if(game.returnSplitter({question:true})){update();el('step').focus({preventScroll:true})}};
-  el('reset').onclick=start;
+  el('example').onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+    e.preventDefault();
+    history.replaceState(null,'','#letter');
+    start(true);showPost();
+  };
+  el('reset').onclick=()=>{
+    if(location.hash==='#letter')history.replaceState(null,'',location.href.split('#')[0]);
+    start();
+  };
   el('about').onclick=()=>help.showModal();
   help.querySelector('.close').onclick=()=>help.close();
   new ResizeObserver(draw).observe(canvas);
-  start();
+  start(location.hash==='#letter');
 })();
 </script>
 </body>

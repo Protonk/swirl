@@ -5,19 +5,24 @@
   const N=Pointing.marks,wrap=n=>(n+N)%N;
   const gold='#f8d697',blue='#83b6e6',background='#060708';
   const category={one:'light on one side',both:'light on both sides',dark:'darkness'};
+  const brief={one:'One side',both:'Both sides',dark:'Dark'};
   let game,state,mark;
-  function start(){
+  function start(example=false){
     game=Pointing.make({start:0});
-    state=game.read();
     // A prepared opening, dealt anew with its own opaque aperture.
-    // The observer knows only the count row at the first footfall.
-    mark=77;
-    el('mark').value=mark;
+    mark=example?170:77;
+    if(example){
+      // Pay for the walk and post. There is no special reply or blade.
+      game.step();game.step();
+      game.ask(mark,{neighbours:true});
+      game.step();game.step();
+    }
     document.querySelector('input[name=description][value=shoulders]').checked=true;
     clearPrediction();
-    paint();
+    update();
   }
   function clearPrediction(){
+    el('manual').open=false;
     for(const input of document.querySelectorAll('input[name=prediction]'))input.checked=false;
   }
   function fit(){
@@ -96,30 +101,57 @@
     if(reply.kind==='which')return 'Which one? '+reply.matches+' marks fit your description.';
     return 'None fit your description.';
   }
+  function outcome(rules,observed){
+    const letter=rules.letter===observed,local=rules.local===observed;
+    if(letter&&local)return 'Both rules held.';
+    if(!letter&&!local)return 'Both rules missed.';
+    return letter?'Only the letter rule held.':'Only the count rule held.';
+  }
+  function compare(rules,observed){
+    const {letter,local,count}=rules;
+    function label(id,guess){
+      el(id).textContent=brief[guess];
+      if(observed){
+        const result=document.createElement('small');
+        result.textContent=guess===observed?'Held':'Missed';
+        el(id).append(result);
+      }
+    }
+    el('rule-title').textContent=observed?'Two guesses made at step '+state.prediction.age:
+      'Two guesses for mark '+mark+' on step '+(state.age+1);
+    el('from-letter').textContent=state.reply.sections.join(' and ')+
+      (letter==='one'?'. One side lit.':'. Both sides lit.');
+    el('from-count').textContent=count===0?'No arrivals. Assume it stays dark.':
+      count===1?'One arrival. Assume one again.':count+' arrivals. Assume they split.';
+    label('letter-guess',letter);
+    label('count-guess',local);
+  }
   function post(){
     const {stage,question,reply,prediction,check,backQuestion,backReply}=state;
     const ready=stage==='ready',borrowed=stage==='borrowed',checked=stage==='checked';
-    el('age').textContent='Footfall '+state.age;
+    el('age').textContent='Step '+state.age;
+    el('example').hidden=state.age!==0||!ready;
     el('custody').textContent={dido:'Dido has the aperture',away:'Awaiting a reply',toDido:'Aperture sent back',
       alice:stage==='fitted'?'Aperture fitted':'You have the aperture'}[state.custody];
     el('mark').value=mark;
-    el('reading-label').textContent='Your count at mark '+mark;
+    el('reading-label').textContent='Now at mark '+mark;
     el('selected-count').textContent=state.counts[mark];
     el('shoulders').textContent=state.counts[wrap(mark-1)]+' · '+state.counts[wrap(mark+1)];
     el('selected-note').textContent=ready?
       (state.age===0&&!state.record.length&&mark===77?'A prepared opening at mark 77. Choose what to send.':
-       state.counts[mark]?'Choose what to send about this mark.':'This mark is empty. Choose a lit one or take a footfall.'):
-      'You sent '+words(question)+' at footfall '+question.age+'.';
+       state.counts[mark]?'Choose what to send about this mark.':'This mark is empty. Choose a lit one or take a step.'):
+      'You sent '+words(question)+' at step '+question.age+'.';
     for(const id of ['mark','previous-mark','next-mark','lit-mark'])el(id).disabled=!ready;
     el('describe').hidden=!ready;el('predict').hidden=!borrowed;el('check').hidden=!checked;
+    el('rules').hidden=!(borrowed||checked&&check.rules);
     el('ask').disabled=!ready||!state.counts[mark];
     el('return').hidden=!(borrowed||checked);
     el('look-again').hidden=!checked;
-    el('step').textContent=stage==='fitted'?'Take the test':'One footfall';
+    el('step').textContent=borrowed||checked?'Wait one step':'Take one step';
     el('step').classList.toggle('primary',!ready&&!borrowed&&!checked);
     el('fit').disabled=!(borrowed&&document.querySelector('input[name=prediction]:checked'));
     el('post-label').textContent=ready?((backReply||reply?.kind==='which'||reply?.kind==='lost')?'Dido’s last reply':'Your envelope'):stage==='waiting'?'Letter away':
-      stage==='returning'?'Aperture away':stage==='waitingBack'?'Waiting for Dido':checked?'Your test at footfall '+check.age:stage==='fitted'?'Your test':'Dido’s reply';
+      stage==='returning'?'Aperture away':stage==='waitingBack'?'Waiting for Dido':checked?'Your test at step '+check.age:stage==='fitted'?'Your test':'Dido’s reply';
     const message=el('message'),detail=el('message-detail');
     message.classList.toggle('reply',!!reply&&stage!=='waiting'&&stage!=='returning'&&stage!=='waitingBack');
     if(stage==='waiting'){
@@ -127,16 +159,23 @@
       detail.textContent=state.age===question.age?'One step takes your letter to her. One more brings her answer.':'One more step brings her answer.';
     }else if(stage==='returning'){
       message.textContent='The aperture is on its way.';
-      detail.textContent=backQuestion?'You have sent your finding with the aperture and asked Dido to look again.':'Take one footfall to hand it back to Dido.';
+      detail.textContent=backQuestion?'You sent your finding with the aperture. Three steps bring her new reading.':'Take one step to hand it back to Dido.';
     }else if(stage==='waitingBack'){
       message.textContent='Waiting for her next look.';
       detail.textContent=state.age===backQuestion.age+1?'She can now fit the aperture to the mark she kept in her notebook.':'One more step brings her new reading.';
     }else if(stage==='fitted'){
       message.textContent='Your prediction is set.';
-      detail.textContent='You predict '+category[prediction.value]+'. Take one footfall to try the aperture at mark '+question.mark+'.';
+      detail.textContent='You predict '+category[prediction.value]+'. Take one step to try the aperture at mark '+question.mark+'.';
     }else if(borrowed){
-      message.textContent='I found one.';
-      detail.textContent='“I counted '+reply.sections.join(' and ')+'. Here, try my aperture.”';
+      message.textContent='“I counted '+reply.sections.join(' and ')+'.”';
+      detail.textContent='Dido found one match. Her aperture splits a mark in two. A zero means that side was dark.';
+      compare(Pointing.forecasts(reply.sections,state.counts[mark]));
+    }else if(checked&&check.rules){
+      message.textContent=brief[check.observed]+(check.observed==='dark'?'.':' lit.');
+      detail.textContent='At mark '+mark+' you counted '+check.sections.join(' and ')+'. '+outcome(check.rules,check.observed);
+      compare(check.rules,check.observed);
+      el('check-result').textContent='';
+      el('check-detail').textContent='Send the result back and Dido can try it at her mark.';
     }else if(checked){
       message.textContent=check.observed==='dark'?'The light has gone.':check.exact?'The section counts agree.':
         check.didoAgrees?'Same distinction, different counts.':'The sections differ.';
@@ -175,16 +214,20 @@
           text='Dido wrote “'+replyWords(event.reply)+'”';
           break;
         case 'predict':
-          text='I predicted '+category[event.prediction.value]+'.';
+          if(event.prediction.rules){
+            const {letter,local,count}=event.prediction.rules;
+            text='The letter rule predicted '+category[letter]+'. The count rule used '+count+' and predicted '+category[local]+'.';
+          }else text='I predicted '+category[event.prediction.value]+'.';
           break;
         case 'fit':
-          text='Fitted the borrowed aperture for my next footfall.';
+          text='Fitted the borrowed aperture for my next step.';
           break;
         case 'check':
           tested=true;
           if(event.check.observed==='dark')empty++;
-          text='I counted '+event.check.sections.join(' and ')+'. My prediction '+(event.check.agrees?'held':'missed')+
-            '. We lit '+(event.check.didoAgrees?'the same number of sides.':'different numbers of sides.');
+          text='I counted '+event.check.sections.join(' and ')+'. '+
+            (event.check.rules?outcome(event.check.rules,event.check.observed):'My prediction '+(event.check.agrees?'held.':'missed.'))+
+            ' We lit '+(event.check.didoAgrees?'the same number of sides.':'different numbers of sides.');
           break;
         case 'return':
           sent++;
@@ -203,12 +246,12 @@
       }
       if(text)items.push({text,age:event.age,type:event.type});
     }
-    el('costs').textContent=age+' footfalls · '+sent+' sent · '+received+' received · '+numbers+' numbers described';
+    el('costs').textContent=age+(age===1?' step':' steps')+' · '+sent+' sent · '+received+' received · '+numbers+' numbers described';
     el('opportunities').textContent=ambiguous+' ambiguous · '+lost+' no match · '+empty+' empty tests · '+unused+' unused loans';
     el('empty-notebook').hidden=items.length>0;
     list.replaceChildren(...items.reverse().map(item=>{
       const li=document.createElement('li'),time=document.createElement('time'),text=document.createElement('span');
-      time.textContent='Footfall '+item.age;text.textContent=item.text;
+      time.textContent='Step '+item.age;text.textContent=item.text;
       if(item.type==='reply'||item.type==='backReply')text.className='didoreply';
       li.append(time,text);return li;
     }));
@@ -236,7 +279,20 @@
     const neighbours=document.querySelector('input[name=description]:checked').value==='shoulders';
     if(game.ask(mark,{neighbours})){clearPrediction();update();el('step').focus({preventScroll:true})}
   };
-  el('step').onclick=()=>{game.step();update()};
+  function showPost(){
+    const panel=el('letter');
+    if(panel.getBoundingClientRect().top<0||panel.getBoundingClientRect().bottom>innerHeight)
+      panel.scrollIntoView({block:'start'});
+  }
+  el('step').onclick=()=>{
+    game.step();update();
+    if(state.stage==='borrowed'||state.stage==='checked')showPost();
+  };
+  el('test-rules').onclick=()=>{
+    if(game.predictWithRules()&&game.fit()){
+      game.step();update();showPost();
+    }
+  };
   for(const input of document.querySelectorAll('input[name=prediction]'))input.onchange=post;
   el('fit').onclick=()=>{
     const choice=document.querySelector('input[name=prediction]:checked');
@@ -244,9 +300,18 @@
   };
   el('return').onclick=()=>{if(game.returnSplitter()){update();el('step').focus({preventScroll:true})}};
   el('look-again').onclick=()=>{if(game.returnSplitter({question:true})){update();el('step').focus({preventScroll:true})}};
-  el('reset').onclick=start;
+  el('example').onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+    e.preventDefault();
+    history.replaceState(null,'','#letter');
+    start(true);showPost();
+  };
+  el('reset').onclick=()=>{
+    if(location.hash==='#letter')history.replaceState(null,'',location.href.split('#')[0]);
+    start();
+  };
   el('about').onclick=()=>help.showModal();
   help.querySelector('.close').onclick=()=>help.close();
   new ResizeObserver(draw).observe(canvas);
-  start();
+  start(location.hash==='#letter');
 })();

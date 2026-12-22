@@ -20,10 +20,11 @@
     <div class="intro">
       <h1>Which <em>one?</em></h1>
       <p>Dido walks one step ahead of you. Can you point out a light in her sky?</p>
+      <a class="sample" href="#letter" id="example">Start with a letter from Dido →</a>
     </div>
     <section class="instrument" aria-label="Alice's sky and correspondence">
       <div class="sky-panel">
-        <div class="bar"><span id="custody">Dido has the aperture</span><output id="age">Footfall 0</output></div>
+        <div class="bar"><span id="custody">Dido has the aperture</span><output id="age">Step 0</output></div>
         <canvas id="sky" tabindex="0" aria-label="Your local compass. Touch a direction, or use the arrow keys to move between marks. The radial stack counts arrivals."></canvas>
         <div class="dial">
           <label for="mark">Mark <input id="mark" type="number" min="0" max="255" step="1" value="0"></label>
@@ -33,7 +34,7 @@
           <span>Each stack counts arrivals.</span>
         </div>
       </div>
-      <div class="post-panel">
+      <div class="post-panel" id="letter">
         <section class="selection" aria-label="Selected mark">
           <div class="selection-main">
             <div><p class="eyebrow" id="reading-label">Your count</p><output id="selected-count">0</output></div>
@@ -50,21 +51,36 @@
             <label><input type="radio" name="description" value="shoulders"> Include both neighbours</label>
             <button id="ask" class="primary">Send description</button>
           </div>
+          <section id="rules" aria-labelledby="rule-title" hidden>
+            <h3 id="rule-title"></h3>
+            <div class="rule">
+              <div><strong>Copy Dido</strong><p id="from-letter"></p></div>
+              <output id="letter-guess"></output>
+            </div>
+            <div class="rule">
+              <div><strong>Use your count</strong><p id="from-count"></p></div>
+              <output id="count-guess"></output>
+            </div>
+          </section>
           <div id="predict" hidden>
-            <fieldset>
-              <legend>What will you see on your next step?</legend>
-              <label><input type="radio" name="prediction" value="one"> Light on one side</label>
-              <label><input type="radio" name="prediction" value="both"> Light on both sides</label>
-              <label><input type="radio" name="prediction" value="dark"> The light is gone</label>
-            </fieldset>
-            <button id="fit" class="primary" disabled>Fit the aperture</button>
+            <button id="test-rules" class="primary">Test both rules <span>+1 step</span></button>
+            <details id="manual">
+              <summary>Make my own prediction</summary>
+              <fieldset>
+                <legend>What will you see on the next step?</legend>
+                <label><input type="radio" name="prediction" value="one"> Light on one side</label>
+                <label><input type="radio" name="prediction" value="both"> Light on both sides</label>
+                <label><input type="radio" name="prediction" value="dark"> The light is gone</label>
+              </fieldset>
+              <button id="fit" class="primary" disabled>Fit the aperture</button>
+            </details>
           </div>
           <div id="check" hidden>
             <output id="check-result" role="status"></output>
             <p class="quiet" id="check-detail"></p>
           </div>
           <div class="post-actions">
-            <button id="step">One footfall</button>
+            <button id="step">Take one step</button>
             <button id="return" hidden>Return aperture</button>
             <button id="look-again" hidden>Ask her to look again</button>
           </div>
@@ -72,9 +88,9 @@
       </div>
     </section>
     <section class="notebook" aria-labelledby="notebook-title">
-      <div class="notebook-head"><h2 id="notebook-title">Your notebook</h2><output id="costs">0 envelopes · 0 footfalls</output></div>
+      <div class="notebook-head"><h2 id="notebook-title">Your notebook</h2><output id="costs">0 envelopes · 0 steps</output></div>
       <output id="opportunities" class="quiet"></output>
-      <p id="empty-notebook" class="quiet">Your descriptions, Dido’s replies and your predictions will appear here as you receive them.</p>
+      <p id="empty-notebook" class="quiet">Your descriptions, Dido’s replies and the predictions will appear here.</p>
       <ol id="entries" aria-label="Local notebook entries"></ol>
     </section>
   </main>
@@ -83,10 +99,12 @@
     <h2 id="help-title">Tell her what you see</h2>
     <p>You're Alice. Dido is close enough to pass you a letter. Each step brings you to the place she just left. Her compass cuts the sky a little differently from yours.</p>
     <p>Pick a mark on your ring. Each arrival puts down one pixel. White means several share it. You can send your count and the counts next door. Dido receives no mark number, left or right.</p>
-    <p>Take two steps. Your letter reaches Dido on the first. Her answer reaches you on the second. If several marks fit, she asks “Which one?” With just one match, she splits it, sends both counts in increasing order and lends you her aperture.</p>
-    <p>Both of you mount the same instrument. A hidden blade divides a mark at either one third or two thirds. Make a prediction, fit the aperture and take one step to test your mark. You can also wait before fitting it.</p>
+    <p>Choose <i>Take one step</i> twice. Your letter reaches Dido on the first step. Her answer reaches you on the second. If several marks fit, she asks “Which one?” With just one match, she splits it, sends both counts in increasing order and lends you her aperture.</p>
+    <p>A hidden blade divides a mark at one third or two thirds. Each side with at least one arrival lights up. If Dido writes “0 and 1”, one side lit for her. Will one light for you?</p>
+    <p><i>Test both rules</i> writes two guesses in the notebook, fits the aperture and takes one step. One rule copies how many sides lit for Dido. The other uses your count now. It guesses dark for zero, one side for one, both sides for two or more. Several arrivals could all land on the same side.</p>
+    <p>Both guesses face the same reading at your original mark. Either can fail. Choose <i>Wait one step</i> to change the time of the test, or <i>Make my own prediction</i> to try another idea.</p>
     <p>Send the aperture home. If you choose <i>Ask her to look again</i>, your finding goes with it. Take three steps to hear what happened at the mark she remembered.</p>
-    <p><i>New notebook</i> starts a fresh walk at the same opening with a newly drawn blade. Try the first question with only your count. On another walk, take two steps before asking about mark 170.</p>
+    <p><i>New notebook</i> starts at step 0 with a fresh blade. <i>Start with a letter from Dido</i> takes two steps, sends the count at 170 with both neighbours and walks two more steps for her reply.</p>
   </dialog>
   <script src="../ant-sky/road.js"></script>
   <script src="post.js"></script>

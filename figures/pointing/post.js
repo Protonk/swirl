@@ -9,6 +9,12 @@ const Pointing=(AntSky=>{
   const occupancy=([a,b])=>a&&b?'both':a||b?'one':'dark';
   const clone=value=>JSON.parse(JSON.stringify(value));
 
+  // Browser counterparts of pointing_forecast and pointing_count_forecast.
+  // These take only what Alice has on the page before she fits the blade.
+  function forecasts(sections,count){
+    return {letter:occupancy(sections),local:count===0?'dark':count===1?'one':'both',count};
+  }
+
   // q = 64*side/r in Alice's mark units. Her slot is floor(q+1/2).
   // Dido's reflected compass reads -q+37+1/4. A tie goes to the
   // next mark in either local positive direction.
@@ -106,6 +112,12 @@ const Pointing=(AntSky=>{
       write('predict',{prediction});
       return true;
     }
+    function predictWithRules(){
+      if(stage!=='borrowed'||prediction)return false;
+      prediction={rules:forecasts(reply.sections,row[question.mark]),age};
+      write('predict',{prediction});
+      return true;
+    }
     function fit(){
       if(stage!=='borrowed'||owner!=='alice'||!prediction)return false;
       stage='fitted';
@@ -115,10 +127,11 @@ const Pointing=(AntSky=>{
     function test(){
       const sections=measure(place.alice,false,question.mark,splitter);
       const observed=occupancy(sections);
-      check={mark:question.mark,age,sections,predicted:prediction.value,observed,
-        agrees:prediction.value===observed,
+      check={mark:question.mark,age,sections,observed,
         exact:samePair(sortPair(...sections),reply.sections),
         didoAgrees:occupancy(reply.sections)===observed};
+      if(prediction.rules)check.rules=prediction.rules;
+      else Object.assign(check,{predicted:prediction.value,agrees:prediction.value===observed});
       stage='checked';
       write('check',{check});
     }
@@ -190,8 +203,8 @@ const Pointing=(AntSky=>{
       const custody=stage==='waiting'?'away':stage==='returning'?'toDido':owner;
       return clone({age,counts:Array.from(row),stage,custody,question,reply,prediction,check,backQuestion,backReply,record});
     }
-    return {ask,step,predict,fit,returnSplitter,read};
+    return {ask,step,predict,predictWithRules,fit,returnSplitter,read};
   }
-  return {make,marks};
+  return {make,marks,forecasts};
 })(typeof module==='undefined'?AntSky:require('../ant-sky/road.js'));
 if(typeof module!=='undefined')module.exports=Pointing;
