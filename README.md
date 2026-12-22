@@ -1,5 +1,7 @@
 # Swirl
 
+[**Swirl for those busy doing other things**](https://protonk.github.io/swirl/busy/) · [A move on paper](notes/BUSY.md) · [Steer a game without taking a turn](welcome/STEER.md)
+
 **A game for two players.**
 
 Take two slips of paper. You write `(3, 5)`. I write `(5, 3)`. Keep the left and right places in order. On your own slip, replace the smaller number by the sum. Say the number you write. If the numbers agree, there is no move.
@@ -41,7 +43,7 @@ We've been deciding when to put our slips together.
 
 [How far is a light?](https://protonk.github.io/swirl/wells/) · Can a reply from forty contacts away arrive before one from twenty-five? Choose **Echo** in Freehand to try your own numbers.
 
-[Which one?](https://protonk.github.io/swirl/pointing/) · Dido walks one place ahead of you. Can you show her a light? Can she show you something you missed?
+[Which one?](https://protonk.github.io/swirl/pointing/) · Dido walks one place ahead of you. Can you show her a light? [Start with her letter and let two rules play.](https://protonk.github.io/swirl/pointing/#letter)
 
 ## Explore
 

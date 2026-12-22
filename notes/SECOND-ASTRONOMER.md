@@ -7,6 +7,11 @@ place from which Dido wrote her last letter.
 
 What is still out of reach?
 
+You can [take the players' parts](../welcome/STEER.md#for-the-next-players)
+for this whole investigation. Bring back one exchange the two walkers
+could actually carry out, the assumption that makes it possible and
+one change you'd try next. Let one walker try to find a flaw.
+
 [Take Alice's turn.](https://protonk.github.io/swirl/pointing/) Leave the
 compass at 77. Two messages arrive there, three just to either side.
 You may tell Dido just the two, or send all three counts, putting the

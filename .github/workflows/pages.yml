@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'figures/busy/**'
+      - 'tests/test_busy.py'
       - 'figures/after-you/**'
       - 'figures/ant-sky/**'
       - 'figures/wells/**'
@@ -47,6 +49,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Replay the two slips and their saved positions
+        run: |
+          python3 -m unittest -v tests.test_busy
+          node figures/busy/check.cjs
+          node --check figures/busy/watch.js
       - name: Check and publish After you
         run: |
           python3 -m unittest -v tests.test_after_you

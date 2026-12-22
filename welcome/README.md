@@ -1,5 +1,7 @@
 # Take the next deal
 
+You can [watch the arithmetic one move at a time](https://protonk.github.io/swirl/busy/) or [steer a game without taking a turn](STEER.md).
+
 Alice covers the cards. At every knock she slides one card past its predecessor. The lamp lights if the colours differ. You are Dido. You get
 
 ~~~text

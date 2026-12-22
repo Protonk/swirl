@@ -8,6 +8,7 @@ Choose something to take away. Each row gives a game and somewhere to look under
 
 | Game | What to try | Under the cover |
 | --- | --- | --- |
+| [Swirl for those busy doing other things](https://protonk.github.io/swirl/busy/) | Turn a slip over. The calls stay the same. What happens to the join? | [Worked moves](BUSY.md) · [Change one thing](../welcome/STEER.md) |
 | [After you](../figures/after-you/index.html) | Write a letter. Move both slips after folding them. | [Where the words went](AFTER-YOU.md) |
 | [Come at eight](../figures/meetings.html) | Make a table for the next pair. Read the number that reaches 456. | [What survives a meeting?](MEETINGS.md) and [a receiver for longer journeys](MEETINGS-READER.md) |
 | [Ask me tomorrow](TOMORROW.md) | Take the tables away. Can word 21 tell you whether there was a table at 20? | [Make a working table from twelve identical slips](TOMORROW.md#twelve-identical-slips) |

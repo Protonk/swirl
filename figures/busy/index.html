@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f3f0e7">
+  <meta name="description" content="Two slips, two numbers, one small game. Make a move, join the slips, and see what changes.">
+  <title>Swirl for those busy doing other things</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="busy.css">
+</head>
+<body>
+  <header class="masthead">
+    <a href="../" class="back">← Swirl</a>
+    <span>Leave the paper open. Come back whenever you like.</span>
+    <button id="copy">Copy this paper</button>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Swirl <em>for those busy<br class="desktop-break"> doing other things.</em></h1>
+      <p>Pick a slip. Add its two numbers. Write the sum over the smaller one. Leave the other in place. Say what you wrote. When the numbers agree, the slip rests.</p>
+    </div>
+    <section class="desk" aria-label="The two slips">
+      <article class="slip you" aria-labelledby="your-title">
+        <div class="slip-title"><h2 id="your-title">Your slip</h2><span id="your-words"></span></div>
+        <div class="paper-rows" id="your-paper"></div>
+        <button class="move" id="move-you">Make one move on yours</button>
+      </article>
+      <article class="slip me" aria-labelledby="my-title">
+        <div class="slip-title"><h2 id="my-title">My slip</h2><span id="my-words"></span></div>
+        <div class="paper-rows" id="my-paper"></div>
+        <button class="move" id="move-me">Make one move on mine</button>
+      </article>
+    </section>
+    <div class="quick-join" role="status" aria-label="Current comparison">
+      <div><span>Join now</span><output id="quick-now"></output></div>
+      <div><span>Wait one move</span><output id="quick-later"></output></div>
+    </div>
+    <div class="transport" aria-label="Change the paper">
+      <button id="example" class="primary">Show one move each</button>
+      <button id="undo">↶ Undo</button>
+      <button id="redo">Redo ↷</button>
+      <button id="rewind">Start at the beginning</button>
+      <button id="flip">Turn my slip over</button>
+      <output id="history" aria-live="off"></output>
+    </div>
+    <section class="join-section" aria-labelledby="join-title">
+      <div class="section-head">
+        <h2 id="join-title">Now join the slips.</h2>
+        <p>Add left to left, right to right. Timing changes the sum.</p>
+      </div>
+      <div class="comparison">
+        <article class="receipt" aria-labelledby="now-title">
+          <h3 id="now-title">Join these</h3>
+          <p class="receipt-note">As they are on the paper above.</p>
+          <div id="join-now"></div>
+        </article>
+        <article class="receipt later" aria-labelledby="later-title">
+          <h3 id="later-title">Wait one more move</h3>
+          <div class="wait-choice" role="group" aria-label="Whose extra move">
+            <span>Move</span>
+            <button data-wait="you" aria-pressed="true">Your slip</button>
+            <button data-wait="me" aria-pressed="false">My slip</button>
+          </div>
+          <p class="receipt-note" id="extra"></p>
+          <div id="join-later"></div>
+        </article>
+      </div>
+    </section>
+    <section class="bridge" aria-labelledby="bridge-title">
+      <h2 id="bridge-title">What does a word tell us?</h2>
+      <div>
+        <p id="bridge-note"></p>
+        <p>In the next game, Dido sends you two counts. Choose <b>Test both rules</b> to see how well two guesses predict your next look at the sky.</p>
+        <a href="../pointing/index.html#letter">Which one? Read Dido’s letter <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    <p class="small">This short paper allows three moves on each slip, with one further move in the comparison. Its address keeps your place and your undo record.</p>
+    <nav aria-label="Further reading">
+      <a href="https://github.com/Protonk/swirl/blob/main/notes/BUSY.md">Read the worked moves</a>
+      <a href="https://github.com/Protonk/swirl/blob/main/welcome/STEER.md">Steer a game without taking a turn</a>
+    </nav>
+  </main>
+  <script src="paper.js"></script>
+  <script src="watch.js"></script>
+</body>
+</html>

@@ -4,6 +4,12 @@ From the root, `python3 experiments.py` plays the games and `python3 -m unittest
 
 After moving a page, run `python3 -m unittest -v tests.test_links`. The [link check](test_links.py) follows paths in Markdown, HTML and player templates, including Swirl’s Pages addresses and links to files on `main`. It checks Markdown headings and uses the reading room’s manifest for optional PDFs. It works offline.
 
+## The two slips
+
+For [Swirl for those busy doing other things](../notes/BUSY.md), rebuild the single file with `python3 figures/busy/pack.py`. Run `python3 -m unittest -v tests.test_busy` to compare the edition and replay the examples with the original game. Run `node figures/busy/check.cjs` for all interleavings through three moves per slip, with either no turn or one turn in each possible position, and each choice of who moves again. The check tries every undo position in those 896 histories.
+
+With Playwright and Chromium, `node figures/busy/browser.cjs` checks the saved papers, small and large screens and the walk through to Dido's letter. Append `--live` to check the published pages.
+
 ## After you
 
 Run `python3 -m swirl` for the [two-player game](../notes/AFTER-YOU.md) and `python3 -m unittest -v tests.test_after_you` for the [checks](test_after_you.py). Try every spaced spelling through 16 moves, every pair of words through four bits with zero to eight further moves each, and a second letter after the first. The [printer](../swirl/letterpress.py) builds the offline edition with `python3 -m swirl.letterpress`.

@@ -8,6 +8,7 @@ Each player in this table runs on its own. Keep the checkout if you want the lin
 
 | Player | How it was made |
 | --- | --- |
+| [Swirl for those busy doing other things](../site/busy/index.html) | [Open the paper](https://protonk.github.io/swirl/busy/) · [One move](../notes/BUSY.md) · [Printer](busy/pack.py) |
 | [After you](after-you/index.html) | [Play together](https://protonk.github.io/swirl/after-you/) · [Two slips](../notes/AFTER-YOU.md) · [Printer](../swirl/letterpress.py) |
 | [Come at eight](meetings.html) | [Meetings](../notes/MEETINGS.md) · [Receiver](../notes/MEETINGS-READER.md) |
 | [Openwork](openwork/index.html) | [How the floor was laid](openwork/README.md) · [Recorder](../swirl/openwork.py) |
