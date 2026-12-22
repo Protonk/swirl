@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4f1e8">
+  <meta name="description" content="Take 5 + 8. Did we pass nine on the way? Join the slips, give the pair one move, and listen from the other end.">
+  <title>Did we pass nine? · Swirl</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="nine.css">
+</head>
+<body>
+  <header>
+    <a class="home" href="https://protonk.github.io/swirl/" aria-label="Swirl home">
+      <svg viewBox="0 0 32 32" width="33" height="33" aria-hidden="true"><path d="M16 3 2 27h28Z M9 15h14L16 27Z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/><circle fill="#be462d" cx="23" cy="22.5" r="4.5"/></svg>
+      <i>Swirl</i></a>
+    <button id="guide">How to play</button>
+    <button class="plain" id="copy"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5" fill="none"><rect x="6" y="6" width="11" height="12" rx="1.6"/><path d="M3 14H2V2h11v1.5"/></svg><span>Copy link</span></button>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Did we pass <i>nine?</i></h1>
+      <p>Take 5 + 8 = 13. Join 5, 4 and 4 in two different orders. Can someone who missed the joins tell which came first?</p>
+    </div>
+    <nav aria-label="Experiments">
+      <a href="#join"><span>01</span>Two joins</a>
+      <a href="#rival"><span>02</span>Fool the listener</a>
+      <a href="#spare/same"><span>03</span>Say nine</a>
+      <a href="#hand"><span>04</span>Your hand</a>
+    </nav>
+    <section id="game" aria-label="Compare two preparations">
+      <div class="task">
+        <div id="prompt"></div>
+        <div id="action"></div>
+      </div>
+      <div id="desks"></div>
+      <div class="observation">
+        <p id="result" role="status"></p>
+        <div id="next"></div>
+      </div>
+      <details id="gap">
+        <summary>Could anyone actually say nine?</summary>
+        <p>Every slip starts with a total of seven. Move one and it writes seven and keeps at least four. That makes at least eleven. Join any two and you get at least fourteen. The totals can only grow.</p>
+        <p>So even with a whole drawer of sevens, you can write nine in one column and still never <em>say</em> nine. What if we lend you a slip that can’t move?</p>
+        <a class="forward" href="#spare/same">Try (1, 1) →</a>
+      </details>
+    </section>
+    <section id="bench" aria-label="Your hand" hidden></section>
+    <section class="listen">
+      <svg class="sound" aria-hidden="true" width="56" height="46" viewBox="0 0 56 46" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 21v4m7-10v16m7-23v30m7-33v36m7-29v22m7-16v10m7-16v22m7-14v6"/></svg>
+      <div><h2>Take a turn by ear.</h2><p>One covered slip. You get to hear two words.</p></div>
+      <button class="plain" id="blind">Deal me a slip <span aria-hidden="true">↗</span></button>
+    </section>
+    <footer>
+      <a href="https://github.com/Protonk/swirl/blob/main/notes/NINE.md">Read the notebook ↗</a>
+      <a href="https://github.com/Protonk/swirl/blob/main/formal/Swirl/Nine.lean">Check the proof ↗</a>
+      <a href="https://protonk.github.io/swirl/busy/">Start with two slips →</a>
+    </footer>
+    <noscript>Enable JavaScript to play the paper. The notebook also works without it.</noscript>
+  </main>
+  <dialog id="rules" aria-labelledby="rules-title">
+    <p class="kicker">Swirl · Rules of the paper</p>
+    <h2 id="rules-title">Two things you can do.</h2>
+    <p><strong>Join.</strong> Spend two slips. Add left to left, right to right. Nobody says a word.</p>
+    <p><strong>Move.</strong> Replace the smaller entry with the sum of the two. Say the number you wrote. If they agree, the slip rests.</p>
+    <p>On the first three pages you see the maker at work. Each paper is a separate run. A listener gets one covered slip from that run and hears only their own moves on it. The listener can keep the first word to compare with the next.</p>
+    <p><strong>Your hand</strong> starts with three separate slips. Select one to move or two to join. A link to your hand replays the whole preparation. For a blind deal, choose <strong>Deal me a slip</strong>.</p>
+    <p>We supply the hands, the meetings and the means of hearing. No table, ruler or clock intervenes. Replaying or sharing a paper is for the experimenter.</p>
+    <form method="dialog"><button class="primary">Back to the paper</button></form>
+  </dialog>
+  <dialog id="ear" aria-label="Listen to one hand"></dialog>
+  <dialog id="address" aria-label="Copy the address">
+    <h2>Share the paper.</h2>
+    <p>Copy this address to replay the preparation. Anyone with the link can see the maker’s choices.</p>
+    <input readonly aria-label="Link to the experiment" id="link">
+    <form method="dialog"><button class="primary">Close</button></form>
+  </dialog>
+  <script src="../../site/slips.js"></script>
+  <script src="paper.js"></script>
+  <script src="ear.js"></script>
+  <script src="bench.js"></script>
+  <script src="watch.js"></script>
+</body>
+</html>

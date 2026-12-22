@@ -75,8 +75,11 @@ jobs:
           persist-credentials: false
       - name: Make both joins and let the listener try the spare
         run: |
-          python3 -m unittest -v tests.test_nine tests.test_nine_spare tests.test_nine_listener
+          python3 -m unittest -v tests.test_nine tests.test_nine_spare tests.test_nine_listener tests.test_nine_edition
           node figures/nine/check.cjs
+          node figures/nine/bench.cjs
+          node figures/nine/ear.cjs
+          node --check figures/nine/watch.js
       - name: Replay the two slips and their saved positions
         run: |
           python3 -m unittest -v tests.test_busy

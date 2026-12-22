@@ -23,6 +23,8 @@ Now let me start with one more slip, `(1, 1)`. It can't make a single move. I jo
 
 [Play together](https://protonk.github.io/swirl/after-you/) · [Try it on paper](notes/AFTER-YOU.md) · [Take the next deal](welcome/README.md)
 
+**Take 5 + 8 = 13. [Did we pass nine?](https://protonk.github.io/swirl/nine/)** Try two ways of making thirteen, or [listen to one covered slip](https://protonk.github.io/swirl/nine/#listen).
+
 We've been deciding when to put our slips together.
 
 **Can we make the appointment out of arithmetic too?**

@@ -14,6 +14,7 @@ After editing an exported definition in `formal/Swirl/`, regenerate the two modu
 python3 formal/check.py --write
 python3 -m swirl.letterpress
 python3 figures/busy/pack.py
+python3 figures/nine/pack.py
 python3 figures/ant-sky/pack.py
 python3 figures/eclipse/pack.py
 python3 figures/wells/pack.py
@@ -24,13 +25,18 @@ python3 figures/wells/pack.py
 Run `python3 -m swirl.nine` for the two orders of joining, a paid second
 trio, and a quiet spare. Run `python3 notes/nine/listener.py` for
 [the opponent and the fresh helper](../notes/nine/README.md).
-The three suites `python3 -m unittest -v tests.test_nine tests.test_nine_spare tests.test_nine_listener`
-cover the original paper, all six sevens, both orders and the
+Run `python3 -m unittest -v tests.test_nine tests.test_nine_spare tests.test_nine_listener tests.test_nine_edition`
+to check the original paper, the portable edition, all six sevens, both orders and the
 [listener's limits](../notes/nine/penny.md). Run `node figures/nine/check.cjs`
 to replay Python against the browser operations, including all 269 legal
 sequences of one to three actions on the original trio with both pick
 orders for a join. The [Lean replay](../formal/README.md) also checks
 deliveries in both languages.
+
+Run `node figures/nine/bench.cjs` for the workbench and its links, and
+`node figures/nine/ear.cjs` for all twelve covered deals. With Playwright
+and Chromium, `node figures/nine/browser.cjs` plays the single-file copy.
+Append `--live` to compare and play the published page.
 
 ## The two slips
 

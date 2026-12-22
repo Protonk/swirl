@@ -1,5 +1,7 @@
 # Did we pass nine?
 
+[Play the paper](https://protonk.github.io/swirl/nine/) · [Make your own hand](https://protonk.github.io/swirl/nine/#hand) · [Take a blind deal](https://protonk.github.io/swirl/nine/#listen)
+
 Take 5 + 8. We know what to write at the end. Did we pass nine on the way?
 
 Put the numbers 5, 4 and 4 down the left sides of three slips. Join
@@ -78,7 +80,7 @@ product, so keeping it untouched also rules out sounding it directly.
 
 ## What could fool us?
 
-[The listener's objection](nine/README.md) gives the stranger a thirty
+[The listener's objection](nine/README.md) gives the stranger [a thirty](https://protonk.github.io/swirl/nine/#rival/early)
 without ever having written a nine. The same three slips suffice if
 the two travellers move separately before the first join.
 
@@ -129,3 +131,15 @@ the runs apart.
 [Let somebody say nine](nine/penny.md). With any number of the original
 sevens, no move can ever say nine. What could a single slip at rest
 possibly do about that?
+
+Try [both orders on the same traveller](https://protonk.github.io/swirl/nine/#spare/same).
+Then [change one traveller](https://protonk.github.io/swirl/nine/#spare/twice)
+and hear fourteen on both hands. What would you have to promise
+before somebody could trust the second word?
+
+The [workbench](https://protonk.github.io/swirl/nine/#hand/s) holds up to
+24 actions. Its links include the choices the maker made. A blind deal
+starts a new preparation each time, with no record of it in the address.
+The optional help tries both orders on all six sevens and keeps those
+consistent with the words received so far. That calculation and the
+written record are supplied to the player.
