@@ -82,6 +82,15 @@ for whether the larger entries meet. [The curve, the interpretation
 of half height and the lower bound](../notes/return-road/agnesi.md)
 are arguments on paper.
 
+[Occasion](Swirl/Occasion.lean) checks the two arrivals at an uncut
+table. [Late](Swirl/Late.lean) lets an observer miss any finite number
+of calls after the common join. [Quiet](Swirl/Quiet.lean) allows
+independent travel before it too. [Interleave](Swirl/Interleave.lean)
+proves there will still be two moves available, for every choice of
+three finite road lengths. [The experiment](../notes/occasion/README.md)
+supplies the inlets, the exclusive handoff and the reader. No theorem
+promises a traveller will arrive.
+
 ## From a definition to a playable move
 
 From the repository root run `python3 formal/check.py` with Lake, Node

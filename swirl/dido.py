@@ -8,6 +8,29 @@ from statistics import pvariance
 from typing import NamedTuple, Optional, Tuple
 
 
+def quiet_agreement(readings):
+    """Two consecutive calls in hand. Each gives (even, multiple of three)."""
+    if len(readings) > 2:
+        raise ValueError("Start a fresh pair.")
+    if len(readings) < 2:
+        return None
+    (even, triple), (also_even, also_triple) = readings
+    return (even and also_even) or (triple and also_triple)
+
+
+def late_agreement(bits):
+    """Compare the two private calls from the parity of two moves in hand.
+
+    The listener takes custody of the common delivery from the two
+    (1,5) fittings. No intervening move or join between her readings.
+    """
+    if len(bits) > 2 or any(bit not in (0, 1) for bit in bits):
+        raise ValueError("Supply at most two parity readings.")
+    if 1 in bits:
+        return False
+    return True if len(bits) == 2 else None
+
+
 def returned_reversed(words, *, matched):
     """Read the sendoff and two calls after the return join.
 

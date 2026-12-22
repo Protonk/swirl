@@ -67,6 +67,10 @@ With Playwright and Chromium, `node figures/return-road/browser.cjs` tests the
 covered hands, two letters, both hoop sizes, all three stack orders and an earlier visitor.
 Append `--live` to compare and play the published edition.
 
+Run `python3 -m unittest tests.test_occasion tests.test_occasion_tables` to check
+[the four arrivals](../notes/occasion/README.md), including missing helpers,
+a contested seat, a moved fitting and an interrupted listener.
+
 For [the Witch of Agnesi](../notes/return-road/agnesi.md) use
 `python3 -m unittest tests.test_agnesi` and `node figures/return-road/agnesi.cjs`.
 These cover every ordered pair of positive unequal slips with entries through 8.
