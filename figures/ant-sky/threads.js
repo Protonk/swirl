@@ -5,11 +5,10 @@ const Threads=(()=>{
 
   // Every stride d denotes the same four companions as the eye advances.
   // Keep the fraction within the detector, before the six-column print.
-  function receive(source,print){
-    const width=source?.width??N, observe=source?.look??look;
+  function receive(){
     function read(k){
-      const bearings=new Float64Array(width),marks=new Uint16Array(width);
-      const counts=observe(k,(s,d,side,r)=>{
+      const bearings=new Float64Array(N),marks=new Uint16Array(N);
+      const counts=look(k,(s,d,side,r)=>{
         marks[d]=s+1;
         bearings[d]=(((B/2)*side+r)%(2*r))/(2*r);
       });
@@ -22,20 +21,17 @@ const Threads=(()=>{
       const {marks,bearings,counts}=now;
       const buckets=new Array(B);
       rows.push(counts);
-      // A new call can replace both the emitters and the road pairing.
-      const left=!source||source.connects((k-1)&M,k);
-      const right=!source||source.connects(k,(k+1)&M);
-      for(let d=1;d<width;d++) {
+      for(let d=1;d<N;d++) {
         if(!marks[d])continue;
         const s=marks[d]-1,p=bearings[d];
-        const joinL=left&&prev.marks[d]===s+1,joinR=right&&next.marks[d]===s+1;
+        const joinL=prev.marks[d]===s+1,joinR=next.marks[d]===s+1;
         totals.arrivals++;if(joinR)totals.links++;if(!joinL&&!joinR)totals.alone++;
         if(!buckets[s])buckets[s]=[];
         // Each stop owns one step of ink. Meet the next stop at the
         // midpoint. If the delivery breaks, end at our own bearing.
         buckets[s].push(joinL?(p+prev.bearings[d])*.5:p,p,joinR?(p+next.bearings[d])*.5:p);
       }
-      if(print) print(k,buckets); else paths.push(buckets);
+      paths.push(buckets);
       prev=now;now=next;
     }
     return {paths,rows,totals};
@@ -64,33 +60,34 @@ const Threads=(()=>{
   }
   // Cut at pixel centres. The full lap has an even number of scanlines,
   // so the second half begins exactly halfway down the stored picture.
-  function geometry(w,h){
+  function geometry(w,h,marks=B,height){
     const span0=Math.min(700,Math.round(245+245*h/w));
-    const height=Math.max(N,2*Math.round(.5*h*N/span0));
+    height??=Math.max(N,2*Math.round(.5*h*N/span0));
     const pitch=height/N;
-    const x=Int32Array.from({length:B+1},(_,s)=>Math.ceil(s*w/B-.5));
+    const x=Int32Array.from({length:marks+1},(_,s)=>Math.ceil(s*w/marks-.5));
     const y=Int32Array.from({length:N+1},(_,k)=>Math.ceil(k*pitch-.5));
     const owner=new Uint16Array(height);
     for(let k=0;k<N;k++)owner.fill(k,y[k],y[k+1]);
     // The picture moves down the screen. k increases *up* the picture.
     function row(first,j){return (first+h-1-j)%height}
+    function column(point){return Math.min(w-1,Math.max(0,Math.floor(point.x*w)))}
     function pick(first,point){
       const j=Math.min(h-1,Math.max(0,Math.floor(point.y*h)));
-      const i=Math.min(w-1,Math.max(0,Math.floor(point.x*w)));
-      return {k:owner[row(first,j)],s:Math.floor((i+.5)*B/w),j};
+      const i=column(point);
+      return {k:owner[row(first,j)],s:Math.floor((i+.5)*marks/w),j};
     }
     // Adjacent marks and eyes can differ by a pixel in width or height.
     // Step in the walk, then centre the pointer on the chosen mark or eye.
     function shift(first,point,dx,dy){
       const {k,s,j}=pick(first,point);
-      if(dx)point.x=(Math.max(0,Math.min(B-1,s+dx))+.5)/B;
+      if(dx)point.x=(Math.max(0,Math.min(marks-1,s+dx))+.5)/marks;
       if(dy){
         const next=(k-dy)&M;
         const mid=(y[next]+y[next+1])/2+Math.floor((k-dy)/N)*height;
         point.y=Math.max(0,Math.min(1,(j+row(first,j)+1-mid)/h));
       }
     }
-    return {w,h,height,pitch,x,y,owner,row,pick,shift};
+    return {w,h,marks,height,pitch,x,y,owner,row,column,pick,shift};
   }
   const shade=n=>Math.round(255*Math.sqrt(n/(24+n)));
   // With local pixels, stop splitting when one stroke remains.
@@ -127,9 +124,9 @@ const Threads=(()=>{
         else film.fill(colour,start+x0,start+x1);
       }
     }
-    function print(row,slots){
-      k=row;
+    for(k=0;k<N;k++){
       b=y[k];H=y[k+1]-b;
+      const slots=book.paths[k];
       for(s=0;s<B;s++){
         ink=slots[s];if(!ink)continue;
         l=x[s];W=x[s+1]-l;
@@ -137,10 +134,6 @@ const Threads=(()=>{
         tile(0,W,0,H);
       }
     }
-    // Freehand can send thousands of slips. Keep only three rows of
-    // tracks while printing, and retain the 256 counts per reading.
-    if(book.source)book.rows=receive(book.source,print).rows;
-    else book.paths.forEach((slots,i)=>print(i,slots));
     return film;
   }
   return {receive,geometry,expose,shade};

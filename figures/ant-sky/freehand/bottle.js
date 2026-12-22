@@ -61,9 +61,24 @@ const Bottle=((paper,scale,eye)=>{
     return {positions,peg,slips};
   }
 
+  const stride=128;
+  // At a corner use the side she is about to walk. Left is inward.
+  // Make all four axes from the same tangent so the 45° cuts agree.
+  const tangents=[[1,0],[.5,root3/2],[-.5,root3/2],[-1,0],[-.5,-root3/2],[.5,-root3/2]];
+  function axis(k,view){
+    const [a,b]=tangents[Math.floor(k/stride+.5)%6];
+    switch(view){
+      case 'ahead':return [a,b];
+      case 'inward':return [-b,a];
+      case 'outward':return [b,-a];
+      case 'behind':return [-a,-b];
+      default:return null;
+    }
+  }
+  const marks=view=>axis(0,view)?eye.directions/4:eye.directions;
+
   // A finite exposure always starts at the cut in the link. Once a queue
   // empties the ant keeps walking past the last guests. Never invent a call.
-  const stride=128;
   function record(field){
     const lamps=field.queue.length+field.tables.filter(t=>t.guest).length;
     let rings=8;
@@ -82,25 +97,37 @@ const Bottle=((paper,scale,eye)=>{
       field=next.field; word=next.word; calls++;
     }
     const frame=k=>frames[Math.floor(k/stride)];
-    function look(k,report){
+    function look(k,report,view){
       const [x,y]=point(origin,k/stride+.5,1/8);
       const {positions}=frame(k);
-      const row=new Uint16Array(eye.directions);
+      const aim=axis(k,view);
+      const row=new Uint16Array(aim?eye.directions/4:eye.directions);
       for(let d=0;d<positions.length;d++){
         const dx=positions[d][0]-x,dy=positions[d][1]-y;
-        const r=Math.abs(dx)+Math.abs(dy);
-        if(!r)continue;
-        const side=dx<0?2*r-dy:dy<0?4*r+dy:dy;
-        const slot=eye.bearing(side,r);
+        let slot,offset;
+        if(aim){
+          // A flat screen one unit ahead spans [-1,1). Test the cut
+          // before division, even for a ray exactly on a shared edge.
+          const depth=dx*aim[0]+dy*aim[1],across=dy*aim[0]-dx*aim[1];
+          if(across < -depth || across >= depth)continue;
+          const p=(1+across/depth)*row.length/2;
+          slot=Math.min(row.length-1,Math.floor(p));
+          offset=p-slot;
+        }else{
+          const r=Math.abs(dx)+Math.abs(dy);
+          if(!r)continue;
+          const side=dx<0?2*r-dy:dy<0?4*r+dy:dy;
+          slot=eye.bearing(side,r);
+          offset=((2*side*(eye.directions/4)+r)/(2*r))%1;
+        }
         row[slot]++;
-        if(report)report(slot,d+1,side,r,Math.sqrt(dx*dx+dy*dy));
+        if(report)report(slot,d+1,offset);
       }
       return row;
     }
-    return {look,frame,rings,lamps,stride,width:frames[0].positions.length+1,
-      connects:(a,b)=>a<b && frame(a)===frame(b)};
+    return {look,frame,rings,stride};
   }
-  return {walks,unfold,cross,point,install,record};
+  return {walks,unfold,cross,point,install,record,marks};
 })(...(typeof module==='undefined'?[Paper,Scale,AntSky]:
   [require('../../../site/freehand/field.js'),require('../../../site/freehand/ruler.js'),require('../road.js')]));
 if(typeof module!=='undefined')module.exports=Bottle;

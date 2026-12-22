@@ -4,6 +4,31 @@ const SkyPaper=(()=>{
   'use strict';
   const el=id=>document.getElementById(id);
   const dialog=el('paper'),input=el('address'),message=dialog.querySelector('.message');
+  const directions=[...document.querySelectorAll('[data-view]')];
+  let aim='all';
+  function select(view){
+    aim=directions.some(b=>b.dataset.view===view)?view:'all';
+    for(const b of directions)b.setAttribute('aria-pressed',b.dataset.view===aim);
+    el('example').href=SkyLink.sky(location.href,'#1/13.500/5.3.400,3.5.600/6,1',aim);
+  }
+  // Share the starting eye if the sender picked one. Turning the camera
+  // leaves both the current reading and the Freehand fragment alone.
+  function link(hash,local=false){
+    const params=new URLSearchParams(location.search);
+    const ant=Number(params.get('ant'));
+    return SkyLink.sky(location.href,hash,aim,{
+      ant:params.has('ant')&&Number.isInteger(ant)?ant:null,
+      motion:local&&params.get('motion')==='on'
+    });
+  }
+  function steer(turn){
+    for(const b of directions)b.onclick=()=>{
+      const hash=SkyLink.read(location.href);
+      select(b.dataset.view);
+      turn(aim);
+      history.replaceState(null,'',link(hash,true));
+    };
+  }
   function parse(hash){
     const {field}=Paper.unpack(hash);
     if(!field.queue.length&&!field.tables.some(t=>t.guest))
@@ -21,7 +46,7 @@ const SkyPaper=(()=>{
     const original=new URL(location.href);
     original.search=original.hash='';
     el('original').href=original.href;
-    el('example').href=SkyLink.sky(original,'#1/13.500/5.3.400,3.5.600/6,1');
+    select(new URLSearchParams(location.search).get('view'));
     el('import').onclick=()=>open();
     dialog.querySelector('.close').onclick=()=>dialog.close();
     dialog.querySelector('form').onsubmit=e=>{
@@ -30,7 +55,7 @@ const SkyPaper=(()=>{
       try{parse(hash);}
       catch(error){message.textContent=error.message;input.focus();return;}
       dialog.close();
-      location.href=SkyLink.sky(location.href,hash);
+      location.href=SkyLink.sky(location.href,hash,aim);
     };
     const hash=SkyLink.read(location.href);
     // A pasted second paper can have exactly the same path and query.
@@ -59,17 +84,18 @@ const SkyPaper=(()=>{
     note.onkeydown=e=>{
       if(e.key==='Enter'||e.key===' '){e.preventDefault();open('',true);}
     };
-    const share=el('share'),link=SkyLink.sky(location.href,hash);
+    const share=el('share');
     let timer;
     share.onclick=async()=>{
+      const address=link(hash);
       try{
-        await navigator.clipboard.writeText(link);
+        await navigator.clipboard.writeText(address);
         share.textContent='Copied';
         clearTimeout(timer);
         timer=setTimeout(()=>{share.textContent='Copy sky';},1800);
       }catch{
         open('Copy this sky address.');
-        input.value=link;
+        input.value=address;
         input.select();
       }
     };
@@ -85,5 +111,5 @@ const SkyPaper=(()=>{
     if(still)text+=' · At rest';
     if(el('call').textContent!==text)el('call').textContent=text;
   }
-  return {setup,caption};
+  return {setup,caption,steer,get aim(){return aim;}};
 })();

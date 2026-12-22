@@ -11,7 +11,7 @@
   const switches=new Map(Array.from(controls.querySelectorAll('[data-code]'),b=>[b.dataset.code,b]));
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const params=new URLSearchParams(location.search);
-  const view=View.make(source);
+  const view=View.make(source,SkyPaper.aim);
   const eye=Number(params.get('ant'));
   let phase=params.has('ant') && Number.isInteger(eye) ? eye & AntSky.mask : source ? 0 : AntSky.size/2;
   const point={x:.5,y:.5};
@@ -40,9 +40,10 @@
     const {art,marks,local,lens}=view.mode;
     document.body.classList.toggle('colour',art);
     const pixels=switches.get('KeyP');
-    pixels.querySelector('span').textContent=art||marks ? 'Back to filaments' : 'Fine lines';
-    if (art||marks) pixels.removeAttribute('aria-pressed');
+    pixels.querySelector('span').textContent=source?'Plain points':art||marks ? 'Back to filaments' : 'Fine lines';
+    if (source||art||marks) pixels.removeAttribute('aria-pressed');
     else pixels.setAttribute('aria-pressed',String(!local));
+    if(source)switches.get('KeyD').querySelector('span').textContent=Bottle.marks(view.mode.aim)+' directions';
     switches.get('KeyL').setAttribute('aria-pressed',String(lens));
     switches.get('KeyC').setAttribute('aria-pressed',String(art));
     switches.get('KeyD').setAttribute('aria-pressed',String(marks));
@@ -52,6 +53,11 @@
   }
   for (const [code,control] of switches)
     control.addEventListener('click',()=>change(code));
+  if(source)SkyPaper.steer(aim=>{
+    view.turn(aim);
+    syncSwitches();
+    paint();
+  });
 
   // Print the eye's counts directly, before any light is scattered.
   const strokes=[];

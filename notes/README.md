@@ -21,7 +21,7 @@ Choose something to take away. Each row gives a game and somewhere to look under
 | [Thirteen, thirteen](../site/thirteen/index.html) | Exchange two callers at thirteen. Which table keeps going? | [The two roads](THIRTEEN.md) |
 | [Glider](../site/glider/index.html) | Turn one slip over. What is the fifth call? | [Four calls to move one place](GLIDER.md) |
 | [Freehand](../site/freehand/index.html) | Leave someone half a glider. | [The paper](FREEHAND.md) |
-| [A sky on the Klein bottle](https://protonk.github.io/swirl/sky/?freehand=#1/13.500/5.3.400,3.5.600/6,1) | Turn over one slip before the second 13. | [The fourth call](../figures/ant-sky/freehand/README.md) |
+| [A sky on the Klein bottle](https://protonk.github.io/swirl/sky/?freehand=#1/13.500/5.3.400,3.5.600/6,1) | Turn over one slip before the second 13. | [The fourth call](../figures/ant-sky/freehand/README.md#the-fourth-call) · [Pass the guest](../figures/ant-sky/freehand/README.md#pass-the-guest) |
 | [Who sits after thirteen?](sixth-caller/README.md) | Catch the sixth caller without a hand. | [Clerk and stack](sixth-caller/check.py) · [Freehand replay](sixth-caller/check.cjs) · [One call between](sixth-caller/README.md#one-call-between) |
 | [Torus and Klein bottle](https://protonk.github.io/swirl/pencil.html) | When does the pencil meet its own mark? | [A sign under erasure](IN-PASSING.md) |
 | [A fifth point](../figures/five-returns/index.html) | Move one point across a road and repeat the walk. | [The roads](../figures/five-returns/README.md) and [the dials](../figures/five-returns/DIALS.md) |

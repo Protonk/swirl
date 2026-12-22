@@ -41,13 +41,64 @@ async function run(browser){
   assert.ok(light.length>20000);
   for(let i=0;i<4;i++)await p.click('#advance');
   assert.equal(await p.textContent('#call'),'Call 4 · 13');
-  assert.notEqual(await film()===light,true);
+  const fourth=await film();
+  assert.ok(fourth!==light);
+  const turn=view=>p.click('[data-view="'+view+'"]');
+  const facing=()=>p.getAttribute('#directions [aria-pressed=true]','data-view');
+  const prints=new Set([fourth]);
+  for(const view of ['ahead','inward','outward','behind']){
+    await turn(view);
+    await shot(view);
+    assert.equal(await facing(),view);
+    assert.equal(await p.textContent('#call'),'Call 4 · 13');
+    assert.equal(p.url(),sky+'?view='+view+'&freehand='+glider);
+    prints.add(await film());
+  }
+  assert.equal(prints.size,5);
+  await turn('all');
+  assert.ok(await film()===fourth);
   await p.click('#advance');
   assert.equal(await p.textContent('#call'),'Call 5 · 13');
   await p.click('#share');
   assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),sky+'?freehand='+glider);
   await visit(sky+'?freehand='+encodeURIComponent(paper+glider),glider);
   assert.ok(await film()===light);
+
+  // Five copies coincide at the centre on eye 768. Its immediate
+  // neighbour in the same mark must remain completely black.
+  const pass=sky+'?ant=448&view=inward&freehand='+guest;
+  await visit(pass,guest);
+  assert.equal(await facing(),'inward');
+  await shot('transit');
+  const transit=await film();
+  const columns=await p.evaluate(()=>{
+    const ctx=document.querySelector('canvas').getContext('2d');
+    const pixels=ctx.getImageData(639,479,3,1).data;
+    const draw=ctx.fillText.bind(ctx);
+    window.labels=[];
+    ctx.fillText=(text,...args)=>{window.labels.push(text);draw(text,...args)};
+    return Array.from(new Uint32Array(pixels.buffer));
+  });
+  assert.deepEqual(columns,[0xff000000,require('./print.js').colour[5],0xff000000]);
+  await p.mouse.move(640,479);await p.mouse.down();
+  assert.deepEqual(await p.evaluate(()=>window.labels.slice(-2)),
+    ['Call 0 · eye 768 · mark 32 · 5 arrivals','inward · 5 in this pixel']);
+  await shot('reading');
+  await p.mouse.move(641,479);
+  assert.deepEqual(await p.evaluate(()=>window.labels.slice(-2)),
+    ['Call 0 · eye 768 · mark 32 · 5 arrivals','inward · 0 in this pixel']);
+  await p.mouse.up();
+  await turn('outward');await turn('inward');
+  await p.click('#share');
+  assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),pass);
+  await p.reload();
+  assert.ok(await film()===transit);
+  await p.keyboard.press('d');
+  assert.ok(await film()!==transit);
+  await p.keyboard.press('d');
+  assert.ok(await film()===transit);
+  await visit(sky+'?view=unknown&freehand='+glider,glider);
+  assert.equal(await facing(),'all');
   await visit(sky+'?freehand='+glider,glider);
   await p.click('.note');
   await p.locator('#paper[open]').waitFor();
@@ -66,6 +117,10 @@ async function run(browser){
   assert.ok(await film()!==light);
   await p.setViewportSize({width:390,height:844});
   await p.waitForTimeout(180);await shot('guest');
+  await turn('inward');await shot('phone');
+  assert.equal(await facing(),'inward');
+  assert.ok(await p.evaluate(()=>[...document.querySelectorAll('#machine button')].every(b=>
+    b.getBoundingClientRect().right<=innerWidth&&b.getBoundingClientRect().left>=0)));
   await p.click('#pause');await p.click('#pause');
   await p.click('#source');await p.locator('#tables').waitFor();
   assert.equal(p.url(),paper+guest);await shot('freehand');
@@ -92,10 +147,12 @@ async function run(browser){
   assert.equal(p.url(),sky+'?freehand='+glider);
   await p.goto(pathToFileURL(packed).href+'?freehand='+guest);
   await p.locator('#machine').waitFor();
+  await turn('behind');
+  assert.equal(new URL(p.url()).searchParams.get('view'),'behind');
   await p.click('#source');await p.locator('#tables').waitFor();
   assert.equal(p.url(),pathToFileURL(resolve(root,'site/freehand/index.html')).href+guest);
   assert.deepEqual(errors,[]);
-  console.log('Freehand → sky → Freehand, pasted URLs, copy, errors, counts, original and file links passed.');
+  console.log('Freehand round trip, five views, pixels, sharing, errors, original sky and file links passed.');
   await ctx.close();
 }
 (async()=>{

@@ -1,9 +1,13 @@
 // The fragment is the paper. Don't send it to the server or fetch a pasted URL.
 const SkyLink=(()=>{
   'use strict';
-  function sky(page,hash){
+  function sky(page,hash,view='all',start={}){
     const url=new URL(page);
-    url.search='?freehand=';
+    url.search='';
+    if(start.ant!=null)url.searchParams.set('ant',start.ant);
+    if(start.motion)url.searchParams.set('motion','on');
+    if(view!=='all')url.searchParams.set('view',view);
+    url.searchParams.set('freehand','');
     url.hash=hash;
     return url.href;
   }

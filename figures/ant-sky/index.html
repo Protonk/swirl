@@ -88,13 +88,24 @@
       display:inline-flex; align-items:center; min-height:44px; }
     #machine :is(a,button):hover { text-decoration:underline; text-underline-offset:4px; }
     #machine output { margin-right:auto; font-variant-numeric:tabular-nums; color:#eee; }
+    #directions { display:flex; position:absolute; left:50%; transform:translateX(-50%); background:#000d;
+      border:1px solid #ffffff57; border-radius:26px; padding:0 3px; }
+    #directions button { padding:0 14px; position:relative; isolation:isolate; justify-content:center; font-weight:500; }
+    #directions button[aria-pressed=true] { color:#100e0a; text-shadow:none; text-decoration:none; }
+    #directions button[aria-pressed=true]::before { content:""; position:absolute; z-index:-1;
+      inset:4px 0; border-radius:22px; background:#ffdc9d; }
     #machine #share { padding:0 16px; background:#0009; border:1px solid #fff7; border-radius:32px; }
     .alone #machine { visibility:hidden; }
     .bottle footer { background:radial-gradient(ellipse at 15% 65%,#0008,transparent 70%); }
+    @media(max-width:1039px){
+      #directions { top:52px; left:0; transform:none; }
+    }
     @media(max-width:560px){
       #machine { gap:12px; font-size:13px; }
       #machine #share { padding:0 12px; }
-      #machine output { position:absolute; top:44px; left:0; }
+      #machine output { position:absolute; top:103px; left:4px; }
+      #directions { right:0; top:49px; }
+      #directions button { flex:auto; padding:0 3px; font-size:clamp(11px,3.45vw,14px); }
       #source { margin-right:auto; }
     }
     #paper { box-sizing:border-box; width:min(92vw,27em); background:#101010; color:white;
@@ -139,8 +150,15 @@
     <nav id="machine" aria-label="Freehand sky" hidden>
       <a id="source">← Freehand</a>
       <output id="call" aria-live="off"></output>
+      <div id="directions" role="group" aria-label="Where to look">
+        <button type="button" data-view="all" title="Whole sky with a fixed compass">360°</button>
+        <button type="button" data-view="ahead" title="Look along the walk">Ahead</button>
+        <button type="button" data-view="inward" title="Look left into the hexagon">Inward</button>
+        <button type="button" data-view="outward" title="Look right across the edge">Outward</button>
+        <button type="button" data-view="behind" title="Look back along the walk">Behind</button>
+      </div>
       <button type="button" id="pause">Pause</button>
-      <button type="button" id="advance" title="Stop at the next side">Step</button>
+      <button type="button" id="advance" title="Stop at the next call interval">Step</button>
       <button type="button" id="share">Copy sky</button>
     </nav>
     <footer>
@@ -153,7 +171,7 @@
         <button type="button" data-code="KeyP" aria-keyshortcuts="P" aria-pressed="false"><kbd aria-hidden="true">P</kbd><span>Fine lines</span></button>
         <button type="button" data-code="KeyL" aria-keyshortcuts="L" aria-pressed="false"><kbd aria-hidden="true">L</kbd>6× lens</button>
         <button type="button" data-code="KeyC" aria-keyshortcuts="C" aria-pressed="false"><kbd aria-hidden="true">C</kbd>Colour print</button>
-        <button type="button" data-code="KeyD" aria-keyshortcuts="D" aria-pressed="false"><kbd aria-hidden="true">D</kbd>256 directions</button>
+        <button type="button" data-code="KeyD" aria-keyshortcuts="D" aria-pressed="false"><kbd aria-hidden="true">D</kbd><span>256 directions</span></button>
         <button type="button" id="import">Open a Freehand link</button>
         <p><span class="keys">Hold Space and use the arrows to read the counts.</span><span class="touch">Hold and drag to read the counts.</span></p>
       </div>
@@ -213,8 +231,11 @@
       <summary>How the bottle works</summary>
       <p>We run your paper from its saved position. On each of the Klein bottle’s two hexagons, every travelling or seated slip carries a light halfway between its numbers on two tracks. Empty tables stay dark.</p>
       <p>The oldest table turns the second hexagon under its lights. At 13 the join sits one side along, at 21 two sides along. Without a table it goes back to zero.</p>
-      <p>Light can come round more than once. We unfold the numbered roads of Four and count a sight towards each copy of each light. Hold the picture to read one of the ant’s 256 directions. The colour print dims distant copies and adds grain. Press P for the plain filaments.</p>
-      <p>Read up from the bottom for later views. The ant walks one side per call. If the paper stops, she keeps walking. Step pauses at the next side. The film repeats after 16 sides.</p>
+      <p>Light can come round more than once. We unfold the numbered roads of Four and count a sight towards each copy of each light.</p>
+      <p><strong>360°</strong> keeps a fixed compass. The four narrower views turn with the ant at each corner. Each covers 90°. <strong>Inward</strong> looks to her left into the hexagon. <strong>Outward</strong> looks across its edge.</p>
+      <p>Read up from the bottom for later views. Each sight puts one dot in its own row. Blue dots turn pale and then warm where several sights land together. Hold to count them in a single pixel and in the surrounding mark. There are 256 marks around the compass and 64 across each narrower view.</p>
+      <p>Press D to group the dots at the middle of each mark. C switches colour on and off. P gives you plain, ungrouped points.</p>
+      <p>The ant walks the length of one side per call, starting halfway along a side. If the paper stops, she keeps walking. Step pauses at the next call interval. The film repeats after 16 intervals.</p>
     </details>
   </dialog>
   <script src="../../site/glider/flight.js"></script>

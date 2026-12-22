@@ -4,15 +4,25 @@
 
 On [Freehand](https://protonk.github.io/swirl/freehand/) draw a traveller, then choose **Sky**. Or paste a complete Freehand link after `https://protonk.github.io/swirl/sky/?`. You can also open **Controls → Open a Freehand link** in [the original sky](https://protonk.github.io/swirl/sky/).
 
-**Copy sky** gives the next player the opening paper. **Freehand** takes you back to that position. A link keeps the cut between calls, even if you sent it halfway through a flight. Try turning a light over and opening a second sky.
+**Copy sky** gives the next player the opening paper, the chosen direction and any starting eye supplied in the address. **Freehand** takes you back to that paper. A link keeps the cut between calls, even if you sent it halfway through a flight.
+
+## Pass the guest
+
+[Ahead](https://protonk.github.io/swirl/sky/?ant=448&view=ahead&freehand=#1/13.500.13.8//6,1) · [Inward](https://protonk.github.io/swirl/sky/?ant=448&view=inward&freehand=#1/13.500.13.8//6,1) · [Outward](https://protonk.github.io/swirl/sky/?ant=448&view=outward&freehand=#1/13.500.13.8//6,1) · [Behind](https://protonk.github.io/swirl/sky/?ant=448&view=behind&freehand=#1/13.500.13.8//6,1)
+
+Start **Inward**. Look for a shallow dotted line climbing to the right. One guest sits still at thirteen. The ant walks past her. Pause and turn the camera. The same walk stays under your finger.
+
+At eye 730 the guest’s nearest image reaches the last mark **Ahead**. At 731 it appears on the left **Inward**. It passes through the middle at 768, sharing mark 32 with four more sights, and enters **Behind** at 806. At 832 the ant turns a corner. Try finding the guest again.
+
+**360°** keeps a fixed compass. The four other views follow the direction of the next step. Inward looks left into the hexagon. Outward looks right across its edge. Each view covers a quarter turn. To send one by hand, put `?view=inward&freehand=` before the paper’s `#1/` position.
 
 ## The fourth call
 
-Both openings above say 8, 8, 13, 13. Choose **Step** four times from the start. The lower edge now shows eye 512. Hold the picture near that edge, a sixteenth of the way from the left, and find mark 16. Use Space and the arrow keys to move by one reading or one mark.
+The glider and the overturned slip both say 8, 8, 13, 13. In **360°** choose **Step** four times from the start. The lower edge now shows eye 512. Hold the picture near that edge, a sixteenth of the way from the left, and find mark 16. Use Space and the arrow keys to move by one reading or one mark.
 
 The glider sends four reports there. The other opening sends none. Take one more step. The new words are 13 and 68.
 
-Read **up** for later views. **Pause** holds the film. **Step** stops at the next side. Playing takes four seconds per side, with 128 readings each. After 16 sides we replay from the opening. If the queue empties the ant keeps walking and the seated guests keep shining.
+Read **up** for later views. **Pause** holds the film. **Step** stops at the next call interval. Playing takes four seconds per interval, with 128 readings each. After 16 intervals we replay from the opening. If the queue empties the ant keeps walking and the seated guests keep shining.
 
 ## Make the world
 
@@ -29,14 +39,18 @@ Number the sides starting at zero. On the second hexagon begin the list at the i
 
 Put a copy of the paper on each face. Think of each ordered pair as a pencil. Give the two entries parallel tracks inset ⅛ and ⅝ of a side length from the boundary. Each corner has an integer address. Use the [ruler](../../../site/freehand/ruler.js) to give F₅ address 5, F₆ address 6 and so on, interpolating between marks with Freehand’s billionth-interval precision. Every free or seated slip lights the middle track at inset ⅜. Average the two addresses **before** reducing modulo six. Empty tables set no light.
 
-Our ant begins halfway along side zero on the first face’s outer track. She advances one side per interval with a fixed compass. Each reading comes from [unfolding](bottle.js) across roads. Three regular hexagon corners meet at each vertex, filling a turn. Copies therefore tile the plane. Draw a straight ray towards each lifted light. The diamond of [One Ant](../README.md#the-walk) counts its direction. This instrument admits direct sights, including ones that go round the bottle. Neither travel time nor a relay is required.
+Our ant begins halfway along side zero on the first face’s outer track. She advances one side length per interval, turning 60° halfway through it. Each reading comes from [unfolding](bottle.js) across roads. Three regular hexagon corners meet at each vertex, filling a turn. Copies therefore tile the plane. Draw a straight ray towards each lifted light. This instrument admits direct sights, including ones that go round the bottle. Neither travel time nor a relay is required.
 
 We admit whole rings of hexagons around the first, with six more hexagons per successive ring. Take up to eight rings while the opening gives at most 300 sights, always retaining the central hexagon. Keep that field of view for the whole film. Two opening slips give six rings, or 127 hexagons. A meeting can reduce how many lights they contain.
 
 ## What reaches the paper
 
-The [colour print](print.js) dims a distant image at distance d by a factor of 1/(1 + 0.32d²), spreads light along its track and adds grain and a glow. The [plain filaments](../threads.js) join successive bearings only in the same mark, on the same sheet of the unfolding, with no intervening call or restart. Press P to see them. Press D to group the lights by direction. Holding any print gives the counts before those operations.
+For the whole sky use the 256 marks on the diamond of [One Ant](../README.md#the-walk). For a narrower view put a flat screen one unit from the ant. Measure a ray’s displacement along the chosen axis as d and to its left as t. Admit it when −d ≤ t < d. It hits the screen at t/d. Divide the interval [−1, 1) into 64 equal marks from left to right. At a shared edge only the next view counterclockwise takes the sight.
 
-Run `node figures/ant-sky/freehand/check.cjs` for [the checks](check.cjs). They match every corner through eight rings in all six settings against Four, compare the 2,048 readings with the ones kept for the plain print, and replay both openings through the disputed word. With Playwright and Chromium installed run `node figures/ant-sky/freehand/browser.cjs` for the [round trip](browser.cjs). Rebuild the [single file](../offline/one-ant.html) with `python3 figures/ant-sky/pack.py`.
+The [print](print.js) gives each sight one unit of ink. Inside its mark the bearing selects a single column of the canvas. We add the counts before choosing a colour. One arrival is blue. As more arrive together the dot turns pale and then warm. Each reading occupies one row, doubled on canvases taller than the 2,048 readings. We leave the gaps between readings alone. A line appears when the dots themselves meet.
+
+Hold to read the count in a single pixel and in the whole mark. A different screen width can change the first count. Press **D** to put each sight at the centre of its mark, **C** to switch colour on or off, **P** for ungrouped grey points and **L** for the 6× lens.
+
+Run `node figures/ant-sky/freehand/check.cjs` for [the checks](check.cjs). They match every corner through eight rings in all six settings against Four, follow every copy through all 2,048 readings of the three openings, and add up the ink in each mark at five canvas sizes. With Playwright and Chromium installed run `node figures/ant-sky/freehand/browser.cjs` for the [round trip](browser.cjs) and the guest’s five arrivals in one pixel. Rebuild the [single file](../offline/one-ant.html) with `python3 figures/ant-sky/pack.py`.
 
 **For the next player.** Give two identical travellers the same two empty tables in different orders. Can you make the calls agree forever and still tell which table was put down first from the sky?
