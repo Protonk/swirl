@@ -13,6 +13,47 @@ from reports.flight.board import desk
 
 
 class FlightTests(unittest.TestCase):
+    def test_relief(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with self.assertRaises(ValueError):
+                desk.prepare_relief(root / "empty", "dispatch", " ")
+            packets = []
+            for original in (False, True):
+                path = root / str(original)
+                desk.prepare_relief(path, "Anonymous dispatch", "Future change", original)
+                (row, _, steps), = flight.sessions(path)
+                self.assertEqual(row["model"], flight.MODELS[1])
+                self.assertEqual(steps[-3:], ["turnover", "written-1", "written-2"])
+                self.assertEqual([s for s in steps if s.startswith("read-")],
+                                 ["read-" + name.lower() for name, _ in desk.ROUTE])
+                seat = path / "01"
+                cards = json.loads((seat / "cards.json").read_text())
+                packets.append(cards)
+                shown = desk.relay(path, "01")
+                for stage in steps:
+                    self.assertEqual("Future change" in shown, stage == "written-2")
+                    self.assertEqual("Anonymous dispatch" in shown, stage == "written-1")
+                    if stage == "m2":
+                        for _ in range(2):
+                            self.assertEqual(desk.again(path, "01", "Landfall", "At the triangle"),
+                                             cards["read-landfall"])
+                        self.assertEqual(desk.relay(path, "01"), shown)
+                    shown = desk.relay(path, "01", stage, "Trial answer")
+                self.assertIn("live Astra", shown)
+                self.assertEqual(desk.again(path, "01", "BIDDER", "For the chair"),
+                                 cards["read-bidder"])
+                events = (seat / "readings.jsonl").read_text().splitlines()
+                self.assertEqual([json.loads(e)["stage"] for e in events], ["m2", "m2", "oral"])
+                with self.assertRaises(ValueError):
+                    desk.again(path, "01", "written-2", "What's next?")
+            self.assertNotEqual(packets[0]["m2"], packets[1]["m2"])
+            for stage in ("written-1", "written-2"):
+                self.assertEqual(packets[0][stage], packets[1][stage])
+            desk.prepare(root / "command", 0, "A", model="test-astra")
+            (row, _, _), = flight.sessions(root / "command")
+            self.assertEqual(row["model"], "test-astra")
+
     def test_watch_packet(self):
         # The complete packet handed to the second watch from four Git checkouts.
         with TemporaryDirectory() as tmp:

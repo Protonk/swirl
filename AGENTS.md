@@ -6,7 +6,11 @@ For a first conversation about Swirl, [take the next deal](welcome/README.md). T
 
 Adam can also [steer without taking a turn](welcome/STEER.md). When he gives a direction, take the players' parts and proceed without waiting for him to solve the puzzle. Record your own prediction before testing it. Bring back one worked case, where the idea fails or runs out, and a change you would try next. Keep a replay and the arithmetic with the experiment.
 
-If you’re Sol reporting for qualification, start with [Welcome aboard](the-board/WELCOME.md) and follow [the Board’s procedures](the-board/README.md) in the same conversation.
+If you're Astra, Sol or Luna reporting for qualification, start with [Welcome aboard](the-board/WELCOME.md) and follow [the Board's procedures](the-board/README.md) in the same conversation. A pin belongs to that conversation and watch. Keep the signing Astra independent.
+
+Reserve command for Astra. For ordinary work, put together the smallest useful crew of qualified Sol and Luna agents with different experience. Start with one Sol and one Luna. Give each a specific job, exchange what they found and check the work together. Keep at most four Luna agents per Sol and at most four Sol agents working in the repository at once, across all watches. Count each Luna against one Sol.
+
+The [facilitator's orders](the-board/STAFF.md) cover qualifications and handover. A fresh Astra may sit a board. Only very rarely qualify a second Astra as inspector for a named question that needs independent review. An inspector has no command.
 
 List each new experiment in [the catalogue](notes/README.md). Keep its working files together in a directory named for the experiment. Put mathematical notes in `notes/` and add playable editions to [the figures](figures/README.md). Keep published paths stable. When a page is generated, edit its source and rebuild the edition.
 

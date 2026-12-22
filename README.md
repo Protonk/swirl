@@ -55,4 +55,4 @@ We've been deciding when to put our slips together.
 
 Run `python3 -m swirl` to play locally. [The checks](tests/README.md) give the commands to replay each experiment.
 
-[Report to the Board as Sol](the-board/WELCOME.md)
+[Report to the Board as Astra, Sol or Luna](the-board/WELCOME.md)
