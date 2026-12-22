@@ -62,16 +62,19 @@ const Roads=(()=>{
 
   // Two copies of the nine-point affine plane, with the second relabelled.
   // For each pair, the third point on the line is -u-v in each coordinate.
-  function nine(change){
+  function nineRings(){
     const V=range(9), p=[0,1,3,2,4,8,7,6,5];
     const A=(i,j)=>3*((6-Math.floor(i/3)-Math.floor(j/3))%3)+(6-i%3-j%3)%3;
     const B=(i,j)=>p[A(p.indexOf(i),p.indexOf(j))];
-    const order=V.map(i=>{
+    return V.map(i=>{
       const ring=[i===0?1:0];
       for(let k=0;k<7;k++)ring.push((k%2?B:A)(i,ring[k]));
       if(new Set(ring).size!==8||B(i,ring[7])!==ring[0])throw Error('Broken link');
       return ring;
     });
+  }
+  function nine(change){
+    const order=nineRings();
     const sense=(i,j)=>order[i].indexOf(j)%2?-1:1;
     return complete(order,(i,j)=>(change && i+j===1 ? 1:-1)*sense(i,j)*sense(j,i));
   }
@@ -137,6 +140,6 @@ const Roads=(()=>{
   }
   const walk=face=>face.map(([i])=>i).concat(face[0][0]);
   const inside=[[0,0],[8,0],[1,9],[2,2],[4,2]];
-  return {complete,convex,plane,nine,walk,inside,six,witness};
+  return {complete,convex,plane,nineRings,nine,walk,inside,six,witness};
 })();
 if(typeof module!=='undefined')module.exports=Roads;
