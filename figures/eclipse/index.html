@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a09">
+  <title>Eclipse · Swirl</title>
+  <meta name="description" content="Ride one of 21 gliders through a sky on the Klein bottle. Forty-two lights start in one place.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="eclipse.css">
+</head>
+<body>
+  <header>
+    <h1><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="currentColor"/><circle cx="29" cy="21" r="19" fill="#0a0a09"/><circle cx="42" cy="8" r="2.4" fill="currentColor"/></svg>Eclipse</h1>
+    <p>Forty-two lights begin as one.</p>
+    <button id="about">How it works</button>
+  </header>
+  <main>
+    <section aria-label="The Freehand machine">
+      <div class="bar">
+        <span>21 gliders</span>
+        <span class="aside">Choose a triangle to ride</span>
+        <a id="paper" target="_blank" rel="noopener">Freehand ↗</a>
+      </div>
+      <canvas id="machine" aria-label="Twenty-one moving tables on Freehand’s ruler. The gold ring marks your seat. Use the previous and next glider buttons to change seats."></canvas>
+    </section>
+    <section aria-label="The view from your table">
+      <div class="bar">
+        <button class="arrow" id="prev" aria-label="Previous glider">‹</button>
+        <output id="rider" aria-live="off"></output>
+        <button class="arrow" id="next" aria-label="Next glider">›</button>
+        <span id="spread" aria-live="off" title="How many columns are lit in the bottom row"></span>
+        <a id="sky" target="_blank" rel="noopener" title="Send this paper to the walking ant">Sky ↗</a>
+      </div>
+      <canvas id="horizon" aria-label="All directions from the selected triangle. The middle looks inward. Later readings are above the current one."></canvas>
+      <output id="count" hidden></output>
+    </section>
+  </main>
+  <footer>
+    <div class="transport">
+      <button id="play"></button>
+      <button id="back" class="arrow" aria-label="Previous call">‹</button>
+      <output id="call" aria-live="off"></output>
+      <button id="forward" class="arrow" aria-label="Next call">›</button>
+    </div>
+    <div id="timeline">
+      <input type="range" min="0" max="504" value="0" id="track" aria-label="Call">
+      <div id="jumps"></div>
+    </div>
+    <button id="copy">Copy ride</button>
+  </footer>
+  <dialog aria-labelledby="title">
+    <form method="dialog"><button aria-label="Close">×</button></form>
+    <h2 id="title">Ride a glider</h2>
+    <p>Pick any triangle on the paper. An ant sits level with it on the outer track of a hexagon. Whenever two guests raise your table, you rise with it.</p>
+    <p>Each pair of numbers lights its midpoint on the ruler. Wrap the ruler around the hexagon every six marks. All 42 lights start at the same spot. Count the home face and its six neighbours on the Klein bottle and you get 294 sightings.</p>
+    <p>Compare calls <strong>42</strong> and <strong>84</strong>. The triangles hold still while the lights separate. Each glider moves up once every 84 calls.</p>
+    <p>The bottom row is now. The pixel count above the sky tells you how many columns light up in that row. It depends on the size of your screen. Hold the sky to count sightings in one pixel.</p>
+    <p>Read up for later sights. The full horizon runs from outward through ahead, inward and behind, back to outward.</p>
+    <p>We take one reading per call and 128 during your own rise. The camera turns at corners. Each sight deposits one point. Overlaps turn blue points pale and then gold. The film wraps after six rises.</p>
+    <p>Use the arrows to step through calls and Space to play or pause. <strong>Freehand</strong> opens the paper at this call. <strong>Sky</strong> gives the same paper to the walking ant.</p>
+  </dialog>
+  <script src="../../site/glider/flight.js"></script>
+  <script src="../../site/freehand/field.js"></script>
+  <script src="../../site/freehand/ruler.js"></script>
+  <script src="../../site/freehand/ink.js"></script>
+  <script src="../../site/freehand/sky-link.js"></script>
+  <script src="../ant-sky/road.js"></script>
+  <script src="../ant-sky/threads.js"></script>
+  <script src="../ant-sky/freehand/bottle.js"></script>
+  <script src="../ant-sky/freehand/print.js"></script>
+  <script src="eclipse.js"></script>
+  <script src="watch.js"></script>
+</body>
+</html>

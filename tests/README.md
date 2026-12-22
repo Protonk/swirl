@@ -38,6 +38,8 @@ Run `python3 -m swirl.tomorrow` to [take the tables away](../notes/TOMORROW.md).
 
 For the [Freehand sky](../figures/ant-sky/freehand/README.md) run `node figures/ant-sky/freehand/check.cjs`. With Playwright and Chromium installed, `node figures/ant-sky/freehand/browser.cjs` checks sending a paper, sharing the sky and returning to Freehand.
 
+For [Eclipse](../notes/ECLIPSE.md) run `node figures/eclipse/check.cjs` to follow all 21 gliders and count their sights. Build the portable page with `python3 figures/eclipse/pack.py` and check it with `python3 -m unittest -v tests.test_eclipse`. With Playwright and Chromium installed, run `node figures/eclipse/browser.cjs` for the player or append `--live` to verify the published links.
+
 For [one ant](../figures/ant-sky/README.md), run `python3 -m unittest -v tests.test_ant_sky` to follow one light and check the portable copy. Run `node figures/ant-sky/check.cjs` to try every four-leg route, compare opposite eyes and date the peak at the eye, in the ink and on the developed plate.
 
 ## Three clocks at one desk
