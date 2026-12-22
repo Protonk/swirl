@@ -82,6 +82,8 @@ jobs:
           python3 -m unittest -v tests.test_ant_sky
           node figures/ant-sky/check.cjs
           node figures/ant-sky/freehand/check.cjs
+          node figures/ant-sky/filament/check.cjs
+          node --check figures/ant-sky/filament/inspect.js
           node --check figures/ant-sky/freehand/paper.js
           node --check figures/ant-sky/freehand/print.js
           node --check figures/ant-sky/shore.js

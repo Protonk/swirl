@@ -2,7 +2,6 @@
   'use strict';
   const canvas=document.querySelector('canvas');
   const c=canvas.getContext('2d',{alpha:false});
-  const button=document.querySelector('#animate');
   const toggle=document.querySelector('#toggle');
   const controls=document.querySelector('#controls');
   const source=SkyPaper.setup();
@@ -11,7 +10,13 @@
   const switches=new Map(Array.from(controls.querySelectorAll('[data-code]'),b=>[b.dataset.code,b]));
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const params=new URLSearchParams(location.search);
-  const view=View.make(source,SkyPaper.aim);
+  const view=View.make(source,source?SkyPaper.aim:'all');
+  const inspector=document.querySelector('#inspector');
+  const inspect=document.querySelector('#inspect');
+  const selectionLabel=document.querySelector('#selection-label');
+  const eyeInput=document.querySelector('#eye');
+  const speed=document.querySelector('#speed');
+  let selecting=false, selection=null;
   const eye=Number(params.get('ant'));
   let phase=params.has('ant') && Number.isInteger(eye) ? eye & AntSky.mask : source ? 0 : AntSky.size/2;
   const point={x:.5,y:.5};
@@ -37,12 +42,14 @@
     paint();
   }
   function syncSwitches() {
-    const {art,marks,local,lens}=view.mode;
+    const {art,marks,local,lens,drawing}=view.mode;
     document.body.classList.toggle('colour',art);
     const pixels=switches.get('KeyP');
-    pixels.querySelector('span').textContent=source?'Plain points':art||marks ? 'Back to filaments' : 'Fine lines';
-    if (source||art||marks) pixels.removeAttribute('aria-pressed');
-    else pixels.setAttribute('aria-pressed',String(!local));
+    pixels.querySelector('span').textContent='Plain points';
+    pixels.removeAttribute('aria-pressed');
+    switches.get('KeyJ')?.setAttribute('aria-pressed',String(drawing==='joined'&&local));
+    switches.get('KeyF')?.setAttribute('aria-pressed',String(drawing==='joined'&&!local));
+    switches.get('KeyG')?.setAttribute('aria-pressed',String(drawing==='plate'));
     if(source)switches.get('KeyD').querySelector('span').textContent=Bottle.marks(view.mode.aim)+' directions';
     switches.get('KeyL').setAttribute('aria-pressed',String(lens));
     switches.get('KeyC').setAttribute('aria-pressed',String(art));
@@ -51,8 +58,11 @@
     document.querySelector('.hint .keys').textContent=lens ? 'Move the lens · Hold Space to count' : 'Hold the sky or press Space for one ant’s view';
     controls.querySelector('.touch').textContent=lens ? 'Drag the lens. Hold still to read the counts.' : 'Hold and drag to read the counts.';
   }
-  for (const [code,control] of switches)
+  for (const [code,control] of switches){
+    if(source&&control.classList.contains('original-only')){control.hidden=true;switches.delete(code);continue;}
     control.addEventListener('click',()=>change(code));
+  }
+  if(source)document.querySelector('#filament-example').hidden=true;
   if(source)SkyPaper.steer(aim=>{
     view.turn(aim);
     syncSwitches();
@@ -75,6 +85,7 @@
     sky.inert=reading;
     document.title=reading ? 'How we drew the sky · Swirl' : title;
     if (reading) {
+      cancelInspect();
       fromSky=Boolean(event);
       menu(false);
       release();
@@ -85,6 +96,7 @@
       note.focus({preventScroll:true});
       paint();
     }
+    schedule();
   }
   function back() {
     if (fromSky) history.back();
@@ -105,9 +117,20 @@
   function paint() {
     if (reading) return;
     if (source) SkyPaper.caption(source,phase);
+    if(document.activeElement!==eyeInput)eyeInput.value=Math.floor(phase);
     const alone=Boolean(pointer?.count) || key;
     document.body.classList.toggle('alone',alone);
     view.draw(c,phase,alone,point);
+    if(selecting){
+      const w=canvas.width,h=canvas.height;
+      const from=selection?.point||point;
+      const {mark,start,length}=selectedSpan();
+      const end=(start+length-1)&AntSky.mask;
+      selectionLabel.textContent='Mark '+mark+' · Eye '+start+(length===1?'':'…'+end)+' · Enter or drag';
+      c.strokeStyle='#ffdc9d';c.lineWidth=1;
+      c.strokeRect(Math.floor(from.x*w)-3,Math.min(from.y,point.y)*h-3,
+        6,Math.abs(from.y-point.y)*h+6);
+    }
   }
   function resize() {
     const w=canvas.clientWidth, h=canvas.clientHeight;
@@ -121,18 +144,17 @@
   function step(now) {
     frame=null;
     const elapsed=last===null ? 0 : Math.min(150,now-last);
-    // The paper gives the ant one side every four seconds.
+    // Both skies use readings per second.
     if (last===null || elapsed>=29) {
-      phase=(phase+elapsed*(source?source.stride/4000:.016))%AntSky.size;
+      phase=(phase+elapsed*Number(speed.value)/1000)%AntSky.size;
       last=now;
       paint();
     }
     schedule();
   }
   function schedule() {
-    button.hidden=moving||Boolean(source);
-    if(source&&pause.textContent!==(moving?'Pause':'Play'))pause.textContent=moving?'Pause':'Play';
-    if (moving && !document.hidden && !paper.open) {
+    if(pause.textContent!==(moving?'Pause':'Play'))pause.textContent=moving?'Pause':'Play';
+    if (moving && !document.hidden && !paper.open && !inspector.open && !reading) {
       if (frame===null) frame=requestAnimationFrame(step);
     } else {
       cancelAnimationFrame(frame);
@@ -140,6 +162,7 @@
     }
   }
   function release() {
+    if (selection)selection=null;
     if (pointer===null && !key) return;
     clearTimeout(hold);
     pointer=null; key=false; paint();
@@ -153,6 +176,13 @@
   }
   canvas.addEventListener('pointerdown',e=>{
     if (pointer || e.button!==0 || !e.isPrimary) return;
+    if(selecting){
+      locate(e);
+      selection={id:e.pointerId,first:view.pick(phase,point),point:{...point}};
+      paint();
+      canvas.setPointerCapture(e.pointerId);
+      return;
+    }
     menu(false);
     canvas.setPointerCapture(e.pointerId);
     const lens=view.mode.lens && e.pointerType!=='mouse';
@@ -164,6 +194,7 @@
     paint();
   });
   canvas.addEventListener('pointermove',e=>{
+    if (selecting&&e.pointerId===selection?.id){locate(e);paint();return;}
     if (e.pointerId===pointer?.id) {
       if (!pointer.count && Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>6)
         clearTimeout(hold);
@@ -171,29 +202,44 @@
       if (!moving) paint();
     } else if (!pointer && !key && e.pointerType==='mouse') {
       locate(e);
-      if (!moving && view.mode.lens) paint();
+      if (!moving && (view.mode.lens||selecting)) paint();
     }
   });
   for (const event of ['pointerup','pointercancel','lostpointercapture'])
     canvas.addEventListener(event,e=>{
+      if(e.pointerId===selection?.id){
+        if(event==='pointerup'){
+          locate(e);
+          const {mark,start,length}=selectedSpan();
+          selection=null;
+          openInspect(mark,start,length);
+        }else cancelInspect();
+      }
       if (e.pointerId===pointer?.id) { clearTimeout(hold); pointer=null; paint(); }
     });
   window.addEventListener('blur',release);
   window.addEventListener('keydown',e=>{
-    if(paper.open||e.defaultPrevented)return;
+    if(paper.open||inspector.open||e.defaultPrevented)return;
+    if(e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement)return;
     if (e.code==='Escape') {
-      if (reading) back();
+      if (selecting) cancelInspect();
+      else if (reading) back();
       else if (!controls.hidden) { menu(false); toggle.focus(); }
       else if (note.matches(':focus, :hover')) note.classList.add('quiet');
       else if (view.mode.lens) change('KeyL');
     }
     // The fragment can change before the browser delivers hashchange.
     if (reading || location.hash==='#apology' || e.ctrlKey || e.altKey || e.metaKey) return;
+    if(e.code==='KeyI'&&!e.repeat){beginInspect();return;}
     if (switches.has(e.code) && !e.repeat) {
       change(e.code);
       return;
     }
-    if ((key || view.mode.lens) && e.code.startsWith('Arrow')) {
+    if(selecting&&e.code==='Enter'&&e.target===canvas){
+      e.preventDefault();
+      const {s,k}=view.pick(phase,point);openInspect(s,k,1);return;
+    }
+    if ((key || view.mode.lens || selecting) && e.code.startsWith('Arrow')) {
       e.preventDefault();
       const step=e.shiftKey?10:1;
       const dx=Number(e.code==='ArrowRight')-Number(e.code==='ArrowLeft');
@@ -216,18 +262,66 @@
     resizeFrame=requestAnimationFrame(resize);
   });
   document.addEventListener('visibilitychange',()=>{ if (document.hidden) release(); schedule(); });
-  pause.addEventListener('click',()=>{moving=!moving;schedule();});
+  function selectedSpan(){
+    const end=view.pick(phase,point);
+    if(!selection)return {mark:end.s,start:end.k,length:1};
+    const {first}=selection;
+    const down=point.y>selection.point.y;
+    const delta=(down?first.k-end.k:end.k-first.k)&AntSky.mask;
+    const length=Math.min(128,delta+1);
+    return {mark:first.s,start:down?(first.k-length+1)&AntSky.mask:first.k,length};
+  }
+  function cancelInspect(){
+    selecting=false; selection=null;
+    inspect.textContent='Inspect';
+    selectionLabel.hidden=true;
+    sky.classList.remove('selecting');
+    paint();
+  }
+  function beginInspect(){
+    if(selecting){cancelInspect();return;}
+    moving=false; schedule(); release(); menu(false);
+    selecting=true;
+    inspect.textContent='Cancel';
+    selectionLabel.hidden=false;
+    sky.classList.add('selecting');
+    canvas.focus({preventScroll:true});paint();
+  }
+  function openInspect(mark,start,length){
+    cancelInspect(); moving=false; schedule(); release(); menu(false);
+    Filament.open({source,aim:view.mode.aim,mark,start,length});
+  }
+  inspect.onclick=beginInspect;
+  document.querySelector('#filament-example').onclick=()=>openInspect(110,256,57);
+  pause.addEventListener('click',()=>{cancelInspect();moving=!moving;schedule();});
+  document.querySelector('#next-reading').onclick=()=>{
+    cancelInspect(); moving=false; phase=(Math.floor(phase)+1)&AntSky.mask;
+    schedule();paint();
+  };
+  eyeInput.addEventListener('focus',()=>{moving=false;schedule();});
+  eyeInput.addEventListener('change',()=>{
+    const value=Number(eyeInput.value);
+    if(Number.isInteger(value)&&value>=0&&value<AntSky.size){
+      cancelInspect();moving=false;phase=value;schedule();paint();
+    }else eyeInput.value=Math.floor(phase);
+  });
   if(source)document.querySelector('#advance').onclick=()=>{
-    moving=false;
+    cancelInspect();moving=false;
     phase=((Math.floor(phase/source.stride)+1)*source.stride)%AntSky.size;
     schedule();
     paint();
   };
   paper.addEventListener('close',schedule);
-  button.addEventListener('click',()=>{ moving=true; schedule(); });
-  reduce.addEventListener('change',()=>{ moving=!reduce.matches; paint(); schedule(); });
+  reduce.addEventListener('change',()=>{ moving=!reduce.matches&&!inspector.open; paint(); schedule(); });
   syncSwitches();
   turnPage();
   resize();
   schedule();
+  const requested=params.get('inspect');
+  if(requested&&/^\d+,\d+,\d+$/.test(requested)&&!paper.open&&!reading){
+    const [mark,start,length]=requested.split(',').map(Number);
+    if(mark>=0&&mark<(source?Bottle.marks(view.mode.aim):AntSky.directions)&&
+        start>=0&&start<AntSky.size&&length>=1&&length<=128)
+      openInspect(mark,start,length);
+  }
 })();

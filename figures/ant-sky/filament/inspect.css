@@ -1,0 +1,58 @@
+#inspector { box-sizing:border-box; width:min(780px,96vw); max-height:92dvh;
+  background:#111; color:#f4f4f4; border:1px solid #555; padding:clamp(14px,3vw,26px);
+  font:14px/1.5 system-ui,sans-serif; user-select:text; -webkit-user-select:text;
+  overflow:auto; overscroll-behavior:contain; }
+#inspector::backdrop { background:#000b; }
+#inspector header { display:flex; align-items:start; justify-content:space-between; gap:12px; }
+#inspector h2 { font:normal 30px/1.1 Georgia,serif; margin:0; letter-spacing:-.035em; }
+#inspector header p { color:#bbb; margin:4px 0 16px; }
+#inspector h3 { font:normal 24px/1.15 Georgia,serif; margin:18px 0 4px; }
+#inspector h4 { margin:0 0 4px; font-weight:550; }
+#inspector p { margin:6px 0; }
+#inspector #fil-close { font-size:26px; padding:0 14px; margin-top:-8px; border:0; }
+#inspector button { border:1px solid #666; padding:0 10px; min-height:44px; color:inherit;
+  background:#181818; font:inherit; cursor:pointer; touch-action:manipulation; }
+#inspector button:disabled { opacity:.45; cursor:default; }
+#inspector button:hover:not(:disabled) { background:#ffffff12; }
+#inspector form { display:flex; flex-wrap:wrap; align-items:end; gap:8px; }
+#inspector form label { flex:1; min-width:74px; font-size:12px; color:#ddd; }
+#inspector input[type=number] { display:block; box-sizing:border-box; width:100%; min-height:44px;
+  background:#080808; border:1px solid #666; color:inherit; padding:8px; font:16px system-ui,sans-serif; }
+#inspector input[type=range] { width:100%; margin:0; min-height:38px; accent-color:#ddd; }
+#inspector a { color:#f1ba7b; text-underline-offset:3px; padding:8px 0; display:inline-block; }
+#inspector .fil-options { display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; }
+#inspector figure { margin:12px 0 4px; }
+#inspector figcaption { color:#eee; display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px; }
+#inspector figcaption span { color:#bcbcbc; font-size:12px; }
+#inspector .fil-chart { background:#080808; border:1px solid #444; touch-action:none; cursor:crosshair; }
+#inspector svg { display:block; width:100%; height:auto; min-height:92px; font:11px system-ui,sans-serif; }
+#inspector .fil-ruler { display:flex; align-items:center; gap:10px; margin:8px 0; }
+#inspector .fil-ruler label { flex:1; text-align:center; font-variant-numeric:tabular-nums; }
+#inspector .fil-ruler button { font-size:20px; width:44px; }
+#inspector details { margin-top:12px; border-top:1px solid #444; padding-top:10px; }
+#inspector summary { cursor:pointer; }
+#inspector table { width:100%; text-align:left; font-variant-numeric:tabular-nums; border-collapse:collapse; }
+#inspector td,#inspector th { padding:5px 3px; border-block-end:1px solid #333; font-size:12px; overflow-wrap:anywhere; }
+#inspector .fil-search { border-top:1px solid #444; margin-top:14px; }
+#inspector .fil-search article { border-top:1px solid #444; padding:12px 0; }
+#inspector #fil-status { color:#ccc; }
+@media(max-width:460px){
+  #inspector form button { flex:1 1 100%; }
+  #inspector figcaption { font-size:13px; }
+  #inspector td,#inspector th { font-size:11px; }
+  #inspector #fil-close { margin-right:-8px; }
+}
+#inspector .fil-findbar { margin:5px 0 10px; }
+#inspector #fil-find { background:#eee; color:#151515; }
+#inspector #fil-find:disabled { opacity:.65; }
+#inspector #fil-active { padding:9px 0; border-block:1px solid #666; color:#f1ba7b; }
+#inspector #fil-active strong { font-weight:500; }
+#inspector #fil-active p { color:#eee; }
+#inspector .fil-options a { min-height:26px; }
+#inspector td:first-child,#inspector td:last-child { white-space:nowrap; }
+#inspector #fil-resolution { font:inherit; color:inherit; background:#181818; border:1px solid #666; min-height:33px; }
+#inspector #fil-split-legend { color:#ccc; font-size:12px; }
+#inspector #fil-difference { min-height:33px; font-size:12px; border:0; padding:0 3px; color:#f1ba7b; text-decoration:underline; }
+#inspector #fil-bin-reading { display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; padding:5px 0; font-size:13px; }
+#inspector .fil-bin-match { color:#f1ba7b; }
+#inspector .fil-bin-diff { color:#e88674; font-weight:500; }

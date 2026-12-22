@@ -18,11 +18,11 @@ At eye 730 the guest’s nearest image reaches the last mark **Ahead**. At 731 i
 
 ## The fourth call
 
-The glider and the overturned slip both say 8, 8, 13, 13. In **360°** choose **Step** four times from the start. The lower edge now shows eye 512. Hold the picture near that edge, a sixteenth of the way from the left, and find mark 16. Use Space and the arrow keys to move by one reading or one mark.
+The glider and the overturned slip both say 8, 8, 13, 13. In **360°** choose **Next call** four times from the start. The lower edge now shows eye 512. Hold the picture near that edge, a sixteenth of the way from the left, and find mark 16. Use Space and the arrow keys to move by one reading or one mark.
 
-The glider sends four reports there. The other opening sends none. Take one more step. The new words are 13 and 68.
+The glider sends four reports there. The other opening sends none. Choose Next call once more. The new words are 13 and 68.
 
-Read **up** for later views. **Pause** holds the film. **Step** stops at the next call interval. Playing takes four seconds per interval, with 128 readings each. After 16 intervals we replay from the opening. If the queue empties the ant keeps walking and the seated guests keep shining.
+Read **up** for later views. **Pause** holds the film. **Step** advances one reading. **Next call** stops at the next call interval. Both skies play at 16 readings per second initially, with 128 readings per call (eight seconds at that speed). Choose a speed or enter the lower-edge eye to jump and pause. After 16 intervals we replay from the opening. If the queue empties the ant keeps walking and the seated guests keep shining.
 
 ## Make the world
 
@@ -49,7 +49,7 @@ For the whole sky use the 256 marks on the diamond of [One Ant](../README.md#the
 
 The [print](print.js) gives each sight one unit of ink. Inside its mark the bearing selects a single column of the canvas. We add the counts before choosing a colour. One arrival is blue. As more arrive together the dot turns pale and then warm. Each reading occupies one row, doubled on canvases taller than the 2,048 readings. We leave the gaps between readings alone. A line appears when the dots themselves meet.
 
-Hold to read the count in a single pixel and in the whole mark. A different screen width can change the first count. Press **D** to put each sight at the centre of its mark, **C** to switch colour on or off, **P** for ungrouped grey points and **L** for the 6× lens.
+Use **Inspect** (I) to select a mark and reading span and compare its counts with another construction. Hold to read the count in a single pixel and in the whole mark. A different screen width can change the first count. Press **D** to put each sight at the centre of its mark, **C** to switch colour on or off, **P** for ungrouped grey points and **L** for the 6× lens.
 
 Run `node figures/ant-sky/freehand/check.cjs` for [the checks](check.cjs). They match every corner through eight rings in all six settings against Four, follow every copy through all 2,048 readings of the three openings, and add up the ink in each mark at five canvas sizes. With Playwright and Chromium installed run `node figures/ant-sky/freehand/browser.cjs` for the [round trip](browser.cjs) and the guest’s five arrivals in one pixel. Rebuild the [single file](../offline/one-ant.html) with `python3 figures/ant-sky/pack.py`.
 

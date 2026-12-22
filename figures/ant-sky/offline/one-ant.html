@@ -16,16 +16,16 @@
       --bottom:max(3vh,12px,env(safe-area-inset-bottom)); }
     body { margin:0; overflow:hidden; -webkit-user-select:none; user-select:none;
       -webkit-touch-callout:none; overscroll-behavior:none; }
-    main,canvas { position:fixed; inset:0; width:100%; height:100%; }
-    canvas { display:block; image-rendering:pixelated; outline-offset:-5px; cursor:crosshair; touch-action:none; }
+    main#sky,#sky > canvas { position:fixed; inset:0; width:100%; height:100%; }
+    #sky > canvas { display:block; image-rendering:pixelated; outline-offset:-5px; cursor:crosshair; touch-action:none; }
     :focus-visible { outline:1px solid currentColor; outline-offset:2px; }
     [hidden] { display:none !important; }
-    button { color:inherit; cursor:pointer; font:inherit; background:none; border:none;
+    #sky button,#paper button { color:inherit; cursor:pointer; font:inherit; background:none; border:none;
       padding:0; min-height:44px; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
-    footer { position:absolute; left:var(--left); bottom:var(--bottom); pointer-events:none;
+    #sky footer { position:absolute; left:var(--left); bottom:var(--bottom); pointer-events:none;
       max-width:calc(100% - var(--left) - max(12px,env(safe-area-inset-right)));
       font:14px/1.3 system-ui,sans-serif; text-shadow:0 1px 3px black,0 0 7px black,0 0 1px black; }
-    h1 { margin:0; font:normal clamp(22px,2.2vw,39px)/1.12 Baskerville,
+    #sky h1 { margin:0; font:normal clamp(22px,2.2vw,39px)/1.12 Baskerville,
       "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; letter-spacing:-.03em; }
     .colour h1 em,.colour .note { color:#ffdc9d; }
     .note { display:inline-block; color:inherit; text-decoration:none;
@@ -70,17 +70,10 @@
     #controls button:not([aria-pressed])::after { content:"↩"; font-size:18px; line-height:1; background:none; }
     #controls p { margin:5px 15px 9px; border-top:1px solid #ffffff38; padding-top:10px;
       color:#ccc; font-size:13px; line-height:1.45; }
-    #animate { position:absolute; right:max(3vw,18px,env(safe-area-inset-right)); bottom:var(--bottom);
-      padding:10px 16px; background:#000b; border:1px solid #ffffff80; border-radius:99px;
-      font:500 14px/1.25 system-ui,sans-serif; }
-    #animate::before { content:"▶"; font-size:.85em; margin-right:8px; }
-    @media (max-width:600px) {
-      #animate { top:max(16px,env(safe-area-inset-top)); bottom:auto; }
-    }
-    .alone footer,.alone #animate { opacity:0; }
-    .alone footer *,.alone #animate { pointer-events:none; }
+    .alone footer { opacity:0; }
+    .alone footer * { pointer-events:none; }
     @media (prefers-reduced-motion:no-preference) {
-      footer,#animate { transition:opacity .18s ease; }
+      footer { transition:opacity .18s ease; }
     }
     #machine { position:absolute; inset:max(14px,env(safe-area-inset-top)) var(--left) auto;
       display:flex; align-items:center; gap:18px; font:14px system-ui,sans-serif;
@@ -143,7 +136,103 @@
     .letter details { border-top:1px solid #444; margin-top:2em; padding-top:1em; }
     .letter summary { cursor:pointer; }
     .letter details p { margin-top:.9em; font-size:.9em; }
+    #playback { position:absolute; right:var(--left); bottom:var(--bottom); display:flex;
+      align-items:center; gap:8px; background:#070707ed; border:1px solid #fff4;
+      padding:0 8px; font:13px system-ui,sans-serif; }
+    #playback button { padding:0 5px; min-width:44px; }
+    #playback input { box-sizing:border-box; width:5em; background:black; color:white;
+      border:1px solid #777; font:inherit; min-height:44px; padding:5px; }
+    #playback select { background:black; color:white; font:inherit; min-height:44px; border:1px solid #777; }
+    #playback label { display:flex; align-items:center; gap:5px; }
+    .alone #playback { visibility:hidden; }
+    #sky.selecting > canvas { cursor:crosshair; }
+    #sky.selecting #inspect { color:#ffdc9d; }
+    #selection-label { position:absolute; top:max(14px,env(safe-area-inset-top)); left:50%;
+      transform:translateX(-50%); background:#070707ed; padding:8px 12px; color:#ffdc9d;
+      font:13px system-ui,sans-serif; border:1px solid #fff4; pointer-events:none; white-space:nowrap; }
+    .bottle #selection-label { top:64px; }
+    #sky footer { padding:4px 10px 0; margin-left:-10px;
+      background:linear-gradient(90deg,#070707e8 65%,#070707b0); }
+    #machine > a,#machine > output,#machine > button { background:#070707ed; padding:0 6px; }
+    #machine > output { padding:7px 6px; }
+    #filament-example { text-decoration:underline; text-underline-offset:3px; }
+    @media(max-width:1000px){
+      #playback { top:max(12px,env(safe-area-inset-top)); bottom:auto; left:var(--left); right:auto; }
+      .bottle #playback { top:155px; }
+      #selection-label { top:68px; }
+      .bottle #selection-label { top:205px; }
+    }
+    @media(max-width:600px){
+      #playback { right:var(--left); justify-content:space-between; gap:2px; padding:0 4px; }
+      #playback button { padding:0 2px; }
+      #playback input { width:3.9em; padding:4px; }
+      .speed-label { display:none; }
+      #playback label { gap:3px; }
+      .cue { gap:8px; font-size:12px; }
+      .hint { padding-left:8px; }
+      #machine > a,#machine > button { padding:0 3px; }
+    }
   </style>
+  <style>
+#inspector { box-sizing:border-box; width:min(780px,96vw); max-height:92dvh;
+  background:#111; color:#f4f4f4; border:1px solid #555; padding:clamp(14px,3vw,26px);
+  font:14px/1.5 system-ui,sans-serif; user-select:text; -webkit-user-select:text;
+  overflow:auto; overscroll-behavior:contain; }
+#inspector::backdrop { background:#000b; }
+#inspector header { display:flex; align-items:start; justify-content:space-between; gap:12px; }
+#inspector h2 { font:normal 30px/1.1 Georgia,serif; margin:0; letter-spacing:-.035em; }
+#inspector header p { color:#bbb; margin:4px 0 16px; }
+#inspector h3 { font:normal 24px/1.15 Georgia,serif; margin:18px 0 4px; }
+#inspector h4 { margin:0 0 4px; font-weight:550; }
+#inspector p { margin:6px 0; }
+#inspector #fil-close { font-size:26px; padding:0 14px; margin-top:-8px; border:0; }
+#inspector button { border:1px solid #666; padding:0 10px; min-height:44px; color:inherit;
+  background:#181818; font:inherit; cursor:pointer; touch-action:manipulation; }
+#inspector button:disabled { opacity:.45; cursor:default; }
+#inspector button:hover:not(:disabled) { background:#ffffff12; }
+#inspector form { display:flex; flex-wrap:wrap; align-items:end; gap:8px; }
+#inspector form label { flex:1; min-width:74px; font-size:12px; color:#ddd; }
+#inspector input[type=number] { display:block; box-sizing:border-box; width:100%; min-height:44px;
+  background:#080808; border:1px solid #666; color:inherit; padding:8px; font:16px system-ui,sans-serif; }
+#inspector input[type=range] { width:100%; margin:0; min-height:38px; accent-color:#ddd; }
+#inspector a { color:#f1ba7b; text-underline-offset:3px; padding:8px 0; display:inline-block; }
+#inspector .fil-options { display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; }
+#inspector figure { margin:12px 0 4px; }
+#inspector figcaption { color:#eee; display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px; }
+#inspector figcaption span { color:#bcbcbc; font-size:12px; }
+#inspector .fil-chart { background:#080808; border:1px solid #444; touch-action:none; cursor:crosshair; }
+#inspector svg { display:block; width:100%; height:auto; min-height:92px; font:11px system-ui,sans-serif; }
+#inspector .fil-ruler { display:flex; align-items:center; gap:10px; margin:8px 0; }
+#inspector .fil-ruler label { flex:1; text-align:center; font-variant-numeric:tabular-nums; }
+#inspector .fil-ruler button { font-size:20px; width:44px; }
+#inspector details { margin-top:12px; border-top:1px solid #444; padding-top:10px; }
+#inspector summary { cursor:pointer; }
+#inspector table { width:100%; text-align:left; font-variant-numeric:tabular-nums; border-collapse:collapse; }
+#inspector td,#inspector th { padding:5px 3px; border-block-end:1px solid #333; font-size:12px; overflow-wrap:anywhere; }
+#inspector .fil-search { border-top:1px solid #444; margin-top:14px; }
+#inspector .fil-search article { border-top:1px solid #444; padding:12px 0; }
+#inspector #fil-status { color:#ccc; }
+@media(max-width:460px){
+  #inspector form button { flex:1 1 100%; }
+  #inspector figcaption { font-size:13px; }
+  #inspector td,#inspector th { font-size:11px; }
+  #inspector #fil-close { margin-right:-8px; }
+}
+#inspector .fil-findbar { margin:5px 0 10px; }
+#inspector #fil-find { background:#eee; color:#151515; }
+#inspector #fil-find:disabled { opacity:.65; }
+#inspector #fil-active { padding:9px 0; border-block:1px solid #666; color:#f1ba7b; }
+#inspector #fil-active strong { font-weight:500; }
+#inspector #fil-active p { color:#eee; }
+#inspector .fil-options a { min-height:26px; }
+#inspector td:first-child,#inspector td:last-child { white-space:nowrap; }
+#inspector #fil-resolution { font:inherit; color:inherit; background:#181818; border:1px solid #666; min-height:33px; }
+#inspector #fil-split-legend { color:#ccc; font-size:12px; }
+#inspector #fil-difference { min-height:33px; font-size:12px; border:0; padding:0 3px; color:#f1ba7b; text-decoration:underline; }
+#inspector #fil-bin-reading { display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; padding:5px 0; font-size:13px; }
+#inspector .fil-bin-match { color:#f1ba7b; }
+#inspector .fil-bin-diff { color:#e88674; font-weight:500; }
+</style>
 </head>
 <body>
   <main id="sky">
@@ -158,33 +247,44 @@
         <button type="button" data-view="outward" title="Look right across the edge">Outward</button>
         <button type="button" data-view="behind" title="Look back along the walk">Behind</button>
       </div>
-      <button type="button" id="pause">Pause</button>
-      <button type="button" id="advance" title="Stop at the next call interval">Step</button>
+
+      <button type="button" id="advance" title="Stop at the next call interval">Next call</button>
       <button type="button" id="share">Copy sky</button>
     </nav>
+    <nav id="playback" aria-label="Reading controls">
+      <button type="button" id="pause">Pause</button>
+      <button type="button" id="next-reading" title="Advance one reading">Step</button>
+      <label>Eye <input id="eye" type="number" min="0" max="2047" step="1" value="1024"></label>
+      <label><span class="speed-label">Speed</span> <select id="speed" aria-label="Readings per second"><option value="4">4/s</option><option value="16" selected>16/s</option><option value="32">32/s</option><option value="64">64/s</option></select></label>
+      <button type="button" id="inspect" aria-keyshortcuts="I">Inspect</button>
+    </nav>
+    <output id="selection-label" hidden></output>
     <footer>
       <h1>Do we see<a class="note" href="#apology" aria-label="How we drew the sky"><span class="asterisk" aria-hidden="true">*</span><span class="preview" aria-hidden="true"><span>Each line shows what one ant sees. We stacked the lines in the order the ants walk.<i>How we drew the sky →</i></span></span></a> the <em>same sky?</em></h1>
       <div class="cue">
         <button type="button" id="toggle" aria-controls="controls" aria-expanded="false">Controls</button>
+        <button type="button" id="filament-example" class="original-only" title="Inspect the example at mark 110">Mark 110</button>
         <span class="hint"><span class="keys">Hold the sky or press Space for one ant’s view</span><span class="touch">Hold for one ant’s view</span></span>
       </div>
       <div id="controls" role="group" aria-label="Sky controls" hidden>
-        <button type="button" data-code="KeyP" aria-keyshortcuts="P" aria-pressed="false"><kbd aria-hidden="true">P</kbd><span>Fine lines</span></button>
+        <button type="button" data-code="KeyP" aria-keyshortcuts="P" aria-pressed="false"><kbd aria-hidden="true">P</kbd><span>Plain points</span></button>
         <button type="button" data-code="KeyL" aria-keyshortcuts="L" aria-pressed="false"><kbd aria-hidden="true">L</kbd>6× lens</button>
-        <button type="button" data-code="KeyC" aria-keyshortcuts="C" aria-pressed="false"><kbd aria-hidden="true">C</kbd>Colour print</button>
+        <button type="button" data-code="KeyC" aria-keyshortcuts="C" aria-pressed="false"><kbd aria-hidden="true">C</kbd>Colour dots</button>
         <button type="button" data-code="KeyD" aria-keyshortcuts="D" aria-pressed="false"><kbd aria-hidden="true">D</kbd><span>256 directions</span></button>
+        <button type="button" class="original-only" data-code="KeyJ" aria-pressed="false"><kbd aria-hidden="true">J</kbd>Joined blocks</button>
+        <button type="button" class="original-only" data-code="KeyF" aria-pressed="false"><kbd aria-hidden="true">F</kbd>Joined fine lines</button>
+        <button type="button" class="original-only" data-code="KeyG" aria-pressed="false"><kbd aria-hidden="true">G</kbd>Grain and glow print</button>
         <button type="button" id="import">Open a Freehand link</button>
         <p><span class="keys">Hold Space and use the arrows to read the counts.</span><span class="touch">Hold and drag to read the counts.</span></p>
       </div>
     </footer>
-    <button id="animate" hidden type="button" title="Reduce Motion is on. Animate for this visit.">Animate</button>
     <noscript>This moving picture needs JavaScript.</noscript>
   </main>
   <article id="apology" tabindex="-1" aria-labelledby="heading">
     <div class="letter">
       <a href="#sky">← Back to the sky</a>
       <h2 id="heading">How we drew the <em>sky</em></h2>
-      <p>We put 2,048 ants on a path that loops back on itself. Sixteen times a second, they all move forward one place together.</p>
+      <p>We put 2,048 ants on a path that loops back on itself. At the default speed, sixteen times a second, they all move forward one place together.</p>
       <p>The ants send each other messages. Each message passes through three other ants and arrives instantly, provided it turns less than 90° at each stop.</p>
       <p>We divided the view around each ant into 256 directions. She counts each message in the direction of the ant who handed it to her.</p>
       <figure>
@@ -197,11 +297,11 @@
 
       <p>We stacked the ants’ views in walking order, one line per ant. When an ant takes the place of the one ahead, she gets the same view that ant just had. Reading up the picture gives you the sequence of views a single ant sees over time. The picture moves down as the ant advances.</p>
       <p>Each delivery gives us a precise bearing toward the last messenger. The ant only keeps the count in each direction. For this picture we kept the bearings too.</p>
-      <p>If the same messenger reaches that ant from the same one of her 256 directions on the next step, we join the two bearings with a straight line. Otherwise the stroke ends in its own row.</p>
-      <p>Each ant and direction has a rectangle on the screen. When two or more strokes pass through the same rectangle we split its longer side in half. We repeat until the strokes separate or the rectangle is one pixel. The brighter the patch, the more ink per unit of area.</p>
-      <p>Hold the sky to see one ant’s counts. Slide up or down to change ants, or sideways to count messages from another direction. You can also hold Space and use the arrow keys.</p>
-      <p>Open <strong>Controls</strong> and tap a switch, or press its letter on a keyboard. <strong>Fine lines</strong> (P) splits every stroke down to the last pixel. The <strong>6× lens</strong> (L) enlarges the pixels already on the screen. Drag to move it. Hold still to read the counts.</p>
-      <p>The <strong>colour print</strong> (C) adds grain and a glow that can reach empty directions. <strong>256 directions</strong> (D) groups the messages by the marks the ant uses. You can try it with or without colour. P takes you back to the filaments.</p>
+      <p>In the separate joined drawings, if the same messenger reaches that ant from the same one of her 256 directions on the next step, we join the two bearings with a straight line. Otherwise the stroke ends in its own row.</p>
+      <p>In those drawings, each ant and direction has a rectangle on the screen. When two or more strokes pass through the same rectangle we split its longer side in half. We repeat until the strokes separate or the rectangle is one pixel. The brighter the patch, the more ink per unit of area.</p>
+      <p>Hold the sky to see one ant’s counts, both for the chosen mark and for its raw pixel. Slide up or down to change ants, or sideways to count messages from another direction. You can also hold Space and use the arrow keys.</p>
+      <p>Open <strong>Controls</strong> and tap a switch, or press its letter on a keyboard. <strong>Joined blocks</strong> (J) and <strong>Joined fine lines</strong> (F) show the earlier drawings with deliberate joins. Fine lines splits every stroke down to the last pixel. The <strong>6× lens</strong> (L) enlarges the pixels already on the screen. Drag to move it. Hold still to read the counts.</p>
+      <p>The default drawing puts each arrival in one pixel of its own reading. Simultaneous arrivals add before the count becomes a colour. C changes the dot palette. The separate grain and glow print (G) can reach empty directions. <strong>256 directions</strong> (D) groups the messages by the marks the ant uses. You can try it with or without colour. P takes you back to plain raw points. Use Inspect to pick a mark and a span of readings.</p>
       <details>
         <summary>The calculation</summary>
         <p><strong>Path.</strong> Number the places from 0 to 2,047, then wrap around. Start at zero and add the odd numbers from 1,023 down to −1,023. Subtract them in the same order. Repeat. Let <i>q(u)</i> be the running total after <i>u</i> operations.</p>
@@ -236,9 +336,10 @@
       <p><strong>360°</strong> keeps a fixed compass. The four narrower views turn with the ant at each corner. Each covers 90°. <strong>Inward</strong> looks to her left into the hexagon. <strong>Outward</strong> looks across its edge.</p>
       <p>Read up from the bottom for later views. Each sight puts one dot in its own row. Blue dots turn pale and then warm where several sights land together. Hold to count them in a single pixel and in the surrounding mark. There are 256 marks around the compass and 64 across each narrower view.</p>
       <p>Press D to group the dots at the middle of each mark. C switches colour on and off. P gives you plain, ungrouped points.</p>
-      <p>The ant walks the length of one side per call, starting halfway along a side. If the paper stops, she keeps walking. Step pauses at the next call interval. The film repeats after 16 intervals.</p>
+      <p>The ant walks the length of one side per call, starting halfway along a side. If the paper stops, she keeps walking. Next call pauses at the next call interval. Step advances by a single reading. Both skies start at sixteen readings per second. The film repeats after 16 intervals.</p>
     </details>
   </dialog>
+  <dialog id="inspector" aria-label="Inspect a filament"></dialog>
   <script>
 // The whole field. No address list, clock, or knowledge of the drawing.
 const Flight = (() => {
@@ -920,41 +1021,43 @@ const View=(()=>{
   const palette=Uint32Array.from({length:256},(_,i)=>0xff000000+i*0x10101);
 
   function make(source,aim){
-    const book=source?{source}:Threads.receive();
+    const book={source};
+    let joined;
     const prints=[];
-    const mode={aim,art:!!source,marks:false,local:!source,lens:false};
-    let g,scale,raster,bytes,plain,divided,coarse,film,paper;
+    const mode={aim,art:true,marks:false,drawing:"raw",local:true,lens:false};
+    let g,scale,raster,bytes,plain,divided,coarse,film,paper,raw;
 
     function resize(w,h,s){
       scale=s;
-      g=source?BottlePrint.geometry(w,h,mode.aim):Threads.geometry(w,h);
+      g=mode.drawing==="raw"?BottlePrint.geometry(w,h,mode.aim):Threads.geometry(w,h);
       raster=new ImageData(w,h);
       bytes=new Uint32Array(raster.data.buffer);
-      plain=divided=coarse=paper=film=null;
+      plain=divided=coarse=paper=film=raw=null;
       update();
     }
     function turn(aim){
       if(!source||mode.aim===aim)return;
       mode.aim=aim;
       g=BottlePrint.geometry(g.w,g.h,aim);
-      film=null;
+      film=raw=null;
       update();
     }
     function update(){
-      if(source){
-        if(!film){
-          const exposure=BottlePrint.expose(source,g,mode.aim,mode.marks);
-          book.rows=exposure.rows;
-          film=exposure.ink;
-        }
-        return;
+      if(!raw){
+        const exposure=BottlePrint.expose(source,g,mode.aim,mode.marks);
+        book.rows=exposure.rows;
+        raw=exposure.ink;
       }
-      if(mode.art){
+      if(mode.drawing==="raw"){film=raw;return;}
+      if(mode.drawing==="plate"){
         if(!paper)paper=SkyPlate.ground(g.w,g.h);
         const index=Number(mode.marks);
         if(!prints[index])prints[index]=SkyPlate.print(SkyPlate.receive(mode.marks));
         film=prints[index];
-      }else if(mode.marks){
+        return;
+      }
+      if(!joined)joined=Threads.receive();
+      if(mode.marks){
         if(!coarse){
           coarse=new Uint8Array(g.w*N);
           for(let k=0;k<N;k++)for(let i=0;i<B;i++)
@@ -962,25 +1065,31 @@ const View=(()=>{
         }
         film=coarse;
       }else if(mode.local){
-        if(!divided)divided=Threads.expose(book,g,true);
+        if(!divided)divided=Threads.expose(joined,g,true);
         film=divided;
       }else{
-        if(!plain)plain=Threads.expose(book,g,false);
+        if(!plain)plain=Threads.expose(joined,g,false);
         film=plain;
       }
     }
     function change(code){
-      const grouped=mode.marks;
+      const grouped=mode.marks, previous=mode.drawing;
       switch(code){
         case 'KeyC':mode.art=!mode.art;break;
         case 'KeyD':mode.marks=!mode.marks;break;
-        case 'KeyP':
-          if(mode.art||mode.marks)mode.art=mode.marks=false;
-          else if(!source)mode.local=!mode.local;
-          break;
+        case 'KeyP':mode.drawing="raw";mode.art=mode.marks=false;break;
+        case 'KeyJ':mode.drawing=mode.drawing==="joined"&&mode.local?"raw":"joined";mode.local=true;break;
+        case 'KeyF':mode.drawing=mode.drawing==="joined"&&!mode.local?"raw":"joined";mode.local=false;break;
+        case 'KeyG':mode.drawing=mode.drawing==="plate"?"raw":"plate";break;
         case 'KeyL':mode.lens=!mode.lens;break;
       }
-      if(source&&grouped!==mode.marks)film=null;
+      if(previous!==mode.drawing){
+        // The earlier drawings retain their own stretch of the walk.
+        g=mode.drawing==="raw"?BottlePrint.geometry(g.w,g.h,mode.aim):
+          Threads.geometry(g.w,g.h);
+        plain=divided=coarse=paper=film=null;
+      }
+      if(grouped!==mode.marks)raw=null;
       update();
     }
     function reading(c,first,point){
@@ -991,7 +1100,7 @@ const View=(()=>{
       const sign=j<h/2?1:-1;
       const peak=Math.max(...line);
       let pitch=Math.min(h*.006,5*scale);
-      if(source&&peak)pitch=Math.min(pitch,h*.25/peak);
+      if(peak)pitch=Math.min(pitch,h*.25/peak);
       for(let m=0;m<line.length;m++) {
         const a=cuts[m],b=cuts[m+1],len=line[m];
         if(!len)continue;
@@ -1000,7 +1109,7 @@ const View=(()=>{
         const top=Math.round(Math.max(pitch*.5,Math.min(h-pitch*(len-.5),j-pitch*(len-1)/2)));
         for(let z=0;z<len;z++)c.fillRect(a+off,Math.round(top+pitch*z),Math.max(1,b-a-2*off),Math.max(1,Math.round(pitch*.52)));
       }
-      const x=source?g.column(point)+.5:(cuts[s]+cuts[s+1])*.5;
+      const x=g.column(point)+.5;
       const gap=Math.max(32*scale,Math.min(h*.31,pitch*peak*.56+20*scale));
       const at=j+sign*gap;
       c.fillStyle='white';
@@ -1012,11 +1121,11 @@ const View=(()=>{
       const pad=Math.min(w/2,c.measureText(msg).width/2+scale*8);
       const label=Math.max(pad,Math.min(w-pad,x));
       c.fillText(msg,label,at+sign*25*scale,w-12*scale);
-      if(source){
-        const pixel=film[k*w+g.column(point)];
+      {
+        const pixel=raw[k*w+g.column(point)];
         const aim=mode.aim==='all'?'360°':mode.aim;
         c.fillStyle='#ffdc9d';
-        c.fillText(aim+' · '+pixel+' in this pixel',label,at+sign*46*scale,w-12*scale);
+        c.fillText(aim+' · '+pixel+(mode.drawing==='raw'?' in this pixel':' raw sights in this pixel'),label,at+sign*46*scale,w-12*scale);
       }
     }
     function magnify(c,point){
@@ -1034,11 +1143,11 @@ const View=(()=>{
       c.strokeStyle='white';c.lineWidth=1;c.strokeRect(u-.5,v-.5,n*z+1,n*z+1);
       c.restore();
     }
-    function start(time){return source?g.y[Math.floor(time)]:Math.round(time*g.pitch)%g.height}
+    function start(time){return mode.drawing==="raw"?g.y[Math.floor(time)]:Math.round(time*g.pitch)%g.height}
     function shift(time,point,dx,dy){
       const first=start(time);
       g.shift(first,point,dx,dy);
-      if(source&&mode.marks&&dx){
+      if(mode.marks&&dx){
         const {s}=g.pick(first,point);
         point.x=(Math.floor((g.x[s]+g.x[s+1])/2)+.5)/g.w;
       }
@@ -1047,19 +1156,19 @@ const View=(()=>{
       const {w,h,pitch,owner}=g;
       const first=start(time);
       if(alone){reading(c,first,point);return}
-      if(mode.art&&!source)SkyPlate.draw(c,paper,film,first/pitch,pitch);
+      if(mode.drawing==="plate")SkyPlate.draw(c,paper,film,first/pitch,pitch);
       else{
-        const colours=source?(mode.art?BottlePrint.colour:BottlePrint.plain):palette;
+        const colours=mode.drawing==="raw"?(mode.art?BottlePrint.colour:BottlePrint.plain):palette;
         for(let y=0,i=0;y<h;y++){
           const j=g.row(first,y);
-          let x=(source||mode.marks?owner[j]:j)*w,stop=x+w;
+          let x=(mode.drawing==="raw"||mode.marks?owner[j]:j)*w,stop=x+w;
           while(x<stop)bytes[i++]=colours[film[x++]];
         }
         c.putImageData(raster,0,0);
       }
       if(mode.lens)magnify(c,point);
     }
-    return {resize,draw,change,turn,mode,shift};
+    return {resize,draw,change,turn,mode,shift,pick:(time,point)=>g.pick(start(time),point)};
   }
   return {make};
 })();
@@ -1214,11 +1323,13 @@ const BottlePrint=((eye,threads,bottle)=>{
     const {w,x}=g,ink=new Uint16Array(w*eye.size),rows=[];
     for(let k=0;k<eye.size;k++){
       const base=k*w;
-      rows.push(source.look(k,(s,id,offset)=>{
+      const deposit=(s,numerator,denominator)=>{
         const left=x[s],right=x[s+1];
-        const column=left+Math.floor((group ? .5 : offset)*(right-left));
+        const column=left+Math.floor(group ? (right-left)/2 : numerator*(right-left)/denominator);
         ink[base+Math.min(right-1,column)]++;
-      },view));
+      };
+      rows.push(source ? source.look(k,(s,id,offset)=>deposit(s,offset,1),view) :
+        eye.look(k,(s,d,side,r)=>deposit(s,(128*side+r)%(2*r),2*r)));
     }
     return {ink,rows};
   }
@@ -1359,11 +1470,461 @@ const SkyPaper=(()=>{
 })();
 </script>
   <script>
+// Replay reports at integer readings. The search sees counts; splits and
+// neighbouring marks are held out until a candidate has been selected.
+const FilamentFind=((AntSky,Paper,Bottle,Scale)=>{
+  'use strict';
+  const wrap=k=>((k%AntSky.size)+AntSky.size)%AntSky.size;
+  function gcd(a,b){return b?gcd(b,a%b):a}
+  // A boundary belongs to the bin on its right. For the original use the
+  // rational numerator and denominator before division, avoiding rounding.
+  function bins(reports,parts){
+    const counts=Array(parts).fill(0);
+    for(const p of reports){
+      const index=p.r===undefined?Math.floor(parts*p.offset):
+        Math.floor(parts*((128*p.side+p.r)%(2*p.r))/(2*p.r));
+      counts[Math.max(0,Math.min(parts-1,index))]++;
+    }
+    return counts;
+  }
+  function compareBins(target,match,parts){
+    const a=target.map(r=>bins(r.reports,parts));
+    const b=match.map(r=>bins(r.reports,parts));
+    const errors=a.map((row,i)=>row.reduce((sum,n,j)=>sum+Math.abs(n-b[i][j]),0));
+    return {a,b,errors,disagree:errors.filter(n=>n>0).length,first:errors.findIndex(n=>n>0)};
+  }
+  function windowOf(source,aim,mark,start,length){
+    const marks=source?Bottle.marks(aim):AntSky.directions;
+    return Array.from({length},(_,i)=>{
+      const k=wrap(start+i),reports=[];
+      const row=source?source.look(k,(s,id,offset)=>{
+        if(s===mark)reports.push({id,offset});
+      },aim):AntSky.look(k,(s,id,side,r)=>{
+        if(s!==mark)return;
+        const roadPlace=wrap(k+id),dx=AntSky.x[roadPlace]-AntSky.x[k],dy=AntSky.y[roadPlace]-AntSky.y[k];
+        const g=gcd(Math.abs(dx),Math.abs(dy));
+        reports.push({id,roadPlace,ray:[dx/g,dy/g],side,r,
+          offset:((128*side+r)%(2*r))/(2*r)});
+      });
+      const [left,right]=bins(reports,2);
+      return {k,count:row[mark],left,right,reports,
+        before:mark>0?row[mark-1]:aim==='all'?row[marks-1]:null,
+        after:mark<marks-1?row[mark+1]:aim==='all'?row[0]:null};
+    });
+  }
+  function papers(){
+    const list=[];
+    for(const [n,b] of [[36,31],[44,26],[89,86],[13,8],[21,13],[34,20],[55,34],
+      [8,5],[10,6],[12,7],[17,10],[21,17],[26,19],[31,23],[34,29],
+      [36,24],[36,29],[44,30],[44,40],[50,37],[55,43],[60,41],[65,50],
+      [72,53],[89,55],[89,68],[89,80],[100,71],[121,93],[144,100],[144,139]]){
+      let field=Paper.place(Paper.blank(),BigInt(n),500);
+      field=Paper.write(field,[BigInt(n-b),BigInt(b)],500);
+      field=Paper.call(field).field;
+      list.push({field,build:'Table '+n+' · traveller '+(n-b)+' → '+b+' · Call once.',
+        hash:Paper.pack(field,{centre:Math.floor(Scale.rank(BigInt(n))),zoom:1})});
+    }
+    for(const [n,a,b] of [[13,5,3],[21,5,8],[34,8,13]]){
+      const field=Paper.write(Paper.place(Paper.blank(),BigInt(n),500),[BigInt(a),BigInt(b)],400);
+      list.push({field,build:'Table '+n+' · traveller '+a+' → '+b+' · Leave uncalled.',
+        hash:Paper.pack(field,{centre:Math.floor(Scale.rank(BigInt(n))),zoom:1})});
+    }
+    return list;
+  }
+  function score(target,counts,start){
+    let loss=0;
+    for(let j=0;j<target.length;j++)loss+=Math.abs(target[j]-counts[wrap(start+j)]);
+    return loss;
+  }
+  // Keep one best alignment per paper. On ties choose the earliest reading.
+  function candidate(paper,aim,mark,target){
+    const source=Bottle.record(paper.field);
+    const counts=Uint16Array.from({length:AntSky.size},(_,k)=>source.look(k,null,aim)[mark]);
+    let best=Infinity,start=0;
+    for(let k=0;k<AntSky.size;k++){
+      const loss=score(target,counts,k);
+      if(loss<best){best=loss;start=k}
+    }
+    return {...paper,source,start,score:best};
+  }
+  function heldOut(target,match){
+    let split=0,neighbours=0;
+    for(let i=0;i<target.length;i++){
+      const a=target[i],b=match[i];
+      split+=Math.abs(a.left-b.left)+Math.abs(a.right-b.right);
+      neighbours+=Math.abs(a.before-b.before)+Math.abs(a.after-b.after);
+    }
+    return {split,neighbours};
+  }
+  return {wrap,windowOf,papers,score,candidate,heldOut,bins,compareBins};
+})(...(typeof module==='undefined'?[AntSky,Paper,Bottle,Scale]:[
+  require('../road.js'),require('../../../site/freehand/field.js'),
+  require('../freehand/bottle.js'),require('../../../site/freehand/ruler.js')
+]));
+if(typeof module!=='undefined')module.exports=FilamentFind;
+</script>
+  <script>
+// This instrument reads the same reports as the sky. No ink or pixels enter
+// either the measurements or the search score.
+const Filament=(()=>{
+  'use strict';
+  const {windowOf,papers,candidate,heldOut,bins,compareBins}=FilamentFind;
+  const svgNS='http://www.w3.org/2000/svg';
+  let dialog,state,epoch=0;
+  let resolution=0;
+  const el=id=>dialog.querySelector('#fil-'+id);
+  function node(tag,text,cls){
+    const n=document.createElement(tag);
+    if(text!==undefined)n.textContent=text;
+    if(cls)n.className=cls;
+    return n;
+  }
+  function svg(tag,attrs){
+    const n=document.createElementNS(svgNS,tag);
+    for(const [key,value] of Object.entries(attrs))n.setAttribute(key,value);
+    return n;
+  }
+  function originalLink(){
+    const url=new URL(location.href);
+    url.search='?inspect=110,256,57';url.hash='';
+    return url.href;
+  }
+  function matchLink(match){
+    const url=new URL(SkyLink.sky(location.href,match.hash,state.aim,{ant:match.start}));
+    const params=url.searchParams;
+    params.delete('freehand');
+    params.set('inspect',[state.mark,match.start,state.length].join(','));
+    params.set('freehand','');
+    return url.href;
+  }
+  function build(){
+    dialog=document.getElementById('inspector');
+    dialog.innerHTML=`
+      <header><div><h2>Inspect a filament</h2><p id="fil-origin"></p></div>
+      <button type="button" id="fil-close" aria-label="Close inspector">×</button></header>
+      <form id="fil-window"><label>Mark<input id="fil-mark" type="number" min="0" required></label>
+        <label>First reading<input id="fil-start" type="number" min="0" max="2047" required></label>
+        <label>Readings<input id="fil-length" type="number" min="1" max="128" required></label>
+        <button type="submit">Read window</button></form>
+      <div class="fil-options"><label><input type="checkbox" id="fil-neighbours"> Adjacent marks</label>
+        <a id="fil-example">Try mark 110</a></div>
+      <div class="fil-options fil-findbar"><button type="submit" form="fil-window" id="fil-find">Find in Freehand</button>
+        <button type="button" id="fil-cancel" hidden>Cancel</button><output id="fil-status" aria-live="polite"></output></div>
+      <div id="fil-active" hidden></div>
+      <figure><figcaption>Reports per reading <span id="fil-legend"></span></figcaption>
+        <div id="fil-counts" class="fil-chart"></div></figure>
+      <figure><figcaption>Reports within the mark
+          <label>Resolution <select id="fil-resolution" aria-label="Detector resolution">
+            <option value="0">Bearings</option><option value="2">Halves</option><option value="4">Quarters</option>
+          </select></label></figcaption>
+        <div class="fil-options"><span id="fil-split-legend"></span><button type="button" id="fil-difference" hidden></button></div>
+        <div id="fil-bearing" class="fil-chart"></div>
+        <div id="fil-bin-reading" hidden></div></figure>
+      <div class="fil-ruler"><button type="button" id="fil-prev" aria-label="Previous reading">←</button>
+        <label><span id="fil-reading"></span><input type="range" id="fil-row" min="0" aria-label="Select reading"></label>
+        <button type="button" id="fil-next" aria-label="Next reading">→</button></div>
+      <p id="fil-summary"></p>
+      <details open><summary>Recorded reports at this reading</summary><div id="fil-reveal"></div></details>
+      <section class="fil-search">
+        <h3>Find in Freehand</h3><p>Search 34 small papers, every reading in their 2,048-reading exposures. Match the counts at this mark. Compare the split and adjacent marks afterward.</p>
+        <div id="fil-results"></div>
+      </section>`;
+    el('close').onclick=()=>dialog.close();
+    dialog.addEventListener('close',()=>{epoch++;});
+    window.addEventListener('resize',()=>{if(dialog.open)render()});
+    el('window').onsubmit=e=>{
+      e.preventDefault();
+      // Searching directly after editing a field must use the new readings.
+      const mark=el('mark').valueAsNumber,start=el('start').valueAsNumber,length=el('length').valueAsNumber;
+      if(mark!==state.mark||start!==state.start||length!==state.length){
+        Object.assign(state,{mark,start,length});
+        reload();
+      }
+      if(e.submitter===el('find'))search();
+    };
+    el('example').href=originalLink();
+    el('example').onclick=e=>{
+      if(state.source)return;
+      e.preventDefault();
+      open({mark:110,start:256,length:57,aim:'all'});
+    };
+    el('neighbours').onchange=render;
+    el('resolution').onchange=()=>{resolution=Number(el('resolution').value);render()};
+    el('row').oninput=()=>select(Number(el('row').value));
+    el('prev').onclick=()=>select(state.selected-1);
+    el('next').onclick=()=>select(state.selected+1);
+    el('cancel').onclick=()=>{
+      epoch++;el('cancel').hidden=true;el('find').disabled=false;
+      el('status').textContent='Search cancelled.';
+    };
+  }
+  function open({source,aim,mark,start,length}){
+    if(!dialog)build();
+    state={source,aim:source?aim:'all',mark,start,length};
+    const marks=source?Bottle.marks(aim):AntSky.directions;
+    el('origin').textContent=source?'Freehand · '+(aim==='all'?'360°':aim):'Original · 360°';
+    el('mark').max=marks-1;
+    el('mark').value=mark;
+    el('start').value=start;
+    el('length').value=length;
+    if(!dialog.open)dialog.showModal();
+    reload();
+    dialog.scrollTop=0;
+  }
+  function reload(){
+    epoch++;
+    state.rows=windowOf(state.source,state.aim,state.mark,state.start,state.length);
+    state.selected=0;
+    state.match=null;renderMatch();
+    el('row').max=state.length-1;
+    el('find').disabled=false;el('cancel').hidden=true;
+    el('status').textContent='';
+    el('results').replaceChildren();
+    render();
+  }
+  function select(index){
+    const next=Math.max(0,Math.min(state.length-1,index));
+    if(next===state.selected)return;
+    state.selected=next;
+    renderSelection();
+  }
+  let width=640,plot=607;
+  const height=116,pad=25;
+  const x=i=>pad+plot*(i+.5)/state.length;
+  function chart(container,label){
+    const image=svg('svg',{preserveAspectRatio:'none',viewBox:`0 0 ${width} ${height}`,role:'img','aria-label':label});
+    image.append(svg('rect',{class:'fil-selected',x:pad+plot*state.selected/state.length,y:7,width:plot/state.length,height:height-26,fill:'#ffffff19'}));
+    container.replaceChildren(image);
+    function pick(e){
+      const box=container.querySelector('svg').getBoundingClientRect();
+      const px=(e.clientX-box.left)/box.width*width;
+      select(Math.floor((px-pad)*state.length/plot));
+    }
+    // Capture drag on the stable container. Selection only moves the ruler.
+    container.onpointerdown=e=>{container.setPointerCapture(e.pointerId);pick(e)};
+    container.onpointermove=e=>{if(container.hasPointerCapture(e.pointerId))pick(e)};
+    return image;
+  }
+  function tick(image,value,py){
+    image.append(svg('line',{x1:pad,y1:py,x2:width-8,y2:py,stroke:'#383838'}));
+    const label=svg('text',{x:pad-5,y:py+3,'text-anchor':'end',fill:'#ccc'});
+    label.textContent=value;image.append(label);
+  }
+  function ends(image){
+    for(const [i,anchor] of [[0,'start'],[state.length-1,'end']]){
+      if(i===0&&state.length===1&&anchor==='end')continue;
+      const label=svg('text',{x:state.length===1?pad: x(i),y:height-4,'text-anchor':anchor,fill:'#ccc'});
+      label.textContent=state.rows[i].k;image.append(label);
+    }
+  }
+  function render(){
+    const rows=state.rows,match=state.match?.rows;
+    width=Math.max(260,Math.floor(el('counts').clientWidth));plot=width-pad-12;
+    const adjacent=el('neighbours').checked;
+    const counts=chart(el('counts'),'Counts at mark '+state.mark+' by reading. Select a reading with the slider below.');
+    const all=match?[...rows,...match]:rows;
+    const max=Math.max(1,...all.map(r=>adjacent?Math.max(r.count,r.before,r.after):r.count));
+    const y=v=>height-21-v/max*(height-30);
+    tick(counts,0,y(0));tick(counts,max,y(max));
+    const bar=plot/state.length;
+    for(let i=0;i<rows.length;i++){
+      const r=rows[i];
+      counts.append(svg('rect',{x:x(i)-bar*.36,y:y(r.count),width:bar*.72,height:y(0)-y(r.count),fill:'#eee'}));
+      if(adjacent)for(const [value,color] of [[r.before,'#8db6d4'],[r.after,'#a8ba8c']])
+        if(value!==null)counts.append(svg('circle',{cx:x(i),cy:y(value),r:2,fill:color}));
+      if(adjacent&&match)for(const [value,color] of [[match[i].before,'#8db6d4'],[match[i].after,'#a8ba8c']])
+        if(value!==null)counts.append(svg('circle',{cx:x(i),cy:y(value),r:3.5,fill:'none',stroke:color}));
+      if(match)counts.append(svg('circle',{cx:x(i),cy:y(match[i].count),r:3,fill:'none',stroke:'#f1ba7b','stroke-width':1.4}));
+    }
+    ends(counts);
+    el('legend').textContent=[match&&'White selected sky · ○ match',adjacent&&'Blue / green adjacent marks'].filter(Boolean).join(' · ');
+    renderBearing(rows,match);
+    renderSelection();
+    const sum=rows.reduce((s,r)=>s+r.count,0);
+    let run=0,best=0;
+    for(const row of rows){run=row.count?run+1:0;best=Math.max(best,run)}
+    const reportRows=rows.flatMap(r=>r.reports);
+    const rays=new Set(reportRows.map(p=>p.ray?.join(',')));
+    const ids=new Set(reportRows.map(p=>p.id));
+
+    let summary=sum+' '+(sum===1?'arrival':'arrivals')+' in '+rows.length+(rows.length===1?' reading. ':' readings. Longest occupied run '+best+'. ');
+    if(!state.source&&sum){
+      summary+=rays.size+' exact '+(rays.size===1?'direction':'directions')+', '+ids.size+(ids.size===1?' messenger':' different messengers')+'. ';
+      if(rays.size===1&&ids.size>1)summary+='The same direction can be delivered by changing messengers. ';
+    }else if(state.source&&sum){
+      const first=state.source.frame(rows[0].k).calls,last=state.source.frame(rows.at(-1).k).calls;
+      summary+='The bearing belongs to the lifted lamp image at that reading. '+
+        (first===last&&ids.size===1?'One lifted image supplies the occupied readings. ':
+          'Image indices are only comparable within a call. ');
+    }
+    summary+='The ant gets counts. We also kept the bearings and the identities of the messengers or images.';
+    el('summary').textContent=summary;
+  }
+  function renderBearing(rows,match){
+    const bearing=chart(el('bearing'),resolution?
+      'Counts inside each detector division, by reading.':'Measured positions within the selected mark by reading.');
+    const by=offset=>height-21-offset*(height-30);
+    const legend=el('split-legend'),jump=el('difference');
+    jump.hidden=true;
+    if(!resolution){
+      tick(bearing,0,by(0));tick(bearing,'½',by(.5));tick(bearing,1,by(1));
+      rows.forEach((r,i)=>r.reports.forEach(p=>{
+        bearing.append(svg('circle',{cx:x(i),cy:by(p.offset),r:2.15,fill:'#eee'}));
+      }));
+      if(match)match.forEach((r,i)=>r.reports.forEach(p=>{
+        bearing.append(svg('circle',{cx:x(i),cy:by(p.offset),r:3,stroke:'#f1ba7b',fill:'none','stroke-width':1.4}));
+      }));
+      legend.textContent=(match?'○ match · ':'')+'0 left edge · 1 right edge';
+    }else{
+      const test=match?compareBins(rows,match,resolution):null;
+      const cells=test?test.a:rows.map(row=>bins(row.reports,resolution));
+      const other=test?.b;
+      const max=Math.max(1,...cells.flat(),...(other?other.flat():[]));
+      const lane=(height-30)/resolution;
+      const step=plot/state.length;
+      const labels=resolution===2?['L','R']:['1','2','3','4'];
+      for(let j=0;j<resolution;j++){
+        const base=by(j/resolution);
+        bearing.append(svg('line',{x1:pad,y1:base,x2:width-8,y2:base,stroke:'#383838'}));
+        const label=svg('text',{x:pad-5,y:base-lane/2+3,'text-anchor':'end',fill:'#ccc'});
+        label.textContent=labels[j];bearing.append(label);
+        for(let i=0;i<rows.length;i++){
+          const a=cells[i][j],b=other?.[i][j];
+          const overlap=other!==undefined;
+          const scale=(lane-6)/max;
+          if(a)bearing.append(svg('rect',{x:x(i)-step*.4,y:base-a*scale,width:step*.8,height:a*scale,fill:'#eee'}));
+          if(overlap&&b)bearing.append(svg('rect',{x:x(i)-step*.43,y:base-b*scale,width:step*.86,height:b*scale,
+            fill:a?'none':'#f1ba7b',stroke:'#f1ba7b','stroke-width':1}));
+          if(overlap&&a!==b)bearing.append(svg('rect',{x:x(i)-step*.42,y:base-2,width:step*.84,height:2,fill:'#e88674'}));
+        }
+      }
+      legend.textContent=resolution===2?'L left · R right':'1 leftmost · 4 rightmost';
+      legend.textContent+=' · bar scale '+max;
+      if(test){
+        legend.textContent+=' · white selected · amber match · '+test.disagree+' / '+rows.length+' readings differ';
+        if(test.first>=0){
+          jump.hidden=false;
+          jump.textContent='First difference '+rows[test.first].k;
+          jump.onclick=()=>select(test.first);
+        }
+      }
+    }
+    ends(bearing);
+  }
+  function renderSelection(){
+    const rows=state.rows,match=state.match?.rows;
+    for(const mark of dialog.querySelectorAll('.fil-selected'))
+      mark.setAttribute('x',pad+plot*state.selected/state.length);
+    el('row').value=state.selected;
+    el('prev').disabled=state.selected===0;
+    el('next').disabled=state.selected===state.length-1;
+    const r=rows[state.selected];
+    el('reading').textContent='Reading '+r.k+(match?' · match '+match[state.selected].k:'');
+    const readout=el('bin-reading');readout.hidden=!resolution;
+    if(resolution){
+      const a=bins(r.reports,resolution),b=match?bins(match[state.selected].reports,resolution):null;
+      readout.replaceChildren(node('span','Reading '+r.k+' · '+a.join(' | ')));
+      if(b){
+        const differs=a.some((n,j)=>n!==b[j]);
+        readout.append(node('span','Match '+match[state.selected].k+' · '+b.join(' | '),'fil-bin-match'),
+          node('strong',differs?'Different':'Same',differs?'fil-bin-diff':''));
+      }
+    }
+    const reveal=el('reveal');
+    reveal.replaceChildren(reportBlock(r,state.source,'Selected sky'));
+    if(match)reveal.append(reportBlock(match[state.selected],state.match.source,'Freehand match'));
+  }
+  function reportBlock(row,source,label){
+    const block=node('div',undefined,'fil-report');
+    block.append(node('p',label+' · '+row.count+' '+(row.count===1?'report':'reports')+' · left '+row.left+' | right '+row.right));
+    if(el('neighbours').checked)block.append(node('p','Adjacent counts · '+(row.before??'outside view')+' | '+(row.after??'outside view')));
+    if(!row.count)return block;
+    if(source){
+      const frame=source.frame(row.k);
+      block.append(node('p','Call '+frame.calls+'. Lift indices are local to this frame. A call may reuse them.'));
+    }
+    const table=node('table');
+    const header=node('tr');
+    for(const name of source?['Image','Slip','Lift (x, y)','Offset']:['Messenger (stride)','Road place','Reduced ray','Exact offset'])header.append(node('th',name));
+    table.append(header);
+    for(const p of row.reports){
+      const tr=node('tr');
+      let cells;
+      if(source){
+        const frame=source.frame(row.k),n=frame.slips.length;
+        const slip=frame.slips[(p.id-1)%n];
+        const position=frame.positions[p.id-1].map(v=>v.toFixed(3));
+        cells=['#'+p.id,slip.map(String).join(', '),'#'+Math.floor((p.id-1)/n)+' ('+position.join(', ')+')',p.offset.toFixed(6)];
+      }else{
+        const numerator=(128*p.side+p.r)%(2*p.r),denominator=2*p.r;
+        const gcd=(a,b)=>b?gcd(b,a%b):a;
+        const g=gcd(numerator,denominator);
+        cells=[p.id,p.roadPlace,'('+p.ray.join(',')+')',numerator/g+'/'+denominator/g];
+      }
+      for(const value of cells)tr.append(node('td',String(value)));
+      table.append(tr);
+    }
+    block.append(table);return block;
+  }
+  function renderMatch(){
+    const active=el('active');active.replaceChildren();active.hidden=!state.match;
+    if(!state.match)return;
+    const match=state.match,test=heldOut(state.rows,match.rows);
+    const disagree=state.rows.filter((r,i)=>r.left!==match.rows[i].left||r.right!==match.rows[i].right).length;
+    active.append(node('strong','Comparing · '+match.build));
+    active.append(node('p','First reading '+match.start+' · count error '+match.score+' · split differs on '+disagree+' / '+state.length+' readings · adjacent count error '+test.neighbours));
+    const links=node('div',undefined,'fil-options');
+    const paper=node('a','Edit paper');paper.href=SkyLink.paper(location.href,match.hash);
+    const sky=node('a','Open matching sky');sky.href=matchLink(match);
+    const more=node('button','See top six');more.type='button';more.onclick=()=>el('results').scrollIntoView({block:'start'});
+    links.append(paper,sky,more);active.append(links);
+  }
+  async function search(){
+    const token=++epoch,library=papers(),results=[];
+    el('find').disabled=true;el('cancel').hidden=false;
+    el('results').replaceChildren();
+    state.match=null;renderMatch();render();
+    const target=state.rows.map(r=>r.count);
+    for(let i=0;i<library.length;i++){
+      if(token!==epoch||!dialog.open)return;
+      results.push(candidate(library[i],state.aim,state.mark,target));
+      if(i%2===1||i===library.length-1){
+        el('status').textContent='Searched '+(i+1)+' / '+library.length;
+        await new Promise(resolve=>setTimeout(resolve,0));
+      }
+    }
+    if(token!==epoch||!dialog.open)return;
+    results.sort((a,b)=>a.score-b.score);
+    el('find').disabled=false;el('cancel').hidden=true;
+    el('status').textContent='Searched '+library.length+' papers.';
+    for(const match of results.slice(0,6)){
+      match.rows=windowOf(match.source,state.aim,state.mark,match.start,state.length);
+      const test=heldOut(state.rows,match.rows);
+      const card=node('article');
+      card.append(node('h4',match.score===0?'Exact counts':'Near · error '+match.score));
+      card.append(node('p',match.build+' First reading '+match.start+'.'));
+      const disagree=state.rows.filter((r,i)=>r.left!==match.rows[i].left||r.right!==match.rows[i].right).length;
+      card.append(node('p','Count error '+match.score+' · split differs on '+disagree+' readings · adjacent count error '+test.neighbours));
+      const actions=node('div',undefined,'fil-options');
+      const compare=node('button','Compare');compare.type='button';compare.onclick=()=>{
+        state.match=match;renderMatch();render();el('active').scrollIntoView({block:'start'});
+      };
+      const paper=node('a','Edit paper');paper.href=SkyLink.paper(location.href,match.hash);
+      const sky=node('a','Open matching sky');sky.href=matchLink(match);
+      actions.append(compare,paper,sky);card.append(actions);el('results').append(card);
+    }
+    if(results.length){
+      state.match=results[0];renderMatch();render();
+    }
+  }
+  return {open};
+})();
+</script>
+  <script>
 (() => {
   'use strict';
   const canvas=document.querySelector('canvas');
   const c=canvas.getContext('2d',{alpha:false});
-  const button=document.querySelector('#animate');
   const toggle=document.querySelector('#toggle');
   const controls=document.querySelector('#controls');
   const source=SkyPaper.setup();
@@ -1372,7 +1933,13 @@ const SkyPaper=(()=>{
   const switches=new Map(Array.from(controls.querySelectorAll('[data-code]'),b=>[b.dataset.code,b]));
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const params=new URLSearchParams(location.search);
-  const view=View.make(source,SkyPaper.aim);
+  const view=View.make(source,source?SkyPaper.aim:'all');
+  const inspector=document.querySelector('#inspector');
+  const inspect=document.querySelector('#inspect');
+  const selectionLabel=document.querySelector('#selection-label');
+  const eyeInput=document.querySelector('#eye');
+  const speed=document.querySelector('#speed');
+  let selecting=false, selection=null;
   const eye=Number(params.get('ant'));
   let phase=params.has('ant') && Number.isInteger(eye) ? eye & AntSky.mask : source ? 0 : AntSky.size/2;
   const point={x:.5,y:.5};
@@ -1398,12 +1965,14 @@ const SkyPaper=(()=>{
     paint();
   }
   function syncSwitches() {
-    const {art,marks,local,lens}=view.mode;
+    const {art,marks,local,lens,drawing}=view.mode;
     document.body.classList.toggle('colour',art);
     const pixels=switches.get('KeyP');
-    pixels.querySelector('span').textContent=source?'Plain points':art||marks ? 'Back to filaments' : 'Fine lines';
-    if (source||art||marks) pixels.removeAttribute('aria-pressed');
-    else pixels.setAttribute('aria-pressed',String(!local));
+    pixels.querySelector('span').textContent='Plain points';
+    pixels.removeAttribute('aria-pressed');
+    switches.get('KeyJ')?.setAttribute('aria-pressed',String(drawing==='joined'&&local));
+    switches.get('KeyF')?.setAttribute('aria-pressed',String(drawing==='joined'&&!local));
+    switches.get('KeyG')?.setAttribute('aria-pressed',String(drawing==='plate'));
     if(source)switches.get('KeyD').querySelector('span').textContent=Bottle.marks(view.mode.aim)+' directions';
     switches.get('KeyL').setAttribute('aria-pressed',String(lens));
     switches.get('KeyC').setAttribute('aria-pressed',String(art));
@@ -1412,8 +1981,11 @@ const SkyPaper=(()=>{
     document.querySelector('.hint .keys').textContent=lens ? 'Move the lens · Hold Space to count' : 'Hold the sky or press Space for one ant’s view';
     controls.querySelector('.touch').textContent=lens ? 'Drag the lens. Hold still to read the counts.' : 'Hold and drag to read the counts.';
   }
-  for (const [code,control] of switches)
+  for (const [code,control] of switches){
+    if(source&&control.classList.contains('original-only')){control.hidden=true;switches.delete(code);continue;}
     control.addEventListener('click',()=>change(code));
+  }
+  if(source)document.querySelector('#filament-example').hidden=true;
   if(source)SkyPaper.steer(aim=>{
     view.turn(aim);
     syncSwitches();
@@ -1436,6 +2008,7 @@ const SkyPaper=(()=>{
     sky.inert=reading;
     document.title=reading ? 'How we drew the sky · Swirl' : title;
     if (reading) {
+      cancelInspect();
       fromSky=Boolean(event);
       menu(false);
       release();
@@ -1446,6 +2019,7 @@ const SkyPaper=(()=>{
       note.focus({preventScroll:true});
       paint();
     }
+    schedule();
   }
   function back() {
     if (fromSky) history.back();
@@ -1466,9 +2040,20 @@ const SkyPaper=(()=>{
   function paint() {
     if (reading) return;
     if (source) SkyPaper.caption(source,phase);
+    if(document.activeElement!==eyeInput)eyeInput.value=Math.floor(phase);
     const alone=Boolean(pointer?.count) || key;
     document.body.classList.toggle('alone',alone);
     view.draw(c,phase,alone,point);
+    if(selecting){
+      const w=canvas.width,h=canvas.height;
+      const from=selection?.point||point;
+      const {mark,start,length}=selectedSpan();
+      const end=(start+length-1)&AntSky.mask;
+      selectionLabel.textContent='Mark '+mark+' · Eye '+start+(length===1?'':'…'+end)+' · Enter or drag';
+      c.strokeStyle='#ffdc9d';c.lineWidth=1;
+      c.strokeRect(Math.floor(from.x*w)-3,Math.min(from.y,point.y)*h-3,
+        6,Math.abs(from.y-point.y)*h+6);
+    }
   }
   function resize() {
     const w=canvas.clientWidth, h=canvas.clientHeight;
@@ -1482,18 +2067,17 @@ const SkyPaper=(()=>{
   function step(now) {
     frame=null;
     const elapsed=last===null ? 0 : Math.min(150,now-last);
-    // The paper gives the ant one side every four seconds.
+    // Both skies use readings per second.
     if (last===null || elapsed>=29) {
-      phase=(phase+elapsed*(source?source.stride/4000:.016))%AntSky.size;
+      phase=(phase+elapsed*Number(speed.value)/1000)%AntSky.size;
       last=now;
       paint();
     }
     schedule();
   }
   function schedule() {
-    button.hidden=moving||Boolean(source);
-    if(source&&pause.textContent!==(moving?'Pause':'Play'))pause.textContent=moving?'Pause':'Play';
-    if (moving && !document.hidden && !paper.open) {
+    if(pause.textContent!==(moving?'Pause':'Play'))pause.textContent=moving?'Pause':'Play';
+    if (moving && !document.hidden && !paper.open && !inspector.open && !reading) {
       if (frame===null) frame=requestAnimationFrame(step);
     } else {
       cancelAnimationFrame(frame);
@@ -1501,6 +2085,7 @@ const SkyPaper=(()=>{
     }
   }
   function release() {
+    if (selection)selection=null;
     if (pointer===null && !key) return;
     clearTimeout(hold);
     pointer=null; key=false; paint();
@@ -1514,6 +2099,13 @@ const SkyPaper=(()=>{
   }
   canvas.addEventListener('pointerdown',e=>{
     if (pointer || e.button!==0 || !e.isPrimary) return;
+    if(selecting){
+      locate(e);
+      selection={id:e.pointerId,first:view.pick(phase,point),point:{...point}};
+      paint();
+      canvas.setPointerCapture(e.pointerId);
+      return;
+    }
     menu(false);
     canvas.setPointerCapture(e.pointerId);
     const lens=view.mode.lens && e.pointerType!=='mouse';
@@ -1525,6 +2117,7 @@ const SkyPaper=(()=>{
     paint();
   });
   canvas.addEventListener('pointermove',e=>{
+    if (selecting&&e.pointerId===selection?.id){locate(e);paint();return;}
     if (e.pointerId===pointer?.id) {
       if (!pointer.count && Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y)>6)
         clearTimeout(hold);
@@ -1532,29 +2125,44 @@ const SkyPaper=(()=>{
       if (!moving) paint();
     } else if (!pointer && !key && e.pointerType==='mouse') {
       locate(e);
-      if (!moving && view.mode.lens) paint();
+      if (!moving && (view.mode.lens||selecting)) paint();
     }
   });
   for (const event of ['pointerup','pointercancel','lostpointercapture'])
     canvas.addEventListener(event,e=>{
+      if(e.pointerId===selection?.id){
+        if(event==='pointerup'){
+          locate(e);
+          const {mark,start,length}=selectedSpan();
+          selection=null;
+          openInspect(mark,start,length);
+        }else cancelInspect();
+      }
       if (e.pointerId===pointer?.id) { clearTimeout(hold); pointer=null; paint(); }
     });
   window.addEventListener('blur',release);
   window.addEventListener('keydown',e=>{
-    if(paper.open||e.defaultPrevented)return;
+    if(paper.open||inspector.open||e.defaultPrevented)return;
+    if(e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement)return;
     if (e.code==='Escape') {
-      if (reading) back();
+      if (selecting) cancelInspect();
+      else if (reading) back();
       else if (!controls.hidden) { menu(false); toggle.focus(); }
       else if (note.matches(':focus, :hover')) note.classList.add('quiet');
       else if (view.mode.lens) change('KeyL');
     }
     // The fragment can change before the browser delivers hashchange.
     if (reading || location.hash==='#apology' || e.ctrlKey || e.altKey || e.metaKey) return;
+    if(e.code==='KeyI'&&!e.repeat){beginInspect();return;}
     if (switches.has(e.code) && !e.repeat) {
       change(e.code);
       return;
     }
-    if ((key || view.mode.lens) && e.code.startsWith('Arrow')) {
+    if(selecting&&e.code==='Enter'&&e.target===canvas){
+      e.preventDefault();
+      const {s,k}=view.pick(phase,point);openInspect(s,k,1);return;
+    }
+    if ((key || view.mode.lens || selecting) && e.code.startsWith('Arrow')) {
       e.preventDefault();
       const step=e.shiftKey?10:1;
       const dx=Number(e.code==='ArrowRight')-Number(e.code==='ArrowLeft');
@@ -1577,20 +2185,68 @@ const SkyPaper=(()=>{
     resizeFrame=requestAnimationFrame(resize);
   });
   document.addEventListener('visibilitychange',()=>{ if (document.hidden) release(); schedule(); });
-  pause.addEventListener('click',()=>{moving=!moving;schedule();});
+  function selectedSpan(){
+    const end=view.pick(phase,point);
+    if(!selection)return {mark:end.s,start:end.k,length:1};
+    const {first}=selection;
+    const down=point.y>selection.point.y;
+    const delta=(down?first.k-end.k:end.k-first.k)&AntSky.mask;
+    const length=Math.min(128,delta+1);
+    return {mark:first.s,start:down?(first.k-length+1)&AntSky.mask:first.k,length};
+  }
+  function cancelInspect(){
+    selecting=false; selection=null;
+    inspect.textContent='Inspect';
+    selectionLabel.hidden=true;
+    sky.classList.remove('selecting');
+    paint();
+  }
+  function beginInspect(){
+    if(selecting){cancelInspect();return;}
+    moving=false; schedule(); release(); menu(false);
+    selecting=true;
+    inspect.textContent='Cancel';
+    selectionLabel.hidden=false;
+    sky.classList.add('selecting');
+    canvas.focus({preventScroll:true});paint();
+  }
+  function openInspect(mark,start,length){
+    cancelInspect(); moving=false; schedule(); release(); menu(false);
+    Filament.open({source,aim:view.mode.aim,mark,start,length});
+  }
+  inspect.onclick=beginInspect;
+  document.querySelector('#filament-example').onclick=()=>openInspect(110,256,57);
+  pause.addEventListener('click',()=>{cancelInspect();moving=!moving;schedule();});
+  document.querySelector('#next-reading').onclick=()=>{
+    cancelInspect(); moving=false; phase=(Math.floor(phase)+1)&AntSky.mask;
+    schedule();paint();
+  };
+  eyeInput.addEventListener('focus',()=>{moving=false;schedule();});
+  eyeInput.addEventListener('change',()=>{
+    const value=Number(eyeInput.value);
+    if(Number.isInteger(value)&&value>=0&&value<AntSky.size){
+      cancelInspect();moving=false;phase=value;schedule();paint();
+    }else eyeInput.value=Math.floor(phase);
+  });
   if(source)document.querySelector('#advance').onclick=()=>{
-    moving=false;
+    cancelInspect();moving=false;
     phase=((Math.floor(phase/source.stride)+1)*source.stride)%AntSky.size;
     schedule();
     paint();
   };
   paper.addEventListener('close',schedule);
-  button.addEventListener('click',()=>{ moving=true; schedule(); });
-  reduce.addEventListener('change',()=>{ moving=!reduce.matches; paint(); schedule(); });
+  reduce.addEventListener('change',()=>{ moving=!reduce.matches&&!inspector.open; paint(); schedule(); });
   syncSwitches();
   turnPage();
   resize();
   schedule();
+  const requested=params.get('inspect');
+  if(requested&&/^\d+,\d+,\d+$/.test(requested)&&!paper.open&&!reading){
+    const [mark,start,length]=requested.split(',').map(Number);
+    if(mark>=0&&mark<(source?Bottle.marks(view.mode.aim):AntSky.directions)&&
+        start>=0&&start<AntSky.size&&length>=1&&length<=128)
+      openInspect(mark,start,length);
+  }
 })();
 </script>
 </body>

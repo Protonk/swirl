@@ -217,3 +217,43 @@ assert.deepEqual(maxima(1),[243]);
 assert.deepEqual(maxima(2),[244,245]);
 assert.deepEqual(maxima(3),[254]);
 console.log('Peak steps in slot 42, in the ink and on the print',maxima(1),maxima(2),maxima(3));
+
+// The original and Freehand now share an integer dot instrument. Compare
+// every report against an independently computed bearing and pixel, then
+// every deposited integer against the total in its mark and reading.
+const dots=require('./freehand/print.js');
+for(const [w,h] of [[256,600],[390,844],[1361,800],[1170,2532]]){
+  const g=dots.geometry(w,h,'all');
+  for(const grouped of [false,true]){
+    const {ink,rows}=dots.expose(null,g,'all',grouped);
+    let sum=0;
+    for(let k=0;k<N;k++){
+      const expected=new Uint16Array(w);
+      const counts=road.look(k,(s,d)=>{
+        const dx=X[(k+d)%N]-X[k],dy=Y[(k+d)%N]-Y[k];
+        const r=Math.abs(dx)+Math.abs(dy);
+        const along=dx*dy>=0?Math.abs(dy):Math.abs(dx);
+        const numerator=(128*along+r)%(2*r);
+        const a=g.x[s],b=g.x[s+1];
+        expected[a+(grouped?Math.floor((b-a)/2):Math.floor(numerator*(b-a)/(2*r)))]++;
+      });
+      assert.deepEqual(ink.subarray(k*w,(k+1)*w),expected);
+      assert.deepEqual(rows[k],counts);
+      for(let j=0;j<B;j++){
+        const n=ink.subarray(k*w+g.x[j],k*w+g.x[j+1]).reduce((a,b)=>a+b,0);
+        assert.equal(n,counts[j]);sum+=n;
+      }
+      const first=g.y[k];
+      for(const j of [0,Math.floor(w/2),w-1]){
+        const pick=g.pick(first,{x:(j+.5)/w,y:1-.5/h});
+        assert.equal(pick.k,k);
+        assert.equal(pick.s,Math.floor((j+.5)*B/w));
+      }
+    }
+    assert.equal(sum,421836);
+    const run=rows.slice(256,313).map(row=>row[110]);
+    assert.deepEqual(run,[0,...Array(55).fill(1),0]);
+    assert.ok(ink.some(n=>n>1));
+    console.log('Raw original:',w,h,grouped?'grouped':'ungrouped',sum,'arrivals; mark 110 verified');
+  }
+}

@@ -15,16 +15,16 @@
       --bottom:max(3vh,12px,env(safe-area-inset-bottom)); }
     body { margin:0; overflow:hidden; -webkit-user-select:none; user-select:none;
       -webkit-touch-callout:none; overscroll-behavior:none; }
-    main,canvas { position:fixed; inset:0; width:100%; height:100%; }
-    canvas { display:block; image-rendering:pixelated; outline-offset:-5px; cursor:crosshair; touch-action:none; }
+    main#sky,#sky > canvas { position:fixed; inset:0; width:100%; height:100%; }
+    #sky > canvas { display:block; image-rendering:pixelated; outline-offset:-5px; cursor:crosshair; touch-action:none; }
     :focus-visible { outline:1px solid currentColor; outline-offset:2px; }
     [hidden] { display:none !important; }
-    button { color:inherit; cursor:pointer; font:inherit; background:none; border:none;
+    #sky button,#paper button { color:inherit; cursor:pointer; font:inherit; background:none; border:none;
       padding:0; min-height:44px; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
-    footer { position:absolute; left:var(--left); bottom:var(--bottom); pointer-events:none;
+    #sky footer { position:absolute; left:var(--left); bottom:var(--bottom); pointer-events:none;
       max-width:calc(100% - var(--left) - max(12px,env(safe-area-inset-right)));
       font:14px/1.3 system-ui,sans-serif; text-shadow:0 1px 3px black,0 0 7px black,0 0 1px black; }
-    h1 { margin:0; font:normal clamp(22px,2.2vw,39px)/1.12 Baskerville,
+    #sky h1 { margin:0; font:normal clamp(22px,2.2vw,39px)/1.12 Baskerville,
       "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif; letter-spacing:-.03em; }
     .colour h1 em,.colour .note { color:#ffdc9d; }
     .note { display:inline-block; color:inherit; text-decoration:none;
@@ -69,17 +69,10 @@
     #controls button:not([aria-pressed])::after { content:"↩"; font-size:18px; line-height:1; background:none; }
     #controls p { margin:5px 15px 9px; border-top:1px solid #ffffff38; padding-top:10px;
       color:#ccc; font-size:13px; line-height:1.45; }
-    #animate { position:absolute; right:max(3vw,18px,env(safe-area-inset-right)); bottom:var(--bottom);
-      padding:10px 16px; background:#000b; border:1px solid #ffffff80; border-radius:99px;
-      font:500 14px/1.25 system-ui,sans-serif; }
-    #animate::before { content:"▶"; font-size:.85em; margin-right:8px; }
-    @media (max-width:600px) {
-      #animate { top:max(16px,env(safe-area-inset-top)); bottom:auto; }
-    }
-    .alone footer,.alone #animate { opacity:0; }
-    .alone footer *,.alone #animate { pointer-events:none; }
+    .alone footer { opacity:0; }
+    .alone footer * { pointer-events:none; }
     @media (prefers-reduced-motion:no-preference) {
-      footer,#animate { transition:opacity .18s ease; }
+      footer { transition:opacity .18s ease; }
     }
     #machine { position:absolute; inset:max(14px,env(safe-area-inset-top)) var(--left) auto;
       display:flex; align-items:center; gap:18px; font:14px system-ui,sans-serif;
@@ -142,7 +135,44 @@
     .letter details { border-top:1px solid #444; margin-top:2em; padding-top:1em; }
     .letter summary { cursor:pointer; }
     .letter details p { margin-top:.9em; font-size:.9em; }
+    #playback { position:absolute; right:var(--left); bottom:var(--bottom); display:flex;
+      align-items:center; gap:8px; background:#070707ed; border:1px solid #fff4;
+      padding:0 8px; font:13px system-ui,sans-serif; }
+    #playback button { padding:0 5px; min-width:44px; }
+    #playback input { box-sizing:border-box; width:5em; background:black; color:white;
+      border:1px solid #777; font:inherit; min-height:44px; padding:5px; }
+    #playback select { background:black; color:white; font:inherit; min-height:44px; border:1px solid #777; }
+    #playback label { display:flex; align-items:center; gap:5px; }
+    .alone #playback { visibility:hidden; }
+    #sky.selecting > canvas { cursor:crosshair; }
+    #sky.selecting #inspect { color:#ffdc9d; }
+    #selection-label { position:absolute; top:max(14px,env(safe-area-inset-top)); left:50%;
+      transform:translateX(-50%); background:#070707ed; padding:8px 12px; color:#ffdc9d;
+      font:13px system-ui,sans-serif; border:1px solid #fff4; pointer-events:none; white-space:nowrap; }
+    .bottle #selection-label { top:64px; }
+    #sky footer { padding:4px 10px 0; margin-left:-10px;
+      background:linear-gradient(90deg,#070707e8 65%,#070707b0); }
+    #machine > a,#machine > output,#machine > button { background:#070707ed; padding:0 6px; }
+    #machine > output { padding:7px 6px; }
+    #filament-example { text-decoration:underline; text-underline-offset:3px; }
+    @media(max-width:1000px){
+      #playback { top:max(12px,env(safe-area-inset-top)); bottom:auto; left:var(--left); right:auto; }
+      .bottle #playback { top:155px; }
+      #selection-label { top:68px; }
+      .bottle #selection-label { top:205px; }
+    }
+    @media(max-width:600px){
+      #playback { right:var(--left); justify-content:space-between; gap:2px; padding:0 4px; }
+      #playback button { padding:0 2px; }
+      #playback input { width:3.9em; padding:4px; }
+      .speed-label { display:none; }
+      #playback label { gap:3px; }
+      .cue { gap:8px; font-size:12px; }
+      .hint { padding-left:8px; }
+      #machine > a,#machine > button { padding:0 3px; }
+    }
   </style>
+  <link rel="stylesheet" href="filament/inspect.css">
 </head>
 <body>
   <main id="sky">
@@ -157,33 +187,44 @@
         <button type="button" data-view="outward" title="Look right across the edge">Outward</button>
         <button type="button" data-view="behind" title="Look back along the walk">Behind</button>
       </div>
-      <button type="button" id="pause">Pause</button>
-      <button type="button" id="advance" title="Stop at the next call interval">Step</button>
+
+      <button type="button" id="advance" title="Stop at the next call interval">Next call</button>
       <button type="button" id="share">Copy sky</button>
     </nav>
+    <nav id="playback" aria-label="Reading controls">
+      <button type="button" id="pause">Pause</button>
+      <button type="button" id="next-reading" title="Advance one reading">Step</button>
+      <label>Eye <input id="eye" type="number" min="0" max="2047" step="1" value="1024"></label>
+      <label><span class="speed-label">Speed</span> <select id="speed" aria-label="Readings per second"><option value="4">4/s</option><option value="16" selected>16/s</option><option value="32">32/s</option><option value="64">64/s</option></select></label>
+      <button type="button" id="inspect" aria-keyshortcuts="I">Inspect</button>
+    </nav>
+    <output id="selection-label" hidden></output>
     <footer>
       <h1>Do we see<a class="note" href="#apology" aria-label="How we drew the sky"><span class="asterisk" aria-hidden="true">*</span><span class="preview" aria-hidden="true"><span>Each line shows what one ant sees. We stacked the lines in the order the ants walk.<i>How we drew the sky →</i></span></span></a> the <em>same sky?</em></h1>
       <div class="cue">
         <button type="button" id="toggle" aria-controls="controls" aria-expanded="false">Controls</button>
+        <button type="button" id="filament-example" class="original-only" title="Inspect the example at mark 110">Mark 110</button>
         <span class="hint"><span class="keys">Hold the sky or press Space for one ant’s view</span><span class="touch">Hold for one ant’s view</span></span>
       </div>
       <div id="controls" role="group" aria-label="Sky controls" hidden>
-        <button type="button" data-code="KeyP" aria-keyshortcuts="P" aria-pressed="false"><kbd aria-hidden="true">P</kbd><span>Fine lines</span></button>
+        <button type="button" data-code="KeyP" aria-keyshortcuts="P" aria-pressed="false"><kbd aria-hidden="true">P</kbd><span>Plain points</span></button>
         <button type="button" data-code="KeyL" aria-keyshortcuts="L" aria-pressed="false"><kbd aria-hidden="true">L</kbd>6× lens</button>
-        <button type="button" data-code="KeyC" aria-keyshortcuts="C" aria-pressed="false"><kbd aria-hidden="true">C</kbd>Colour print</button>
+        <button type="button" data-code="KeyC" aria-keyshortcuts="C" aria-pressed="false"><kbd aria-hidden="true">C</kbd>Colour dots</button>
         <button type="button" data-code="KeyD" aria-keyshortcuts="D" aria-pressed="false"><kbd aria-hidden="true">D</kbd><span>256 directions</span></button>
+        <button type="button" class="original-only" data-code="KeyJ" aria-pressed="false"><kbd aria-hidden="true">J</kbd>Joined blocks</button>
+        <button type="button" class="original-only" data-code="KeyF" aria-pressed="false"><kbd aria-hidden="true">F</kbd>Joined fine lines</button>
+        <button type="button" class="original-only" data-code="KeyG" aria-pressed="false"><kbd aria-hidden="true">G</kbd>Grain and glow print</button>
         <button type="button" id="import">Open a Freehand link</button>
         <p><span class="keys">Hold Space and use the arrows to read the counts.</span><span class="touch">Hold and drag to read the counts.</span></p>
       </div>
     </footer>
-    <button id="animate" hidden type="button" title="Reduce Motion is on. Animate for this visit.">Animate</button>
     <noscript>This moving picture needs JavaScript.</noscript>
   </main>
   <article id="apology" tabindex="-1" aria-labelledby="heading">
     <div class="letter">
       <a href="#sky">← Back to the sky</a>
       <h2 id="heading">How we drew the <em>sky</em></h2>
-      <p>We put 2,048 ants on a path that loops back on itself. Sixteen times a second, they all move forward one place together.</p>
+      <p>We put 2,048 ants on a path that loops back on itself. At the default speed, sixteen times a second, they all move forward one place together.</p>
       <p>The ants send each other messages. Each message passes through three other ants and arrives instantly, provided it turns less than 90° at each stop.</p>
       <p>We divided the view around each ant into 256 directions. She counts each message in the direction of the ant who handed it to her.</p>
       <figure>
@@ -196,11 +237,11 @@
 
       <p>We stacked the ants’ views in walking order, one line per ant. When an ant takes the place of the one ahead, she gets the same view that ant just had. Reading up the picture gives you the sequence of views a single ant sees over time. The picture moves down as the ant advances.</p>
       <p>Each delivery gives us a precise bearing toward the last messenger. The ant only keeps the count in each direction. For this picture we kept the bearings too.</p>
-      <p>If the same messenger reaches that ant from the same one of her 256 directions on the next step, we join the two bearings with a straight line. Otherwise the stroke ends in its own row.</p>
-      <p>Each ant and direction has a rectangle on the screen. When two or more strokes pass through the same rectangle we split its longer side in half. We repeat until the strokes separate or the rectangle is one pixel. The brighter the patch, the more ink per unit of area.</p>
-      <p>Hold the sky to see one ant’s counts. Slide up or down to change ants, or sideways to count messages from another direction. You can also hold Space and use the arrow keys.</p>
-      <p>Open <strong>Controls</strong> and tap a switch, or press its letter on a keyboard. <strong>Fine lines</strong> (P) splits every stroke down to the last pixel. The <strong>6× lens</strong> (L) enlarges the pixels already on the screen. Drag to move it. Hold still to read the counts.</p>
-      <p>The <strong>colour print</strong> (C) adds grain and a glow that can reach empty directions. <strong>256 directions</strong> (D) groups the messages by the marks the ant uses. You can try it with or without colour. P takes you back to the filaments.</p>
+      <p>In the separate joined drawings, if the same messenger reaches that ant from the same one of her 256 directions on the next step, we join the two bearings with a straight line. Otherwise the stroke ends in its own row.</p>
+      <p>In those drawings, each ant and direction has a rectangle on the screen. When two or more strokes pass through the same rectangle we split its longer side in half. We repeat until the strokes separate or the rectangle is one pixel. The brighter the patch, the more ink per unit of area.</p>
+      <p>Hold the sky to see one ant’s counts, both for the chosen mark and for its raw pixel. Slide up or down to change ants, or sideways to count messages from another direction. You can also hold Space and use the arrow keys.</p>
+      <p>Open <strong>Controls</strong> and tap a switch, or press its letter on a keyboard. <strong>Joined blocks</strong> (J) and <strong>Joined fine lines</strong> (F) show the earlier drawings with deliberate joins. Fine lines splits every stroke down to the last pixel. The <strong>6× lens</strong> (L) enlarges the pixels already on the screen. Drag to move it. Hold still to read the counts.</p>
+      <p>The default drawing puts each arrival in one pixel of its own reading. Simultaneous arrivals add before the count becomes a colour. C changes the dot palette. The separate grain and glow print (G) can reach empty directions. <strong>256 directions</strong> (D) groups the messages by the marks the ant uses. You can try it with or without colour. P takes you back to plain raw points. Use Inspect to pick a mark and a span of readings.</p>
       <details>
         <summary>The calculation</summary>
         <p><strong>Path.</strong> Number the places from 0 to 2,047, then wrap around. Start at zero and add the odd numbers from 1,023 down to −1,023. Subtract them in the same order. Repeat. Let <i>q(u)</i> be the running total after <i>u</i> operations.</p>
@@ -235,9 +276,10 @@
       <p><strong>360°</strong> keeps a fixed compass. The four narrower views turn with the ant at each corner. Each covers 90°. <strong>Inward</strong> looks to her left into the hexagon. <strong>Outward</strong> looks across its edge.</p>
       <p>Read up from the bottom for later views. Each sight puts one dot in its own row. Blue dots turn pale and then warm where several sights land together. Hold to count them in a single pixel and in the surrounding mark. There are 256 marks around the compass and 64 across each narrower view.</p>
       <p>Press D to group the dots at the middle of each mark. C switches colour on and off. P gives you plain, ungrouped points.</p>
-      <p>The ant walks the length of one side per call, starting halfway along a side. If the paper stops, she keeps walking. Step pauses at the next call interval. The film repeats after 16 intervals.</p>
+      <p>The ant walks the length of one side per call, starting halfway along a side. If the paper stops, she keeps walking. Next call pauses at the next call interval. Step advances by a single reading. Both skies start at sixteen readings per second. The film repeats after 16 intervals.</p>
     </details>
   </dialog>
+  <dialog id="inspector" aria-label="Inspect a filament"></dialog>
   <script src="../../site/glider/flight.js"></script>
   <script src="../../site/freehand/field.js"></script>
   <script src="../../site/freehand/ruler.js"></script>
@@ -249,6 +291,8 @@
   <script src="freehand/bottle.js"></script>
   <script src="freehand/print.js"></script>
   <script src="freehand/paper.js"></script>
+  <script src="filament/find.js"></script>
+  <script src="filament/inspect.js"></script>
   <script src="walk.js"></script>
 </body>
 </html>

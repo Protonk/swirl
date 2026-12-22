@@ -10,20 +10,27 @@
 
 **Hold anywhere.** The line at your finger is one ant’s view. Slide up or down to change ants. Slide sideways to count the messages from one direction. With the keyboard, hold Space and use the arrows. Shift moves ten places at a time. Hover over the asterisk for a footnote. Tap it or press Enter on it for the full explanation.
 
+**Pause** to freeze the sky. Step advances by one reading and Eye jumps to a named reading at the lower edge. The same speed selector sets both skies, initially 16 readings per second. Choose **Inspect** (I), then tap a mark or drag along its readings. With the keyboard use the arrows and Enter. Escape cancels. The preset [Mark 110](https://protonk.github.io/swirl/sky/?ant=256&inspect=110,256,57) opens a stretch of 57 readings. It includes zero, 55 ones, zero. The inspector lets you look for a Freehand construction with the same counts.
+
 **Open Controls** to try these switches by touch or press the matching key.
 
 | Key | Switch | What changes |
 | --- | --- | --- |
-| P | Fine lines | Compare local blocks with single pixels. From the colour print or the 256 directions, P first returns to the filaments. |
+| P | Plain points | Return to ungrouped grey dots, one arrival per pixel deposit. |
+| J | Joined blocks | Draw the earlier joined strokes with variable block widths. |
+| F | Joined fine lines | Draw the earlier joined strokes, splitting every block down to individual pixels. |
+| G | Grain and glow print | Draw the earlier colour photograph with grain and scatter. |
 | L | 6× lens | Move the pointer, drag a finger or use the arrows. The lens enlarges the pixels already drawn. Hold still on a touch screen to read the counts. |
-| C | Colour print | See the earlier sky with its grain, colour and glow. |
-| D | 256 directions | Use the ant’s compass marks in either print. |
+| C | Colour dots | Switch the raw dots between their count-dependent colours and grey. |
+| D | 256 directions | Group the sights at the centre of each mark. In a joined drawing use the whole mark rectangle. |
 
 **Whose eye is it?** The [drawing](view.js) spreads a stretch of the walk over the whole screen. Each line belongs to the ant in that place. The [gesture](walk.js) supplies a height and a bearing. We take the count directly from the chosen eye. Try holding the same spot in each print.
 
+The default instrument, shared with Freehand, puts each report into one column of its own reading and adds exact integer counts before choosing a colour. Every report is kept. Coincident arrivals contribute separately. Holding the sky reports the count for the chosen mark and pixel at the current resolution, even when viewing earlier artwork (where the pixel count describes raw dots).
+
 The ant one place behind us sees what we saw a step ago. The next sees what we saw two steps ago. A vertical strip of the photograph can be read as a crowd’s view at one instant or one ant’s view over time.
 
-On a Mac, from the Swirl root, run `open figures/ant-sky/index.html`. If you have Reduce Motion on, choose **Animate**. You can append `?motion=on` to the address. The lower edge starts at place 1,024. Try `?ant=0&motion=on` to shift the field halfway round. The page runs offline.
+On a Mac, from the Swirl root, run `open figures/ant-sky/index.html`. If you have Reduce Motion on, choose **Play**. You can append `?motion=on` to the address. The lower edge starts at place 1,024. Try `?ant=0&motion=on` to shift the field halfway round. The page runs offline.
 
 ## A place to look
 
@@ -71,9 +78,9 @@ There is a second way to see the same sky. Since both 3 and 5 are odd, $P(k+1024
 
 ## Where the filaments come from
 
-The [drawing](threads.js) keeps each bearing within its mark. When stride $d$ succeeds at places $k$ and $k+1$ and both reports arrive in the same mark, we join the bearings with a straight line. The same four companions carried both messages. We supply the straight segment between the two readings. Otherwise the stroke ends at its own bearing on the edge of the row. There are 232,808 joins in one lap, including the seam.
+The optional joined [drawing](threads.js) keeps each bearing within its mark. When stride $d$ succeeds at places $k$ and $k+1$ and both reports arrive in the same mark, we join the bearings with a straight line. The same four companions carried both messages. We supply the straight segment between the two readings. Otherwise the stroke ends at its own bearing on the edge of the row. There are 232,808 joins in one lap, including the seam.
 
-Give one eye and one mark a rectangle of area one. Each message deposits one unit of ink in its rectangle. A stroke deposits ink in each block in proportion to the fraction of the step it spends there. Split the longer side of a block if more than one stroke reaches it. Stop when the strokes separate or the block is one pixel. **Fine lines** continues to one pixel even for a lone stroke. **256 directions** uses the whole rectangle. For density $n$ the grey value is $255\sqrt{n/(n+24)}$, rounded to the nearest integer.
+Give one eye and one mark a rectangle of area one. Each message deposits one unit of ink in its rectangle. A stroke deposits ink in each block in proportion to the fraction of the step it spends there. Split the longer side of a block if more than one stroke reaches it. Stop when the strokes separate or the block is one pixel. **Joined fine lines** continues to one pixel even for a lone stroke. **256 directions** uses the whole rectangle. For density $n$ the grey value is $255\sqrt{n/(n+24)}$, rounded to the nearest integer.
 
 The picture advances down the screen. Read **up** from the lower edge for later steps in one ant’s journey. The [reader](view.js) uses the same table of pixel boundaries as the drawing. The lens enlarges an existing patch without smoothing it. The canvas uses the device resolution up to 8.4 million pixels and 4,096 pixels on either side.
 
@@ -90,7 +97,7 @@ At step 243 the count is 56. At step 244 it is 55. Changing resolution changes h
 
 ## The colour print
 
-The [photograph](plate.js) uses the finer bearings too. Each arrival deposits one unit of light, split over neighbouring samples. The crowd in its receptor supplies the warmth of its colour. The print adds grain, scatter and a soft glow. With **256 directions** on, we first move the bearings to the centres of their marks. In the original colour print, the same test gives three answers.
+The [photograph](plate.js) uses the finer bearings too. Each arrival deposits one unit of light, split over neighbouring samples. The crowd in its receptor supplies the warmth of its colour. The print adds grain, scatter and a soft glow. With **256 directions** on, we first move the bearings to the centres of their marks. In the optional grain and glow print, the same test gives three answers.
 
 | Measurement | Step of maximum |
 | --- | ---: |
@@ -107,6 +114,8 @@ node figures/ant-sky/check.cjs
 python3 figures/ant-sky/pack.py
 python3 -m unittest -v tests.test_ant_sky
 ~~~
+
+The raw instrument check adds up all 421,836 reports at four canvas sizes, both grouped and ungrouped, checks each integer pixel against the diamond crossing, and verifies the Mark 110 example.
 
 The [Python check](../../tests/test_ant_sky.py) reads direction 42 directly from the integer legs and checks that the portable file matches the sources. The [Pages build](../../.github/workflows/pages.yml) checks that copy and serves it at `/swirl/sky/` alongside the existing homepage.
 

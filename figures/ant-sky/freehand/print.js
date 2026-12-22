@@ -12,11 +12,13 @@ const BottlePrint=((eye,threads,bottle)=>{
     const {w,x}=g,ink=new Uint16Array(w*eye.size),rows=[];
     for(let k=0;k<eye.size;k++){
       const base=k*w;
-      rows.push(source.look(k,(s,id,offset)=>{
+      const deposit=(s,numerator,denominator)=>{
         const left=x[s],right=x[s+1];
-        const column=left+Math.floor((group ? .5 : offset)*(right-left));
+        const column=left+Math.floor(group ? (right-left)/2 : numerator*(right-left)/denominator);
         ink[base+Math.min(right-1,column)]++;
-      },view));
+      };
+      rows.push(source ? source.look(k,(s,id,offset)=>deposit(s,offset,1),view) :
+        eye.look(k,(s,d,side,r)=>deposit(s,(128*side+r)%(2*r),2*r)));
     }
     return {ink,rows};
   }
