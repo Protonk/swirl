@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090a0b">
+  <meta name="description" content="Send a pulse and measure its returning echoes from one ant's local contacts.">
+  <title>How far is a light? · Swirl</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="wells.css">
+</head>
+<body>
+  <header>
+    <a class="home" href="../">Swirl</a>
+    <nav aria-label="Experiments">
+      <button id="echo-tab" aria-pressed="true">How far is a light?</button>
+      <button id="walk-tab" aria-pressed="false">Who is walking?</button>
+    </nav>
+    <button id="about">How it works</button>
+  </header>
+  <main>
+    <section id="echo" class="experiment" aria-labelledby="echo-title">
+      <div class="intro">
+        <h1 id="echo-title">How far is <em>a light?</em></h1>
+        <p>Send a pulse. Can asking once make it harder to hear the next reply?</p>
+      </div>
+      <div class="instrument">
+        <div class="scope">
+          <div class="scope-head"><span id="pulse-label">Ready to send</span><output id="clock">Your clock · 0</output></div>
+          <canvas id="echo-scope" aria-label="Compass marks and ages of returned echoes. Click a direction to inspect its returns."></canvas>
+          <div class="scope-foot">
+            <span><i class="dot current"></i> This pulse</span>
+            <label id="previous-label" hidden><input type="checkbox" id="previous"><i class="dot previous"></i> Earlier pulse</label>
+            <span id="scope-scale">Radius · elapsed beats</span>
+          </div>
+        </div>
+        <aside class="readings" aria-label="Local readings">
+          <div class="primary-readout">
+            <p class="small">Replies received</p>
+            <output id="received">0</output>
+            <p id="previous-count" hidden></p>
+          </div>
+          <div class="mark-head"><label for="port">Compass mark</label>
+            <input id="port" type="number" min="0" max="255" step="1" value="192"></div>
+          <p id="mark-count">No replies here yet.</p>
+          <div id="reply-list" aria-live="off"></div>
+          <fieldset>
+            <legend>Arrange the replies by</legend>
+            <label><input type="radio" name="arrange" value="age" checked> Time waited</label>
+            <label><input type="radio" name="arrange" value="travel" disabled> Outgoing contacts</label>
+          </fieldset>
+          <p id="receipt-note" class="quiet">Ask for receipts before sending to count the work done on the way.</p>
+          <button id="open-paper" class="text-link">Starting pair, feedback &amp; Freehand</button>
+        </aside>
+      </div>
+      <div class="actions">
+        <button class="primary" id="knock">Send pulse</button>
+        <button id="run" disabled>Play</button>
+        <button id="step" disabled>One beat</button>
+        <label class="choice"><input id="receipts" type="checkbox"> With receipts</label>
+        <button id="reset">Reset</button>
+        <output id="echo-status" class="status" role="status">Wait for the first returns.</output>
+      </div>
+      <p class="footnote">Each dot comes from a reply at your ant. Select a direction to read the replies, including any that share a pixel.</p>
+    </section>
+    <section id="walk" class="experiment" aria-labelledby="walk-title" hidden>
+      <div class="intro">
+        <h1 id="walk-title">Who is <em>walking?</em></h1>
+        <p>Keep one mark. Change who will take the next reading.</p>
+      </div>
+      <div class="instrument">
+        <div class="scope">
+          <div class="scope-head"><span>Your local contact</span><span id="walk-note"></span></div>
+          <canvas id="walk-scope" aria-label="The chosen compass mark and the arrivals received at one footfall."></canvas>
+          <div class="scope-foot"><span>One chosen mark · one appointment</span></div>
+        </div>
+        <aside class="readings">
+          <div class="mark-head"><label for="walk-mark">Compass mark</label><input id="walk-mark" type="number" min="0" max="255" value="110"></div>
+          <div class="primary-readout"><p class="small">Latest report</p><output id="walk-count">—</output><p id="walk-before"></p></div>
+          <p id="walk-observation" class="quiet">Make an appointment to read the contact.</p>
+          <output id="walk-result" role="status"></output>
+        </aside>
+      </div>
+      <div class="actions">
+        <button class="primary" id="carry">Carry to next footfall</button>
+        <button id="hand-one">Hand back · wait one</button>
+        <button id="hand-two">Hand back · wait two</button>
+        <button id="compare-walk">Try all three</button>
+        <button id="until-change">Carry until change</button>
+        <button id="walk-reset">Start again</button>
+      </div>
+      <p class="footnote">The ants keep pace on the original Sky road. Each can count her own steps. Only the notebook and the returned reports change hands.</p>
+    </section>
+  </main>
+  <dialog id="paper-dialog" aria-labelledby="paper-title">
+    <form id="paper-form">
+      <button type="button" class="close" aria-label="Close" data-close>×</button>
+      <h2 id="paper-title">Begin with a paper</h2>
+      <p>Write two positive unequal integers on a traveller before its first call, or bring your own Freehand position.</p>
+      <label class="pair-label">Traveller before call <span><input type="text" id="left" inputmode="numeric" value="3" aria-label="Left entry"> <input type="text" id="right" inputmode="numeric" value="2" aria-label="Right entry"></span></label>
+      <label>Freehand link <input type="text" id="paper-link" placeholder="…/freehand/#1/…" autocomplete="off"></label>
+      <label class="choice"><input id="feedback" type="checkbox" checked> Feedback · let some ants add a step to their next task</label>
+      <p id="paper-error" class="error" role="alert"></p>
+      <div class="dialog-actions"><button class="primary" type="submit">Begin here</button><a id="paper-out" href="https://protonk.github.io/swirl/freehand/">Freehand ↗</a></div>
+    </form>
+  </dialog>
+  <dialog id="help" aria-labelledby="help-title">
+    <button class="close" aria-label="Close" data-close>×</button>
+    <h2 id="help-title">The contacts of an ant</h2>
+    <div id="echo-help">
+      <p>Each dot is a reply. Its direction tells you where it came in. Its distance from the centre tells you how long you waited. Click a direction to read the newest replies first.</p>
+      <p>A pulse takes one beat to cross a contact each way. Before passing it on, an ant replaces the smaller of two numbers by their sum, one addition per beat, until she reaches her table. Some ants pass the pulse on silently. Others also send a reply.</p>
+      <p>Choose <i>With receipts</i> before sending. Each ant adds her work to a tally carried by the pulse. Subtract that tally from the age of a reply and halve the result. Now you can arrange the dots by outgoing contacts.</p>
+      <p>At beat 96, read the last reply at mark 192. Continue to 192 beats, then send again. With feedback on, some ants must go one addition further each time. Switch feedback off under <i>Starting pair</i> to repeat the experiment with fixed tables.</p>
+      <p><i>Earlier pulse</i> compares your own records up to the same elapsed beat. Brighter pixels contain several replies. White means both records put ink in that pixel. A shared pixel alone cannot identify an ant.</p>
+      <p>The first Freehand traveller takes one step to supply the starting pair. With no travellers, the first seated guest supplies it. The default traveller (3, 2) gives (3, 5). Only this pair sets the relays’ numbers. Your full paper stays in the link.</p>
+    </div>
+    <div id="walk-help" hidden>
+      <p>At each footfall you may read one mark. Bring the appointment with you, or leave it for the following ant, to be read at its first or second footfall.</p>
+      <p>Try all three choices from one footfall. The follower hands back its two actual reports at the next contact. You can also carry the appointment until the local report changes, at which point it stops automatically. You never receive an ant’s hidden address.</p>
+    </div>
+  </dialog>
+  <script src="../../site/glider/flight.js"></script>
+  <script src="../../site/freehand/field.js"></script>
+  <script src="../../site/freehand/sky-link.js"></script>
+  <script src="../ant-sky/road.js"></script>
+  <script src="echo.js"></script>
+  <script src="walk.js"></script>
+  <script src="watch.js"></script>
+</body>
+</html>

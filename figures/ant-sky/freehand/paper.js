@@ -58,6 +58,7 @@ const SkyPaper=(()=>{
       location.href=SkyLink.sky(location.href,hash,aim);
     };
     const hash=SkyLink.read(location.href);
+    el('wells').onclick=()=>window.open(SkyLink.wells(location.href,hash),'_blank','noopener');
     // A pasted second paper can have exactly the same path and query.
     // Let the browser do ordinary navigation for the original sky's footnote.
     window.addEventListener('hashchange',()=>{

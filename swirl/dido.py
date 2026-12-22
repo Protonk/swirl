@@ -1481,3 +1481,17 @@ def read_meeting(device, reply):
         if p == c - 2*x - max(helper):
             return depth, "RR"
     raise ValueError("the number does not fit this receiver")
+
+
+def echo_contacts(age, work):
+    """One beat per edge each way, with paid additions on the outward trip.
+
+    Use the listener's own elapsed beats and the tally on this reply.
+    A silent worker still adds to the tally passed to its neighbour.
+    """
+    if type(age) is not int or type(work) is not int or work < 0:
+        raise ValueError("give a whole number of beats and a nonnegative tally")
+    contacts, odd = divmod(age - work, 2)
+    if odd or contacts < 1:
+        raise ValueError("this receipt cannot make a round trip")
+    return contacts

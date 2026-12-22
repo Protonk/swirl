@@ -32,6 +32,7 @@ Choose something to take away. Each row gives a game and somewhere to look under
 | [Do we see the same sky?](../figures/starry-night/index.html) | Aim at a star that cannot report to you. | [The bearings](../figures/starry-night/README.md) and [the single-file player](../figures/starry-night/offline/do-we-see-the-same-sky.html) |
 | [Do we see the same sky? · One ant](https://protonk.github.io/swirl/sky/) | Choose an eye. Who lit the star? | [A light that lasts five seconds](../figures/ant-sky/README.md) and [the single-file player](../figures/ant-sky/offline/one-ant.html) |
 | [One filament, two skies](https://protonk.github.io/swirl/sky/?ant=256&inspect=110,256,57) | Find a Freehand paper that agrees for 57 readings. Now split mark 110 in half. | [What the ant can tell](../figures/ant-sky/filament/README.md) · [The guest at 36](https://protonk.github.io/swirl/freehand/#1/36.500.36.31//9,1) |
+| [How far is a light?](https://protonk.github.io/swirl/wells/) | Ask the intervening ants for a receipt. How far can you hear on the next knock? | [What does an echo cost?](WELLS.md) · [Who is walking?](WELLS.md#who-is-walking) |
 
 ## The earlier machines
 

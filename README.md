@@ -39,6 +39,8 @@ We've been deciding when to put our slips together.
 
 [Do we see the same sky?](https://protonk.github.io/swirl/sky/) · Hold a finger anywhere in the sky to see what one ant sees.
 
+[How far is a light?](https://protonk.github.io/swirl/wells/) · Can a reply from forty contacts away arrive before one from twenty-five? Choose **Echo** in Freehand to try your own numbers.
+
 ## Explore
 
 [Experiments](notes/README.md) · [Figures](figures/README.md) · [Papers](papers/README.md) · [Reading room](reading/README.md) · [Reports](reports/README.md)

@@ -14,6 +14,10 @@ const film=hash=>bottle.record(field(hash));
 for(const hash of [glider,alike,guest,'#1/13.500,13.200.8.13,13.700,107.800/5.3.400,3.5.600/8,1']){
   const canonical=link.fromPaper(draw+'?motion=on#old',hash);
   assert.equal(canonical,sky+'?freehand='+hash);
+  const echoes=base+'wells/?freehand='+hash;
+  assert.equal(link.wells(draw,hash),echoes);
+  assert.equal(link.wells(canonical,link.read(canonical)),echoes);
+  assert.equal(link.paper(echoes,link.read(echoes)),draw+hash);
   const facing=link.sky(canonical,hash,'inward');
   assert.equal(facing,sky+'?view=inward&freehand='+hash);
   for(const value of [canonical,facing,sky+'?'+draw+hash,sky+'?freehand='+hash.slice(1),
@@ -24,6 +28,11 @@ for(const hash of [glider,alike,guest,'#1/13.500,13.200.8.13,13.700,107.800/5.3.
     assert.equal(paper.pack(...Object.values(paper.unpack(link.read(value)))),hash);
   }
 }
+assert.equal(link.wells(sky+'?ant=256'),base+'wells/');
+const file='file:///home/swirl/site/freehand/index.html';
+const offline=link.fromPaper(file,guest);
+assert.equal(link.wells(offline,guest),link.wells(file,guest));
+assert.equal(link.paper(link.wells(file,guest),guest),file+guest);
 assert.equal(link.read(sky+'?ant=0&motion=on#apology'),null);
 assert.equal(link.read(sky+'#apology'),null);
 assert.throws(()=>field(link.read(sky+'?freehand=#1/13.500.13.2//6,1')));

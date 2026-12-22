@@ -55,6 +55,9 @@ textarea { display:block; width:100%; min-height:7em; font-size:16px; margin-top
   .instruments { grid-row:1; grid-column:1/-1 }
   .edits,.navigation { grid-row:2 }
 }
+@media (max-width:480px) {
+  #sky svg,#wells svg,#copy svg { display:none }
+}
 @media (max-width:400px) {
   header,footer { padding-inline:14px; gap:7px }
   footer { column-gap:5px; row-gap:2px }
@@ -64,8 +67,14 @@ textarea { display:block; width:100%; min-height:7em; font-size:16px; margin-top
   #mode { min-width:58px }
   button { gap:5px }
 }
+@media (max-width:370px) {
+  #copy svg { display:block }
+  #copy span { display:none }
+  header { gap:4px; padding-inline:10px }
+  header h1 { font-size:27px }
+}
 @media (max-width:350px) {
-  #undo svg,#copy svg,#sky svg { display:none }
+  #undo svg { display:none }
   #mode { min-width:44px }
   #mode svg { display:none }
   footer { padding-inline:10px }

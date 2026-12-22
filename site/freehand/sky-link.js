@@ -16,14 +16,22 @@ const SkyLink=(()=>{
     const local=url.protocol==='file:' || /\/site\/freehand\//.test(url.pathname);
     return sky(new URL(local?'../../figures/ant-sky/offline/one-ant.html':'../sky/',url),hash);
   }
-  function paper(page,hash){
+  function sibling(page,name){
     const url=new URL(page);
-    const offline=url.pathname.endsWith('/offline/one-ant.html');
-    const path=offline?'../../../site/freehand/index.html':
-      url.pathname.includes('/figures/ant-sky/')?'../../site/freehand/index.html':'../freehand/';
-    const back=new URL(path,url);
+    if(url.pathname.endsWith('/offline/one-ant.html'))return new URL('../../../site/'+name+'/index.html',url);
+    if(/\/figures\/(ant-sky|wells)\//.test(url.pathname))return new URL('../../site/'+name+'/index.html',url);
+    const local=url.protocol==='file:'||url.pathname.includes('/site/');
+    return new URL('../'+name+'/'+(local?'index.html':''),url);
+  }
+  function paper(page,hash){
+    const back=sibling(page,'freehand');
     back.hash=hash;
     return back.href;
+  }
+  function wells(page,hash=null){
+    const url=sibling(page,'wells');
+    if(hash)return sky(url,hash);
+    return url.href;
   }
   // Accept a pasted link, the fragment alone or the value of ?freehand=.
   // Only the position goes back into the address we give to the next reader.
@@ -41,6 +49,6 @@ const SkyLink=(()=>{
       return fragment(url.hash);
     return null;
   }
-  return {sky,fromPaper,paper,fragment,read};
+  return {sky,fromPaper,paper,wells,fragment,read};
 })();
 if(typeof module!=='undefined')module.exports=SkyLink;

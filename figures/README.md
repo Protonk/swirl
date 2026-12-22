@@ -15,6 +15,7 @@ Each player in this table runs on its own. Keep the checkout if you want the lin
 | [Four, five, six](five-returns/passing/index.html) | [The pencils](five-returns/passing/README.md) · [Printer](five-returns/passing/pack.py) |
 | [Do we see the same sky?](starry-night/offline/do-we-see-the-same-sky.html) | [The star](starry-night/README.md) · [Printer](starry-night/pack.py) |
 | [One ant](ant-sky/offline/one-ant.html) | [The filaments](ant-sky/README.md) · [Printer](ant-sky/pack.py) |
+| [How far is a light?](../site/wells/index.html) | [Send a pulse](https://protonk.github.io/swirl/wells/) · [The receipts and the appointments](../notes/WELLS.md) · [Printer](wells/pack.py) |
 | [One filament, two skies](ant-sky/offline/one-ant.html?ant=256&inspect=110,256,57) | [Try mark 110](https://protonk.github.io/swirl/sky/?ant=256&inspect=110,256,57) · [Find a Freehand paper](ant-sky/filament/README.md) |
 | [Eclipse](../site/eclipse/index.html) | [Ride a glider](https://protonk.github.io/swirl/eclipse/) · [The 42 lights](../notes/ECLIPSE.md) · [Printer](eclipse/pack.py) |
 | [A sky on the Klein bottle](ant-sky/offline/one-ant.html?freehand=#1/13.500/5.3.400,3.5.600/6,1) | [Send a Freehand link](ant-sky/freehand/README.md) · [Pass the guest](ant-sky/offline/one-ant.html?ant=448&view=inward&freehand=#1/13.500.13.8//6,1) · [The unfolding](ant-sky/freehand/bottle.js) |

@@ -383,6 +383,12 @@
       window.open(SkyLink.fromPaper(location.href,Paper.pack(field,view)),'_blank','noopener');
     } catch (error) {tell(error.message);}
   };
+  el('wells').onclick=()=>{
+    try {
+      if(!field.queue.length&&!field.tables.some(t=>t.guest))return tell('Draw a traveller or seat a guest first.');
+      window.open(SkyLink.wells(location.href,Paper.pack(field,view)),'_blank','noopener');
+    } catch (error) {tell(error.message);}
+  };
   el('copy').onclick=async()=>{
     let url;
     try {

@@ -7,6 +7,8 @@ on:
       - 'site/**'
       - 'figures/after-you/**'
       - 'figures/ant-sky/**'
+      - 'figures/wells/**'
+      - 'tests/test_wells.py'
       - 'tests/test_after_you.py'
       - 'tests/test_ant_sky.py'
       - 'tests/passing.*'
@@ -77,6 +79,12 @@ jobs:
           node tests/freehand.cjs
           node --check site/freehand/ink.js
           node --check site/freehand/play.js
+      - name: Send echoes and pass the appointment
+        run: |
+          python3 -m unittest -v tests.test_wells
+          node figures/wells/check.cjs
+          node figures/wells/walk-check.cjs
+          node --check figures/wells/watch.js
       - name: Check the sky and publish the portable copy
         run: |
           python3 -m unittest -v tests.test_ant_sky

@@ -67,6 +67,7 @@
     #controls button[aria-pressed=true]::after {
       background:radial-gradient(circle at 21px center,#111 6px,transparent 7px) white; }
     #controls button:not([aria-pressed])::after { content:"↩"; font-size:18px; line-height:1; background:none; }
+    #controls #wells::after { content:"↗"; }
     #controls p { margin:5px 15px 9px; border-top:1px solid #ffffff38; padding-top:10px;
       color:#ccc; font-size:13px; line-height:1.45; }
     .alone footer { opacity:0; }
@@ -215,6 +216,7 @@
         <button type="button" class="original-only" data-code="KeyF" aria-pressed="false"><kbd aria-hidden="true">F</kbd>Joined fine lines</button>
         <button type="button" class="original-only" data-code="KeyG" aria-pressed="false"><kbd aria-hidden="true">G</kbd>Grain and glow print</button>
         <button type="button" id="import">Open a Freehand link</button>
+        <button type="button" id="wells">How far is a light?</button>
         <p><span class="keys">Hold Space and use the arrows to read the counts.</span><span class="touch">Hold and drag to read the counts.</span></p>
       </div>
     </footer>
