@@ -39,6 +39,7 @@ from swirl.echo_joins import show_echo_joins
 from swirl.eighth_bird import show_birds
 from swirl.laws import convolve, variance
 from swirl.meetings import show_meetings
+from swirl.nine import main as show_nine
 from swirl.monty import show_monty
 from swirl.prime_history import show_primes
 from swirl.tabanrng import show_tabanrng
@@ -120,6 +121,8 @@ def show_disks():
 
 if __name__ == "__main__":
     show_meetings()
+    print("\nDid we pass nine?")
+    show_nine()
     show_tomorrow()
     show_dial()
     show_cards()

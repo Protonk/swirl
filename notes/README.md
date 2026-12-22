@@ -9,6 +9,7 @@ Choose something to take away. Each row gives a game and somewhere to look under
 | Game | What to try | Under the cover |
 | --- | --- | --- |
 | [Swirl for those busy doing other things](https://protonk.github.io/swirl/busy/) | Turn a slip over. The calls stay the same. What happens to the join? | [Worked moves](BUSY.md) · [Change one thing](../welcome/STEER.md) |
+| [Did we pass nine?](NINE.md) | Change which two slips meet first. Can someone who missed the meeting tell? | [Three slips](../swirl/nine.py) · [All first pairs](../tests/test_nine.py) |
 | [After you](../figures/after-you/index.html) | Write a letter. Move both slips after folding them. | [Where the words went](AFTER-YOU.md) |
 | [Come at eight](../figures/meetings.html) | Make a table for the next pair. Read the number that reaches 456. | [What survives a meeting?](MEETINGS.md) and [a receiver for longer journeys](MEETINGS-READER.md) |
 | [Who may sit down](SEATED-GUEST.md) | Can a legal traveller be an impossible guest? Find why three moving pieces can miss their table. | [Guest proof](../formal/Swirl/Slip.lean) · [The return](../formal/Swirl/Return.lean) |
