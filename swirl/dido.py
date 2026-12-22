@@ -1508,3 +1508,23 @@ def sky_rim(counts):
         raise ValueError("give a nonempty ring of arrival counts")
     rim = bytes(n > 0 for n in counts)
     return min(word[i:]+word[:i] for word in (rim, rim[::-1]) for i in range(len(rim)))
+
+
+def pointing_word(counts, mark, *, neighbours=False):
+    """What can I write without giving my compass number or handedness?"""
+    if not 0 <= mark < len(counts) or counts[mark] <= 0:
+        raise ValueError("choose a lit mark on your own compass")
+    if not neighbours:
+        return (counts[mark],)
+    a, b = counts[mark-1], counts[(mark+1) % len(counts)]
+    return counts[mark], min(a, b), max(a, b)
+
+
+def pointing_index(counts, *, neighbours=False):
+    """File the lit marks of one local reading under their possible descriptions."""
+    index = {}
+    for mark, n in enumerate(counts):
+        if n:
+            word = pointing_word(counts, mark, neighbours=neighbours)
+            index.setdefault(word, []).append(mark)
+    return index
