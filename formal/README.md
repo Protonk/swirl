@@ -11,6 +11,7 @@ three departures can give 21.
 | [Who can sit?](Swirl/Slip.lean) | A positive move can seat exactly the pairs with high entry equal to the address and low entry strictly between half the address and the address. | The starting paper. A free traveller need never have sat anywhere. |
 | [What can leave?](Swirl/Meeting.lean) | Balanced arrivals are oppositely oriented with equal retained entries. All three completions conserve both columns **after** the caller moves, including a waiting queue. | The cut, its domain, and who goes first. A move itself increases stock. |
 | [Will the first piece come back?](Swirl/Return.lean) | For a legal arrival and a live first Thirteen piece, the gate is exactly the condition for its second word to equal the old address. | Whether it gets a second move and what it meets on the way. |
+| [Can the road skip a move?](Swirl/Passage.lean) | The gate persists along the road. All three routes preserve the stated destinations and sides. A same-side exit keeps calling between consecutive Fibonacci numbers. | Tables at even Fibonacci indices, no other encounters on the way, and a clock for each trip. |
 | [Which table answers?](Swirl/Paper.lean) | If all tables lie below every queued sum, every prefix of words agrees for any two such table lists with the same queue. Order can matter at a shared reachable address. | Oldest matching table, Glider releases, append a new table last. |
 | [What can be remembered?](Swirl/Contact.lean) | An exact midpoint and clock test, and how a single bit changes on a sequence of visits. Missing a visit cannot set the bit. | Which encounters reach the receiver, the ruler, its phase, and the use of the bit. |
 
@@ -58,3 +59,21 @@ proof. Finite comparison can expose disagreement there. The games use
 naturals, with exact integers for unbounded slips and bounded safe
 numbers for small drawings and clock indices. The investigator can
 compare whole states here. A player's record is a separate question.
+
+## Who uses what
+
+Follow a proposed change through these games before drawing a conclusion from it.
+
+| Where to look | What travels with the definition | What stays with the experiment |
+| --- | --- | --- |
+| [Busy](../figures/busy/paper.js) and [After you](../swirl/after_you.py) | Move and column join. The Python game also supplies them to later table games. | Who gets to wait, interrupt, turn or open a letter. |
+| [Thirteen](../site/thirteen/road.js) and [the table](../swirl/tables.py) | Move, join, gate and the ordered pieces. | The sweep and the decision to reject or continue uncut. |
+| [In Passing](../site/passage.js) | The short routes for one representative cut and loose travellers. [Why one example suffices here](../notes/PASSAGE-ROUTES.md). | Prepared seats, delays, dispatch order and lanes. |
+| [Glider](../site/glider/flight.js) and [Freehand](../site/freehand/field.js) | Move, join, two departures and the admission test for saved seats. | Drawing, touches, and the order among duplicate tables. The ordered model checks what happens between touches. |
+| [Sky](../figures/ant-sky/freehand/bottle.js) | Freehand calls and exact admission of a note at a matched table. | Ruler, pace, aperture, projection and the half-mark response. The older film still has its own installation. |
+| [Echo](../figures/wells/echo.js) | The relay advances an unequal pair with the same move. | Wiring, choices involving remainders modulo 3, 5 and 7, and the feedback threshold. A blocked relay alone cannot tell us that the arithmetic makes a well. |
+
+For example, keep the opening of Echo and change only which relays
+answer. Does the same apparent delay survive? This question is still
+open here. It would require comparing the receipts available at the
+entrance under both rules.

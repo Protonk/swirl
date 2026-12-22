@@ -7,6 +7,38 @@ const Passage = (() => {
   const HUNDREDTH = 1n << 32n, SECOND = 100n * HUNDREDTH;
   const seconds = date => Number(date) / Number(SECOND);
 
+  // Normalize the routes at table eight. Each later Fibonacci table has
+  // the same relative address and side transitions.
+  const e = 8n, y = 5n, nextY = e+y, next = e+nextY;
+  function destination(slip, moves) {
+    for (let step=1; step<=moves; step++) {
+      const word = slip[0]+slip[1];
+      slip = Slips.move(slip);
+      if (!slip) throw new Error('A departure cannot move.');
+      if (word===e || word===next) {
+        const retained = word===e ? y : nextY;
+        const side = slip[0]===word && slip[1]===retained ? LEFT :
+          slip[0]===retained && slip[1]===word ? RIGHT : null;
+        if (step!==moves || side===null) throw new Error('Outside the Fibonacci arrival rule.');
+        return {offset:word===e ? 0 : 1, side};
+      }
+      if (word!==y && word!==nextY) throw new Error('Outside the Fibonacci road.');
+    }
+    throw new Error('A departure missed its table.');
+  }
+  if (!Slips.admissible(e,y) || !Slips.thirteenGate(e,y)) {
+    throw new Error('The normalized table cannot perform the Thirteen cut.');
+  }
+  const pieces = Slips.thirteenPieces(e,y);
+  if (pieces.length!==3) throw new Error('Unexpected Thirteen releases.');
+  const firstReturn = destination(pieces[0],2);
+  const secondReturn = destination(pieces[1],1);
+  const away = destination(pieces[2],2);
+  const passes = new Map([
+    [LEFT, destination([e,y],2)],
+    [RIGHT, destination([y,e],2)]
+  ]);
+
   function stream(skip) {
     let seed = 787;
     const draw = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0);
@@ -78,10 +110,13 @@ const Passage = (() => {
         this.front = i;
       }
       switch (table.seat) {
-        case GONE:
+        case GONE: {
           // Two additions take a traveller to the next address, same side.
-          this.send(i+1, side, end, this.delay(115,78), source==='local' ? 'return' : 'pass', lane);
+          const route = passes.get(side);
+          if (!route) throw new Error('Unknown arrival side.');
+          this.send(i+route.offset, route.side, end, this.delay(115,78), source==='local' ? 'return' : 'pass', lane);
           return 'pass';
+        }
         case OPEN:
           table.seat = side;
           return 'wait';
@@ -95,9 +130,9 @@ const Passage = (() => {
           // The third slip (y,e) passes through e+y on its way to 2e+y.
           table.seat = OPEN;
           table.cut = seconds(end);
-          this.send(i, LEFT, end, this.delay(255,340));
-          this.send(i, RIGHT, end, this.delay(170,480));
-          this.send(i+1, RIGHT, end + 32n*HUNDREDTH, this.delay(115,78), 'cut');
+          this.send(i+firstReturn.offset, firstReturn.side, end, this.delay(255,340));
+          this.send(i+secondReturn.offset, secondReturn.side, end, this.delay(170,480));
+          this.send(i+away.offset, away.side, end + 32n*HUNDREDTH, this.delay(115,78), 'cut');
           return 'cut';
       }
     }

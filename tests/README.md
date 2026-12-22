@@ -35,7 +35,7 @@ Run `python3 -m swirl.meetings --orders` to get the possible first replies with 
 
 The [Openwork checks](test_openwork.py) follow 12,871 visits across 576 tables, compare the order before and after conversion to seconds, and check the [offline film](../figures/openwork/index.html) against a fresh recording. Run `python3 -m swirl.openwork` to print it again.
 
-For [tables and travellers](../notes/TABLES.md), the [Python replay](test_passing.py) uses the slips themselves. Run `node tests/passing.cjs` to compare two replays of the browser arithmetic with the [same record](passing.json) and check every join in a pair of folds.
+For [tables and travellers](../notes/TABLES.md), the [Python replay](test_passing.py) uses the slips themselves. Run `node tests/passing.cjs` to compare two replays of the browser arithmetic with the [same record](passing.json) and check every join in a pair of folds. It also tests all four outcomes at each address from 0 through 1,100 in both orientations against the generated arithmetic.
 
 For [Thirteen, thirteen](../notes/THIRTEEN.md), run `python3 -m unittest -v tests.test_thirteen` and `node tests/thirteen.cjs`. Compare both queues for 48 sweeps against the [full replay](test_thirteen.py), including the 255 identical words and the first disagreement. Check that both visible states recur after another 2,000 sweeps.
 

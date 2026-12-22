@@ -21,6 +21,7 @@ Choose something to take away. Each row gives a game and somewhere to look under
 | --- | --- | --- |
 | [Openwork](../figures/openwork/index.html) | Watch the travellers cross the places where tables used to be. | [How the floor was laid](../figures/openwork/README.md) |
 | [Tables and travellers](https://protonk.github.io/swirl/tables.html) | Stay behind after the last meeting at a table. | [One more guest at 55](TABLES.md) |
+| [Routes between addresses](PASSAGE-ROUTES.md) | Why can a traveller leave the drawing forever and still go on calling? | [The bounds](../formal/Swirl/Passage.lean) · [Browser replay](../tests/passing.cjs) |
 | [Thirteen, thirteen](../site/thirteen/index.html) | Exchange two callers at thirteen. Which table keeps going? | [The two roads](THIRTEEN.md) |
 | [Glider](../site/glider/index.html) | Turn one slip over. What is the fifth call? | [Four calls to move one place](GLIDER.md) |
 | [Freehand](../site/freehand/index.html) | Leave someone half a glider. | [The paper](FREEHAND.md) |
