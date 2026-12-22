@@ -10,6 +10,7 @@ three departures can give 21.
 | --- | --- | --- |
 | [Who can sit?](Swirl/Slip.lean) | A positive move can seat exactly the pairs with high entry equal to the address and low entry strictly between half the address and the address. | The starting paper. A free traveller need never have sat anywhere. |
 | [What can leave?](Swirl/Meeting.lean) | Balanced arrivals are oppositely oriented with equal retained entries. All three completions conserve both columns **after** the caller moves, including a waiting queue. | The cut, its domain, and who goes first. A move itself increases stock. |
+| [Will the first piece come back?](Swirl/Return.lean) | For a legal arrival and a live first Thirteen piece, the gate is exactly the condition for its second word to equal the old address. | Whether it gets a second move and what it meets on the way. |
 | [What can be remembered?](Swirl/Contact.lean) | An exact midpoint and clock test, and how a single bit changes on a sequence of visits. Missing a visit cannot set the bit. | Which encounters reach the receiver, the ruler, its phase, and the use of the bit. |
 
 From this directory run `lake build` and `lake env lean Audit.lean`.
@@ -21,3 +22,34 @@ the imported `Swirl` namespace. It allows `propext`, `Quot.sound` and
 This library begins with the smaller-to-sum games. Other arithmetic in
 the repository includes the [one-bit bell](../welcome/one-bit/Bell.lean)
 and the [lens](../growth/lens/Focus.lean). Neither follows from a slip move.
+
+## From a definition to a playable move
+
+From the repository root run `python3 formal/check.py` with Lake, Node
+and Python 3. [Emit](Emit.lean) reads the elaborated Lean terms for
+`move`, `join`, `admissible`, `thirteenGate`, `thirteenPieces`,
+`gliderPieces` and `admits`. It handles a small set of expressions and
+fails on an unknown operation. The driver checks the generated
+[Python](../swirl/slips.py) and [JavaScript](../site/slips.js) against
+the files the games load. Readers can play offline without Lake.
+
+[Replay](Replay.lean) supplies independent results from Lean. The
+[Python](check.py) and [Node](check.cjs) drivers compare exact slips,
+table addresses, seated guests and ordered departures. Coverage includes
+
+* All 256 ordered pairs with entries 1 through 16 and their mirror joins.
+* 592 candidate cuts at addresses 1 through 32, retained entry 0 through
+  address plus one. Both orientations are tried by the Freehand reader.
+* All 9,920 ordered pairs of legal guests through address 32, including
+  unequal joins. Python exercises all three rules. The browser Glider
+  and Thirteen run their own games. The latter explicitly rejects a
+  balanced pair outside its cut, where Python falls back to uncut.
+* Both openings at 13 through eight calls or silence for each cut.
+* 2,464 contact tests around the ruler marks 13 and 21, words 12 through
+  22, ticks 0 through 15 and interval indices 1 through 14.
+
+The printer, language runtimes and surrounding games are outside the
+proof. Finite comparison can expose disagreement there. The games use
+naturals, with exact integers for unbounded slips and bounded safe
+numbers for small drawings and clock indices. The investigator can
+compare whole states here. A player's record is a separate question.

@@ -11,6 +11,7 @@ Choose something to take away. Each row gives a game and somewhere to look under
 | [Swirl for those busy doing other things](https://protonk.github.io/swirl/busy/) | Turn a slip over. The calls stay the same. What happens to the join? | [Worked moves](BUSY.md) · [Change one thing](../welcome/STEER.md) |
 | [After you](../figures/after-you/index.html) | Write a letter. Move both slips after folding them. | [Where the words went](AFTER-YOU.md) |
 | [Come at eight](../figures/meetings.html) | Make a table for the next pair. Read the number that reaches 456. | [What survives a meeting?](MEETINGS.md) and [a receiver for longer journeys](MEETINGS-READER.md) |
+| [Who may sit down](SEATED-GUEST.md) | Can a legal traveller be an impossible guest? Find why three moving pieces can miss their table. | [Guest proof](../formal/Swirl/Slip.lean) · [The return](../formal/Swirl/Return.lean) |
 | [Three decisions at thirteen](MEETING-RULES.md) | Keep both columns and change the fifth call. | [The shared arithmetic](../formal/README.md) · [Meeting proofs](../formal/Swirl/Meeting.lean) |
 | [Ask me tomorrow](TOMORROW.md) | Take the tables away. Can word 21 tell you whether there was a table at 20? | [Make a working table from twelve identical slips](TOMORROW.md#twelve-identical-slips) |
 

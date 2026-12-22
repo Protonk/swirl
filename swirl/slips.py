@@ -1,0 +1,29 @@
+# Generated from Lean by formal/Emit.lean. Run python3 formal/check.py --write.
+
+
+def move(s):
+    return (((s[0] + s[1]), s[1]) if (s[0] < s[1]) else ((s[0], (s[0] + s[1])) if (s[1] < s[0]) else None))
+
+
+def join(s, t):
+    return ((s[0] + t[0]), (s[1] + t[1]))
+
+
+def admissible(e, y):
+    return ((y < e) and (e < (y + y)))
+
+
+def thirteenGate(e, y):
+    return ((0 < max(0, ((y + y) - e))) and (max(0, ((y + y) - e)) < max(0, (e - y))))
+
+
+def thirteenPieces(e, y):
+    return [(max(0, (e - y)), max(0, ((y + y) - e))), (y, max(0, (e - y))), (y, e)]
+
+
+def gliderPieces(e, y):
+    return [(y, max(0, (e - y))), (max(0, (e - y)), y)]
+
+
+def admits(word, tick, lower, upper, index):
+    return ((lower < word) and ((word < upper) and (((word + word) == (lower + upper)) and ((index % 6) == (tick % 6)))))

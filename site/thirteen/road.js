@@ -9,31 +9,27 @@ const Thirteen = (() => {
   }
   const edge = addresses[addresses.length-1];
   const sum = ([a, b]) => a + b;
-  const add = ([a, b], [c, d]) => [a + c, b + d];
-
-  function move([a, b]) {
-    if (a === b) throw new Error('A table cannot move.');
-    return a < b ? [a + b, b] : [a, a + b];
-  }
+  const rules=typeof module==='undefined' ? Slips : require('../slips.js');
 
   // swirl.tables.arrive with the cut enabled. Order of release matters.
   function arrive(tables, slip) {
-    const e = sum(slip), guest = move(slip);
+    const e = sum(slip), guest = rules.move(slip);
+    if (!guest) throw new Error('A table cannot move.');
     const seated = tables.get(e);
     if (seated === undefined) return [guest];
     if (seated === null) {
       tables.set(e, guest);
       return [];
     }
-    const [a, b] = add(add(guest, seated), [e, e]);
+    const [a, b] = rules.join(rules.join(guest, seated), [e, e]);
     if (a !== b) {
       tables.delete(e);
       return [[a, b]];
     }
     const y = Math.min(...guest);
-    if (!(0 < 2*y-e && 2*y-e < e-y)) throw new Error('Outside the cut rule.');
+    if (!rules.thirteenGate(e,y)) throw new Error('Outside the cut rule.');
     tables.set(e, null);
-    return [[e-y, 2*y-e], [y, e-y], [y, e]];
+    return rules.thirteenPieces(e,y);
   }
 
   class Road {
@@ -83,6 +79,6 @@ const Thirteen = (() => {
     }
   }
 
-  return {Road, addresses, edge};
+  return {Road, addresses, edge, arrive};
 })();
 if (typeof module !== 'undefined') module.exports = Thirteen;

@@ -1,0 +1,73 @@
+// Compare browser machines with the Lean replay. Uncut runs in Python.
+// The Thirteen drawing has a narrower domain than the general table.
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const rules = require('../site/slips.js');
+const Busy = require('../figures/busy/paper.js');
+const Flight = require('../site/glider/flight.js');
+const Paper = require('../site/freehand/field.js');
+const Thirteen = require('../site/thirteen/road.js');
+const pair = a => a.map(BigInt);
+const numbers = value => JSON.parse(JSON.stringify(value, (_,x) => typeof x==='bigint' ? Number(x) : x));
+const project = f => [f.table, f.seated, f.queue];
+function checkTrace(rule,turned,expected) {
+  if (rule === 'uncut') return;
+  let state = Flight.opening(turned);
+  const output = [];
+  const tables = new Map([[13,null]]),queue = numbers(state.queue);
+  for (let n=0;n<8;n++) {
+    if (rule === 'glider') {
+      if (!state.queue.length) break;
+      const {word,after} = Flight.move(state);
+      state = after;
+      output.push([word,project(after)]);
+    } else {
+      if (!queue.length) break;
+      const s = queue.shift();
+      queue.push(...Thirteen.arrive(tables,s));
+      const [table,seated] = tables.entries().next().value || [null,null];
+      output.push([s[0]+s[1],[table,seated,queue.slice()]]);
+    }
+  }
+  assert.deepEqual(numbers(output),expected);
+}
+
+for (const line of fs.readFileSync(0,'utf8').trim().split('\n')) {
+  const [kind,...args] = JSON.parse(line);
+  if (kind==='move') {
+    const [s,after,joined] = args;
+    assert.deepEqual(Busy.move(s)?.pair ?? null,after);
+    assert.deepEqual(Busy.join(s,s.slice().reverse()).pair,joined);
+    assert.deepEqual(numbers(rules.move(pair(s))),after);
+  } else if (kind==='cuts') {
+    const [e,y,legal,gate,three,two] = args;
+    const n=BigInt(e),m=BigInt(y);
+    assert.equal(rules.admissible(n,m),legal);
+    assert.equal(rules.thirteenGate(e,y),gate);
+    assert.deepEqual(rules.thirteenPieces(e,y),three);
+    assert.deepEqual(numbers(rules.gliderPieces(n,m)),two);
+    for(const s of [[e,y],[y,e]]) {
+      const read=()=>Paper.unpack('#1/'+e+'.500.'+s.join('.')+'//6,1').field.tables[0].guest;
+      if(legal)assert.deepEqual(read(),pair(s));
+      else assert.throws(read,/unreadable/);
+    }
+  } else if (kind==='meet') {
+    const [e,first,slip,[uncut,three,two]] = args;
+    const field={table:BigInt(e),seated:pair(first),queue:[pair(slip)]};
+    assert.deepEqual(numbers(project(Flight.move(field).after)),two);
+    const map = new Map([[e,first]]);
+    const arrival = ()=>Thirteen.arrive(map,slip);
+    if (uncut[0]!==null && three[0]!==e) {
+      assert.throws(arrival,/Outside the cut rule/);
+    } else {
+      const out = arrival();
+      const [address,guest] = map.entries().next().value || [null,null];
+      assert.deepEqual([address,guest,out],three);
+    }
+  } else if (kind==='trace') checkTrace(...args);
+  else if (kind==='note') {
+    const [w,k,i,result]=args;
+    assert.equal(rules.admits(BigInt(w),k,13n,21n,i),result);
+  } else throw Error(kind);
+}

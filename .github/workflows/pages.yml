@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'formal/**'
+      - 'swirl/slips.py'
+      - 'swirl/freehand.py'
       - 'figures/busy/**'
       - 'tests/test_busy.py'
       - 'figures/after-you/**'
@@ -43,6 +46,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  arithmetic:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install Elan 4.4.0
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSLO https://github.com/leanprover/elan/releases/download/v4.4.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2  elan-x86_64-unknown-linux-gnu.tar.gz' | sha256sum -c -
+          tar xzf elan-x86_64-unknown-linux-gnu.tar.gz
+          ./elan-init -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build the proofs and compare the running games with Lean
+        run: python3 formal/check.py
+
   build:
     runs-on: ubuntu-latest
     steps:
@@ -120,7 +140,7 @@ jobs:
           path: site
 
   deploy:
-    needs: build
+    needs: [arithmetic, build]
     permissions:
       pages: write
       id-token: write

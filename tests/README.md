@@ -4,6 +4,21 @@ From the root, `python3 experiments.py` plays the games and `python3 -m unittest
 
 After moving a page, run `python3 -m unittest -v tests.test_links`. The [link check](test_links.py) follows paths in Markdown, HTML and player templates, including Swirl’s Pages addresses and links to files on `main`. It checks Markdown headings and uses the reading room’s manifest for optional PDFs. It works offline.
 
+## The arithmetic
+
+Run `python3 formal/check.py` with Lake and Node for the [proofs and cross-language replay](../formal/README.md). The Pages workflow runs this before deployment. The two offline Python commands above can use the checked-in definitions as they stand.
+
+After editing an exported definition in `formal/Swirl/`, regenerate the two modules and their portable editions from the repository root.
+
+```sh
+python3 formal/check.py --write
+python3 -m swirl.letterpress
+python3 figures/busy/pack.py
+python3 figures/ant-sky/pack.py
+python3 figures/eclipse/pack.py
+python3 figures/wells/pack.py
+```
+
 ## The two slips
 
 For [Swirl for those busy doing other things](../notes/BUSY.md), rebuild the single file with `python3 figures/busy/pack.py`. Run `python3 -m unittest -v tests.test_busy` to compare the edition and replay the examples with the original game. Run `node figures/busy/check.cjs` for all interleavings through three moves per slip, with either no turn or one turn in each possible position, and each choice of who moves again. The check tries every undo position in those 896 histories.

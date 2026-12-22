@@ -2,7 +2,7 @@
 
 from typing import NamedTuple, Optional
 
-from .after_you import join, move
+from .slips import gliderPieces, join, move
 
 
 class Field(NamedTuple):
@@ -36,7 +36,7 @@ def call(field):
     # Let the guests make the new table. Cut the old one at the
     # unchanged entry, left-heavy piece first on the queue.
     y = min(guest)
-    pieces = ((y, table-y), (table-y, y))
+    pieces = tuple(gliderPieces(table, y))
     return word, Field(result[0], None, rest + pieces)
 
 

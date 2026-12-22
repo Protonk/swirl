@@ -1,0 +1,97 @@
+"""Replay the Lean library against its generated bindings and the live Python and JS machines."""
+
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(ROOT))
+
+
+def lake(*args):
+    return subprocess.check_output(["lake", "env", "lean", *args], cwd=HERE, text=True)
+
+
+def export(write):
+    subprocess.run(["lake", "build"], cwd=HERE, check=True)
+    subprocess.run(["lake", "env", "lean", "Audit.lean"], cwd=HERE, check=True)
+    files = json.loads(lake("Emit.lean"))
+    for key, name in (("python", "swirl/slips.py"), ("js", "site/slips.js")):
+        path = ROOT / name
+        if write:
+            path.write_text(files[key], encoding="utf-8")
+        elif path.read_text(encoding="utf-8") != files[key]:
+            raise SystemExit(f"{path} has drifted. Run python3 formal/check.py --write, then repack.")
+
+
+def compare(ledger):
+    # Import only after regeneration, including through After you.
+    from swirl import after_you, glider, slips, tables
+
+    def step(rule, state):
+        if not state.queue:
+            return None
+        if rule == "glider":
+            return glider.call(state)
+        seats = {} if state.table is None else {state.table: state.seated}
+        slip, *rest = state.queue
+        released = tables.arrive(slip, seats, split=rule == "thirteen")
+        if len(seats) > 1:
+            raise AssertionError("single-table replay produced more than one table")
+        address, guest = next(iter(seats.items()), (None, None))
+        return sum(slip), glider.Field(address, guest, tuple(rest) + released)
+
+    counts = Counter()
+    for line in ledger.splitlines():
+        kind, *args = json.loads(line)
+        counts[kind] += 1
+        if kind == "move":
+            pair, *expected = args
+            actual = [after_you.move(pair), after_you.join(pair, pair[::-1])]
+        elif kind == "cuts":
+            e, y, *expected = args
+            actual = [slips.admissible(e, y), slips.thirteenGate(e, y),
+                      slips.thirteenPieces(e, y), slips.gliderPieces(e, y)]
+        elif kind == "meet":
+            e, first, slip, expected = args
+            state = glider.Field(e, tuple(first), (tuple(slip),))
+            actual = [step(rule, state)[1] for rule in ("uncut", "thirteen", "glider")]
+        elif kind == "trace":
+            rule, turned, expected = args
+            state = glider.opening(turned)
+            actual = []
+            for _ in range(8):
+                result = step(rule, state)
+                if result is None:
+                    break
+                word, state = result
+                actual.append((word, state))
+        elif kind == "note":
+            word, k, i, expected = args
+            actual = slips.admits(word, k, 13, 21, i)
+        else:
+            raise ValueError(kind)
+        if json.dumps(actual) != json.dumps(expected):
+            raise AssertionError(f"Lean issued {line}, Python produced {actual}")
+    return counts
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true", help="regenerate the Python and JS modules")
+    export(parser.parse_args().write)
+    ledger = lake("--run", "Replay.lean")
+    counts = compare(ledger)
+    expected = {"move": 256, "cuts": 592, "meet": 9920, "trace": 6, "note": 2464}
+    if counts != expected:
+        raise AssertionError(f"Incomplete replay: {counts}, wanted {expected}")
+    subprocess.run(["node", str(HERE / "check.cjs")], text=True, input=ledger, check=True)
+    print("Lean replays checked in Python and JS", dict(counts))
+
+
+if __name__ == "__main__":
+    main()

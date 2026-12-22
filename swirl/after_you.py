@@ -3,26 +3,12 @@
 import argparse
 
 from .dido import read_letter
-
-
-def join(one, other):
-    """Lay the slips the same way round and add the two columns."""
-    return one[0] + other[0], one[1] + other[1]
+from .slips import join, move
 
 
 def receipt(slip):
     """Two extra contacts per entry at the join. The resulting slip is at rest."""
     return join(slip, slip[::-1])
-
-
-def move(slip):
-    """The investigator sees the new slip, or sees that no move is legal."""
-    left, right = slip
-    if left < right:
-        return left + right, right
-    if right < left:
-        return left, left + right
-    return None
 
 
 def write(strokes, slip=(3, 5)):

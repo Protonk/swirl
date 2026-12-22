@@ -228,10 +228,27 @@ nav a {text-decoration:underline;text-underline-offset:3px}
     </nav>
   </main>
   <script>
+// Generated from Lean by formal/Emit.lean. Run python3 formal/check.py --write.
+const Slips = (() => {
+  'use strict';
+  const sub = (a, b) => a < b ? a-a : a-b;
+  const move = (s) => ((s[0] < s[1]) ? [(s[0] + s[1]), s[1]] : ((s[1] < s[0]) ? [s[0], (s[0] + s[1])] : null));
+  const join = (s, t) => [(s[0] + t[0]), (s[1] + t[1])];
+  const admissible = (e, y) => ((y < e) && (e < (y + y)));
+  const thirteenGate = (e, y) => ((0 < sub((y + y), e)) && (sub((y + y), e) < sub(e, y)));
+  const thirteenPieces = (e, y) => [[sub(e, y), sub((y + y), e)], [y, sub(e, y)], [y, e]];
+  const gliderPieces = (e, y) => [[y, sub(e, y)], [sub(e, y), y]];
+  const admits = (word, tick, lower, upper, index) => ((lower < word) && ((word < upper) && (((word + word) === (lower + upper)) && ((index % 6) === (tick % 6)))));
+  return {move, join, admissible, thirteenGate, thirteenPieces, gliderPieces, admits};
+})();
+if (typeof module !== 'undefined') module.exports = Slips;
+</script>
+  <script>
 // Two ordered slips. A paper record stores only the actions the reader
 // took, and the cursor from which they are looking at those actions.
 const Busy=(()=>{
   'use strict';
+  const rules=typeof module==='undefined' ? Slips : require('../../site/slips.js');
   const maxMoves=3;
   const example=()=>({actions:'ym',at:2});
   const fresh=()=>({actions:'',at:0});
@@ -239,10 +256,10 @@ const Busy=(()=>{
   const opening=()=>({you:slip([3,5]),me:slip([5,3]),wait:'you'});
 
   function move(pair){
-    const [a,b]=pair;
-    if(a===b)return null;
-    const sum=a+b,side=a<b?0:1;
-    return {before:pair.slice(),pair:side===0?[sum,b]:[a,sum],sum,side};
+    const next=rules.move(pair);
+    if(!next)return null;
+    const side=next[0]!==pair[0]?0:1;
+    return {before:pair.slice(),pair:next,sum:next[side],side};
   }
   function add(paper){
     if(paper.words.length>=maxMoves)return null;
@@ -285,7 +302,7 @@ const Busy=(()=>{
     return {...record,at:Math.min(record.actions.length,Math.max(0,at))};
   }
   function join(you,me){
-    const pair=[you[0]+me[0],you[1]+me[1]];
+    const pair=rules.join(you,me);
     return {you:you.slice(),me:me.slice(),pair,next:move(pair)};
   }
   function compare(state){

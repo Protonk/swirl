@@ -29,6 +29,7 @@ def standalone():
     page = (root / "desk.html.in").read_text(encoding="utf-8")
     data = dict(bits=BITS, extra=EXTRA, book=readings())
     return (page.replace("/* STYLE */", (root / "desk.css").read_text(encoding="utf-8"))
+            .replace("/* SLIPS */", (root.parents[1] / "site" / "slips.js").read_text(encoding="utf-8"))
             .replace("/* READINGS */", "const edition = " + json.dumps(data) + ";")
             .replace("/* PLAYER */", (root / "desk.js").read_text(encoding="utf-8")))
 

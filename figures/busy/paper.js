@@ -2,6 +2,7 @@
 // took, and the cursor from which they are looking at those actions.
 const Busy=(()=>{
   'use strict';
+  const rules=typeof module==='undefined' ? Slips : require('../../site/slips.js');
   const maxMoves=3;
   const example=()=>({actions:'ym',at:2});
   const fresh=()=>({actions:'',at:0});
@@ -9,10 +10,10 @@ const Busy=(()=>{
   const opening=()=>({you:slip([3,5]),me:slip([5,3]),wait:'you'});
 
   function move(pair){
-    const [a,b]=pair;
-    if(a===b)return null;
-    const sum=a+b,side=a<b?0:1;
-    return {before:pair.slice(),pair:side===0?[sum,b]:[a,sum],sum,side};
+    const next=rules.move(pair);
+    if(!next)return null;
+    const side=next[0]!==pair[0]?0:1;
+    return {before:pair.slice(),pair:next,sum:next[side],side};
   }
   function add(paper){
     if(paper.words.length>=maxMoves)return null;
@@ -55,7 +56,7 @@ const Busy=(()=>{
     return {...record,at:Math.min(record.actions.length,Math.max(0,at))};
   }
   function join(you,me){
-    const pair=[you[0]+me[0],you[1]+me[1]];
+    const pair=rules.join(you,me);
     return {you:you.slice(),me:me.slice(),pair,next:move(pair)};
   }
   function compare(state){

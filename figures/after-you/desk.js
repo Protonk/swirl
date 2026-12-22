@@ -3,13 +3,8 @@ const $ = id => document.getElementById(id);
 const set = (id, value) => { $(id).textContent = value; };
 const pair = ([a,b]) => "(" + a + ", " + b + ")";
 const sum = ([a,b]) => a + b;
-const join = ([a,b],[c,d]) => [a + c, b + d];
+const {move,join} = Slips;
 const opening = [[3,5], [5,3]];
-
-function move([a,b]) {
-  if (a === b) return null;
-  return a < b ? [a+b,b] : [a,a+b];
-}
 
 function write(start, strokes) {
   let hand = start;

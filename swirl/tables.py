@@ -1,6 +1,6 @@
 """Fable's table for two. A key e stands for (e,e), its value for the first guest."""
 
-from .after_you import join, move
+from .slips import join, move, thirteenGate, thirteenPieces
 
 
 def arrive(slip, tables, *, split=False):
@@ -27,9 +27,9 @@ def arrive(slip, tables, *, split=False):
 
     # The guests are (e,y) and (y,e), in either order.
     y = min(moved)
-    if split and 0 < 2*y - e < e - y:
+    if split and thirteenGate(e, y):
         tables[e] = None
-        return (e - y, 2*y - e), (y, e - y), (y, e)
+        return tuple(thirteenPieces(e, y))
     if a in tables:
         raise ValueError("two tables at one address")
     del tables[e]
