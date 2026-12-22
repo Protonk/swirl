@@ -1,5 +1,10 @@
 # Which one?
 
+[Play as Alice](https://protonk.github.io/swirl/pointing/). Leave the
+compass at 77. Send all three counts and take two steps. Commit to a
+prediction, fit the aperture and take one more step. If you send your
+finding back, how long will you have to wait for Dido's second look?
+
 Alice walks one place behind Dido. After one footfall she stands where
 Dido stood. What would it cost Alice to say what Dido saw?
 
@@ -171,6 +176,57 @@ every lit mark at the first sixteen starts with both letters and cuts.
 The [independent count](../figures/pointing/letters.py) makes the road
 anew and counts thirds before combining them into sections. Both
 calculations keep the investigator's bearings out of the mail.
+
+## Will you look again?
+
+Dido keeps a note of her own mark and first reading while Alice holds
+the aperture. Alice can send back just the instrument. Or after making a
+test she can add a slip saying how many sides were lit. Dido tries that
+as a prediction for her own next look. Neither appointment carries the
+other ant's compass number.
+
+Use a new notebook, take **two steps** and dial **170**. Send the count
+with both neighbours. Test at the first opportunity and choose **Ask her
+to look again**. Count from the moment you sent your first letter.
+
+| Step | Alice's record |
+| ---: | --- |
+| 0 | Sent one with neighbours zero and two. |
+| 2 | Dido sent zero and one with the aperture. |
+| 3 | Saw zero and one. Sent back the aperture and the finding that one side lit. |
+| 4 | The loan has reached Dido. |
+| 5 | Still waiting. |
+| 6 | A new letter. |
+
+At step 4 Dido fits the instrument to the mark she remembered. At 5 she
+measures and mails the new counts. **All of Alice's evidence up to and
+including step 5** is compatible with either blade. Even her own first
+split reading was identical. At 6 one blade brings the answer (1,1) and
+the other (0,2). One appointment gave the two astronomers something
+they could agree about. It left a question that a further visit settled.
+
+Time has a price even in a delivery between neighbours. In the opening
+trial at 77, take the case where Alice saw (2,0). Return her finding
+immediately and Dido reports (1,2) at Alice's step 6. Wait one step before
+returning it and the answer is (0,2) at 7. Those are two separate trials.
+Alice cannot see both outcomes of her choice on one walk.
+
+The [mail check](../figures/pointing/check.cjs) replays both cases and
+every first loan from the first four starts with an immediate return
+question. The [browser check](../figures/pointing/browser.cjs) compares
+the text and canvas available before the letters diverge. The player
+stacks Alice's arrivals along each direction. Each adds ink at one
+rounded device pixel. A collision makes the pixel white. The radial
+order contains no bearing within a mark. The actual count is still
+available on selection. On a 390 × 844 viewport at double pixel density
+the 230 opening reports occupy 230 pixels.
+
+The experiment grants the pace, the contact, the two compasses, the
+two possible blade settings and the post. A new notebook starts again
+at the prepared opening and deals the blade afresh. Nothing here proves
+that the two walkers can never learn one another's readings. We have
+identified particular occasions when an extra encounter is needed,
+even with a very generous book of the road.
 
 What would be lost if Dido's letter could arrive a footfall earlier but
 the aperture had to come by the old post?

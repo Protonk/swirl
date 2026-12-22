@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090a0b">
+  <meta name="description" content="Choose a light in your own sky and teach Dido how to find it.">
+  <title>Which one? · Swirl</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="pointing.css">
+</head>
+<body>
+  <header>
+    <a class="home" href="../">Swirl</a>
+    <span class="role">You are Alice</span>
+    <button id="about">How to play</button>
+    <button id="reset">New notebook</button>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Which <em>one?</em></h1>
+      <p>Dido walks one step ahead of you. Can you point out a light in her sky?</p>
+    </div>
+    <section class="instrument" aria-label="Alice's sky and correspondence">
+      <div class="sky-panel">
+        <div class="bar"><span id="custody">Dido has the aperture</span><output id="age">Footfall 0</output></div>
+        <canvas id="sky" tabindex="0" aria-label="Your local compass. Touch a direction, or use the arrow keys to move between marks. The radial stack counts arrivals."></canvas>
+        <div class="dial">
+          <label for="mark">Mark <input id="mark" type="number" min="0" max="255" step="1" value="0"></label>
+          <button class="arrow" id="previous-mark" aria-label="Previous mark">‹</button>
+          <button class="arrow" id="next-mark" aria-label="Next mark">›</button>
+          <button id="lit-mark">Next lit mark</button>
+          <span>Each stack counts arrivals.</span>
+        </div>
+      </div>
+      <div class="post-panel">
+        <section class="selection" aria-label="Selected mark">
+          <div class="selection-main">
+            <div><p class="eyebrow" id="reading-label">Your count</p><output id="selected-count">0</output></div>
+            <div class="shoulders"><p class="eyebrow">Counts next door</p><output id="shoulders">0 · 0</output></div>
+          </div>
+          <p id="selected-note" class="quiet">Choose a lit mark and decide what to tell Dido.</p>
+        </section>
+        <section class="post" aria-label="Correspondence">
+          <p class="eyebrow" id="post-label">Your envelope</p>
+          <h2 id="message" aria-live="polite">Choose a light.</h2>
+          <p class="quiet" id="message-detail">Choose what to tell Dido about this light.</p>
+          <div id="describe">
+            <label><input type="radio" name="description" value="count" checked> Count alone</label>
+            <label><input type="radio" name="description" value="shoulders"> Include both neighbours</label>
+            <button id="ask" class="primary">Send description</button>
+          </div>
+          <div id="predict" hidden>
+            <fieldset>
+              <legend>What will you see on your next step?</legend>
+              <label><input type="radio" name="prediction" value="one"> Light on one side</label>
+              <label><input type="radio" name="prediction" value="both"> Light on both sides</label>
+              <label><input type="radio" name="prediction" value="dark"> The light is gone</label>
+            </fieldset>
+            <button id="fit" class="primary" disabled>Fit the aperture</button>
+          </div>
+          <div id="check" hidden>
+            <output id="check-result" role="status"></output>
+            <p class="quiet" id="check-detail"></p>
+          </div>
+          <div class="post-actions">
+            <button id="step">One footfall</button>
+            <button id="return" hidden>Return aperture</button>
+            <button id="look-again" hidden>Ask her to look again</button>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="notebook" aria-labelledby="notebook-title">
+      <div class="notebook-head"><h2 id="notebook-title">Your notebook</h2><output id="costs">0 envelopes · 0 footfalls</output></div>
+      <output id="opportunities" class="quiet"></output>
+      <p id="empty-notebook" class="quiet">Your descriptions, Dido’s replies and your predictions will appear here as you receive them.</p>
+      <ol id="entries" aria-label="Local notebook entries"></ol>
+    </section>
+  </main>
+  <dialog id="help" aria-labelledby="help-title">
+    <button class="close" aria-label="Close">×</button>
+    <h2 id="help-title">Tell her what you see</h2>
+    <p>You're Alice. Dido is close enough to pass you a letter. Each step brings you to the place she just left. Her compass cuts the sky a little differently from yours.</p>
+    <p>Pick a mark on your ring. Each arrival puts down one pixel. White means several share it. You can send your count and the counts next door. Dido receives no mark number, left or right.</p>
+    <p>Take two steps. Your letter reaches Dido on the first. Her answer reaches you on the second. If several marks fit, she asks “Which one?” With just one match, she splits it, sends both counts in increasing order and lends you her aperture.</p>
+    <p>Both of you mount the same instrument. A hidden blade divides a mark at either one third or two thirds. Make a prediction, fit the aperture and take one step to test your mark. You can also wait before fitting it.</p>
+    <p>Send the aperture home. If you choose <i>Ask her to look again</i>, your finding goes with it. Take three steps to hear what happened at the mark she remembered.</p>
+    <p><i>New notebook</i> starts a fresh walk at the same opening with a newly drawn blade. Try the first question with only your count. On another walk, take two steps before asking about mark 170.</p>
+  </dialog>
+  <script src="../ant-sky/road.js"></script>
+  <script src="post.js"></script>
+  <script src="watch.js"></script>
+</body>
+</html>

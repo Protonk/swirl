@@ -33,6 +33,10 @@ class Rims(unittest.TestCase):
 
 
 class Letters(unittest.TestCase):
+    def test_portable_copy(self):
+        pack = runpy.run_path(str(HERE / "pack.py"))
+        self.assertEqual(pack["OUTPUT"].read_text(encoding="utf8"), pack["standalone"]())
+
     def test_no_compass_in_a_letter(self):
         from swirl.dido import pointing_index, pointing_word
         row = (2, 0, 4, 2, 3, 0, 2, 4)

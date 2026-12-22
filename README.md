@@ -41,6 +41,8 @@ We've been deciding when to put our slips together.
 
 [How far is a light?](https://protonk.github.io/swirl/wells/) · Can a reply from forty contacts away arrive before one from twenty-five? Choose **Echo** in Freehand to try your own numbers.
 
+[Which one?](https://protonk.github.io/swirl/pointing/) · Dido walks one place ahead of you. Can you show her a light? Can she show you something you missed?
+
 ## Explore
 
 [Experiments](notes/README.md) · [Figures](figures/README.md) · [Papers](papers/README.md) · [Reading room](reading/README.md) · [Reports](reports/README.md)

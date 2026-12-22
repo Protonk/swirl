@@ -49,6 +49,7 @@ const Pointing=(AntSky=>{
     const place={alice:start,dido:wrap(start+1)};
     let age=0,stage='ready',owner='dido',mail=null;
     let row=count(place.alice,false),question=null,reply=null,prediction=null,check=null;
+    let didoNote=null,backTask=null,backQuestion=null,backReply=null;
     const record=[];
     function write(type,entry={}){
       record.push({type,age,...entry});
@@ -64,7 +65,7 @@ const Pointing=(AntSky=>{
       const description={count:row[mark]};
       if(neighbours)description.neighbours=adjacent(row,mark);
       question={mark,age,...description};
-      reply=null;prediction=null;check=null;
+      reply=null;prediction=null;check=null;backQuestion=null;backReply=null;
       stage='waiting';
       // The local mark and age remain in Alice's notebook, not the letter.
       dispatch('alice','dido',{type:'question',description});
@@ -82,6 +83,7 @@ const Pointing=(AntSky=>{
       let answer;
       if(candidates.length===1){
         const [a,b]=measure(place.dido,true,candidates[0],splitter);
+        didoNote={mark:candidates[0],sections:[a,b]};
         answer={kind:'unique',sections:sortPair(a,b)};
         owner='mail';
         dispatch('dido','alice',{type:'reply',answer,aperture:splitter});
@@ -120,15 +122,47 @@ const Pointing=(AntSky=>{
       stage='checked';
       write('check',{check});
     }
-    function returnSplitter(){
-      if(!['borrowed','checked'].includes(stage)||owner!=='alice')return false;
+    function returnSplitter({question:askBack=false}={}){
+      if(!['borrowed','checked'].includes(stage)||owner!=='alice'||(askBack&&!check))return false;
       owner='mail';stage='returning';
-      dispatch('alice','dido',{type:'return',aperture:splitter});
-      write('return',{used:!!check});
+      const envelope={type:'return',aperture:splitter};
+      if(askBack){
+        backQuestion={age,observed:check.observed};
+        envelope.occupancy=check.observed;
+      }
+      dispatch('alice','dido',envelope);
+      write('return',askBack?{used:true,backQuestion}:{used:!!check});
       return true;
     }
+    function receiveReturn(envelope){
+      if(owner!=='mail'||envelope.aperture!==splitter||!didoNote)
+        throw new Error('The returned aperture must arrive at Dido’s note.');
+      owner='dido';
+      if(envelope.occupancy!==undefined){
+        // Dido opens her own note and commits to Alice’s measured category
+        // before her next footfall. The letter contains no mark address.
+        backTask={mark:didoNote.mark,predicted:envelope.occupancy};
+        stage='waitingBack';
+      }else{
+        stage='ready';
+        write('ready');
+      }
+      didoNote=null;
+    }
+    function testBack(){
+      if(owner!=='dido'||!backTask)throw new Error('Dido needs her fitted aperture.');
+      const sections=sortPair(...measure(place.dido,true,backTask.mark,splitter));
+      const observed=occupancy(sections),predicted=backTask.predicted;
+      dispatch('dido','alice',{type:'back-reply',answer:{sections,predicted,observed,agrees:predicted===observed}});
+      backTask=null;
+    }
+    function receiveBack(envelope){
+      backReply={...envelope.answer,age};
+      stage='ready';
+      write('backReply',{backReply});
+    }
     function step(){
-      const letter=mail,armed=stage==='fitted';
+      const letter=mail,armed=stage==='fitted',backArmed=!!backTask;
       mail=null;
       age++;
       place.alice=wrap(place.alice+1);
@@ -139,22 +173,22 @@ const Pointing=(AntSky=>{
         const envelope=letter.envelope;
         if(letter.from==='alice'&&letter.to==='dido'){
           if(envelope.type==='question')receiveQuestion(envelope.description);
-          else{
-            if(owner!=='mail'||envelope.aperture!==splitter)throw new Error('The returned aperture must arrive.');
-            owner='dido';stage='ready';
-            write('ready');
-          }
-        }else if(letter.from==='dido'&&letter.to==='alice')receiveReply(envelope);
+          else receiveReturn(envelope);
+        }else if(letter.from==='dido'&&letter.to==='alice'){
+          if(envelope.type==='back-reply')receiveBack(envelope);
+          else receiveReply(envelope);
+        }
         else throw new Error('The letter has no adjacent recipient.');
       }
       if(armed)test();
+      if(backArmed)testBack();
       return true;
     }
     function read(){
       // During either transit beat Alice cannot tell whether a lent blade
       // is on its way or Dido is sending a refusal.
       const custody=stage==='waiting'?'away':stage==='returning'?'toDido':owner;
-      return clone({age,counts:Array.from(row),stage,custody,question,reply,prediction,check,record});
+      return clone({age,counts:Array.from(row),stage,custody,question,reply,prediction,check,backQuestion,backReply,record});
     }
     return {ask,step,predict,fit,returnSplitter,read};
   }

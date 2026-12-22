@@ -191,12 +191,88 @@ assert.deepEqual(delayed.read().check.sections,book[4].alice.sections[0][77]);
 // second observer's row. A copy cannot modify later observations.
 const detached=same[0].eye.read();
 assert.deepEqual(Object.keys(detached).sort(),
-  ['age','check','counts','custody','prediction','question','record','reply','stage']);
+  ['age','backQuestion','backReply','check','counts','custody','prediction','question','record','reply','stage']);
 detached.counts[77]=-1;
 detached.reply.sections[0]=-1;
 detached.record.length=0;
 assert.equal(same[0].eye.read().reply.sections[0],1);
 assert.ok(same[0].eye.read().record.length>0);
+// Ask the same Dido to test the mark on her private note. The note
+// never comes back to Alice. Two private blades give the same first
+// exchange and Alice's same local check, but different return answers.
+function checked(start,mark,neighbours,blade){
+  const {eye,delivered}=publicQuestion(start,mark,neighbours,blade);
+  assert.equal(eye.returnSplitter({question:true}),false);
+  eye.predict(category(delivered.reply.sections));
+  eye.fit();eye.step();
+  return eye;
+}
+const returned=['third','two-thirds'].map(blade=>checked(2,170,true,blade));
+assert.deepEqual(returned[0].read(),returned[1].read());
+assert.deepEqual(returned[0].read().check.sections,[0,1]);
+for(const eye of returned){
+  assert.equal(eye.returnSplitter({question:true}),true);
+  const outgoing=eye.read();
+  assert.equal(outgoing.stage,'returning');
+  assert.equal(outgoing.custody,'toDido');
+  assert.deepEqual(outgoing.backQuestion,{age:3,observed:'one'});
+  assert.equal(outgoing.backReply,null);
+}
+assert.deepEqual(returned[0].read(),returned[1].read());
+for(let age=4;age<=5;age++){
+  for(const eye of returned){
+    assert.equal(eye.ask(170),false);
+    assert.equal(eye.returnSplitter(),false);
+    eye.step();
+    const waiting=eye.read();
+    assert.equal(waiting.age,age);
+    assert.equal(waiting.stage,'waitingBack');
+    assert.equal(waiting.custody,'dido');
+    assert.equal(waiting.backReply,null);
+    assert.ok(!waiting.record.some(e=>e.type==='backReply'));
+  }
+  assert.deepEqual(returned[0].read(),returned[1].read());
+}
+for(const eye of returned)eye.step();
+assert.deepEqual(returned.map(eye=>eye.read().backReply),[
+  {age:6,sections:[1,1],predicted:'one',observed:'both',agrees:false},
+  {age:6,sections:[0,2],predicted:'one',observed:'one',agrees:true}
+]);
+for(const eye of returned){
+  assert.equal(eye.read().stage,'ready');
+  assert.equal(eye.read().custody,'dido');
+  assert.equal(eye.read().record.at(-1).type,'backReply');
+}
+// One footfall of waiting at Alice after the first check changes the
+// later measurement at Dido. No rewind or re-use of the old measurement.
+const onTime=checked(0,77,true,'two-thirds');
+const waited=checked(0,77,true,'two-thirds');
+waited.step();
+for(const eye of [onTime,waited]){
+  eye.returnSplitter({question:true});
+  eye.step();eye.step();eye.step();
+}
+assert.deepEqual(onTime.read().backReply,{age:6,sections:[1,2],predicted:'one',observed:'both',agrees:false});
+assert.deepEqual(waited.read().backReply,{age:7,sections:[0,2],predicted:'one',observed:'one',agrees:true});
+// Verify the recorded note and the later mark with an independent
+// calculation for every unique case from the first four starting places.
+for(let start=0;start<4;start++){
+  for(let mark=0;mark<256;mark++){
+    if(!book[start].alice.counts[mark])continue;
+    for(const neighbours of [false,true]){
+      const candidates=matches(start,mark,neighbours);
+      if(candidates.length!==1)continue;
+      for(const [index,blade] of ['third','two-thirds'].entries()){
+        const eye=checked(start,mark,neighbours,blade);
+        const predicted=eye.read().check.observed;
+        eye.returnSplitter({question:true});eye.step();eye.step();eye.step();
+        const sections=sorted(book[wrap(start+6)].dido.sections[index][candidates[0]]);
+        const observed=category(sections);
+        assert.deepEqual(eye.read().backReply,{age:6,sections,predicted,observed,agrees:predicted===observed});
+      }
+    }
+  }
+}
 assert.throws(()=>Pointing.make({blade:'constructor'}),/aperture/);
 assert.throws(()=>Pointing.make({start:2048}),/starting place/);
 console.log('Pointing mail, exclusive aperture, exact cuts, paired histories and full-road finite census checked.');

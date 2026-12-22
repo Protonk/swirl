@@ -9,6 +9,8 @@ on:
       - 'figures/ant-sky/**'
       - 'figures/wells/**'
       - 'tests/test_wells.py'
+      - 'figures/pointing/**'
+      - 'tests/test_pointing.py'
       - 'tests/test_after_you.py'
       - 'tests/test_ant_sky.py'
       - 'tests/passing.*'
@@ -85,6 +87,11 @@ jobs:
           node figures/wells/check.cjs
           node figures/wells/walk-check.cjs
           node --check figures/wells/watch.js
+      - name: Deliver the aperture and test the return letter
+        run: |
+          python3 -m unittest -v tests.test_pointing
+          node figures/pointing/check.cjs
+          node --check figures/pointing/watch.js
       - name: Check the sky and publish the portable copy
         run: |
           python3 -m unittest -v tests.test_ant_sky
