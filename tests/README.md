@@ -36,6 +36,8 @@ Run `python3 -m swirl.tomorrow` to [take the tables away](../notes/TOMORROW.md).
 
 ## Do we see the same sky?
 
+For [Which one?](../notes/POINTING.md), run `python3 figures/pointing/lap.py` to make a diary with and without a compass and `python3 -m unittest -v tests.test_pointing` to check all cyclic windows up to length three.
+
 For [How far is a light?](../notes/WELLS.md), run `node figures/wells/check.cjs` to compare twelve knocks with the arithmetic ledger and `node figures/wells/walk-check.cjs` to follow the appointments. Rebuild with `python3 figures/wells/pack.py`. Run `python3 -m unittest -v tests.test_wells` to check the receiver and its portable copy. With Playwright and Chromium installed, run `node figures/wells/browser.cjs` to test the instruments and their links to Freehand and Sky. Append `--live` to check the published player.
 
 For [one filament, two skies](../figures/ant-sky/filament/README.md) run `node figures/ant-sky/filament/check.cjs`. Compare mark 110 on the original walk with the Freehand construction, then split the mark. With Playwright and Chromium installed, `node figures/ant-sky/browser.cjs` exercises the pixel counts, mouse and keyboard selection, search and editable links. Append `--live` for the published player.

@@ -1495,3 +1495,16 @@ def echo_contacts(age, work):
     if odd or contacts < 1:
         raise ValueError("this receipt cannot make a round trip")
     return contacts
+
+
+def sky_rim(counts):
+    """Keep only occupied windows in circular order, with neither end marked.
+
+    The holder may turn the strip over or start reading at any window.
+    Return one spelling shared by all such readings.
+    """
+    counts = tuple(counts)
+    if not counts or any(type(n) is not int or n < 0 for n in counts):
+        raise ValueError("give a nonempty ring of arrival counts")
+    rim = bytes(n > 0 for n in counts)
+    return min(word[i:]+word[:i] for word in (rim, rim[::-1]) for i in range(len(rim)))
