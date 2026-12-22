@@ -34,11 +34,19 @@ const NineEar=(Nine=>{
   }
   function open(){
     const dialog=document.getElementById('ear');
+    // Keep the mounted controls, their game and any opened help across a close.
+    if(!dialog.querySelector('#ear-hear'))prepare(dialog);
+    if(!dialog.open)dialog.showModal();
+    dialog.querySelector('button:enabled').focus({preventScroll:true});
+  }
+  function prepare(dialog){
+    document.getElementById('blind').innerHTML='Return to this hand <span aria-hidden="true">↗</span>';
     dialog.innerHTML=`
       <p class="kicker">Under cover</p>
       <h2>Listen to one hand</h2>
       <p>A dealer starts with two positive numbers adding to seven, joins (1, 1) and makes one move, in either order. Did the dealer say nine?</p>
       <p>You get the slip under cover. Each move replaces the smaller entry with the sum. You hear that sum.</p>
+      <p class="ear-lifetime">Close keeps your hand. Choose Fresh deal or reload the page to start over.</p>
       <output id="ear-words" class="heard" aria-label="Words received" aria-live="polite">—</output>
       <p><button class="primary" type="button" id="ear-hear">Hear a word</button></p>
       <details id="ear-help" hidden>
@@ -86,8 +94,6 @@ const NineEar=(Nine=>{
     };
     el('close').onclick=()=>dialog.close();
     paint();
-    if(!dialog.open)dialog.showModal();
-    el('hear').focus({preventScroll:true});
   }
   return {make,possibilities,open};
 })(typeof module==='undefined'?Nine:require('./paper.js'));

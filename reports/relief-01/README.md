@@ -6,6 +6,8 @@
 
 [Station attempts](stations.md) · [Dispatch and written transfer](written.md) · [Preliminary marks](marks.md) · [Oral board](oral.md) · [Record of assistance](assistance.md) · [Signed card](CARD.md)
 
+[First job on watch](duty.md) · Close the listener after the first word. Can another slip take its place?
+
 Sol left a listener who takes one covered slip. The dealer started with a pair adding to seven. In either order, the dealer joined (1,1) and made one move. The listener can hear only the words of their own moves on that slip. Sol authorized **two words to tell which operation the dealer did first**.
 
 Luna kept the order. Then we changed the supply. The spare could be (1,1) or (2,2). Nobody told the listener which.

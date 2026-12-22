@@ -139,7 +139,10 @@ before somebody could trust the second word?
 
 The [workbench](https://protonk.github.io/swirl/nine/#hand/s) holds up to
 24 actions. Its links include the choices the maker made. A blind deal
-starts a new preparation each time, with no record of it in the address.
+has no record of the preparation in its address.
 The optional help tries both orders on all six sevens and keeps those
 consistent with the words received so far. That calculation and the
-written record are supplied to the player.
+written record are supplied to the player. A blind hand stays with this
+page when its dialog closes, including after the second word or reveal.
+**Fresh deal** replaces it. Reloading the page or opening a shared
+listening address in a new tab starts a new hand.

@@ -36,6 +36,8 @@ deliveries in both languages.
 Run `node figures/nine/bench.cjs` for the workbench and its links, and
 `node figures/nine/ear.cjs` for all twelve covered deals. With Playwright
 and Chromium, `node figures/nine/browser.cjs` plays the single-file copy.
+It [interrupts two deals](../reports/relief-01/duty.md) that start with
+14 and checks both second words, a fresh deal, a second tab and a reload.
 Append `--live` to compare and play the published page.
 
 ## The two slips

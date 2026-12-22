@@ -116,6 +116,7 @@ dialog p:last-child{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:0}
 dialog .plain{padding-inline:11px}
 #link{padding:10px;width:100%;margin-bottom:10px;font-size:16px}
 .heard{display:block;overflow-wrap:anywhere;color:var(--deep);font-size:36px}
+.ear-lifetime{color:var(--muted);font-size:14px}
 #ear-verdict{font-weight:650}
 #ear-why{color:var(--muted)}
 #bench{margin:25px 0}
@@ -224,7 +225,7 @@ dialog .plain{padding-inline:11px}
     <section id="bench" aria-label="Your hand" hidden></section>
     <section class="listen">
       <svg class="sound" aria-hidden="true" width="56" height="46" viewBox="0 0 56 46" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 21v4m7-10v16m7-23v30m7-33v36m7-29v22m7-16v10m7-16v22m7-14v6"/></svg>
-      <div><h2>Take a turn by ear.</h2><p>One covered slip. You get to hear two words.</p></div>
+      <div><h2>Take a turn by ear.</h2><p>One covered slip. Two words. Close it and come back to the same hand.</p></div>
       <button class="plain" id="blind">Deal me a slip <span aria-hidden="true">↗</span></button>
     </section>
     <footer>
@@ -240,7 +241,7 @@ dialog .plain{padding-inline:11px}
     <p><strong>Join.</strong> Spend two slips. Add left to left, right to right. Nobody says a word.</p>
     <p><strong>Move.</strong> Replace the smaller entry with the sum of the two. Say the number you wrote. If they agree, the slip rests.</p>
     <p>On the first three pages you see the maker at work. Each paper is a separate run. A listener gets one covered slip from that run and hears only their own moves on it. The listener can keep the first word to compare with the next.</p>
-    <p><strong>Your hand</strong> starts with three separate slips. Select one to move or two to join. A link to your hand replays the whole preparation. For a blind deal, choose <strong>Deal me a slip</strong>.</p>
+    <p><strong>Your hand</strong> starts with three separate slips. Select one to move or two to join. A link to your hand replays the whole preparation. For a blind deal, choose <strong>Deal me a slip</strong>. You can return to it until you choose <strong>Fresh deal</strong> or reload the page.</p>
     <p>We supply the hands, the meetings and the means of hearing. No table, ruler or clock intervenes. Replaying or sharing a paper is for the experimenter.</p>
     <form method="dialog"><button class="primary">Back to the paper</button></form>
   </dialog>
@@ -362,11 +363,19 @@ const NineEar=(Nine=>{
   }
   function open(){
     const dialog=document.getElementById('ear');
+    // Keep the mounted controls, their game and any opened help across a close.
+    if(!dialog.querySelector('#ear-hear'))prepare(dialog);
+    if(!dialog.open)dialog.showModal();
+    dialog.querySelector('button:enabled').focus({preventScroll:true});
+  }
+  function prepare(dialog){
+    document.getElementById('blind').innerHTML='Return to this hand <span aria-hidden="true">↗</span>';
     dialog.innerHTML=`
       <p class="kicker">Under cover</p>
       <h2>Listen to one hand</h2>
       <p>A dealer starts with two positive numbers adding to seven, joins (1, 1) and makes one move, in either order. Did the dealer say nine?</p>
       <p>You get the slip under cover. Each move replaces the smaller entry with the sum. You hear that sum.</p>
+      <p class="ear-lifetime">Close keeps your hand. Choose Fresh deal or reload the page to start over.</p>
       <output id="ear-words" class="heard" aria-label="Words received" aria-live="polite">—</output>
       <p><button class="primary" type="button" id="ear-hear">Hear a word</button></p>
       <details id="ear-help" hidden>
@@ -414,8 +423,6 @@ const NineEar=(Nine=>{
     };
     el('close').onclick=()=>dialog.close();
     paint();
-    if(!dialog.open)dialog.showModal();
-    el('hear').focus({preventScroll:true});
   }
   return {make,possibilities,open};
 })(typeof module==='undefined'?Nine:require('./paper.js'));
