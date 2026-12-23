@@ -15,6 +15,9 @@ USES = {
     "one_more_zero": ("return_post",),
     "fourth_speaker": ("return_post", "one_more_zero"),
     "supplied": ("return_post", "one_more_zero"),
+    "work_left": ("grouping",),
+    "another_table": ("grouping", "work_left"),
+    "old_box": ("another_table", "work_left"),
 }
 
 
@@ -31,7 +34,10 @@ def rows(text, inputs="q e"):
 
 def dependencies(report):
     for name, needed in USES.items():
-        term = re.search(rf"^{name} =\s*(.*?)^Arguments {name}\b", report, re.M | re.S)
+        # Closed conjunctions have no Arguments line. Stop before the
+        # printed type so a dependency must occur in the proof itself.
+        term = re.search(rf"^{name} =\s*(.*?)(?=^     : |^Arguments {name}\b|^\w+ =)",
+                         report, re.M | re.S)
         for premise in needed:
             if not term or not re.search(rf"\b{premise}\b", term[1]):
                 raise ValueError(f"Missing proof dependency from {name} to {premise}")

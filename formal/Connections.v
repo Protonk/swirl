@@ -285,3 +285,63 @@ Proof.
   rewrite (proj1 (return_post o q e)).
   destruct o; vm_compute; repeat split.
 Qed.
+
+(* Give the reader the actual result and let them try a further addition.
+   The Boolean records a spare original for the comparison alone. *)
+Definition X : slip := (6,7).
+Definition Y : slip := (4,3).
+Definition Z : slip := (6,10).
+Definition route36 (unused : bool) :=
+  if unused then write (add Y Z) else add Z (add X Y).
+Definition following s := option_map Nat.odd (fresh (write s)).
+
+(** Note: The first two ways to make 36 deliver the same slip. On the third, the next addition is odd. *)
+Theorem work_left :
+  add Z (add X Y) = add (add Z X) Y /\
+  write (write (route36 false)) = (36,56) /\
+  (forall unused, fresh (route36 unused) = Some 36 /\
+    following (route36 unused) = Some unused).
+Proof.
+  split. apply (proj1 grouping).
+  split. reflexivity. intros []; split; reflexivity.
+Qed.
+
+Definition arm : slip := (21,35).
+Definition other : slip := (35,21).
+Definition guest56 := write (write (route36 false)).
+Definition table56 := add guest56 (add arm other).
+Definition shorter := add (write (add (add X arm) other)) Z.
+Definition route204 (unused : bool) := if unused then shorter else table56.
+
+(** Note: The test after 36 works after 204. An odd next sum identifies the delivery with an original left over. An even sum leaves open whether a table was made. *)
+Theorem another_table :
+  table56 = add (add guest56 arm) other /\
+  write table56 = (204,112) /\
+  (forall unused, fresh (route204 unused) = Some 204 /\
+    following (route204 unused) = following (route36 unused)).
+Proof.
+  split. apply (proj1 grouping).
+  unfold route204, table56, guest56.
+  rewrite (proj1 (proj2 work_left)).
+  split. reflexivity.
+  intros u. rewrite (proj2 (proj2 (proj2 work_left) u)).
+  destruct u; split; reflexivity.
+Qed.
+
+Definition before46 := add (write (write (add (3,4) (help false)))) (help true).
+
+(** Note: Give me the same old mail in either case and I cannot use it to predict the next bit after 36 or after 204. Taking the actual slip after 46 lets me say 72 and 118. *)
+Theorem old_box :
+  (forall msg : list bool, forall read : list bool -> bool,
+    exists unused, following (route36 unused) <> Some (read msg) /\
+                   following (route204 unused) <> Some (read msg)) /\
+  fresh before46 = Some 46 /\
+  two_calls (write before46) None = Some (72,118,None,None).
+Proof.
+  split.
+  - intros msg read. exists (negb (read msg)).
+    rewrite (proj2 (proj2 (proj2 another_table) _)).
+    rewrite (proj2 (proj2 (proj2 work_left) _)).
+    destruct (read msg); split; discriminate.
+  - split; reflexivity.
+Qed.

@@ -222,6 +222,40 @@ Two slips with 195 on the left would give the reverse. In either case the smalle
 
 The two receipts could help Alice decide whether to expect a table. The slips give her the means to make one. In doing so she has used up the very things on which she could have checked my account of where the two 195s were written.
 
+<!-- page break -->
+
+## One more addition
+
+Suppose I leave you a sum of 36. Can you make the next addition?
+
+If I write 36 on a scrap of paper and hand it to you, you have only my report. Here is an arrangement in which I can promise you one more addition. I give you the slip on which I made 36. In using it you can find out something my report would have left open.
+
+Put three stopped slips on the desk. Call them $X=(6,7)$, $Y=(4,3)$ and $Z=(6,10)$.
+
+Any two may join. The join adds the columns and spends both originals. We stop when the smaller entry is divisible by three. An equal pair is a table. It can take a stopped guest whose larger entry matches the table and whose smaller entry exceeds half that number.
+
+If $X$ and $Y$ meet first they make a table at 10. $Z$ fits. If $X$ meets $Z$ first they make $(12,17)$, stopped on 12. Joining $Y$ gives the same result as the table route.
+
+$$
+(10,10)+(6,10)=(16,20)\longrightarrow(36,20)
+$$
+
+If $Y$ meets $Z$ first, the result can make two additions while $X$ is still lying on the desk.
+
+$$
+(4,3)+(6,10)=(10,13)\longrightarrow(23,13)\longrightarrow(23,36)
+$$
+
+| First join | Slip after 36 | Your next sum | X already used |
+|---|---|---|---|
+| X with Y | $(36,20)$ | 56 | Yes |
+| X with Z | $(36,20)$ | 56 | Yes |
+| Y with Z | $(23,36)$ | 59 | No |
+
+All three ways of starting leave me able to keep my promise. You can take the slip and add. An odd answer tells you that $X$ was still available when I said 36. An even answer leaves you unable to tell whether I made the table.[^work_left]
+
+You need never have asked about $X$ to do the work. I can give you the slip without telling you what I did.
+
 I think again of that scrap of handwriting.
 
 $$
@@ -230,7 +264,7 @@ $$
 
 I can sign for thirteen. Tell me the writer started at five and counted on by ones and I'll sign for nine. That last piece of information came from you.
 
-The [working note](https://github.com/Protonk/swirl/blob/main/notes/discovery/README.md) gives the proofs and replays, including checks of all 72 yes-or-no arrangements. It also shows why adding $(89,51)$ as a fourth possible arrival would defeat all three choices.
+[The three joins](https://github.com/Protonk/swirl/blob/main/notes/without-box/README.md#a-task-all-three-orders-can-accomplish) can be replayed. The [working note](https://github.com/Protonk/swirl/blob/main/notes/discovery/README.md) gives the proofs and replays, including checks of all 72 yes-or-no arrangements. It also shows why adding $(89,51)$ as a fourth possible arrival would defeat all three choices.
 
 <!-- comparisons -->
 
@@ -245,3 +279,5 @@ The [working note](https://github.com/Protonk/swirl/blob/main/notes/discovery/RE
 [^grouping]: Regrouping three column sums preserves both entries. Letting the joined slip move before (34,21) arrives changes its first call from 261 to 206. [Third Zero §3](https://github.com/Protonk/swirl/blob/main/papers/the-third-zero/the-third-zero.md#where-the-payment-goes) · [Fifty-Five §2](https://github.com/Protonk/swirl/blob/main/papers/can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md#one-delivery-two-histories) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L61) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Discovery.lean#L169)
 
 [^in_hand]: Each returned slip can say 305. Swapping the first right delivery for another left one changes the joined pair from (500,500) to (390,610), regardless of the earlier uses of table 55. [Third Zero §5](https://github.com/Protonk/swirl/blob/main/papers/the-third-zero/the-third-zero.md#one-more-zero) · [Fifty-Five §3](https://github.com/Protonk/swirl/blob/main/papers/can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md#two-tables-need-two-supplies) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L151) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/InHand.lean#L19)
+
+[^work_left]: The first two ways to make 36 deliver the same slip. On the third, the next addition is odd. [Third Zero §7](https://github.com/Protonk/swirl/blob/main/papers/the-third-zero/the-third-zero.md#if-the-box-is-already-full) · [Fifty-Five §7](https://github.com/Protonk/swirl/blob/main/papers/can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md#another-table) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L299) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Delivery.lean#L48)

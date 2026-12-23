@@ -15,7 +15,7 @@ class ThreePapers(unittest.TestCase):
     def test_sources_and_guide_agree(self):
         goals = triad.synchronize()
         self.assertIn("5+8=13", goals)
-        self.assertEqual(len(triad.section_map(self.books)), 18)
+        self.assertEqual(len(triad.section_map(self.books)), 21)
         self.assertEqual(set(rocq.notes(rocq.SOURCE.read_text())), set(triad.ROUTES))
 
     def test_the_proved_rows_reach_print_and_the_lean_goals(self):
@@ -46,6 +46,17 @@ class ThreePapers(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "place of the visitor"):
             claims()
 
+    def test_the_handoff_includes_the_work_and_the_unused_original(self):
+        def claims():
+            return [g for g in printed.goals(self.books) if "Delivery.printed" in g]
+        source = self.books["Conditions"]
+        self.assertIn("59, false", claims()[2])
+        self.books["Conditions"] = source.replace("59 | No |", "57 | Yes |")
+        self.assertIn("57, true", claims()[2])
+        self.books["Conditions"] = source.replace("59 | No |", "59 | Unknown |")
+        with self.assertRaisesRegex(ValueError, "remaining work"):
+            claims()
+
     def test_the_initial_supply_and_prior_call_are_part_of_the_goal(self):
         text = self.books["Fifty-Five"].split("## What 1800 can tell Alice")[1]
         goal = printed.earlier_additions(text)
@@ -64,6 +75,13 @@ class ThreePapers(unittest.TestCase):
         rocq.dependencies(report)
         with self.assertRaisesRegex(ValueError, "in_hand to double_delivery"):
             rocq.dependencies(report.replace("double_delivery", "eq_refl"))
+
+    def test_a_reference_in_a_closed_proposition_does_not_count_as_use(self):
+        report = "\n".join(f"{k} =\n{' '.join(names)}\n     : {names[0]} = True"
+                           for k, names in rocq.USES.items())
+        rocq.dependencies(report)
+        with self.assertRaisesRegex(ValueError, "work_left to grouping"):
+            rocq.dependencies(report.replace("work_left =\ngrouping", "work_left =\ntrivial"))
 
     def test_an_extra_section_needs_its_own_comparison(self):
         self.books["Conditions"] += "\n## A fourth arrival\n"

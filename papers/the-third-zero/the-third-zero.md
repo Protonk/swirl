@@ -215,7 +215,49 @@ In these two stocks there are seven ways to get two more calls. **If the fifth m
 
 I can give up the order of delivery. When I take the third mark, I fit an empty box to the holder. Only new marks from the released stock go in. Until the two pieces of work meet, the only sums anyone can say here are 7411, 15 and 23. **One zero in the box is enough.**
 
-[The two hands](https://github.com/Protonk/swirl/blob/main/notes/two-hands/live.md), [the choice of spares](https://github.com/Protonk/swirl/blob/main/notes/return-post/README.md) and [the fifth mark](https://github.com/Protonk/swirl/blob/main/notes/complement/README.md) give the replays.
+<!-- page break -->
+
+## If the box is already full
+
+I have been taking credit for an empty box. Suppose you inherit mine. How are you to tell which marks belong to the work you have taken over?
+
+I can give you a lever that empties the box in one pull. You pull it. A zero drops in. It could have been on its way before you touched the lever.
+
+Suppose any finite string of old marks can still reach you. Pick a string that would convince you of a meeting. Every one of those marks could reach you before the travellers do a thing. They could also join in silence. Delay the new reports and you can receive the same string after the meeting.
+
+What helped me earlier was that I could take a mark by releasing the slip on which the addition was made. An old mark dropped into the mail could never release that slip. I had arranged a physical difference between the two ways of getting a zero.
+
+Could the travellers make a table of their own to receive a particular guest? In the two stocks we left at the exit, no order of moves and joins ever makes an equal pair. To try that remedy we shall have to change the supplies.
+
+**Let me give up the box and leave you the slip.**
+
+Start with Alice stopped on $(2800,1800)$. This time give the visitor $(3,4)$ access to both spares before either reaches Alice. The visitor can join $(5,3)$ and make two additions.
+
+$$
+(3,4)+(5,3)=(8,7)\longrightarrow(8,15)\longrightarrow(23,15)
+$$
+
+The spare $(3,5)$ is still there. Under my earlier order it would have gone to Alice.
+
+$$
+(23,15)+(3,5)=(26,20)\longrightarrow(26,46)
+$$
+
+An even word has been said while Alice's slip lies untouched. Take the visitor's result. You can say 72 and 118.[^old_box]
+
+$$
+(26,46)\longrightarrow(72,46)\longrightarrow(72,118)
+$$
+
+Change the supply. I could have made your slip this way.
+
+$$
+(6,11)+(20,9)=(26,20)\longrightarrow(26,46)
+$$
+
+After 46 I would hand you exactly the same slip. You could do everything I promised you. You could never tell from that work whether anyone said 15 or 23.
+
+[The two hands](https://github.com/Protonk/swirl/blob/main/notes/two-hands/live.md), [the choice of spares](https://github.com/Protonk/swirl/blob/main/notes/return-post/README.md), [the fifth mark](https://github.com/Protonk/swirl/blob/main/notes/complement/README.md) and [the inherited box](https://github.com/Protonk/swirl/blob/main/notes/without-box/README.md) give the replays.
 
 <!-- comparisons -->
 
@@ -230,3 +272,5 @@ I can give up the order of delivery. When I take the third mark, I fit an empty 
 [^one_more_zero]: No choice based on the two marks buys the third zero in both cases. The side of 1800 suffices. Leaving the second spare within reach also suffices. [Conditions §6](https://github.com/Protonk/swirl/blob/main/papers/the-conditions-of-a-calculation/the-conditions-of-a-calculation.md#in-alices-hand) · [Fifty-Five §5](https://github.com/Protonk/swirl/blob/main/papers/can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md#what-it-costs-to-come-back) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L204) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/MoreZero.lean#L69)
 
 [^fourth_speaker]: Both preparations of 195 allow the same five marks with different places for the meeting. Give the visitor the spare and the pair can supply two calls on their own. [Conditions §6](https://github.com/Protonk/swirl/blob/main/papers/the-conditions-of-a-calculation/the-conditions-of-a-calculation.md#in-alices-hand) · [Fifty-Five §5](https://github.com/Protonk/swirl/blob/main/papers/can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md#what-it-costs-to-come-back) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L276) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Complement.lean#L266)
+
+[^old_box]: Give me the same old mail in either case and I cannot use it to predict the next bit after 36 or after 204. Taking the actual slip after 46 lets me say 72 and 118. [Conditions §7](https://github.com/Protonk/swirl/blob/main/papers/the-conditions-of-a-calculation/the-conditions-of-a-calculation.md#one-more-addition) · [Fifty-Five §7](https://github.com/Protonk/swirl/blob/main/papers/can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md#another-table) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L334) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Inherited.lean#L93)

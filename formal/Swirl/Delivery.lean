@@ -114,4 +114,20 @@ theorem no_table_reader :
   rw [a] at b
   contradiction
 
+/-- An index picks the first legal join for the proof. Its result
+    identifies the row. Only the marked original Y is tracked to find
+    the working slip. The recipient needs no labels to add on it. -/
+def printed (i : Nat) : Option (Slip × Slip × Nat × Bool) := do
+  let (none,after) ← (actions originals)[i]? | none
+  let result ← after.getLast?
+  let [row] ← census after [] false (some 36) 10 | none
+  let (s,_) ← row.stock.find? (fun p => p.2)
+  let n ← MoreZero.say s
+  return (result.slip, s, n, !row.stock.any (fun p => p.1 == (6,7)))
+
+theorem printed_rows :
+    printed 0 = some ((10,10),(36,20),56,true) ∧
+    printed 1 = some ((12,17),(36,20),56,true) ∧
+    printed 2 = some ((10,13),(23,36),59,false) := by decide
+
 end Swirl.Delivery

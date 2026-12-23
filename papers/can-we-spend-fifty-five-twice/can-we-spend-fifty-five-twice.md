@@ -197,6 +197,53 @@ Alice has learned something about two earlier additions without learning whether
 
 [Replay the meetings](https://github.com/Protonk/swirl/blob/main/notes/return-post/README.md) with the visitor on either side of the first join.
 
+<!-- page break -->
+
+## Another table
+
+In *The Conditions of a Calculation* we left three slips $X=(6,7)$, $Y=(4,3)$ and $Z=(6,10)$ on a desk. Join $X$ and $Z$ to get $(12,17)$, then join $Y$. We can say 36 and 56 in succession and stop on $(36,56)$.
+
+Give a new visitor two stopped slips of her own, $(21,35)$ and $(35,21)$. She can join them before coming to the desk. Our slip fits the table she brings.
+
+$$
+(56,56)+(36,56)=(92,112)\longrightarrow(204,112)
+$$
+
+Now let her bring the two slips separately. She can join the first to ours and get $(57,91)$, stopped on 57. Join the second and we have $(92,112)$ again. We have used all five slips and said 36, 56 and 204 without making a table at 56. Whoever takes the result can say 316 and stop on $(204,316)$.
+
+This is our difficulty at 55 all over again. Even the numbers we said and the paper we handed over leave open whether we spent the table.
+
+But let the visitor meet $X$ before we get to either 36 or 56. She joins her first slip to $X$ and then uses her other one.
+
+$$
+(6,7)+(21,35)=(27,42)
+$$
+
+$$
+(27,42)+(35,21)=(62,63)\longrightarrow(125,63)
+$$
+
+She has said 125. She can now join $Z$ and say 204.
+
+$$
+(125,63)+(6,10)=(131,73)\longrightarrow(131,204)
+$$
+
+Nobody has used $Y$. If I collect the actual result of 204 and make the next addition on it, this time I say 335 and stop on $(335,204)$. Then $Y$ can join it. On the earlier routes my next call was 316.[^another_table]
+
+I can do something with $(204,316)$ that I did with $(36,56)$. Give the next visitor $(3,313)$ and $(313,3)$. She can make a table at 316.
+
+$$
+(204,316)+(316,316)=(520,632)
+\longrightarrow(1152,632)\longrightarrow(1152,1784)
+$$
+
+We have made another guest. We can keep this up for as many visits as we please if I provide a pair of slips for each visitor to join before she arrives.
+
+I know which slips to give them because I have done their additions in advance. How could one traveller equip the next?
+
+[Leave the next traveller some work](https://github.com/Protonk/swirl/blob/main/notes/without-box/README.md) gives the replays and the cost of continuing.
+
 <!-- comparisons -->
 
 [^fit]: Two slips totalling 55 apiece make the table precisely when their left entries add to 55. Alice's slip fits its reverse and fails with another like itself. [Conditions §1](https://github.com/Protonk/swirl/blob/main/papers/the-conditions-of-a-calculation/the-conditions-of-a-calculation.md#a-reason-to-find-something-out) · [Third Zero §3](https://github.com/Protonk/swirl/blob/main/papers/the-third-zero/the-third-zero.md#where-the-payment-goes) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L132) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Spend.lean#L144)
@@ -210,3 +257,5 @@ Alice has learned something about two earlier additions without learning whether
 [^return_post]: The visitor brings both pairs to a call of 1800. When it meets the right return first, the same (1000,800) is possible without a table at 500. [Conditions §6](https://github.com/Protonk/swirl/blob/main/papers/the-conditions-of-a-calculation/the-conditions-of-a-calculation.md#in-alices-hand) · [Third Zero §5](https://github.com/Protonk/swirl/blob/main/papers/the-third-zero/the-third-zero.md#one-more-zero) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L164) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Before.lean#L154)
 
 [^supplied]: Supply (1000,800) ready-made. Every test of that slip gives the same answer, even the experiment that goes on to earn the third zero at 4608. [Conditions §6](https://github.com/Protonk/swirl/blob/main/papers/the-conditions-of-a-calculation/the-conditions-of-a-calculation.md#in-alices-hand) · [Third Zero §5](https://github.com/Protonk/swirl/blob/main/papers/the-third-zero/the-third-zero.md#one-more-zero) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L225) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Before.lean#L115)
+
+[^another_table]: The test after 36 works after 204. An odd next sum identifies the delivery with an original left over. An even sum leaves open whether a table was made. [Conditions §7](https://github.com/Protonk/swirl/blob/main/papers/the-conditions-of-a-calculation/the-conditions-of-a-calculation.md#one-more-addition) · [Third Zero §7](https://github.com/Protonk/swirl/blob/main/papers/the-third-zero/the-third-zero.md#if-the-box-is-already-full) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L317) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Delivery.lean#L107)

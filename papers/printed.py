@@ -96,6 +96,17 @@ def tables(books):
             else:
                 raise ValueError(f"Check the promised sum or table {cell}")
 
+    header = "| First join | Slip after 36 | Your next sum | X already used |"
+    rows = table(books["Conditions"], header, 3)
+    orders = (("X with Y", "(10,10)", "1"), ("X with Z", "(12,17)", "2.1"),
+              ("Y with Z", "(10,13)", "2.2"))
+    for i, ((pair, s, n, used), (name, joined, proof)) in enumerate(zip(rows, orders)):
+        if pair != name or not re.fullmatch("[0-9]+", n) or used not in ("Yes", "No"):
+            raise ValueError("Check the first join and remaining work at 36")
+        bit = "true" if used == "Yes" else "false"
+        yield (f"Delivery.printed {i} = some ({joined}, {slip(s)}, {n}, {bit}) "
+               f":= Delivery.printed_rows.{proof}")
+
     rows = table(books["Third Zero"], "| Hand | Arrival | Slip after joining | Calls | Marks |", 4)
     seen = set()
     for hand, arrival, pair, calls, marks in rows:
