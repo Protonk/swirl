@@ -20,7 +20,8 @@ def export(write):
     subprocess.run(["lake", "build"], cwd=HERE, check=True)
     subprocess.run(["lake", "env", "lean", "Audit.lean"], cwd=HERE, check=True)
     files = json.loads(lake("Emit.lean"))
-    for key, name in (("python", "swirl/slips.py"), ("js", "site/slips.js")):
+    for key, name in (("python", "swirl/slips.py"), ("js", "site/slips.js"),
+                      ("receipts", "notes/fourth/receipts.json")):
         path = ROOT / name
         if write:
             path.write_text(files[key], encoding="utf-8")

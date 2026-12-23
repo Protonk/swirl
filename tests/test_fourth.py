@@ -2,7 +2,7 @@
 from itertools import product
 import unittest
 
-from notes.fourth import offer
+from notes.fourth import offer, roam, bound
 from notes.occasion import press
 from swirl import dido, slips
 
@@ -64,3 +64,49 @@ class FirstOffer(unittest.TestCase):
                 self.assertEqual(sum(p) % 6, sum(q) % 6)
                 self.assertEqual(press.marks(sum(p)), press.marks(sum(q)))
                 p, q = slips.move(p), slips.move(q)
+
+
+class RenewedOffers(unittest.TestCase):
+    def test_all_approaches(self):
+        self.assertEqual(roam.survey(), 6912)
+        for opening in press.OPENINGS:
+            stream = roam.opportunities(opening)
+            cycle = 12 if opening in (A, AR) else 24
+            for i in range(10):
+                n, hand = next(stream)
+                self.assertEqual(n, 4 + cycle*i)
+                self.assertEqual(hand.slip, press.advance(opening, n))
+                self.assertIsNone(hand.accept(None))
+                self.assertIsNone(hand.step()[0].accept(press.QUIET[0]))
+                for spare in press.QUIET:
+                    x, y = hand.accept(spare)
+                    self.assertEqual(x % 2 == y % 2 == 0, opening in (A, AR))
+                    self.assertEqual(x % 3 == y % 3 == 0, opening in (B, BR))
+
+    def test_turning_the_token(self):
+        hand = roam.Traveller(B)
+        cards = []
+        for i in range(1, 29):
+            hand, card = hand.step()
+            cards.append(card)
+            if i in (4, 16, 28):
+                self.assertEqual(cards[-3:], [(False, True), (True, False), (False, False)])
+                self.assertEqual(hand.offered, i != 16)
+                self.assertEqual(hand.memory == 'turned', i == 16)
+        self.assertEqual(cards[:12], cards[12:24])
+        bad = slips.join(press.advance(B, 16), press.QUIET[1])
+        self.assertEqual(bad, (17722, 10957))
+        # One orientation accidentally gives the right answer.
+        for left, expected in [(B, True), (BR, False)]:
+            road = slips.join(roam.send(left, True, 0)[1], bad)
+            self.assertEqual(sum(road), 28838)
+            self.assertIs(press.listen(road)[1], expected)
+
+    def test_memory_bound(self):
+        self.assertEqual(bound.bound(1), (1, 0, 0))
+        self.assertEqual(bound.bound(2), (256, 0, 0))
+        self.assertEqual(bound.four_states(), (True, True))
+
+    def test_invalid_card(self):
+        with self.assertRaises(ValueError):
+            dido.renewed_offer('fresh', (), roam.RULES)

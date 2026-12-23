@@ -75,6 +75,10 @@ Run `node figures/occasion/check.cjs` for all supply orders and both
 arrival orders. Run `node figures/occasion/browser.cjs` with Playwright and
 Chromium for the offline edition or append `--live` to verify the publication.
 
+Run `python3 -m unittest tests.test_fourth` for [the missed offer](../notes/fourth/again.md).
+Run `python3 notes/fourth/bound.py` to check all transition tables through
+three states and the four-state witness on the 34 approach.
+
 For [the Witch of Agnesi](../notes/return-road/agnesi.md) use
 `python3 -m unittest tests.test_agnesi` and `node figures/return-road/agnesi.cjs`.
 These cover every ordered pair of positive unequal slips with entries through 8.

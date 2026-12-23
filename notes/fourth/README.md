@@ -1,5 +1,7 @@
 # Take away the fourth place
 
+[What if the traveller keeps going?](again.md)
+
 [Come as late as you like](../occasion/README.md) promised Dido that she could miss every call before she took the slip. We had been very punctual on her behalf. Four places on each approach put the quiet addition exactly where we wanted it.
 
 Take those places away. A traveller has one slip and can make the same ordinary move repeatedly. The move replaces the smaller entry by the sum and issues the same two marks Dido gets. One mark for a sum divisible by two, one for a sum divisible by three. Even a blank comes with the new slip. No move, no receipt.

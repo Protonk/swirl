@@ -11,6 +11,8 @@ on:
       - 'figures/return-road/**'
       - 'figures/occasion/**'
       - 'notes/occasion/**'
+      - 'notes/fourth/**'
+      - 'tests/test_fourth.py'
       - 'tests/test_occasion*.py'
       - 'figures/five-returns/roads.js'
       - 'figures/five-returns/passing/**'
@@ -106,6 +108,8 @@ jobs:
       - name: Let two strangers travel independently before Dido takes the slip
         run: |
           python3 -m unittest -v tests.test_occasion tests.test_occasion_tables
+          python3 -m unittest -v tests.test_fourth
+          python3 notes/fourth/bound.py
           node figures/occasion/check.cjs
           node --check figures/occasion/desk.js
       - name: Replay the two slips and their saved positions

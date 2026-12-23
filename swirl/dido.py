@@ -8,12 +8,22 @@ from statistics import pvariance
 from typing import NamedTuple, Optional, Tuple
 
 
-def first_offer(previous_mark, card):
-    """Use only the two tests returned by a completed move."""
+def _receipt(card):
     if len(card) != 2 or any(type(bit) is not bool for bit in card):
         raise ValueError("A completed move must supply both tests.")
-    marked = any(card)
+    return card[0] + 2 * card[1]
+
+
+def first_offer(previous_mark, card):
+    """Use only the two tests returned by a completed move."""
+    marked = _receipt(card) != 0
     return marked, previous_mark and not marked
+
+
+def renewed_offer(memory, card, rules):
+    """The fixed reader comes from Swirl.Renew.read in Lean."""
+    state, offer = rules[memory][_receipt(card)]
+    return state, offer
 
 
 def quiet_agreement(readings):

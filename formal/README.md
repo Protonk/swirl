@@ -96,6 +96,13 @@ mark and a place to wait. [Five ahead](Swirl/FiveAhead.lean) proves
 that two travellers can supply identical marks forever to a new reader.
 The [replay](../notes/fourth/README.md) makes the same ambiguity reach Dido.
 
+[Renew](Swirl/Renew.lean) gives a traveller the right to keep walking.
+`when_offered` derives the occasions and `licensed_offer` gives the
+hypotheses of [FreeRoad](Swirl/FreeRoad.lean). [RoadGap](Swirl/RoadGap.lean)
+proves the two gaps cannot cancel, even after different missed offers.
+The printer also emits the full [card reader](../notes/fourth/receipts.json)
+from `Renew.read`. It accepts the four possible receipts and no index.
+
 ## From a definition to a playable move
 
 From the repository root run `python3 formal/check.py` with Lake, Node

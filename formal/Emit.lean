@@ -67,6 +67,30 @@ def source (js : Bool) : MetaM String := do
       ++ "if (typeof module !== 'undefined') module.exports = Slips;\n"
   return src
 
+/- Export the complete finite card reader. Neither the openings nor
+   a trace of their offers belongs in this table. -/
+open Swirl.Renew
+
+def memoryName : Memory → String
+  | .fresh => "fresh"
+  | .seekTwo => "seekTwo"
+  | .sawTwo => "sawTwo"
+  | .twoReady => "twoReady"
+  | .seekThree => "seekThree"
+  | .sawThree => "sawThree"
+  | .threeReady => "threeReady"
+  | .turned => "turned"
+
+def receipts : Json :=
+  let states : List Memory := [.fresh, .seekTwo, .sawTwo, .twoReady, .seekThree,
+    .sawThree, .threeReady, .turned]
+  let cards : List Card := [.blank,.two,.three,.both]
+  Json.mkObj (states.map fun s =>
+    (memoryName s, toJson (cards.map fun k =>
+      let (nextState,offer) := Swirl.Renew.read s k
+      (memoryName nextState,offer))))
+
 #eval show MetaM Unit from do
-  IO.println (Json.mkObj [("python", toJson (← source false)), ("js", toJson (← source true))]).compress
+  IO.println (Json.mkObj [("python", toJson (← source false)), ("js", toJson (← source true)),
+    ("receipts",toJson (receipts.compress ++ "\n"))]).compress
 end Export
