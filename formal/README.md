@@ -58,6 +58,16 @@ counterfeit if a starting slip can be turned independently. The earlier
 contact test also requires agreement of the two clock residues. This
 listener uses only the spacing of three calls she has heard.
 
+[Reflection](Swirl/Reflection.lean) drops the agreement of the opening
+slips. Keep one positive join between the first and second calls, with
+no other operations between the three moves. Equal spacing now says
+that the column kept in the first move received exactly the amount
+erased in that move. Six different erased amounts are compatible
+with 13, 34, 55. Every resulting slip can say 89. Even with unlimited
+storage, reflecting any of these marks about any other, including
+marks already constructed, can never write 89. The obstruction to
+writing the next sum holds for every such positive receipt.
+
 [Carry](Swirl/Carry.lean) treats any fixed finite tree of moves, joins
 and column exchanges. Each original occurrence is spent once. If a
 dealer can independently turn those occurrences at the start, there is

@@ -8,6 +8,7 @@ import Swirl.Nine
 import Swirl.Penny
 import Swirl.Carry
 import Swirl.TwoWords
+import Swirl.Reflection
 import Swirl.Hoop
 import Swirl.Agnesi
 import Swirl.Occasion
