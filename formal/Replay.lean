@@ -121,7 +121,23 @@ def gripTrials : IO Unit := do
           history := history.push (Json.arr #[gripState g, delivery])
         send #[toJson "grip", toJson keep, toJson inputs, Json.arr history]
 
+-- Replay all three occupancies, including a join that cannot cross.
+def roomTrials : IO Unit := do
+  let examples : List (Slip × Slip) :=
+    [((13,8),(34,21)), ((3,2),(3,4)), ((3,2),(3,5)), ((5,4),(5,6))]
+  for (a,b) in examples do
+    let x := Room.high a
+    let y := Room.high b
+    let z := Refill.target x y
+    for left in orientations a.1 a.2 do
+      for right in orientations b.1 b.2 do
+        let j := join left right
+        for p in [Vacancy.full left right, (none,some j), (move j,none)] do
+          for s in [(y-x,y),(y,y-x),(1,1),(y,z),(z,z+y),(z+z+y,z+y)] do
+            send #[toJson "room", toJson p, toJson s, toJson (Room.offer p s), toJson (Room.across p)]
+
 def trials : IO Unit := do
+  roomTrials
   gripTrials
   nineTrials
   paperTrials

@@ -59,7 +59,7 @@ def source (js : Bool) : MetaM String := do
   let mut names := #[]
   -- The grip has a Python experiment only. Keep the browser editions unchanged.
   let extra := if js then [] else
-    [``Swirl.Grip.image, ``Swirl.Grip.touches, ``Swirl.Grip.beside]
+    [``Swirl.Grip.image, ``Swirl.Grip.touches, ``Swirl.Grip.beside, ``Swirl.Room.accepts]
   for root in roots ++ extra do
     let some term := (← getConstInfo root).value? | throwError "No definition for {root}"
     let name := root.getString!

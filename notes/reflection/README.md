@@ -82,6 +82,8 @@ Let (21,34) approach. It takes 13 and 34 to arrange for it. Let (32,34) approach
 
 **What I would take away next.** We supplied an empty fitting and decided which two additions could reach it first. Can a working traveller make an empty place for the next one's mark?
 
+[Begin with both places occupied.](../room/README.md)
+
 ## Replay and proofs
 
 From the root run

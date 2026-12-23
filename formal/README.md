@@ -214,6 +214,8 @@ the files the games load. Readers can play offline without Lake.
 For the [grip](../notes/reflection/README.md) the printer also emits
 `image`, `touches` and `beside` in Python. Signed subtraction in the
 mirror can give a negative mark. The cuts still use natural subtraction.
+The [two occupied places](../notes/room/README.md) add `accepts` to
+the Python exports. Its inputs are the two papers before the move.
 
 [Replay](Replay.lean) supplies independent results from Lean. The
 [Python](check.py) and [Node](check.cjs) drivers compare exact slips,
@@ -223,6 +225,9 @@ table addresses, seated guests and ordered departures. Coverage includes
 * Twenty-four trials of seven offers to one grip. Python checks the
   setting, holder and successor after each offer. JavaScript checks
   the underlying moves. No browser grip is installed.
+* 288 comparisons for the two places, with visits in either order
+  of the columns, a quiet join and failed offers. Python checks
+  both available actions and JavaScript checks the moves and joins.
 * Three appointment deliveries. Python checks the complete stock and
   the selected slip. Both readers check 24 successive moves per delivery.
 * Three discovery offers. Check the active slip, unspent stock, first

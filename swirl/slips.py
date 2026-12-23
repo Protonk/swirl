@@ -39,3 +39,7 @@ def touches(address, word):
 
 def beside(centre, word, paper):
     return (((paper[0] == centre) and (paper[1] == word)) or ((paper[1] == centre) and (paper[0] == word)))
+
+
+def accepts(resident, visitor):
+    return ((resident[0] if (resident[0] < resident[1]) else resident[1]) < (visitor[0] if (visitor[0] < visitor[1]) else visitor[1]))

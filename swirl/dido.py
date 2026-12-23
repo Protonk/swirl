@@ -108,6 +108,11 @@ def late_agreement(bits):
     return True if len(bits) == 2 else None
 
 
+def _positive_paper(paper):
+    if len(paper) != 2 or any(type(n) is not int or n <= 0 for n in paper):
+        raise ValueError("A slip needs two positive integers.")
+
+
 class Grip:
     """One fitting at the exit of a move. No history or caller labels.
 
@@ -127,8 +132,7 @@ class Grip:
         The worker supplies the addition. The fitting uses only image,
         touches and (if fitted) beside. Return one owner and one slip.
         """
-        if len(paper) != 2 or any(type(n) is not int or n <= 0 for n in paper):
-            raise ValueError("A slip needs two positive integers.")
+        _positive_paper(paper)
         after = slips.move(paper)
         if after is None:
             return None
@@ -145,6 +149,41 @@ class Grip:
                 self.mark = self.pin = None
                 return "receiver", after
         return "worker", after
+
+
+def room_offer(places, visitor):
+    """Return (places, remaining visitor), or None if no move took place.
+
+    With two residents, use their high entries as the two marks.
+    The vacancy itself determines which operation is possible next.
+    """
+    left, right = places
+    if left is None:
+        return None
+    _positive_paper(visitor)
+    after = slips.move(visitor)
+    if after is None:
+        return None
+    if right is None:
+        if slips.accepts(left, visitor):
+            return (left, after), None
+    else:
+        centre, word = max(right), sum(visitor)
+        if (slips.touches(slips.image(max(left), centre), word)
+                and slips.beside(centre, word, after)):
+            return (None, slips.join(left, right)), after
+    return places, after
+
+
+def room_across(places):
+    """Only a sole right resident may move across to the left."""
+    left, right = places
+    if left is not None or right is None:
+        return None
+    after = slips.move(right)
+    if after is not None:
+        return sum(right), (after, None)
+    return None
 
 
 def returned_reversed(words, *, matched):

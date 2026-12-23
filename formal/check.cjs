@@ -74,6 +74,13 @@ for (const line of fs.readFileSync(0,'utf8').trim().split('\n')) {
     assert.deepEqual(Busy.move(s)?.pair ?? null,after);
     assert.deepEqual(Busy.join(s,s.slice().reverse()).pair,joined);
     assert.deepEqual(numbers(rules.move(pair(s))),after);
+  } else if (kind==='room') {
+    const [[left,right],visitor,offer,across]=args;
+    if (offer) {
+      assert.deepEqual(numbers(rules.move(pair(visitor))),offer[1] || offer[0][1]);
+      if (!offer[0][0]) assert.deepEqual(numbers(rules.join(pair(left),pair(right))),offer[0][1]);
+    }
+    if (across) assert.deepEqual(numbers(rules.move(pair(right))),across[1][0]);
   } else if (kind==='grip') {
     // The fitting runs in Python. Check each actual addition here.
     const [,inputs,history]=args;
