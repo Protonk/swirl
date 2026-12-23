@@ -117,6 +117,28 @@ that give the same next call. Keeping the reading until that call
 identifies the offer. [Moving a reserve](../notes/discovery/README.md)
 lets the same arithmetic stock be delivered without the initial reading.
 
+[Receipt](Swirl/Receipt.lean) checks a local way to earn the right to
+act on the third zero from [two hands](../notes/two-hands/README.md).
+A pending first receipt holds the actual successor slip. Spending the
+receipt sends its bit and releases that slip for the second move. The
+second receipt is also consumed once. For every finite interleaving of
+the two hands, `account` gives the count of used occurrences and the
+ones in their respective accepted prefixes. The concrete preparations
+with held tags (60,6) and (12,6) make two legal moves per hand. The
+reader retains its own count, number of ones, and first mark.
+`reader_sound` proves that no successful prefix eliminates the true
+assignment. Three fresh zeros establish EE, and four fresh marks
+determine both verdicts without a separate completion message.
+
+The installation supplies the fixed tag allocation, exclusive custody
+of each successor, and a contact that spends its actual receipt once.
+These are premises of the operational rules. No schedule, identity,
+progress guarantee or completion signal is given to the reader. The
+resulting slips are retained for further work outside the two-receipt
+commission. In the control without custody, JE legally supplies 0001.
+An unauthorized copy of a genuine first one can also counterfeit the
+four-mark verdict of EJ before all its genuine marks have arrived.
+
 ## From a definition to a playable move
 
 From the repository root run `python3 formal/check.py` with Lake, Node
@@ -136,6 +158,10 @@ table addresses, seated guests and ordered departures. Coverage includes
   the selected slip. Both readers check 24 successive moves per delivery.
 * Three discovery offers. Check the active slip, unspent stock, first
   move and both parity readings. Python also uses the guest fitting.
+* All four prepared local Receipt hands. Compare the Python operations
+  and JavaScript arithmetic. All 30 nonempty tapes of lengths one
+  through four also compare the Lean candidate rule against the Python
+  receiver, including impossible inputs.
 * All four openings for the traveller passing up meetings. Compare each
   offer and each face of the token for the first 53 completed moves.
 * Sixteen ordered deals for [Dido](../notes/occasion/README.md). Python

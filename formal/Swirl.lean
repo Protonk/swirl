@@ -23,3 +23,4 @@ import Swirl.Appointment
 import Swirl.Hand
 import Swirl.ThreeHands
 import Swirl.Discovery
+import Swirl.Receipt

@@ -85,6 +85,17 @@ for (const line of fs.readFileSync(0,'utf8').trim().split('\n')) {
     const words=y===null?[x]:[x,y,ear.move()];
     assert.deepEqual(words.length===3?words:null,calls);
     assert.equal(Listener.read(words,home[0]===away[0]),answer);
+  } else if (kind==='reader') {
+    // The receiver lives in swirl/dido.py, compared in check.py.
+    continue;
+  } else if (kind==='receipt') {
+    // Only the arithmetic runs in JS. The local custody test is in Python.
+    const [right,joint,...expected]=args;
+    const payment=rules.join([34,21],right?[12,6]:[60,6]);
+    const s=rules.join(joint?[51,89]:[30,55],payment);
+    const t=rules.move(s), u=rules.move(t);
+    const odd=slip=>(slip[0]+slip[1])%2===1;
+    assert.deepEqual([s,odd(s),t,odd(t),u],expected);
   } else if (kind==='discovery') {
     const [offer,ready,spare,returned,answers,joined]=args;
     const p=[34,21], q=[55,30];

@@ -74,11 +74,36 @@ def discoveryTrials : IO Unit := do
     send #[toJson "discovery", toJson s, toJson t, toJson spare, toJson u,
            toJson answers, toJson (o == .j)]
 
+-- The bench may look inside each receipt. A player gets only a and b.
+def receiptTrials : IO Unit := do
+  for right in [false, true] do
+    for joint in [false, true] do
+      let s := Receipt.paid right joint
+      let start := Receipt.Hand.readyFirst s
+      let some first := start.produce | throw (IO.userError "no first move")
+      let some (a, .readySecond t) := first.useReceipt
+        | throw (IO.userError "no first receipt")
+      let some second := (Receipt.Hand.readySecond t).produce
+        | throw (IO.userError "no second move")
+      let some (b, .finished u) := second.useReceipt
+        | throw (IO.userError "no second receipt")
+      send #[toJson "receipt", toJson right, toJson joint, toJson s,
+             toJson a, toJson t, toJson b, toJson u]
+  -- Exercise the listener separately, including tapes no legal hands can send.
+  let deals := [(false,false), (false,true), (true,false), (true,true)]
+  for n in [1:5] do
+    for m in [0:2^n] do
+      let marks := (List.range n).map fun i => m.testBit i
+      let r := Receipt.summarize marks
+      let left := deals.filter fun (x,y) => r.possible x y
+      send #[toJson "reader", toJson marks, Json.arr #[toJson r.count, toJson r.odd, toJson r.first], toJson left]
+
 def trials : IO Unit := do
   nineTrials
   paperTrials
   handTrials
   discoveryTrials
+  receiptTrials
   let openings : List Occasion.Opening := [.a,.ar,.b,.br]
   for l in openings do
     let offers := (List.range 53).map fun n =>

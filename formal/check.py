@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from importlib import import_module
 import json
 from pathlib import Path
 import subprocess
@@ -36,6 +37,7 @@ def compare(ledger):
     from notes.fourth import roam
     from notes.appointment import witness
     from notes.discovery import check as discovery
+    live = import_module("notes.two-hands.live")
 
     def paper_trace(seats, queue):
         paper = freehand.Paper(tuple((n, tuple(g) if g else None) for n, g in seats),
@@ -92,6 +94,24 @@ def compare(ledger):
             calls = (sum(away), *nine.listen(delivery, 2))
             answer = dido.returned_reversed(calls, matched=home == away)
             actual = [delivery, calls if len(calls) == 3 else None, answer]
+        elif kind == "receipt":
+            right, joint, *expected = args
+            hand = live.prepare(joint, live.TAGS[right])
+            actual = [hand.slip]
+            for _ in range(2):
+                waiting = live.produce(hand)
+                if waiting.slip is not None or live.produce(waiting) is not None:
+                    raise AssertionError("Unspent receipt released its slip")
+                bit, hand = live.contact(waiting)
+                actual.extend((bit, hand.slip))
+                if live.contact(hand) is not None:
+                    raise AssertionError("Spent receipt still available")
+        elif kind == "reader":
+            marks, *expected = args
+            memory = (0, 0, None)
+            for mark in marks:
+                memory, survivors = dido.four_marks(memory, mark)
+            actual = [memory, survivors]
         elif kind == "discovery":
             opening, *expected = args
             offer = tuple(opening)
@@ -163,7 +183,7 @@ def main():
     counts = compare(ledger)
     expected = {"move": 256, "cuts": 592, "meet": 9920, "trace": 6, "note": 2464,
                 "paper": 10, "nine": 6, "spare": 14, "carry": 960, "occasion": 16,
-                "renew": 4, "hand": 3, "discovery": 3}
+                "renew": 4, "hand": 3, "discovery": 3, "receipt": 4, "reader": 30}
     if counts != expected:
         raise AssertionError(f"Incomplete replay: {counts}, wanted {expected}")
     subprocess.run(["node", str(HERE / "check.cjs")], text=True, input=ledger, check=True)
