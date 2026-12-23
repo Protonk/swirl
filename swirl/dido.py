@@ -26,6 +26,17 @@ def renewed_offer(memory, card, rules):
     return state, offer
 
 
+def appointment(held, marked):
+    """A completed move returns a slip, stamped if the sum groups in threes.
+
+    Keep the stamp on the returned slip. A pair of stamps warrants a
+    report on this deal. With no pair there is no report.
+    """
+    if type(held) is not bool or type(marked) is not bool:
+        raise ValueError("Use the last slip and one completed move.")
+    return marked, held and marked
+
+
 def quiet_agreement(readings):
     """Each actual move brings (even, multiple of three), even when both fail."""
     if len(readings) > 2:

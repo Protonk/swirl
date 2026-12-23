@@ -16,6 +16,7 @@ Choose something to take away. Each row gives a game and somewhere to look under
 | [Come at eight](../figures/meetings.html) | Make a table for the next pair. Read the number that reaches 456. | [What survives a meeting?](MEETINGS.md) and [a receiver for longer journeys](MEETINGS-READER.md) |
 | [Who may sit down](SEATED-GUEST.md) | Can a legal traveller be an impossible guest? Find why three moving pieces can miss their table. | [Guest proof](../formal/Swirl/Slip.lean) · [The return](../formal/Swirl/Return.lean) |
 | [Three decisions at thirteen](MEETING-RULES.md) | Keep both columns and change the fifth call. | [The shared arithmetic](../formal/README.md) · [Meeting proofs](../formal/Swirl/Meeting.lean) |
+| [Keep an appointment](appointment/README.md) | Can two travellers make an appointment a third can keep? | [Take a covered slip](https://protonk.github.io/swirl/appointment/) · [No starting table](appointment/three.py) · [The three deliveries](appointment/README.md#the-three-deliveries) |
 | [Ask me tomorrow](TOMORROW.md) | Take the tables away. Can word 21 tell you whether there was a table at 20? | [Make a working table from twelve identical slips](TOMORROW.md#twelve-identical-slips) |
 
 ## The drawings

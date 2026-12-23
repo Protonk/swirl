@@ -49,9 +49,26 @@ def nineTrials : IO Unit := do
       send #[toJson "spare", toJson s, toJson order, toJson (Penny.paid order s),
         toJson (Penny.receipt order s)]
 
+def handTrials : IO Unit := do
+  for (name, actions, i) in [("kept", Hand.kept, 1), ("passed", Hand.passed, 0),
+                             ("other", Hand.other, 1)] do
+    let some f := Hand.play (Hand.opening (1,27)) actions | throw (IO.userError name)
+    let some s := f.queue[i]? | throw (IO.userError name)
+    let mut slip := s
+    let mut held := false
+    let mut cards : Array Json := #[]
+    for _ in [0:24] do
+      let some next := move slip | throw (IO.userError "quiet delivery")
+      let mark := Occasion.word slip % 3 == 0
+      cards := cards.push (toJson (mark, held && mark))
+      held := mark
+      slip := next
+    send #[toJson "hand", toJson name, describe f, toJson s, Json.arr cards]
+
 def trials : IO Unit := do
   nineTrials
   paperTrials
+  handTrials
   let openings : List Occasion.Opening := [.a,.ar,.b,.br]
   for l in openings do
     let offers := (List.range 53).map fun n =>

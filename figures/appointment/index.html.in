@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f1e6">
+  <title>Keep an appointment · Swirl</title>
+  <link rel="stylesheet" href="../occasion/desk.css">
+  <link rel="stylesheet" href="paper.css">
+</head>
+<body>
+<header>
+  <a class="home" href="https://protonk.github.io/swirl/">
+    <svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <ellipse cx="16" cy="16" rx="7" ry="14"/>
+      <ellipse cx="16" cy="16" rx="7" ry="14" transform="rotate(60 16 16)"/>
+      <ellipse cx="16" cy="16" rx="7" ry="14" transform="rotate(120 16 16)"/>
+    </svg>Swirl
+  </a>
+  <a href="#rule">The rule</a>
+  <a href="https://github.com/Protonk/swirl/blob/main/notes/appointment/README.md">Notebook ↗</a>
+</header>
+<main>
+  <h1>Keep an <i>appointment.</i></h1>
+  <p class="intro">Two travellers can make a table at 55. A third can bring 55 before the table even exists. Did the third meet anyone there?</p>
+  <div class="panels">
+    <section class="roads" aria-labelledby="cover">
+      <div class="bar"><h2 id="cover">Your covered slip</h2></div>
+      <p class="hint">Each move returns the slip. The sum gets a stamp if it divides evenly by three.</p>
+      <div id="receipts" aria-live="polite" aria-atomic="true">
+        <div class="card" id="previous"><span>Previous</span><b aria-hidden="true"></b><strong>No receipt</strong></div>
+        <div class="card" id="present"><span>Latest</span><b aria-hidden="true"></b><strong>No receipt</strong></div>
+      </div>
+      <button id="step" class="send">Make a move</button>
+      <button id="delay">Let the slip travel once before taking it</button>
+    </section>
+    <section class="hand" aria-live="polite" aria-atomic="true">
+      <div class="bar"><span class="small" id="label">Dido’s standing order</span></div>
+      <h2 id="answer"></h2>
+      <p id="reason"></p>
+      <p id="question"></p>
+      <button class="listen" id="open">Surrender the slip &amp; see its journey</button>
+      <button class="listen" id="another" hidden>Take the next covered slip</button>
+    </section>
+  </div>
+  <section id="rule">
+    <h2>What may I <i>sign?</i></h2>
+    <div>
+      <p>Sign for a visit only when two successive moves on the same slip both earn stamps. A blank receipt breaks the pair. A pause does nothing.</p>
+      <p>Try all three deliveries. Each starts a fresh hand. To join a journey late, let the slip travel as often as you like before taking it. Surrender ends your hand and opens the dealer’s record.</p>
+      <p>The dealer prepared these journeys from one opening. The reader gets only the latest stamp or blank, with one place to keep a stamp. <a href="https://github.com/Protonk/swirl/blob/main/notes/appointment/README.md#the-three-deliveries">Check the arithmetic</a>.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <a href="https://protonk.github.io/swirl/fourth/">← Let this one go</a>
+  <a href="https://github.com/Protonk/swirl/blob/main/formal/Swirl/Hand.lean">Three journeys in Lean ↗</a>
+</footer>
+<script type="application/json" id="deliveries">__DELIVERIES__</script>
+<script src="../../site/slips.js"></script>
+<script src="reader.js"></script>
+<script src="desk.js"></script>
+</body>
+</html>

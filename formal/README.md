@@ -103,6 +103,14 @@ proves the two gaps cannot cancel, even after different missed offers.
 The printer also emits the full [card reader](../notes/fourth/receipts.json)
 from `Renew.read`. It accepts the four possible receipts and no index.
 
+[Three hands](Swirl/ThreeHands.lean) starts with three free slips. The
+same result can come from a visit to a quiet table or a route that
+never makes it. [Hand](Swirl/Hand.lean) separates making a call from
+taking a seat in the second [appointment experiment](../notes/appointment/README.md).
+[Appointment](Swirl/Appointment.lean) checks both possible partners,
+the calls that pass between future addresses and the test from two
+successive marks after any finite solo delay.
+
 ## From a definition to a playable move
 
 From the repository root run `python3 formal/check.py` with Lake, Node
@@ -118,6 +126,8 @@ the files the games load. Readers can play offline without Lake.
 table addresses, seated guests and ordered departures. Coverage includes
 
 * All 256 ordered pairs with entries 1 through 16 and their mirror joins.
+* Three appointment deliveries. Python checks the complete stock and
+  the selected slip. Both readers check 24 successive moves per delivery.
 * All four openings for the traveller passing up meetings. Compare each
   offer and each face of the token for the first 53 completed moves.
 * Sixteen ordered deals for [Dido](../notes/occasion/README.md). Python

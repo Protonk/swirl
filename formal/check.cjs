@@ -9,6 +9,7 @@ const Nine = require('../figures/nine/paper.js');
 const Listener = require('../figures/return-road/listen.js');
 const Occasion = require('../figures/occasion/press.js');
 const Fourth = require('../figures/fourth/walk.js');
+const Appointment = require('../figures/appointment/reader.js');
 const Corners = require('../figures/return-road/corners.js');
 const rings = require('../figures/five-returns/roads.js').nineRings();
 const road = Corners.opposite(rings,0,1);
@@ -84,6 +85,13 @@ for (const line of fs.readFileSync(0,'utf8').trim().split('\n')) {
     const words=y===null?[x]:[x,y,ear.move()];
     assert.deepEqual(words.length===3?words:null,calls);
     assert.equal(Listener.read(words,home[0]===away[0]),answer);
+  } else if (kind==='hand') {
+    const [name,,slip,expected]=args;
+    const page=fs.readFileSync(__dirname+'/../site/appointment/index.html','utf8');
+    const packets=JSON.parse(page.match(/id="deliveries">([^<]+)<\/script>/)[1]);
+    assert.deepEqual(packets[name],slip);
+    const step=Appointment.take(packets[name]);
+    assert.deepEqual(Array.from({length:24},step),expected);
   } else if (kind==='renew') {
     const [opening,expected]=args;
     const hand=Fourth.traveller(pair(opening));

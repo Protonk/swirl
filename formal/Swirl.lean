@@ -19,3 +19,6 @@ import Swirl.FiveAhead
 import Swirl.RoadGap
 import Swirl.FreeRoad
 import Swirl.Renew
+import Swirl.Appointment
+import Swirl.Hand
+import Swirl.ThreeHands

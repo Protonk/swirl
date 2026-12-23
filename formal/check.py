@@ -34,6 +34,7 @@ def compare(ledger):
     from swirl import after_you, dido, freehand, glider, nine, slips, tables
     from notes.occasion import press, tables as occasion_tables
     from notes.fourth import roam
+    from notes.appointment import witness
 
     def paper_trace(seats, queue):
         paper = freehand.Paper(tuple((n, tuple(g) if g else None) for n, g in seats),
@@ -90,6 +91,15 @@ def compare(ledger):
             calls = (sum(away), *nine.listen(delivery, 2))
             answer = dido.returned_reversed(calls, matched=home == away)
             actual = [delivery, calls if len(calls) == 3 else None, answer]
+        elif kind == "hand":
+            name, *expected = args
+            field, slip = witness.parcel(name)
+            cards = []
+            actual = [field, slip, cards]
+            held = False
+            for _ in range(24):
+                slip, held, report = witness.listen(slip, held)
+                cards.append((held, report))
         elif kind == "renew":
             opening, expected = args
             hand = roam.Traveller(tuple(opening))
@@ -143,7 +153,7 @@ def main():
     counts = compare(ledger)
     expected = {"move": 256, "cuts": 592, "meet": 9920, "trace": 6, "note": 2464,
                 "paper": 10, "nine": 6, "spare": 14, "carry": 960, "occasion": 16,
-                "renew": 4}
+                "renew": 4, "hand": 3}
     if counts != expected:
         raise AssertionError(f"Incomplete replay: {counts}, wanted {expected}")
     subprocess.run(["node", str(HERE / "check.cjs")], text=True, input=ledger, check=True)
