@@ -19,7 +19,7 @@ Open a title for the full Markdown text. The second column links to the PDF and 
 | [The First Free Choice](the-first-free-choice/the-first-free-choice.md) | [PDF](the-first-free-choice/the-first-free-choice.pdf) | The lamp says `01`. Can you deal the cards that made it say so? |
 | [The Intercalary Letter](the-intercalary-letter/the-intercalary-letter.md) | [PDF](the-intercalary-letter/the-intercalary-letter.pdf) | What does it cost to keep a promise about calendars? |
 | [The Middle Payment](the-middle-payment/the-middle-payment.md) | [PDF](the-middle-payment/the-middle-payment.pdf) | If the observation is over, what can we still be waiting for? |
-| [The Second Yes](the-second-yes/the-second-yes.md) | [PDF](the-second-yes/the-second-yes.pdf) | What can I infer about what you had to know from the work you left me? |
+| [The Second Yes](the-second-yes/the-second-yes.md) | [PDF](the-second-yes/the-second-yes.pdf) | Five and eight make thirteen. Did we pass nine on the way? |
 | [The Two Children of 342](the-two-children-of-342/the-two-children-of-342.md) | [PDF](the-two-children-of-342/the-two-children-of-342.pdf) | If you could identify every parameter, would the experiment have just one explanation? |
 | [Three Minutes Exactly](three-minutes-exactly/three-minutes-exactly.md) | [PDF](three-minutes-exactly/three-minutes-exactly.pdf) | What would a star look like in a universe where P = NP? |
 | [Turn a Penny for Five Cents](turn-a-penny-for-five-cents/turn-a-penny-for-five-cents.md) | [PDF](turn-a-penny-for-five-cents/turn-a-penny-for-five-cents.pdf) | How much of the room has to change to turn over the penny in Dido’s hand? |
