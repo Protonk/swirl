@@ -231,6 +231,8 @@ answer. Does the same apparent delay survive? This question is still
 open here. It would require comparing the receipts available at the
 entrance under both rules.
 
+[What the listener can infer](Swirl/Listening.lean) ties the results to three questions. Can any length of listening recover a required answer? Can the repaired marks arrive out of order? What extra condition would let the receiver use the spending bound? The last proof takes a separate charge for each fresh report as a hypothesis. The slips establish no such arrangement on their own.
+
 ## Comparisons between papers
 
 Run `python3 formal/rocq.py` with Rocq and its standard library (tested with 9.3). The [thirteen comparisons](Connections.v) reconstruct the relevant pairs, sums and reports independently. The [check](rocq.py) compiles them in a temporary directory, inspects the assumptions of the definitions and proofs and runs `rocq check`.

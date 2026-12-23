@@ -64,7 +64,7 @@ Theorem grouping :
 Proof. split. intros [a b] [c d] [e f]. unfold add; simpl. now rewrite !Nat.add_assoc.
   split; reflexivity. Qed.
 
-(** Note: Two receipts can come from one hand. Three have to reach both hands if each has only two places to spend and a place cannot be spent twice. *)
+(** Note: Two receipts can come from one hand. Three must include one from each hand if each has two places and each place can be used once. *)
 Theorem both_hands :
   (forall l r : nat, l <= 2 -> r <= 2 -> l+r = 3 -> 0 < l /\ 0 < r) /\
   (exists l r : nat, l <= 2 /\ r <= 2 /\ l+r = 2 /\ r = 0).
@@ -105,7 +105,7 @@ Proof. split. reflexivity. intros [test h]. pose proof (h true) as ht.
 
 (* A count of reports can exceed the supply of fresh work only
    if some reports do not carry the charge in the premise. *)
-(** Note: If each fresh report costs a table use and each use costs two credits, four credits cannot pay for three fresh reports. *)
+(** Note: If each fresh report costs a separate table use and each use costs two credits, four credits cannot pay for three fresh reports. *)
 Theorem opening_credit : forall reports uses remaining opening : nat,
   reports <= uses -> 2 * uses + remaining <= opening -> opening <= 4 -> reports < 3.
 Proof. intros; lia. Qed.
