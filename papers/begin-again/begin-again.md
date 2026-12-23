@@ -2,6 +2,14 @@
 
 **Abstract.** May we depend on one another without certainty? Alice promises to say thirty-six. On the strength of her promise I give up one way of going on with an addition. She keeps her word and I am stuck. The reader has already done part of the work that can get us both going again.
 
+## 0. Introduction
+
+[TODO:FILL]
+
+<!-- page break -->
+
+## 1. Eight and five
+
 > One last time.
 >
 > — Peter Parker
@@ -39,6 +47,8 @@ We shall allow two slips stopped by the rule of threes to be put together, addin
 Somebody had to supply the eight and the five. I did. So far I have had the easiest job in the room. I can write down any two numbers I please.
 
 <!-- page break -->
+
+## 2. What Alice can promise
 
 > One last time.
 >
@@ -94,6 +104,8 @@ That is a handsome promise. It says nothing about how long I shall have to wait.
 
 <!-- page break -->
 
+## 3. A table at fifty-six
+
 > One last time.
 >
 > — Gwen Stacy
@@ -142,6 +154,8 @@ I should like my two pieces of paper back.
 
 <!-- page break -->
 
+## 4. What I can promise
+
 > One last time.
 >
 > — Miles Morales
@@ -189,6 +203,8 @@ I still have my two fifty-sixes. Alice has her hundred and seventy-three and her
 What have you got?
 
 <!-- page break -->
+
+## 5. What we can pass on
 
 > One last time.
 >
