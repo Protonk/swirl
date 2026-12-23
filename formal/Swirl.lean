@@ -24,3 +24,5 @@ import Swirl.Hand
 import Swirl.ThreeHands
 import Swirl.Discovery
 import Swirl.Receipt
+import Swirl.Spend
+import Swirl.Third
