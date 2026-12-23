@@ -4,12 +4,20 @@
 
 ## 0. Introduction
 
+> *to-*
+>
+> Your corn is ripe to-day; mine will be so to-morrow.
+>
+> — David Hume, *A Treatise of Human Nature*, III.II.V (1740)
+
 [TODO:FILL]
 
 <!-- page break -->
 
 ## 1. Eight and five
 
+> *begin*
+>
 > One last time.
 >
 > — Peter Parker
@@ -50,6 +58,8 @@ Somebody had to supply the eight and the five. I did. So far I have had the easi
 
 ## 2. What Alice can promise
 
+> *choose*
+>
 > One last time.
 >
 > — Peter B. Parker
@@ -106,6 +116,8 @@ That is a handsome promise. It says nothing about how long I shall have to wait.
 
 ## 3. A table at fifty-six
 
+> *rely*
+>
 > One last time.
 >
 > — Gwen Stacy
@@ -156,6 +168,8 @@ I should like my two pieces of paper back.
 
 ## 4. What I can promise
 
+> *ask*
+>
 > One last time.
 >
 > — Miles Morales
@@ -206,6 +220,8 @@ What have you got?
 
 ## 5. What we can pass on
 
+> *return*
+>
 > One last time.
 >
 > — Miguel O’Hara
