@@ -46,10 +46,16 @@ there's no new direction, take the next change in the last account.
 2. **Give each player a separate record.** Show one move with the
    evidence in hand, the work it costs and what reaches the next
    player. Let the investigator do the larger count separately.
+   Say who keeps each mark. If one return must belong to one hand,
+   show how they stay together. If a total suffices, show why.
+   If the verdict uses “one from each” or “two fresh reports,” say
+   who counts and how the end of delivery is known.
 3. **Try to break the explanation.** A second reader can take this
    part. Look for the same evidence followed by different outcomes,
-   or for a simpler rule that does as well. If working alone, play
-   the objection through yourself.
+   a report paired with the wrong hand, a replayed report, or a
+   delivery still missing a report. Also check whether spending the
+   observation leaves enough material to do the promised work. If
+   working alone, play the objection through yourself.
 4. **Bring back a short account like the one above.** Put one changed
    rule, one visible consequence, one limit and your recommended next
    change at the top. Put the arithmetic and a replay within reach

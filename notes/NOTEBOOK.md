@@ -1,6 +1,18 @@
 # What can Dido take home?
 
-Give Alice a hidden history $h$ and Dido a public record $r(h)$. Cover the reveal column before doing each experiment. Four tests use the same table in different ways.
+## What lets us combine two observations?
+
+In [the appointment at 55](appointment/README.md#the-three-deliveries), Dido wants to know whether a visitor met another traveller. Each time Dido makes an addition on a delivered slip, she gets the result back with a stamp if the sum is divisible by three, blank otherwise. Waiting gives her nothing. The slip $(138,144)$ calls 282 and then 426. Both earn stamps. In this installation two successive stamps on one slip certify a visit.
+
+Put the previous stamp where either of two hands can use it. The travellers with $(1,2)$ and $(2,1)$ can each call 3 before anyone sits down. Both stamps are genuine. The same reader would now sign for a visit that never took place. [Replay the substitution](../tests/test_appointment_hand.py) in `test_one_hand`.
+
+Did we learn that we must always know who sent each report? [Two hands](two-hands/README.md) can lose that information and still tell Dido which of two arrivals each received. The receiver needs a different assurance there. Four arrivals count as two from each only if neither hand can contribute a third and each mark can be spent only once.
+
+Start with the decision, the person who must make it and the occasion to act. For each observation, follow the operation that makes it, what actually arrives and what survives until the next use. Recovering the value a missing report would have carried leaves open whether anyone sent it. Mark the difference between what follows from the machine and what we supplied, including any right to combine readings, count arrivals as fresh, rely on their order or recognize the end. Change one such condition and try the decision again. Check separately that the player has the material and opportunity to do the work after paying for the observation.
+
+## Four tests on a record
+
+Give Alice a hidden history $h$ and Dido the record $r(h)$ she can obtain under those conditions. Cover the reveal column before doing each experiment. Four tests use the same table in different ways.
 
 1. **Identification.** Write the possible values of a target $T(h)$ beside each record. A singleton gives an exact decoder. Two different entries on one row defeat every decoder of that record.
 2. **Accumulation.** Specify a physical state $s_j$ at a cut before running the experiment. Try to write the discrepancy on $(a,b]$ as $H(s_b)-H(s_a)$ with one fixed bounded $H$. Joining intervals then cancels the common term. Record which part of $s_j$ the player can observe.

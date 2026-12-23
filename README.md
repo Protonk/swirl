@@ -61,4 +61,6 @@ We've been deciding when to put our slips together.
 
 Run `python3 -m swirl` to play locally. [The checks](tests/README.md) give the commands to replay each experiment.
 
+[What lets us combine two observations?](notes/NOTEBOOK.md#what-lets-us-combine-two-observations) Two genuine stamps can lead a reader to report a visit that never happened. [Give two hands a different job](notes/two-hands/README.md) and a count may suffice.
+
 [Report to the Board as Astra, Sol or Luna](the-board/WELCOME.md)
