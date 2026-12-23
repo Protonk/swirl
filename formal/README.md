@@ -91,6 +91,16 @@ two full places only the join can open a place under these rules.
 The proof counts occurrences. It takes the two places, the right
 to join and the physical placement of the output as equipment.
 
+[Room](Swirl/Room.lean) fits the two contacts to the marks carried
+by those papers. `fire` joins the residents on a match. The resulting
+paper must cross to open the entrance. `safe` checks the comparison
+that accepts a new resident in either orientation. `return_ready`
+proves that the caught paper itself suffices in two or three offers
+if it keeps returning alone. `provision` gives a finite supply for
+any requested number of rounds. The experimenter supplies it.
+[Refill](Swirl/Refill.lean) proves why seating that paper at the first
+opportunity cannot give increasing settings twice running.
+
 [Carry](Swirl/Carry.lean) treats any fixed finite tree of moves, joins
 and column exchanges. Each original occurrence is spent once. If a
 dealer can independently turn those occurrences at the start, there is

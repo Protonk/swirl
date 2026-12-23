@@ -12,6 +12,8 @@ import Swirl.Reflection
 import Swirl.BetweenPins
 import Swirl.Grip
 import Swirl.Vacancy
+import Swirl.Refill
+import Swirl.Room
 import Swirl.Hoop
 import Swirl.Agnesi
 import Swirl.Occasion
