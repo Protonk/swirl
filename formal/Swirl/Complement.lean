@@ -175,4 +175,121 @@ theorem earlier_outsider :
     ordinary (join (1803,2715) (4,3)) = some (true,(4525,2718)) := by
   simp [JoinAllowed, held, Live, ordinary, move, mark, join]
 
+/-- Only the released successor is offered to the visitor. The legal
+    joins in all four rows are characterized by visitor_opportunity. -/
+def guestCall (b : Bool) (f : Finish) : Option Nat :=
+  if min f.slip.1 f.slip.2 % 3 = 0 ∧ f.slip.1 ≠ f.slip.2 then
+    say (join f.slip (visitor b))
+  else none
+
+def choices (o b : Bool) : Option (Option Nat × Option Nat) :=
+  (complete o b).map fun f => (say f.slip, guestCall b f)
+
+theorem fourth :
+    choices true true = some (some 7411, none) ∧
+    choices false true = some (none, some 7251) ∧
+    choices true false = some (none, some 7431) ∧
+    choices false false = some (some 7231, none) := by decide
+
+/-- Take the parity of a unique available call, if made. Its source
+    and the list of options are kept on the investigator's side. -/
+def fourMarks (o b : Bool) : Option (Bool × Bool × Bool × Bool) := do
+  let (i,j,k) ← observed o b
+  match ← choices o b with
+  | (some n, none) | (none, some n) => return (i,j,k,n % 2 == 1)
+  | _ => none
+
+theorem four_marks (o b : Bool) : fourMarks o b = some (false,false,false,true) := by
+  cases o <;> cases b <;> decide
+
+theorem no_speaker_reader :
+    ¬ ∃ guess : Bool → Bool × Bool × Bool × Bool → Bool,
+      ∀ o b a v bits, choices o b = some (a,v) → fourMarks o b = some bits →
+        guess b bits = a.isSome := by
+  rintro ⟨guess, works⟩
+  have h := works true true _ _ _ fourth.1 (four_marks true true)
+  have k := works false true _ _ _ fourth.2.1 (four_marks false true)
+  exact Bool.noConfusion (show true = false from h.symm.trans k)
+
+/-- Give the visitor the unspent spare too. This enables a different
+    odd word while Alice still has her move. -/
+theorem other_reach :
+    JoinAllowed (5,3) (visitor true) ∧
+    ordinary (join (5,3) (visitor true)) = some (true,(8,15)) := by
+  simp [JoinAllowed, held, Live, ordinary, move, mark, visitor, join]
+
+/-- Check actual words. The list is a proof witness. Neither
+    participant needs a counter. -/
+def readWords : Slip → List Nat → Option Slip
+  | s, [] => some s
+  | s, w :: ws => if mass s = w then (put s).bind (readWords · ws) else none
+
+/-- Require a complete run to the first hold. -/
+def through (s : Slip) (ws : List Nat) : Option Slip := do
+  let t ← readWords s ws
+  if 0 < t.1 ∧ 0 < t.2 ∧ t.1 ≠ t.2 ∧ min t.1 t.2 % 3 = 0 then some t else none
+
+theorem ends_held {s t : Slip} {words : List Nat} (h : through s words = some t) :
+    held t := by
+  simp only [through, bind, Option.bind_eq_some_iff] at h
+  obtain ⟨u,_,h⟩ := h
+  split at h
+  · rename_i ok
+    obtain ⟨a,b,c,d⟩ := ok
+    cases h
+    exact ⟨⟨a,b,c⟩,d⟩
+  · contradiction
+
+/-- The same visitor remains in reach of the working slip. The only
+    permitted meeting is at a hold, and the visitor is spent once. -/
+def contact (o b : Bool) (before after : List Nat) : Option Slip := do
+  let f ← complete o b
+  let t ← through f.slip before
+  through (join t (visitor b)) after
+
+theorem contact_legal {o b : Bool} {before after : List Nat} {t : Slip}
+    (h : contact o b before after = some t) :
+    ∃ f s, complete o b = some f ∧ through f.slip before = some s ∧
+      JoinAllowed s (visitor b) ∧ through (join s (visitor b)) after = some t := by
+  simp only [contact, bind, Option.bind_eq_some_iff] at h
+  obtain ⟨f,hf,s,hs,endAt⟩ := h
+  exact ⟨f,s,hf,hs,Or.inl ⟨ends_held hs, (visitor_opportunity o b hf).1⟩,endAt⟩
+
+theorem standing :
+    contact true true [7411] [12026,19440,31466] = some (19440,31466) ∧
+    contact false true [] [7251,11780] = some (11780,7251) ∧
+    contact false false [7231] [11756,18990,30746] = some (30746,18990) ∧
+    contact true false [] [7431,12050] = some (7431,12050) := by decide
+
+/-- No released slip can supply two more calls alone. In the experiment
+    where only the visitor can join it, a fifth call requires that join. -/
+theorem need_meeting (o b : Bool) :
+    ((complete o b).bind fun f => (put f.slip).bind put) = none := by
+  cases o <;> cases b <;> decide
+
+/-- Keep the amounts and sides fixed. Admitting the visitor at the
+    earlier hold allows an order in which the third mark is one. -/
+theorem earlier_access :
+    JoinAllowed (1803,2715) (visitor true) ∧
+    join (1803,2715) (visitor true) = (1806,2719) ∧
+    JoinAllowed (1806,2719) (offer false) ∧
+    ordinary (join (1806,2719) (offer false)) = some (true,(4533,2722)) := by
+  simp [JoinAllowed, held, Live, visitor, offer, join, ordinary, mark, move]
+
+/-- Check each side of the join in the printed table. -/
+def printedRow (o : Bool) (before after : List Nat) : Option Slip := do
+  let f ← complete o true
+  let t ← through f.slip before
+  readWords (join t (visitor true)) after
+
+theorem printed_rows :
+    printedRow true [7411] [12026] = some (7414,12026) ∧
+    printedRow false [] [7251,11780] = some (11780,7251) := by decide
+
+theorem reversed :
+    JoinAllowed (7411,4608) (4,3) ∧ JoinAllowed (4526,2718) (4,3) ∧
+    join (7411,4608) (4,3) = (7415,4611) ∧ join (4526,2718) (4,3) = (4530,2721) ∧
+    held (7415,4611) ∧ held (4530,2721) := by
+  simp [JoinAllowed, held, Live, join]
+
 end Swirl.Complement

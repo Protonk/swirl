@@ -233,3 +233,54 @@ Proof.
   - rewrite <- eq. pose proof (proj1 (one_more_zero q e)) as sheet.
     unfold rows in sheet. now injection sheet.
 Qed.
+
+(* The release gives the visitor access to the successor only. *)
+Definition successor s :=
+  let t := add (rests s) (help true) in
+  match fresh t with
+  | Some _ => write t
+  | None => write (add t (help false))
+  end.
+
+Definition stopped s :=
+  negb (fst s =? snd s) && (Nat.min (fst s) (snd s) mod 3 =? 0).
+
+(* Each advance returns the actual word, successor and any unused visitor. *)
+Definition advance (s : slip) (v : option slip) :=
+  match fresh s, v with
+  | Some w, _ => Some (w, write s, v)
+  | None, Some t =>
+      if stopped s && stopped t then
+        option_map (fun w => (w, write (add s t), @None slip)) (fresh (add s t))
+      else None
+  | None, None => None
+  end.
+
+Definition two_calls s v :=
+  match advance s v with
+  | Some (a,t,u) =>
+      match advance t u with
+      | Some (b,_,r) => Some (a,b,u,r)
+      | _ => None
+      end
+  | _ => None
+  end.
+
+Definition five_marks s :=
+  match offered s, two_calls (successor s) (Some (3,4)) with
+  | Some a, Some (b,c,_,_) => Some (marks s ++ [Nat.odd a; Nat.odd b; Nat.odd c])
+  | _, _ => None
+  end.
+
+(** Note: However the two deliveries of 195 were made, five marks require the visitor in this arrangement. The same five marks leave open whether the visitor joined for the fourth or the fifth call. *)
+Theorem fourth_speaker : forall o q e,
+  five_marks (ready o q e) = Some [false;false;false;true;false] /\
+  two_calls (successor (ready o q e)) None = None /\
+  two_calls (successor (ready o q e)) (Some (3,4)) =
+    Some (if o then (7411,12026,Some (3,4),None) else (7251,11780,None,None)).
+Proof.
+  intros o q e. unfold five_marks.
+  rewrite (proj2 (proj2 (one_more_zero q e)) o).
+  rewrite (proj1 (return_post o q e)).
+  destruct o; vm_compute; repeat split.
+Qed.

@@ -15,7 +15,7 @@ class ThreePapers(unittest.TestCase):
     def test_sources_and_guide_agree(self):
         goals = triad.synchronize()
         self.assertIn("5+8=13", goals)
-        self.assertEqual(len(triad.section_map(self.books)), 17)
+        self.assertEqual(len(triad.section_map(self.books)), 18)
         self.assertEqual(set(rocq.notes(rocq.SOURCE.read_text())), set(triad.ROUTES))
 
     def test_the_proved_rows_reach_print_and_the_lean_goals(self):
@@ -31,6 +31,20 @@ class ThreePapers(unittest.TestCase):
         self.books["Third Zero"] = altered
         self.assertTrue(any("4610) := MoreZero.rows.1" in g for g in printed.goals(self.books)))
         self.assertEqual(printed.comparison_table(altered, rocq.rows(rocq.SOURCE.read_text())), source)
+
+    def test_both_the_words_and_the_place_of_the_visit_reach_lean(self):
+        def claims():
+            return [g for g in printed.goals(self.books) if "Complement.printedRow" in g]
+        source = self.books["Third Zero"]
+        self.assertIn("true [7411] [12026]", claims()[0])
+        self.assertIn("false [] [7251,11780]", claims()[1])
+        self.books["Third Zero"] = source.replace("Before the fifth call", "Before the fourth call")
+        self.assertIn("true [] [7411,12026]", claims()[0])
+        self.books["Third Zero"] = source.replace("7251 | 11780", "7251 | 11782")
+        self.assertIn("false [] [7251,11782]", claims()[1])
+        self.books["Third Zero"] = source.replace("Before the fifth call", "Eventually")
+        with self.assertRaisesRegex(ValueError, "place of the visitor"):
+            claims()
 
     def test_the_initial_supply_and_prior_call_are_part_of_the_goal(self):
         text = self.books["Fifty-Five"].split("## What 1800 can tell Alice")[1]

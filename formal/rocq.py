@@ -13,6 +13,7 @@ USES = {
     "in_hand": ("double_delivery",),
     "return_post": ("in_hand", "grouping"),
     "one_more_zero": ("return_post",),
+    "fourth_speaker": ("return_post", "one_more_zero"),
     "supplied": ("return_post", "one_more_zero"),
 }
 

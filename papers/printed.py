@@ -130,6 +130,20 @@ def tables(books):
         yield (f"MoreZero.row {flag} = some ({calls}, {bits}, {slip(remainder)}, "
                f"{slip(offer)}, {next_call}) := MoreZero.rows.{'1' if flag == 'true' else '2'}")
 
+    rows = table(books["Third Zero"], "| Case | Fourth call | Fifth call | When the visitor joins |", 2)
+    for (case, fourth, fifth, when), (label, flag) in zip(rows, CASES):
+        if case != label or not all(re.fullmatch("[0-9]+", w) for w in (fourth, fifth)):
+            raise ValueError("Check the words around the visitor's join")
+        if when == "Before the fourth call":
+            words = f"[] [{fourth},{fifth}]"
+        elif when == "Before the fifth call":
+            words = f"[{fourth}] [{fifth}]"
+        else:
+            raise ValueError("Check the place of the visitor's join")
+        result, part = ("(7414,12026)", 1) if flag == "true" else ("(11780,7251)", 2)
+        yield (f"Complement.printedRow {flag} {words} = some {result} "
+               f":= Complement.printed_rows.{part}")
+
     rows = table(books["Fifty-Five"], "| First pair for $Q$ | First pair for $E$ | Tables used |", 3)
     for (q, e, count), (first, second, theorem) in zip(rows, (
             ("P+Q", "A+E", "six_bypass_path"), ("A+P", "A+E", "six_one_path"), ("A+P", "A+P", "twice_path"))):

@@ -241,6 +241,6 @@ entrance under both rules.
 
 ## Comparisons between papers
 
-Run `python3 formal/rocq.py` with Rocq and its standard library (tested with 9.3). The [seventeen comparisons](Connections.v) reconstruct the relevant pairs, sums and reports independently. The [check](rocq.py) compiles them in a temporary directory, inspects the assumptions of the definitions and proofs and runs `rocq check`.
+Run `python3 formal/rocq.py` with Rocq and its standard library (tested with 9.3). The [eighteen comparisons](Connections.v) reconstruct the relevant pairs, sums and reports independently. The [check](rocq.py) compiles them in a temporary directory, inspects the assumptions of the definitions and proofs and runs `rocq check`.
 
 The two proofs have different jobs. For example, the Lean histories exhibit the moves that leave two 195s. The Rocq comparison `double_delivery` lets either of their preparations vary independently and compares the resulting calls and slips. It assumes the inputs to each addition are available. Neither checker translates the other language.
