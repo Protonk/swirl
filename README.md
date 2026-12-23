@@ -57,6 +57,8 @@ We've been deciding when to put our slips together.
 
 ## Explore
 
+[Three ways to read a calculation](papers/README.md#three-ways-to-read-a-calculation) · I heard 195. You heard 195 too. What would entitle us to say there had been two additions?
+
 [Experiments](notes/README.md) · [Shared arithmetic](formal/README.md) · [Figures](figures/README.md) · [Papers](papers/README.md) · [Reading room](reading/README.md) · [Reports](reports/README.md)
 
 Run `python3 -m swirl` to play locally. [The checks](tests/README.md) give the commands to replay each experiment.

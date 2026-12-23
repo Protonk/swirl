@@ -50,7 +50,7 @@ One folded slip comes from their end of the room. It could be Alice's, Eve's, or
 
 I want to promise her one more addition, whichever slip came. I have one chance to send her a slip to join to it. I have my own $(34,21)$ and a spare $(55,30)$. I'll call them $P$ and $Q$. I can send either one or join them here and send $P+Q=(89,51)$. Anything I keep will be out of her reach.
 
-**I need information before I can make that promise.** Each of my three choices is the reverse of one possible arrival. Each would leave my colleague with two equal numbers on that occasion. The table gives the pair that stops her or the next number she can say.
+**I need information before I can make that promise.** Each of my three choices is the reverse of one possible arrival. Each would leave my colleague with two equal numbers on that occasion. The table gives the pair that stops her or the next number she can say.[^first_choice]
 
 | Arrival | Send $P$ | Send $Q$ | Send $P+Q$ |
 |---|---:|---:|---:|
@@ -114,7 +114,7 @@ $$
 
 That would have earned me the same second yes. A listener could hear every addition my colleague goes on to make and still be in doubt. From $(110,85)$ and $(85,110)$ she would say 195, then 305, then stop.
 
-The two answers must belong to the same piece of work. Eve's slip alone earns a first yes. Alice's alone earns a second yes. Putting those two receipts together would let me sign for a meeting that never took place.
+The two answers must belong to the same piece of work. Eve's slip alone earns a first yes. Alice's alone earns a second yes. Putting those two receipts together would let me sign for a meeting that never took place.[^same_job]
 
 <!-- page break -->
 
@@ -138,9 +138,9 @@ I prescribe one slip to send on a yes and one on a no. They must differ since no
 
 My colleague adds up the same four numbers in either case. The pair that came under the fold in one case comes from me in reverse order in the other. The columns change places. Each ordinary addition preserves that reversal, and the smaller entry reaches a multiple of three on the same addition in either account.
 
-This proof uses the presence of both reverse slips among the possible arrivals. It also uses a limitation on the listener. The sum can be heard. The place where it was written cannot.
+This proof uses the presence of both reverse slips among the possible arrivals. It also uses a limitation on the listener. The sum can be heard. The place where it was written cannot.[^solo]
 
-### A record of the place
+## A record of the place
 
 My colleague can supply the missing evidence with a pencil and a receipt bearing two boxes. She copies the sum into the box on the side where she wrote it and sends me the receipt. Under my original rule this gives three different reports.
 
@@ -150,7 +150,7 @@ My colleague can supply the missing evidence with a pencil and a receipt bearing
 | Eve | $(64,76)$ | $(140,76)$ | 140 left |
 | Alice and Eve | $(85,110)$ | $(195,110)$ | 195 left |
 
-The number alone groups Alice with the joined slip. The place alone groups Eve with it. Together they identify all three, even if I have lost my first receipt. My colleague has had to register the place and send the mark with the number.
+The number alone groups Alice with the joined slip. The place alone groups Eve with it. Together they identify all three, even if I have lost my first receipt. My colleague has had to register the place and send the mark with the number.[^written_side]
 
 <!-- page break -->
 
@@ -183,7 +183,7 @@ $$
 \end{aligned}
 $$
 
-Both my slips are spent. Only the second arrangement made a table. The spare and the table have to meet for that second join to take place.
+Both my slips are spent. Only the second arrangement made a table. The spare and the table have to meet for that second join to take place.[^grouping]
 
 For Eve or the joined slip, $P$ leaves $(64,76)$ or $(85,110)$. Both can move. Neither offers a table for $Q$ to join. Nobody waits for news of a failed addition. In both arrangements the spare remains unused. In one it is with me and in the other it is with her.
 
@@ -198,3 +198,15 @@ $$
 I can sign for thirteen. Tell me the writer started at five and counted on by ones and I'll sign for nine. That last piece of information came from you.
 
 The [working note](https://github.com/Protonk/swirl/blob/main/notes/discovery/README.md) gives the proofs and replays, including checks of all 72 yes-or-no arrangements. It also shows why adding $(89,51)$ as a fourth possible arrival would defeat all three choices.
+
+<!-- comparisons -->
+
+[^first_choice]: The same (34,21) that lets Eve say 140 and the joined slip say 195 makes a table with Alice. [Third Zero §1](https://github.com/Protonk/swirl/blob/main/papers/the-third-zero/the-third-zero.md#two-hands-three-zeros) · [Fifty-Five §2](https://github.com/Protonk/swirl/blob/main/papers/can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md#one-delivery-two-histories) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L27) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Discovery.lean#L37)
+
+[^same_job]: No test of the two answers separates a real pair of yeses from Eve's first answer followed by Alice's second. [Third Zero §4](https://github.com/Protonk/swirl/blob/main/papers/the-third-zero/the-third-zero.md#a-number-can-return-twice) · [Fifty-Five §3](https://github.com/Protonk/swirl/blob/main/papers/can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md#two-tables-need-two-supplies) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L32) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Discovery.lean#L179)
+
+[^solo]: After help, Alice and the joined slip sound alike for as long as we listen. Joining the table to (55,30) reproduces Alice's delivery alone. [Third Zero §3](https://github.com/Protonk/swirl/blob/main/papers/the-third-zero/the-third-zero.md#where-the-payment-goes) · [Fifty-Five §3](https://github.com/Protonk/swirl/blob/main/papers/can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md#two-tables-need-two-supplies) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L45) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Discovery.lean#L55)
+
+[^written_side]: The side of 195 separates Alice from the joined slip. It cannot separate Alice's two ways of reaching 195. [Third Zero §4](https://github.com/Protonk/swirl/blob/main/papers/the-third-zero/the-third-zero.md#a-number-can-return-twice) · [Fifty-Five §2](https://github.com/Protonk/swirl/blob/main/papers/can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md#one-delivery-two-histories) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L50) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Discovery.lean#L71)
+
+[^grouping]: Regrouping three column sums preserves both entries. Letting the joined slip move before (34,21) arrives changes its first call from 261 to 206. [Third Zero §3](https://github.com/Protonk/swirl/blob/main/papers/the-third-zero/the-third-zero.md#where-the-payment-goes) · [Fifty-Five §2](https://github.com/Protonk/swirl/blob/main/papers/can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md#one-delivery-two-histories) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L61) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Discovery.lean#L169)

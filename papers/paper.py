@@ -12,6 +12,12 @@ from typing import NamedTuple
 import unicodedata
 
 
+if __package__:
+    from . import triad
+else:
+    import triad
+
+
 ROOT = Path(__file__).resolve().parent
 START = "<!-- papers -->"
 END = "<!-- /papers -->"
@@ -186,7 +192,10 @@ def render(edition):
             packet = Path(directory) / "briefings.md"
             packet.write_text(briefing_text(source), encoding="utf-8")
             return render_paper(packet)
-    return render_paper(source)
+    data = render_paper(source)
+    if source.stem in triad.BOOKS.values():
+        triad.pdf_links(source, data)
+    return data
 
 
 def check(root, targets):
@@ -236,12 +245,12 @@ def main():
     actions.add_parser("new", help="create one manuscript").add_argument("title")
     actions.add_parser("find", help="search the texts offline").add_argument("terms", nargs="*")
     actions.add_parser("build", help="build one or all and refresh the index").add_argument(
-        "name", nargs="?", help="directory name or paper title")
+        "name", nargs="?", help="directory name, paper title or core")
     actions.add_parser("briefings", help="print a paper’s companion separately").add_argument(
-        "name", help="directory name or paper title")
+        "name", help="directory name, paper title or core")
     actions.add_parser("check", help="check the catalogue, briefing order and PDF presence without TeX")
     actions.add_parser("verify", help="reprint in isolation and compare the PDFs").add_argument(
-        "name", nargs="?", help="directory name or paper title")
+        "name", nargs="?", help="directory name, paper title or core")
     args = parser.parse_args()
     try:
         if args.action == "new":
@@ -255,10 +264,16 @@ def main():
                 print(f"{title}\n  {source}")
             return 0 if results else 1
         sources = manuscripts(ROOT)
-        if getattr(args, "name", None):
+        if getattr(args, "name", None) == "core":
+            sources = [s for s in sources if s.stem in triad.BOOKS.values()]
+        elif getattr(args, "name", None):
             sources = [s for s in sources if s.stem == slug(args.name)]
             if not sources:
                 parser.error(f"unknown paper {args.name!r}")
+        if args.action == "check" or any(s.stem in triad.BOOKS.values() for s in sources):
+            goals = triad.synchronize()
+            if args.action in ("build", "verify"):
+                triad.check_proofs(goals)
         targets = list(editions(sources))
         if args.action in ("check", "verify"):
             check(ROOT, targets)
