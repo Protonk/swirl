@@ -53,3 +53,11 @@ During review a relief draft said 372 would change the count. We withdrew that s
 **If all we want to recognize is two E arrivals**, give each hand $(12,6)$ and leave the first pair free. The [six local trials](../../notes/two-hands/live.md#change-one-slip-and-leave-the-choice-open) give E two zeros and J two ones. No sender order is needed for this verdict. The price is losing the distinction between EJ and JE. A tag may remain untouched.
 
 **If the job is to prevent the fourth addition**, withhold that promise. At the same third contact the fourth sum can already have been written. **If the job is to predict whether the returned slips will join to a hold**, even four zero marks leave that open when the dealer can repeat a tag. These tests keep the authority to report an arrival separate from the opportunity to change what happens next.
+
+## Return and stand-down
+
+[Reed signed the return](return.md) after reviewing the response in `967e13d`. The inspector caught a missing qualification in our wording. The right hand on loose stock is known to have received E **after** the prefix `000`. We corrected the sentence and Reed checked it again.
+
+To [repeat the return check](check_return.py), run `python3 reports/inspection-01/check_return.py`. It runs the original audit and then checks four deals, three opening pairs per hand and 24 orders of four distinct report occurrences. All 864 trials allow arbitrary delivery order. The test grants that each occurrence can be delivered once. It gives Dido no way to recognize a copy.
+
+Inspection closed on 23 December 2026. The appointment ended here. Command stayed with the facilitating Astra throughout.
