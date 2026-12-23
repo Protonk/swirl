@@ -91,6 +91,11 @@ three finite road lengths. [The experiment](../notes/occasion/README.md)
 supplies the inlets, the exclusive handoff and the reader. No theorem
 promises a traveller will arrive.
 
+[Offer](Swirl/Offer.lean) replaces four positions with one remembered
+mark and a place to wait. [Five ahead](Swirl/FiveAhead.lean) proves
+that two travellers can supply identical marks forever to a new reader.
+The [replay](../notes/fourth/README.md) makes the same ambiguity reach Dido.
+
 ## From a definition to a playable move
 
 From the repository root run `python3 formal/check.py` with Lake, Node

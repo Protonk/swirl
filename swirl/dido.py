@@ -8,6 +8,14 @@ from statistics import pvariance
 from typing import NamedTuple, Optional, Tuple
 
 
+def first_offer(previous_mark, card):
+    """Use only the two tests returned by a completed move."""
+    if len(card) != 2 or any(type(bit) is not bool for bit in card):
+        raise ValueError("A completed move must supply both tests.")
+    marked = any(card)
+    return marked, previous_mark and not marked
+
+
 def quiet_agreement(readings):
     """Each actual move brings (even, multiple of three), even when both fail."""
     if len(readings) > 2:

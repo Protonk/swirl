@@ -90,7 +90,7 @@ The first replacement used four moves, a join with (1,5), then two more moves on
 
 Replacing that restraint by two quiet slips bought us independent travel before the meeting as well. We paid with a second divisibility test and unequal fittings. Luna questioned whether both exits needed a mandatory move. The order of the gaps let us remove one.
 
-**Could the travellers themselves arrange where to make the quiet addition?** Try depriving the installer of the fourth place. Keep the actual third calls and the two possible orientations.
+**Could the travellers themselves arrange where to make the quiet addition?** [Take away the fourth place](../fourth/README.md). Keep the actual third calls and the two possible orientations.
 
 ## Check the work
 
