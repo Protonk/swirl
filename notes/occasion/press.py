@@ -46,15 +46,17 @@ def marks(word):
 
 
 def listen(slip):
-    """The first move hands its actual output to the second."""
+    """A completed move can settle the matter or supply a second operand."""
     readings = []
-    for _ in range(2):
+    answer = None
+    while answer is None:
         moved = slips.move(slip)
         if moved is None:
             break
         readings.append(marks(sum(slip)))
         slip = moved
-    return tuple(readings), dido.quiet_agreement(readings)
+        answer = dido.quiet_agreement(readings)
+    return tuple(readings), answer
 
 
 # Everything below is examiner's work.

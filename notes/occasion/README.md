@@ -12,7 +12,9 @@ Try a different order. Two strangers each call 33 or 34 on their third move. You
 
 Give her a covered slip. She can make the usual move, replacing the smaller entry by the sum. A fitting on that move marks whether the sum can be grouped evenly in twos and whether it can be grouped evenly in threes. An equal pair cannot move.
 
-Dido's first move supplies the slip for her second. Save its marks alongside the slip. The second move brings its own marks to the comparison. If the two calls share a mark, answer **same**. If they share none, answer **different**. Without the operands there is no comparison. A long wait never means different.
+Dido's first move supplies a slip. **If that move has neither mark, she can answer different immediately.** Otherwise save the marks alongside the slip. Her next move brings its own marks to the comparison. If the two calls share a mark, answer **same**. If they share none, answer **different**.
+
+An empty hand and a completed move with neither mark have different consequences. What tells Dido which she has? The resulting slip itself. The marking device returns both tests with that slip. If we supplied only two bells which ring on success, hearing neither would leave us owing her a cue all over again.
 
 For instance, Dido might make **538** and **869**. She gets “twos” on the first and no mark on the second. The strangers disagreed. She has missed a call. She need never learn how many she missed.
 
@@ -43,6 +45,21 @@ After four moves the two entries coming from a 33 are odd. Those from a 34 both 
 If a number divides both entries of a slip, it divides both after a move. Subtract the unchanged entry from the sum to run the argument backwards. This holds for every move either stranger makes alone.
 
 If the strangers agree, their join keeps at least one common divisor from the list. If they differ, the even slip adds zero to both remainders modulo two. Its companion still has an odd entry somewhere. The same argument with the roles exchanged leaves an entry indivisible by three. Further moves preserve both tests. Two consecutive sums expose them because the second sum is the first plus the retained entry. [Sol's proof](../../formal/Swirl/Quiet.lean) allows three separate, arbitrary finite numbers of moves.
+
+### When must she take another step?
+
+We had ordered Dido to make two moves every time. That made our record tidy. It took a move away from her whenever the first call was unmarked. Neither possible shared divisor can divide an unmarked first call. Lean checks this implication in `unmarked`.
+
+Every other first reading leaves both answers possible. Here are actual first calls, stripped down to what Dido can register. The [replay](../../tests/test_occasion.py) gives the openings and detours. The numbers belong to the examiner.
+
+| Marks received | Strangers agreed | Strangers differed |
+| --- | ---: | ---: |
+| Neither | Impossible | 265 |
+| Twos | 262 | 406 |
+| Threes | 435 | 267 |
+| Both | 270 | 366 |
+
+Even the two marks together can leave her needing the next move. This necessity concerns this reader with no earlier record and just these two tests.
 
 ### Can the answer fall silent?
 

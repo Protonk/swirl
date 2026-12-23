@@ -73,6 +73,33 @@ class ArrivalTests(unittest.TestCase):
             self.assertEqual(road, (rest, rest))
             self.assertIsNone(slips.move(road))
 
+    def test_first_marks_with_both_answers(self):
+        # No card, an unmarked card, and a marked card require distinct responses.
+        self.assertIsNone(dido.quiet_agreement([]))
+        self.assertIs(dido.quiet_agreement([(False, False)]), False)
+        for missing in [(), (False,), (False, None)]:
+            with self.assertRaises(ValueError):
+                dido.quiet_agreement([missing])
+        examples = [
+            (A, A, 0, 0, 262), (A, B, 0, 1, 406),
+            (B, BR, 0, 1, 435), (B, A, 0, 0, 267),
+            (B, B, 0, 0, 270), (B, A, 1, 0, 366),
+            (A, B, 0, 0, 265),
+        ]
+        possible = {}
+        for a, b, i, k, first in examples:
+            x = press.arm(a, LEFT, 1 + i)
+            y = press.arm(b, RIGHT, 0)
+            road = press.advance(slips.join(x, y), k)
+            self.assertEqual(sum(road), first)
+            readings, result = press.listen(road)
+            self.assertEqual(result, actual(a) == actual(b))
+            self.assertEqual(len(readings), 1 if first == 265 else 2)
+            possible.setdefault(readings[0], set()).add(result)
+        for card in ((True, False), (False, True), (True, True)):
+            self.assertEqual(possible[card], {True, False})
+            self.assertIsNone(dido.quiet_agreement([card]))
+
     def test_whole_floor_without_detours(self):
         for a, b in product(press.OPENINGS, repeat=2):
             road, x, y, size, count = press.survey(a, b)
@@ -89,7 +116,7 @@ class ArrivalTests(unittest.TestCase):
                 road = slips.join(x, y)
                 for k in (0, 1, 2, 3, 17, 513):
                     heard, result = press.listen(press.advance(road, k))
-                    self.assertEqual(len(heard), 2)
+                    self.assertEqual(len(heard), 2 if any(heard[0]) else 1)
                     self.assertEqual(result, actual(a) == actual(b))
 
     def test_move_the_fitting_or_interrupt_the_reader(self):

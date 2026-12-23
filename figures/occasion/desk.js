@@ -43,7 +43,7 @@
     if(hear) return;
     by('listen').disabled=!road;
     by('listen').textContent='Take the slip & move';
-    if(road) say('A slip has arrived.', 'Take it whenever you like. A shared mark means the strangers agreed.');
+    if(road) say('A slip has arrived.', 'Take it whenever you like. One unmarked call settles the matter.');
     else say('Nothing in hand.', 'Only a slip from the join lets Dido make a move.');
   }
   function deal() {
@@ -86,14 +86,20 @@
       by('listen').textContent='Make the second move';
     } else {
       const common=['twos','threes'].filter((_,j)=>readings.every(r=>r[j]));
-      if(answer) say('They agreed.', 'Both calls divide evenly into '+common.join(' and ')+'.');
+      if(readings.length===1) {
+        by('second').querySelector('.caption').textContent='Unneeded';
+        say('They differed.', 'Dido made a move and got neither mark. No second call can share one.');
+      }
+      else if(answer) say('They agreed.', 'Both calls divide evenly into '+common.join(' and ')+'.');
       else say('They differed.', 'The calls share neither mark. One stranger called 33 and the other 34.');
-      by('listen').textContent='Listen to a fresh pair';
+      by('listen').textContent='Listen again';
     }
   };
   const examples={
     ok:['Both start with (7,6) and call 33. Give the right traveller one detour.',
         'Both calls are even. Dido correctly reports agreement.'],
+    blank:['Start with (7,6) and (8,5). They call 33 and 34. Send both directly.',
+           'Neither mark. Dido can already say they differed. She knows a move took place because she holds the slip it produced.'],
     shift:['Both still call 33. Move the left quiet addition from after four moves to after five. Keep the right detour.',
            'No shared mark. Dido reports disagreement. The fourth place on the road was counting for us.'],
     skip:['Start with (7,6) and (6,7). Both call 33. Omit the required move after the left addition. Send both directly.',

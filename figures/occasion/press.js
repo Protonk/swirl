@@ -11,8 +11,12 @@ const Occasion = (() => {
   const sum = ([a,b]) => a+b;
   const marks = n => [n%2n===0n,n%3n===0n];
 
-  // Neither a missing mark nor an unoccupied inlet constitutes an answer.
+  // An unmarked receipt is an operand. An unoccupied inlet supplies none.
   function compare(readings) {
+    if (readings.length>2 || readings.some(card=>
+      card.length!==2 || typeof card[0]!=='boolean' || typeof card[1]!=='boolean'))
+      throw Error('Each move must supply both tests, for at most two moves');
+    if (readings.length===1 && !readings[0].some(Boolean)) return false;
     if (readings.length!==2) return null;
     const [[two,three],[alsoTwo,alsoThree]] = readings;
     return (two && alsoTwo) || (three && alsoThree);
@@ -25,10 +29,12 @@ const Occasion = (() => {
     return function take() {
       const next=move(slip);
       if (!next) return null;
-      if (readings.length===2) readings=[];
       readings.push(marks(sum(slip)));
       slip=next;
-      return {readings:readings.slice(),answer:compare(readings)};
+      const answer=compare(readings);
+      const receipt=readings.slice();
+      if (answer!==null) readings=[];
+      return {readings:receipt,answer};
     };
   }
 
@@ -94,17 +100,19 @@ const Occasion = (() => {
       delete wires.aJoin;
     }
     const bench=press(wires);
-    const right=change==='skip'?1:change==='interrupt'?2:0;
+    const right=change==='skip'?1:['blank','interrupt'].includes(change)?2:0;
     bench.offer('a',openings[0]);
     bench.offer('spareA',supply.spareA);
     bench.offer('b',openings[right]);
     bench.offer('spareB',supply.spareB);
-    if (change!=='skip') bench.wander('bOut');
+    if (!['skip','blank'].includes(change)) bench.wander('bOut');
     bench.send('aOut');
     bench.send('bOut');
     if (change==='interrupt') bench.wander('road');
     const hand=bench.take();
     if (!move(hand)) return {hand,words:[],answer:null};
+    const result=compare([marks(sum(hand))]);
+    if (result!==null) return {hand,words:[sum(hand)],answer:result};
     let next=move(hand);
     if (change==='interrupt') next=move(move(next));
     const words=[sum(hand),sum(next)];

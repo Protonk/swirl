@@ -121,4 +121,17 @@ theorem late_agreement (left right : Opening) {a b x y s t : Slip} {n m k : Nat}
   rw [two_words ht, two_words ht, advance_divisible hs, advance_divisible hs]
   exact arms_code left right ha hb hx hy
 
+/-- One completed move with neither mark suffices. The move itself
+    supplies evidence that a word was made. There is no timeout. -/
+theorem unmarked (left right : Opening) {a b x y s t : Slip} {n m k : Nat}
+    (ha : arm left 5 1 = some a) (hb : arm right 11 0 = some b)
+    (hx : Late.advance n a = some x) (hy : Late.advance m b = some y)
+    (hs : Late.advance k (join x y) = some s) (ht : move s = some t)
+    (two : word s % 2 ≠ 0) (three : word s % 3 ≠ 0) :
+    left.data ≠ right.data := by
+  intro same
+  rcases (late_agreement left right ha hb hx hy hs ht).mpr same with h | h
+  · exact two h.1
+  · exact three h.1
+
 end Swirl.Quiet

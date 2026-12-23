@@ -202,7 +202,7 @@ details p{margin:12px 0;max-width:760px}
     <section class="hand" aria-labelledby="ear">
       <div class="bar">
         <h2 id="ear">Dido’s hand</h2>
-        <span class="small">Two calls</span>
+        <span class="small">At most two</span>
       </div>
       <p class="hint">Dido gets one covered slip. Her own moves mark which calls divide evenly by two or by three.</p>
       <div class="tickets" role="group" aria-label="Marks heard by Dido">
@@ -229,7 +229,7 @@ details p{margin:12px 0;max-width:760px}
     <summary>What does a move do?</summary>
     <p>A slip has two entries. Replace the smaller by their sum and call that number. On (7,6) your first move gives (7,13), your next (20,13), then (20,33). Equal entries can’t move. A join adds left to left and right to right.</p>
     <p>Each road begins with (7,6), (8,5) or a reversal. After four moves the left traveller joins (5,5) and moves once. The right joins (11,11). You take over here. Every detour spends a real move. Sending gives up the slip until both are present at the join.</p>
-    <p>A traveller who called 33 now has two even entries. One who called 34 has two multiples of three. Each keeps its property as it moves. Two successive calls share a divisor exactly when both entries have it. <a href="https://github.com/Protonk/swirl/blob/main/notes/occasion/README.md">Read the argument ↗</a></p>
+    <p>A traveller who called 33 now has two even entries. One who called 34 has two multiples of three. Each keeps its property as it moves. Two successive calls share a divisor exactly when both entries have it. Even one call without a mark rules out agreement. Dido knows she made a move because she has its result. <a href="https://github.com/Protonk/swirl/blob/main/notes/occasion/README.md">Read the argument ↗</a></p>
   </details>
 
   <section id="bench" aria-labelledby="break">
@@ -239,6 +239,7 @@ details p{margin:12px 0;max-width:760px}
       <p class="explain">The roads may be as long as you like. Try changing what happens at either end.</p>
       <div class="tabs" role="group" aria-label="Try an alteration">
         <button data-case="ok">As built</button>
+        <button data-case="blank">One call</button>
         <button data-case="shift">Shift a join</button>
         <button data-case="skip">Skip a move</button>
         <button data-case="interrupt">Interrupt Dido</button>
@@ -299,8 +300,12 @@ const Occasion = (() => {
   const sum = ([a,b]) => a+b;
   const marks = n => [n%2n===0n,n%3n===0n];
 
-  // Neither a missing mark nor an unoccupied inlet constitutes an answer.
+  // An unmarked receipt is an operand. An unoccupied inlet supplies none.
   function compare(readings) {
+    if (readings.length>2 || readings.some(card=>
+      card.length!==2 || typeof card[0]!=='boolean' || typeof card[1]!=='boolean'))
+      throw Error('Each move must supply both tests, for at most two moves');
+    if (readings.length===1 && !readings[0].some(Boolean)) return false;
     if (readings.length!==2) return null;
     const [[two,three],[alsoTwo,alsoThree]] = readings;
     return (two && alsoTwo) || (three && alsoThree);
@@ -313,10 +318,12 @@ const Occasion = (() => {
     return function take() {
       const next=move(slip);
       if (!next) return null;
-      if (readings.length===2) readings=[];
       readings.push(marks(sum(slip)));
       slip=next;
-      return {readings:readings.slice(),answer:compare(readings)};
+      const answer=compare(readings);
+      const receipt=readings.slice();
+      if (answer!==null) readings=[];
+      return {readings:receipt,answer};
     };
   }
 
@@ -382,17 +389,19 @@ const Occasion = (() => {
       delete wires.aJoin;
     }
     const bench=press(wires);
-    const right=change==='skip'?1:change==='interrupt'?2:0;
+    const right=change==='skip'?1:['blank','interrupt'].includes(change)?2:0;
     bench.offer('a',openings[0]);
     bench.offer('spareA',supply.spareA);
     bench.offer('b',openings[right]);
     bench.offer('spareB',supply.spareB);
-    if (change!=='skip') bench.wander('bOut');
+    if (!['skip','blank'].includes(change)) bench.wander('bOut');
     bench.send('aOut');
     bench.send('bOut');
     if (change==='interrupt') bench.wander('road');
     const hand=bench.take();
     if (!move(hand)) return {hand,words:[],answer:null};
+    const result=compare([marks(sum(hand))]);
+    if (result!==null) return {hand,words:[sum(hand)],answer:result};
     let next=move(hand);
     if (change==='interrupt') next=move(move(next));
     const words=[sum(hand),sum(next)];
@@ -449,7 +458,7 @@ if (typeof module!=='undefined') module.exports=Occasion;
     if(hear) return;
     by('listen').disabled=!road;
     by('listen').textContent='Take the slip & move';
-    if(road) say('A slip has arrived.', 'Take it whenever you like. A shared mark means the strangers agreed.');
+    if(road) say('A slip has arrived.', 'Take it whenever you like. One unmarked call settles the matter.');
     else say('Nothing in hand.', 'Only a slip from the join lets Dido make a move.');
   }
   function deal() {
@@ -492,14 +501,20 @@ if (typeof module!=='undefined') module.exports=Occasion;
       by('listen').textContent='Make the second move';
     } else {
       const common=['twos','threes'].filter((_,j)=>readings.every(r=>r[j]));
-      if(answer) say('They agreed.', 'Both calls divide evenly into '+common.join(' and ')+'.');
+      if(readings.length===1) {
+        by('second').querySelector('.caption').textContent='Unneeded';
+        say('They differed.', 'Dido made a move and got neither mark. No second call can share one.');
+      }
+      else if(answer) say('They agreed.', 'Both calls divide evenly into '+common.join(' and ')+'.');
       else say('They differed.', 'The calls share neither mark. One stranger called 33 and the other 34.');
-      by('listen').textContent='Listen to a fresh pair';
+      by('listen').textContent='Listen again';
     }
   };
   const examples={
     ok:['Both start with (7,6) and call 33. Give the right traveller one detour.',
         'Both calls are even. Dido correctly reports agreement.'],
+    blank:['Start with (7,6) and (8,5). They call 33 and 34. Send both directly.',
+           'Neither mark. Dido can already say they differed. She knows a move took place because she holds the slip it produced.'],
     shift:['Both still call 33. Move the left quiet addition from after four moves to after five. Keep the right detour.',
            'No shared mark. Dido reports disagreement. The fourth place on the road was counting for us.'],
     skip:['Start with (7,6) and (6,7). Both call 33. Omit the required move after the left addition. Send both directly.',

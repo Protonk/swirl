@@ -13,7 +13,7 @@ async function game(browser,draws,width,agree) {
   const faults=[];
   page.on('pageerror',e=>faults.push(e.message));
   page.setDefaultTimeout(4500);
-  await page.addInitScript(values=>{Math.random=()=>values.shift()??0;},draws);
+  await page.addInitScript(values=>{Math.random=()=>values.shift()??0;},[...draws,.01,.55]);
   const response=await page.goto(url,{timeout:24000});
   if(live) assert.ok((await response.body()).equals(fs.readFileSync(file)));
   const $=id=>page.locator('#'+id);
@@ -37,7 +37,7 @@ async function game(browser,draws,width,agree) {
   assert.ok(await $('road').isHidden());
   assert.equal(await text('verdict'),'One call in hand.');
   assert.equal((await hear())[1],'Unheard');
-  for(const [key,result] of [['shift','412  ·  625'],['skip','(102, 102)'],
+  for(const [key,result] of [['blank','265'],['shift','412  ·  625'],['skip','(102, 102)'],
                              ['interrupt','538  ·  2276'],['ok','326  ·  530']]) {
     await page.locator('[data-case="'+key+'"]').click();
     assert.equal(await text('receipt'),result);
@@ -58,6 +58,11 @@ async function game(browser,draws,width,agree) {
   await click('fresh');
   assert.ok(await $('listen').isDisabled());
   assert.deepEqual(await hear(),['Unheard','Unheard']);
+  await click('sa');
+  await click('sb');
+  await click('listen');
+  assert.deepEqual(await hear(),['No mark','Unneeded']);
+  assert.equal(await text('verdict'),'They differed.');
   assert.deepEqual(faults,[]);
   await page.close();
 }

@@ -9,11 +9,16 @@ from typing import NamedTuple, Optional, Tuple
 
 
 def quiet_agreement(readings):
-    """Two consecutive calls in hand. Each gives (even, multiple of three)."""
+    """Each actual move brings (even, multiple of three), even when both fail."""
     if len(readings) > 2:
         raise ValueError("Start a fresh pair.")
-    if len(readings) < 2:
+    if any(len(card) != 2 or any(type(bit) is not bool for bit in card)
+           for card in readings):
+        raise ValueError("A completed move must supply both tests.")
+    if not readings:
         return None
+    if len(readings) == 1:
+        return None if any(readings[0]) else False
     (even, triple), (also_even, also_triple) = readings
     return (even and also_even) or (triple and also_triple)
 

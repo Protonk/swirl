@@ -40,10 +40,12 @@ for(const a of openings) for(const b of openings) for(const keys of orders) {
       const hear=reader(floor.take());
       assert.equal(floor.take(),undefined);
       for(let pair=0;pair<3;pair++) {
-        assert.equal(hear().answer,null);
+        const firstCall=hear();
+        const done=!firstCall.readings[0].some(Boolean);
+        assert.equal(firstCall.answer,done?false:null);
         assert.ok(!floor.wander('road'));
-        const {readings,answer}=hear();
-        assert.equal(readings.length,2);
+        const {readings,answer}=done?firstCall:hear();
+        assert.equal(readings.length,done?1:2);
         assert.equal(answer,third(a)===third(b));
       }
       attempts++;
@@ -63,8 +65,11 @@ partial.offer('spareB',supply.spareB);
 assert.ok(partial.send('bOut'));
 assert.ok(partial.take());
 assert.equal(compare([]),null);
+for(const missing of [[],[false],[false,undefined]]) assert.throws(()=>compare([missing]));
+assert.equal(compare([[false,false]]),false);
 assert.deepEqual(trial('ok'),{hand:[122n,204n],words:[326n,530n],answer:true});
+assert.deepEqual(trial('blank'),{hand:[124n,141n],words:[265n],answer:false});
 assert.deepEqual(trial('shift'),{hand:[213n,199n],words:[412n,625n],answer:false});
 assert.deepEqual(trial('skip'),{hand:[102n,102n],words:[],answer:null});
 assert.deepEqual(trial('interrupt'),{hand:[331n,207n],words:[538n,2276n],answer:true});
-console.log(attempts,'deliveries checked, plus one late fitting and all four worked deals.');
+console.log(attempts,'deliveries checked, plus one late fitting and all five worked deals.');
