@@ -1,0 +1,47 @@
+{
+  "course": "The Board v0",
+  "seed": 20261221,
+  "single": "B",
+  "passages": {
+    "landfall": [
+      "0ae637a90ae33828bc557e74b4085e2343cd1427",
+      "papers/optimal-recovery/WHICH-NUMBER-SHOULD-DIDO-SEND.md",
+      [
+        [
+          "# Which Number",
+          "## What did the middle move pay?"
+        ]
+      ]
+    ],
+    "Martingale": [
+      "99550588b162decf6d100a1cb38e9acade2bcc84",
+      "paper/the-masters-tools.md",
+      [
+        [
+          "## 1. A ruler",
+          "## 3. Integer addresses"
+        ]
+      ]
+    ],
+    "underhand": [
+      "c69eaa2eb7c180082600a93f8e328518caab34f1",
+      "paper/one-bit-is-all-you-need-and-you-aint-got-it.md",
+      [
+        [
+          "## 12. The vacant place",
+          "### Leaving"
+        ],
+        [
+          "## 15. The two cuts",
+          "## 16."
+        ]
+      ]
+    ],
+    "BIDDER": [
+      "2ff8db236def2598c6f872064ba60fe8a5e525b9",
+      "THE-OPEN-HEART.md",
+      []
+    ]
+  },
+  "source": "fd019ba861346c6d404e98f40b54422db0a42701"
+}
