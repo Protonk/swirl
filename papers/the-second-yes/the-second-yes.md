@@ -1,5 +1,9 @@
 # The Second Yes
 
+<!-- moved -->
+
+*The current paper is [The Conditions of a Calculation](../the-conditions-of-a-calculation/the-conditions-of-a-calculation.md). This earlier telling remains available below and [in print](the-second-yes.pdf).*
+
 **Abstract.** What can I infer about what you had to know from the work you left me? We try two ways of passing a calculation from hand to hand. In one I have to ask a question. In the other I can leave you the same figures without asking it.
 
 > Five and eight make thirteen. Did we pass nine on the way?

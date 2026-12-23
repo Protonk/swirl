@@ -1,6 +1,6 @@
 # When did Bob have to know?
 
-[Brief for a short paper](brief.md) · [Replay](check.py) · [Proofs](../../formal/Swirl/Discovery.lean)
+[The Conditions of a Calculation](../../papers/the-conditions-of-a-calculation/the-conditions-of-a-calculation.md) · [Original brief](brief.md) · [Replay](check.py) · [Proofs](../../formal/Swirl/Discovery.lean)
 
 Bob can be obliged to find something out even though for **each** pair of arrivals there is a way to do his job without telling those two apart. And a fact he needed in order to produce a number can be irrecoverable from that number. Moving one spare slip changes where the distinction has to be made.
 
@@ -48,6 +48,8 @@ The newly written number is the larger one. At intake, yes leaves E and J possib
 
 Specify what was lost. An ordered slip, the side replaced on the call, or a record of the reserve spent can distinguish these cases. The claim about forgetting concerns the words alone. A listener cannot infer an event from a wait.
 
+For the paper's change of instrument, the person who writes the sum marks which place received it and sends the mark with the number. In the three rows above the reports are **195 right**, **140 left** and **195 left**. A mark alone would group Eve with the joint slip. The number alone groups Alice with the joint slip. Together they distinguish all three. Neither the mark nor the number travelled with the original yes-or-no replies.
+
 ## Why a different binary question cannot save the distinction
 
 Take any deterministic arrangement that chooses a payment solely from a two-valued reading and succeeds for all three arrivals. Call the two possible payments X and Y. They have to differ. The arrival opposite X must cause Y to be spent. The arrival opposite Y must cause X to be spent. So the two readings differ. The results are mirror images, and their calls coincide.
@@ -55,6 +57,14 @@ Take any deterministic arrangement that chooses a payment solely from a two-valu
 Any yes-or-no fact about the arrival that could be answered correctly on every deal from the reading alone **and** from the call alone must therefore take the same value on both readings. This is [`reading_lost`](../../formal/Swirl/Discovery.lean). It concerns an entire question. Particular answers can still rule out possibilities. Mirroring preserves the hold test and commutes with [every ordinary move](../../formal/Swirl/Carry.lean), so retaining all the subsequent solo calls through the next hold does not help.
 
 Now keep the reading until the actual call comes back. It tells Bob the payment. Subtract its total from the call. The remainder is the incoming total, one of 55, 85, 140, all different. This gives [`reading_word_injective`](../../formal/Swirl/Discovery.lean). In the example above even the parity of the call suffices. Comparing the two records requires a means of carrying one to the other.
+
+## Where the proof uses three
+
+The proof that any pair can share a reply uses the remaining third arrival to choose a payment for the pair. The proof that a reply can disappear uses a different fact. Each of the two chosen payments has its reverse among the possible arrivals. Those same two witnesses will still be present if we add a fourth possibility and keep the old payments.
+
+An extension also has to work on the new arrival. For example, admit the stopped slip (89,51) as a fourth possibility. Attaching P gives (123,72), Q gives (144,81) and their join gives (178,102). The smaller entries 72, 81 and 102 all stop the work. Even a person who knows the whole slip cannot keep the promise with those choices. Adding (4,3) to the **payments** in the original three cases had the opposite effect. The same choice worked without any reading.
+
+There is a second way to recover the payment in the original arrangement. A person given access to the unused slips can tell that Q alone means P was spent, P alone means Q was spent, and no reserve means both were spent. Together with the next sum, this inventory identifies the arrival. That inference depends on knowing the arrangement. The comparison below holds the inventory fixed while changing how it came about.
 
 ## Move Q to the other side
 

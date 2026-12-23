@@ -65,6 +65,7 @@ class Discovery(unittest.TestCase):
             # A different channel lets the reader see which side moved.
             sides = [p.returned[0] == p.word for p in payments]
             self.assertEqual(len(set(zip(sides, calls))), 3)
+            self.assertEqual(len({(p.reserve, p.word) for p in payments}), 3)
             enough += len(set(zip(bits, (w % 2 for w in calls)))) == 3
         self.assertEqual(enough, 8)
 
@@ -100,3 +101,13 @@ class Discovery(unittest.TestCase):
         self.assertTrue(three.held(extra))
         self.assertEqual([trial.pay((slips.join(s, extra),)).word for s in trial.OFFERS],
                          [62, 92, 147])
+
+    def test_fourth_arrival_can_defeat_every_payment(self):
+        extra = (89, 51)
+        self.assertTrue(three.held(extra))
+        payments = (trial.P, trial.Q, slips.join(trial.P, trial.Q))
+        results = [slips.join(extra, payment) for payment in payments]
+        self.assertEqual(results, [(123, 72), (144, 81), (178, 102)])
+        self.assertTrue(all(three.held(s) for s in results))
+        for choice in trial.CHOICES:
+            self.assertIsNone(trial.attach(extra, choice))

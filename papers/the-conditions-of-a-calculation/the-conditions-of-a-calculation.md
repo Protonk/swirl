@@ -1,82 +1,200 @@
 # The Conditions of a Calculation
 
-**Abstract.** A calculation can require someone to learn a fact that the finished work conceals. In our example, putting a spare slip of paper where a colleague can use it removes the need to ask a question. The two ways of working leave the same numbers in the same order and the same inventory of unused slips.
+**Abstract.** A calculation can require someone to learn a fact that its result does not preserve. In the example here I need an answer from a colleague to keep a promise to her. Giving her the use of a spare slip of paper lets me keep the same promise without asking. The two arrangements leave the same numbers in the same places and the same slips unused.
 
-> The figures left by a calculation do not, by themselves, show what its maker had to learn.
+> What can I infer about what you had to know from the work you left me?
 
-The equation $5+8=13$ gives the sum. If the writer started at five and counted up by ones, they passed nine. They might instead have taken two from five to bring eight up to ten, then added the remaining three. The equation is compatible with both ways of adding. To sign a claim that the writer passed nine, we would need evidence about how the calculation was made.
+I passed nine when I added five and eight.
 
-The same problem arises when the work requires someone to find something out. In the calculation below, Bob must ask a question before he can promise his colleague a further addition. Moving one of his spare slips within her reach allows him to make the same promise without asking.
+You know this about my addition because I have told you. I started at five and counted on my fingers. Six, seven, eight, nine. Four fingers up. Four to go.
 
-## A question needed for the work
+I could have taken two from the five to bring the eight up to ten, then added the remaining three. Either way I could have left you this account in my own hand.
 
-Each slip has two positive whole numbers side by side. In an ordinary move, the person holding the slip replaces the smaller number with the sum and says the sum aloud. Equal entries make a quiet slip. There is no smaller number to replace. We also stop when the smaller entry is divisible by three.
+$$
+5+8=13
+$$
 
-Two slips stopped by the rule of threes can be joined. Adding left to left and right to right gives a new slip which replaces both originals. The additions can resume if the new entries differ and the smaller entry is not divisible by three.
+Perhaps nine has left no trace because I was free to go another way. I'd like to give the reader of that scrap of paper a better chance. I'll arrange some work in which I can prove that I *must* find something out. Then we can see what becomes of the answer.
 
-Alice’s stopped slip is $(21,34)$. Eve’s is $(30,55)$. They may have joined before sending their work, producing $(51,89)$. Bob receives one of these three slips under cover. He passes it to his colleague without seeing the entries. She can look under the cover and send him the answer to one yes-or-no question.
+## A reason to find something out
 
-Bob has two slips in reserve, $P=(34,21)$ and $Q=(55,30)$. He can send $P$, send $Q$, or join them and send $P+Q=(89,51)$. He has one chance to send help. His colleague joins what he sends to the slip she received. Anything he keeps is out of her reach. He promises that she can make one further ordinary move, whichever slip arrived.
+I keep the five and the eight side by side on a slip of paper. When I add them I say “thirteen” and write it in place of the smaller number. That leaves the eight on the paper to take part in the next addition.
 
-No single choice works for all three arrivals. Attaching a slip to its reverse makes equal entries. Both other choices permit a move. The table gives the next number Bob’s colleague can say, or the quiet result that prevents a move.
+To give us an occasion to ask one another for help, we agree to stop when the smaller number is a multiple of three. I get as far as thirty-four.
 
-| Arrival | Attach $P$ | Attach $Q$ | Attach $P+Q$ |
+$$
+(5,8)\longrightarrow(13,8)\longrightarrow(13,21)\longrightarrow(34,21)
+$$
+
+My smaller numbers have been 5, 8, 13 and now 21. I put my slip down.
+
+Alice starts with the eight on the left. She says the same numbers I do. Thirteen, twenty-one, thirty-four. When she stops, her slip reads $(21,34)$.
+
+We can *join* two slips stopped by the rule of threes. We add left to left and right to right without calling out a number. The new slip takes the place of the two we used.
+
+Offering Alice my slip would put an end to our additions.
+
+$$
+(21,34)+(34,21)=(55,55)
+$$
+
+There is no smaller number to replace. I keep my slip.
+
+<!-- page break -->
+
+I could help Eve. She started with $(5,25)$, said thirty and then fifty-five, and stopped at $(30,55)$. My slip and hers would give us $(64,76)$. Since 64 isn't a multiple of three, we could go on to say 140.
+
+Alice and Eve could also have joined their slips before I came along. That would leave them with $(51,89)$, stopped on 51.
+
+One folded slip comes from their end of the room. It could be Alice's, Eve's, or the one they made together. I pass it unopened to a colleague who would like to carry on where they left off.
+
+I want to promise her one more addition, whichever slip came. I have one chance to send her a slip to join to it. I have my own $(34,21)$ and a spare $(55,30)$. I'll call them $P$ and $Q$. I can send either one or join them here and send $P+Q=(89,51)$. Anything I keep will be out of her reach.
+
+**I need information before I can make that promise.** Each of my three choices is the reverse of one possible arrival. Each would leave my colleague with two equal numbers on that occasion. The table gives the pair that stops her or the next number she can say.
+
+| Arrival | Send $P$ | Send $Q$ | Send $P+Q$ |
 |---|---:|---:|---:|
-| Alice | Quiet at 55 | 140 | 195 |
-| Eve | 140 | Quiet at 85 | 225 |
-| Joint slip | 195 | 225 | Quiet at 140 |
+| Alice $(21,34)$ | $(55,55)$ | 140 | 195 |
+| Eve $(30,55)$ | 140 | $(85,85)$ | 225 |
+| Both $(51,89)$ | 195 | 225 | $(140,140)$ |
 
-For example, Alice’s slip with $P$ makes $(55,55)$. Eve’s slip with $P$ makes $(64,76)$ and can move to call 140. The other movable results, up to reversing their entries, are $(85,110)$ and $(106,119)$. Their smaller entries 85 and 106 also permit a move.
+The six working combinations give $(64,76)$, $(85,110)$, $(106,119)$ and their reversals. None of the smaller entries is a multiple of three.
 
-Bob keeps his promise by asking whether the larger entry is odd. A no identifies Alice’s slip, whose larger entry is 34, so he sends $P+Q$. A yes leaves Eve’s slip or the joint slip, with larger entries 55 and 89. He sends $P$, which works for both.
+The need for information depends on what I have to offer. With one more spare, $(4,3)$, I could send it every time. The three results would be $(25,37)$, $(34,58)$ and $(55,92)$, ready to say 62, 92 and 147. For the rest of this account I have $P$ and $Q$.
 
-Bob needs to make a distinction, but he can choose which two arrivals to treat alike. Asking whether the smaller entry is odd groups Alice with the joint slip. He can send $Q$ for either and $P$ for Eve. Asking whether one entry is odd and the other even groups Alice with Eve. He can send $P+Q$ for either and $P$ for the joint slip. Each of the three possible pairs can share an answer.
+## The second yes
 
-## The second reply
+Two yeses will let me sign for Alice and Eve having joined their work. The first answer has a job of its own. It lets me keep my promise.
 
-With the question about the larger number, two yeses tell Bob that Alice and Eve joined their work. He keeps the first answer on a receipt. His colleague joins the slips and makes one ordinary move out of his sight and hearing. She answers the same question about the two numbers on that slip after the move. Each reply carries one yes-or-no answer.
+My colleague can open the slip and send me one written answer, yes or no, before I choose. I ask her whether the larger number is odd. A no identifies Alice's 34, so I will send $P+Q$. A yes leaves Eve's 55 or the 89 they made together. I can send $P$ for either.
 
-When the first reply is yes, Bob sends $P$. Two arrivals remain possible. Eve’s slip makes $(64,76)$, and the move replaces 64 with 140. The joint slip makes $(85,110)$, and the move replaces 85 with 195.
+Her answer comes. *Yes.* I send $P$ and put my name to a sentence.
+
+*You can make the next addition.*
+
+I fold up her answer and keep it.
+
+<!-- page break -->
+
+There is a second sentence I would like to sign.
+
+*Alice and Eve joined their slips before they sent the work to us.*
+
+My first yes left that undecided.
+
+My colleague makes the join and then the addition out of my sight and hearing. She answers the same question about the two numbers she now has in front of her. We have only one delivery between us, so I know which addition her reply concerns.
+
+*Yes.*
+
+I unfold the first answer. It tells me I sent $P$. These are the two additions my colleague could have made. The arrow shows where she wrote the sum.
 
 $$
 \begin{aligned}
-(30,55)+P&=(64,76)\longrightarrow(140,76),\\
-(51,89)+P&=(85,110)\longrightarrow(195,110).
+\text{Eve} && (30,55)+P&=(64,76)\longrightarrow(140,76)\\
+\text{Alice and Eve} && (51,89)+P&=(85,110)\longrightarrow(195,110)
 \end{aligned}
 $$
 
-For Eve the new larger entry is 140, so the second reply is no. For the joint slip it is 195, so the reply is yes. The first yes already tells Bob that he sent $P$. The second yes therefore selects the slip Alice and Eve made together. His colleague calls 195. Bob infers that number from her answer that it is odd and his knowledge of the two possible sums. Neither of the written replies contains 195.
+The number she writes is the new larger number. Of the two possible sums, 140 and 195, only 195 is odd. I can sign the second sentence.
 
-If Bob loses the first reply, the second yes does not identify the history. Alice could have arrived, yielding a first no. Bob would then have joined his reserves and sent $P+Q$. The resulting slip is $(110,85)$ and its move produces $(110,195)$. That route also calls 195.
+| What my colleague did | What she sent me | What I could establish |
+|---|---|---|
+| Read the folded slip | Yes | I can send $P$. |
+| Read the slip after adding | Yes | With both replies, I know Alice and Eve joined. |
 
-The two slips before these calls, $(85,110)$ and $(110,85)$, have the same entries in reverse order. An ordinary move preserves this reversal and gives the same sum in either case. Both routes next call 305 and then stop. A listener who has only the calls cannot distinguish them. The first receipt supplies the missing evidence. Seeing the order of the entries or a record of what Bob sent would also distinguish the routes.
+My colleague said 195. I worked out that she said it. Neither of the two messages I received contained that number.
 
-Every rule that keeps the promise by prescribing one choice for yes and one for no has this limitation. Two different answers can lead to identical sums. The choices must differ because no single choice works for everyone. Each choice is the reverse of one possible arrival. Those two arrivals have to exchange partners to avoid equal entries. One therefore requires a yes and the other a no. The exchange reverses the two columns, so every sum the colleague calls out agrees.
+When I sent $P$ I thought I was finished with the first yes. I might have thrown it away. You have a place to keep it too. If you turn back a page, there's my first answer. The page has done for you what the folded note did for me.
 
-If Bob keeps the first answer and hears the actual number called, he can recover the arrival under any successful yes-or-no rule. His answer identifies the attachment. Subtracting the attachment’s total from the call gives the incoming total. The three possible incoming totals are 55 for Alice, 85 for Eve, and 140 for the joint slip. In this example, the second answer is enough to choose between the two possibilities left by the first yes.
+**The second yes by itself leaves two histories open.** If Alice had sent her own slip, the first answer would have been no. I would have sent both reserves together.
+
+$$
+(21,34)+(P+Q)=(110,85)\longrightarrow(110,195)
+$$
+
+That would have earned me the same second yes. A listener could hear every addition my colleague goes on to make and still be in doubt. From $(110,85)$ and $(85,110)$ she would say 195, then 305, then stop.
+
+The two answers must belong to the same piece of work. Eve's slip alone earns a first yes. Alice's alone earns a second yes. Putting those two receipts together would let me sign for a meeting that never took place.
+
+<!-- page break -->
+
+## The extent of the obligation
+
+**I must make a distinction. No particular pair of slips has to be told apart.**
+
+I can choose which two arrivals to treat alike. Each of these questions lets me keep my promise with a single reply.
+
+| Her test | I send on yes | I send on no | Same answer for |
+|---|---|---|---|
+| Larger entry odd | $P$ | $P+Q$ | Eve and the joined slip |
+| Smaller entry odd | $Q$ | $P$ | Alice and the joined slip |
+| One odd, one even | $P+Q$ | $P$ | Alice and Eve |
+
+Each pair can receive the slip that would fail on the remaining arrival. That leaves two choices that work for the remaining one. In the last row my colleague has to examine both numbers to give me her one answer. With that answer I would know whether Alice and Eve had joined before I sent anything.
+
+**No successful yes-or-no rule here lets a listener recover the answer from the spoken sums in every case.**
+
+I prescribe one slip to send on a yes and one on a no. They must differ since no single choice works for everyone. Each has its reverse among the possible arrivals. The reverse of the yes slip has to get the no slip to avoid making two equal numbers. The reverse of the no slip has to get the yes slip.
+
+My colleague adds up the same four numbers in either case. The pair that came under the fold in one case comes from me in reverse order in the other. The columns change places. Each ordinary addition preserves that reversal, and the smaller entry reaches a multiple of three on the same addition in either account.
+
+This proof uses the presence of both reverse slips among the possible arrivals. It also uses a limitation on the listener. The sum can be heard. The place where it was written cannot.
+
+### A record of the place
+
+My colleague can supply the missing evidence with a pencil and a receipt bearing two boxes. She copies the sum into the box on the side where she wrote it and sends me the receipt. Under my original rule this gives three different reports.
+
+| Origin | Before the addition | After the addition | Report |
+|---|---|---|---|
+| Alice | $(110,85)$ | $(110,195)$ | 195 right |
+| Eve | $(64,76)$ | $(140,76)$ | 140 left |
+| Alice and Eve | $(85,110)$ | $(195,110)$ | 195 left |
+
+The number alone groups Alice with the joined slip. The place alone groups Eve with it. Together they identify all three, even if I have lost my first receipt. My colleague has had to register the place and send the mark with the number.
+
+<!-- page break -->
+
+There is another record of my choice. If I sent $P$, I still have $Q$. If I sent $Q$, I still have $P$. If I sent $P+Q$, I have neither.
+
+Under any of our successful yes-or-no rules, the first receipt tells me what I sent. A record of *which* slips I kept would do the same work. A count alone would leave $P$ and $Q$ indistinguishable. Given the next sum, I can subtract my contribution. The remainder is 55 for Alice, 85 for Eve or 140 for the two together.
+
+This use of the inventory depends on knowing how the work was arranged.
 
 ## Moving the spare
 
-Bob can make the same promise without asking a question if his colleague has permission to make a further join and can reach the spare. In this arrangement $Q$ is at her end and Bob always sends $P$.
+My colleague can leave the same figures and the same inventory of unused slips without sending me the first answer. She needs permission to make a further join and she needs the spare within reach.
 
-The spare lets his colleague continue the calculation on Alice’s slip. The first join makes the quiet pair $(55,55)$. We call a pair of equal entries a table. A slip stopped by the rule of threes may join a table if its larger entry matches the number on the table and its smaller entry lies strictly between half that number and the number itself. Since $Q=(55,30)$ and $27.5<30<55$, it can join the table.
+“Send me your own slip every time,” she says.
 
-The two arrangements then produce the same ordered result.
+“If it's Alice, you'll have two fifty-fives.”
+
+“That's where I can use the spare.”
+
+This time she keeps $Q$. I send $P$ in every case. She can use the spare on the result of joining $P$ to the slip under the fold.
+
+The two fifty-fives stopped me because I had no smaller number to replace. My colleague has a use for their equality. We call a pair of equal entries a *table*. A slip stopped under the rule of threes may join a table if its larger number matches the number on the table and its smaller number lies strictly between half that number and the number itself.
+
+The spare $Q=(55,30)$ fits. The 55 matches and $27.5<30<55$. The two ways of helping Alice give
 
 $$
-(21,34)+(P+Q)=(21,34)+(89,51)=(110,85)
+\begin{aligned}
+\text{I join first} && (21,34)+(P+Q)&=(21,34)+(89,51)=(110,85).\\
+\text{She joins first} && ((21,34)+P)+Q&=(55,55)+(55,30)=(110,85).
+\end{aligned}
 $$
 
+Both my slips are spent. Only the second arrangement made a table. The spare and the table have to meet for that second join to take place.
+
+For Eve or the joined slip, $P$ leaves $(64,76)$ or $(85,110)$. Both can move. Neither offers a table for $Q$ to join. Nobody waits for news of a failed addition. In both arrangements the spare remains unused. In one it is with me and in the other it is with her.
+
+The distinction that mattered to my choice now matters to the fit of two slips at my colleague's end. A reader given every figure in its left and right place and a list of every unspent slip still needs evidence about the arrangement to say whether I had to ask.
+
+I think again of that scrap of handwriting.
+
 $$
-((21,34)+P)+Q=(55,55)+(55,30)=(110,85)
+5+8=13
 $$
 
-In the first arrangement Bob sends the already joined $P+Q$. In the second, his colleague joins the table with $Q$. Both reserves are spent, and the same slip is ready to move.
+I can sign for thirteen. Tell me the writer started at five and counted on by ones and I'll sign for nine. That last piece of information came from you.
 
-For Eve or the joint arrival, attaching $P$ leaves $(64,76)$ or $(85,110)$. Each permits a move and supplies no quiet table for $Q$ to join, so the spare remains unused. In the first arrangement Bob kept $Q$ out of reach. In the second it is at the colleague’s side, available but unused. The result and the unused slips agree in both arrangements. No one needs to wait for a failed move to learn whether the spare can join.
-
-Even if a successor sees the ordered result and counts every unused slip, that account cannot establish whether Bob asked for an answer or had to do so. The arrangements differ in where the spare is kept and which join is permitted. Under the rule about the larger number, a no tells Bob to send both reserves together for Alice. With the spare at his colleague’s end, the two equal entries allow her to use it there. The distinction still matters to the work.
-
-To certify the result of someone else’s calculation, we may be able to work from the numbers alone. To certify what its maker had to learn, we also need to establish the conditions under which the work was done.
-
-The [working note](https://github.com/Protonk/swirl/blob/main/notes/discovery/README.md) gives the arithmetic and proofs, including the finite check of 72 deterministic yes-or-no arrangements.
+The [working note](https://github.com/Protonk/swirl/blob/main/notes/discovery/README.md) gives the proofs and replays, including checks of all 72 yes-or-no arrangements. It also shows why adding $(89,51)$ as a fourth possible arrival would defeat all three choices.
