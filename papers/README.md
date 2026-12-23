@@ -15,6 +15,7 @@ Open a title for the full Markdown text. The second column links to the PDF and 
 | [One Bit Is All You Need](one-bit-is-all-you-need/one-bit-is-all-you-need.md) | [PDF](one-bit-is-all-you-need/one-bit-is-all-you-need.pdf) | Can an inhabitant of a galaxy tell another inhabitant which way their galaxy is rotating? |
 | [Penny For Your Thoughts?](penny-for-your-thoughts/penny-for-your-thoughts.md) | [PDF](penny-for-your-thoughts/penny-for-your-thoughts.pdf) | Alice reads a clock twice without letting any time go by. Can Dido tell? |
 | [The Address of a Zero](the-address-of-a-zero/the-address-of-a-zero.md) | [PDF](the-address-of-a-zero/the-address-of-a-zero.pdf) | Which finite word gives the printer away? |
+| [The Conditions of a Calculation](the-conditions-of-a-calculation/the-conditions-of-a-calculation.md) | [PDF](the-conditions-of-a-calculation/the-conditions-of-a-calculation.pdf) | The figures left by a calculation do not, by themselves, show what its maker had to learn. |
 | [The Dark Window](the-dark-window/the-dark-window.md) | [PDF](the-dark-window/the-dark-window.pdf) | What is going round the pond? |
 | [The First Free Choice](the-first-free-choice/the-first-free-choice.md) | [PDF](the-first-free-choice/the-first-free-choice.pdf) | The lamp says `01`. Can you deal the cards that made it say so? |
 | [The Intercalary Letter](the-intercalary-letter/the-intercalary-letter.md) | [PDF](the-intercalary-letter/the-intercalary-letter.pdf) | What does it cost to keep a promise about calendars? |
