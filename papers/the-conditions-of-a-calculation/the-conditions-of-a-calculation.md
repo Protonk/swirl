@@ -189,6 +189,39 @@ For Eve or the joined slip, $P$ leaves $(64,76)$ or $(85,110)$. Both can move. N
 
 The distinction that mattered to my choice now matters to the fit of two slips at my colleague's end. A reader given every figure in its left and right place and a list of every unspent slip still needs evidence about the arrangement to say whether I had to ask.
 
+<!-- page break -->
+
+## In Alice's hand
+
+Two of my colleagues have each said 195. I could send Alice their two receipts. Instead I give her the slips on which they made the additions, $(110,195)$ and $(195,110)$.
+
+Under our original arrangement these are the results for Alice alone and for the joined arrival. Alice cannot recover the arrangement from them. We have seen two ways to make the first slip. But she can carry on with the work.
+
+$$
+(110,195)\longrightarrow(305,195),\qquad
+(195,110)\longrightarrow(195,305).
+$$
+
+She says 305 twice. Both slips stop on 195. She can give them up to make a table.
+
+$$
+(305,195)+(195,305)=(500,500).
+$$
+
+Alice needed no report of the side on which either colleague wrote 195. The entries themselves met in the right places when she joined the slips.
+
+Suppose I gave her the first slip and sent the report of its 195 twice. She could spend that slip on 305. Nothing in the second report supplies another slip.
+
+Now suppose two people have each given her a slip with 195 on the right. She can make two additions. This time the join gives
+
+$$
+(305,195)+(305,195)=(610,390).
+$$
+
+Two slips with 195 on the left would give the reverse. In either case the smaller number is divisible by three. Neither the table nor these unequal pairs can make another addition. Silence would tell her little about the difference.[^in_hand]
+
+The two receipts could help Alice decide whether to expect a table. The slips give her the means to make one. In doing so she has used up the very things on which she could have checked my account of where the two 195s were written.
+
 I think again of that scrap of handwriting.
 
 $$
@@ -210,3 +243,5 @@ The [working note](https://github.com/Protonk/swirl/blob/main/notes/discovery/RE
 [^written_side]: The side of 195 separates Alice from the joined slip. It cannot separate Alice's two ways of reaching 195. [Third Zero §4](https://github.com/Protonk/swirl/blob/main/papers/the-third-zero/the-third-zero.md#a-number-can-return-twice) · [Fifty-Five §2](https://github.com/Protonk/swirl/blob/main/papers/can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md#one-delivery-two-histories) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L50) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Discovery.lean#L71)
 
 [^grouping]: Regrouping three column sums preserves both entries. Letting the joined slip move before (34,21) arrives changes its first call from 261 to 206. [Third Zero §3](https://github.com/Protonk/swirl/blob/main/papers/the-third-zero/the-third-zero.md#where-the-payment-goes) · [Fifty-Five §2](https://github.com/Protonk/swirl/blob/main/papers/can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md#one-delivery-two-histories) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L61) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Discovery.lean#L169)
+
+[^in_hand]: Each returned slip can say 305. Swapping the first right delivery for another left one changes the joined pair from (500,500) to (390,610), regardless of the earlier uses of table 55. [Third Zero §5](https://github.com/Protonk/swirl/blob/main/papers/the-third-zero/the-third-zero.md#one-more-zero) · [Fifty-Five §3](https://github.com/Protonk/swirl/blob/main/papers/can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md#two-tables-need-two-supplies) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L151) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/InHand.lean#L19)

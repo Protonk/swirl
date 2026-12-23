@@ -12,6 +12,8 @@ I heard 195. You heard 195 too. What would entitle us to say there had been two 
 
 Start anywhere. Each section has a footnote that carries one calculation into both other papers. The [guide to the proofs](../formal/Connections.md) puts the routes, their assumptions and the proofs in one place.
 
+One route leads back into the main text. [Give Alice the slips](the-conditions-of-a-calculation/the-conditions-of-a-calculation.md#in-alices-hand), then [let the visitor in early](can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md#what-it-costs-to-come-back). The footnotes supply the two rows of [One more zero](the-third-zero/the-third-zero.md#one-more-zero). Change what Alice can start with to see [what her own 1800 establishes](can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md#what-1800-can-tell-alice).
+
 Try these questions on a light that appears twice in [somebody's sky](https://protonk.github.io/swirl/sky/). What could the observer do after seeing it once? What brought each appearance to this observer? What would a second appearance require somebody to give up? Our slips give us ways to separate those questions. The sky still needs its own answers.
 
 ## All the papers
@@ -67,7 +69,7 @@ Print a companion independently with `python3 papers/paper.py briefings just-the
 
 ## Checking the three papers
 
-Run these commands from the root. The first refreshes the footnote text, routes and proof guide. A build or verification checks them without rewriting them.
+Run these commands from the root. The first refreshes the footnote text, routes, proof guide and the two rows in *One more zero*. A build or verification checks them without rewriting them.
 
 ~~~sh
 python3 papers/triad.py --write
@@ -77,7 +79,9 @@ python3 papers/paper.py verify core
 
 Each section has one reference such as `[^first_choice]`. Edit its sentence with its theorem in [Connections.v](../formal/Connections.v). The [routes](triad.py) give the two destinations and the Lean results. Everything after the comparisons marker in each manuscript is generated.
 
-[Lean](../formal/README.md) checks the library and its assumptions. The [print check](printed.py) also translates the displayed arithmetic, the choice of help, the hands' preparations, their free first joins and the six-slip counts into Lean goals. [Rocq](../formal/rocq.py) checks the comparisons in a separate temporary directory. Both tools run when printing or verifying any of the three, including a collection build. We tested with Lean 4.33.1, Rocq 9.3 with its standard library and Poppler's `pdfinfo` for the printed links.
+The table in *One more zero* also comes from Rocq. Edit the equality in `one_more_zero` with its proof. On a refresh the [Rocq check](../formal/rocq.py) reads the two rows from the type of its first conclusion and inspects which earlier proofs the comparisons use. The typesetter puts the rows into the manuscript. Lean takes them back out as claims about actual moves. [Follow the dependencies](../formal/Connections.md#how-the-footnotes-make-a-table).
+
+[Lean](../formal/README.md) checks the library and its assumptions. The [print check](printed.py) also translates the displayed arithmetic, the choice of help, the hands' preparations, their free first joins, the six-slip counts and the opening-stock claim in *What 1800 can tell Alice* into Lean goals. [Rocq](../formal/rocq.py) checks the comparisons in a separate temporary directory. Both tools run when printing or verifying any of the three, including a collection build. We tested with Lean 4.33.1, Rocq 9.3 with its standard library and Poppler's `pdfinfo` for the printed links.
 
 The offline `python3 papers/paper.py check` checks the references and catalogue with Python alone. It does not compile proofs or print PDFs.
 

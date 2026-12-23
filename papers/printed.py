@@ -8,6 +8,20 @@ import re
 import subprocess
 
 PAIR = r"\([0-9]+,[0-9]+\)"
+HEADER = "| Where 195 was written | Calls | Marks | Slip left | Send | Next call |"
+CASES = (("Opposite sides", "true"), ("Both left", "false"))
+
+
+def comparison_table(text, values):
+    """Typeset the right side of Rocq's checked one_more_zero equality."""
+    rows = [HEADER, "|---|---|---|---|---|---|"]
+    for (label, _), (a, b, i, j, x, y, u, v, n) in zip(CASES, values):
+        rows.append(f"| {label} | {a}, {b} | {i}{j} | $({x},{y})$ | $({u},{v})$ | {n} |")
+    if text.count(HEADER) != 1:
+        raise ValueError("Expected the table in One more zero")
+    before, rest = text.split(HEADER)
+    _, after = rest.split("\n\n", 1)
+    return before + "\n".join(rows) + "\n\n" + after
 
 
 def slip(expr):
@@ -47,7 +61,10 @@ def display(line):
 
 
 def displays(text):
+    if "$" in text.splitlines() or text.splitlines().count("$$") % 2:
+        raise ValueError("Use paired $$ delimiters for each printed calculation")
     for block in re.findall(r"\$\$(.*?)\$\$", text, re.S):
+        block = block.replace("\n\\longrightarrow", "\\longrightarrow")
         for line in re.split(r"\n|\\q?quad\b", block):
             line = re.sub(r"\\(?:begin|end)\{aligned\}|\\text\{[^}]*\}|&|\s", "", line)
             line = line.removesuffix("\\\\").rstrip(".,")
@@ -104,6 +121,15 @@ def tables(books):
                 raise ValueError("Expected two calls")
             yield f"(Third.freeRoute .{kind} {b}).map Prod.fst = some [{calls}]"
 
+    rows = table(books["Third Zero"], HEADER, len(CASES))
+    for (title, calls, marks, remainder, offer, next_call), (label, flag) in zip(rows, CASES):
+        if (title != label or not re.fullmatch("[0-9]+, [0-9]+", calls)
+                or not re.fullmatch("[01]{2}", marks) or not re.fullmatch("[0-9]+", next_call)):
+            raise ValueError("Check the calls, marks and help in One more zero")
+        bits = ", ".join("true" if m == "1" else "false" for m in marks)
+        yield (f"MoreZero.row {flag} = some ({calls}, {bits}, {slip(remainder)}, "
+               f"{slip(offer)}, {next_call}) := MoreZero.rows.{'1' if flag == 'true' else '2'}")
+
     rows = table(books["Fifty-Five"], "| First pair for $Q$ | First pair for $E$ | Tables used |", 3)
     for (q, e, count), (first, second, theorem) in zip(rows, (
             ("P+Q", "A+E", "six_bypass_path"), ("A+P", "A+E", "six_one_path"), ("A+P", "A+P", "twice_path"))):
@@ -113,11 +139,27 @@ def tables(books):
                f"[(195,110),(110,195)] {count} [195,195] := Spend.{theorem}")
 
 
+def earlier_additions(text):
+    """Bind the quantified conclusion to its stated supply and actual calls."""
+    claim = re.search(
+        r"If Alice herself makes the addition that says ([0-9]+), at least two additions of "
+        r"([0-9]+) have already taken place\.\*\*\s+She need never have heard them\.\s+"
+        rf"We can start with any number of \$({PAIR})\$, \$({PAIR})\$ and \$({PAIR})\$\.", text)
+    if not claim:
+        raise ValueError("Check the statement and starting slips in What 1800 can tell Alice")
+    target, earlier, a, b, guest = claim.groups()
+    return ("∀ {xs out : List Slip} {address n : Nat} {words : List Nat}, "
+            f"(∀ s ∈ xs, s = {a} ∨ s = {b} ∨ s = {guest}) → "
+            f"Spend.LegalRun address xs out n words → {target} ∈ words → "
+            f"2 ≤ (words.takeWhile (· != {target})).count {earlier} := @Before.two_earlier")
+
+
 def goals(books):
     problems = []
     for book in books.values():
         problems.extend(displays(book))
     problems.extend(tables(books))
+    problems.append(earlier_additions(books["Fifty-Five"]))
     if not any("@Spend.budget" in x for x in problems):
         raise ValueError("Missing the displayed spending bound")
     return problems

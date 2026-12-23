@@ -1,6 +1,6 @@
 # Can We Spend Fifty-Five Twice?
 
-**Abstract.** Four slips of paper give us enough material to make a pair of fifty-fives once. We can use the pair in a calculation or go round it and leave the same account of our work. With two more slips we can use such a pair twice. In that case every possible count of uses, from none to two, agrees with one account.
+**Abstract.** Four slips of paper give us enough material to make a pair of fifty-fives once. We can use the pair in a calculation or go round it and leave the same account of our work. With two more slips we can use such a pair twice. Every possible count, from none to two, agrees with one account. Yet a later addition can establish that two earlier additions took place.
 
 > If I give you every number we said and every slip we have left, can you tell how many times we used a pair of fifty-fives?
 
@@ -125,6 +125,78 @@ Can we arrange for the thing that reaches your hand on the first addition to be 
 
 The [five histories](https://github.com/Protonk/swirl/blob/main/notes/fifty-five/README.md) give the operations in order and the stock after each operation.
 
+<!-- page break -->
+
+## What it costs to come back
+
+Suppose Alice has heard two people say 195. She would like to know whether she can count on their having made two additions. She has a way to ask them for more than their word. She can ask them to send her the slips so that she can go on with the work.
+
+Start those two people with $(110,85)$ and $(85,110)$. Give them nothing else. Here is what each can do before the slips meet. The arrows may come in any order that respects the order on each line.
+
+$$
+(110,85)\longrightarrow(110,195)\longrightarrow(305,195)
+$$
+
+$$
+(85,110)\longrightarrow(195,110)\longrightarrow(195,305)
+$$
+
+They can send Alice the slips after saying 195 and let her do the next additions. Whoever does the work, neither slip can join until it stops on 195 after saying 305. If Alice gets as far as a single slip, both lines must have been worked through. A second account of the first addition would have furnished her with nothing to add to the first slip.
+
+$$
+(305,195)+(195,305)=(500,500).
+$$
+
+Admit a visitor carrying $(500,300)$. The visitor fits at 500, since $250<300<500$.
+
+$$
+(500,500)+(500,300)=(1000,800)\longrightarrow(1000,1800).
+$$
+
+I have been keeping the visitor away until Alice was ready. What happens if I give up that privilege? The visitor can meet the first stopped slip. Their sum stops on 495 and can meet the other one.[^return_post]
+
+$$
+(305,195)+(500,300)=(805,495)
+$$
+
+$$
+(805,495)+(195,305)=(1000,800)\longrightarrow(1000,1800).
+$$
+
+We have lost the table again. We can even keep the order of the spoken words. Both times we can say 195, 305, 195, 305, 1800. This time I want to know whether we have lost the second 195.
+
+<!-- page break -->
+
+## What 1800 can tell Alice
+
+**If Alice herself makes the addition that says 1800, at least two additions of 195 have already taken place.** She need never have heard them.
+
+We can start with any number of $(110,85)$, $(85,110)$ and $(500,300)$. The visitors can be in the room from the beginning. Alice needs to know which kinds of slip can be there, that each operation replaces what it uses and that nothing else enters. She needs no list of the people or their arrivals.
+
+Follow the work that went into her slip. We can stop following any slip whose total has gone past 1800. Nothing we can do to it will bring its total down.
+
+Without saying 195 we can put two visitors together. They make $(1000,600)$, stopped on 600. A third visitor would take their total past 1800. Each of the two other kinds of slip has to say 195 before it can do anything else.
+
+Allow one 195. The slip that paid for it has one more addition, 305, before it can meet anybody. Its total is then 500. Two visitors would put it over our limit. With one visitor there are two possibilities.
+
+$$
+(305,195)+(500,300)=(805,495)
+$$
+
+$$
+(195,305)+(500,300)=(695,605)
+$$
+
+The first is stopped. The second can say 1300, leaving $(695,1300)$, whose total is 1995. Taking another visitor would cost 800 more, already too much. Neither way reaches a total of 1800. We have exhausted what can go into Alice's addition at the cost of at most one 195.
+
+Those two earlier additions must have used different originals. A move raises the total. A join of even the two lightest slips starts at 390. Once a slip of total 195 has been spent, there is no way here to make another.
+
+Let me put $(1000,800)$ on the desk to start with. Alice can say 1800. Nobody need ever have said 195.[^supplied]
+
+Alice has learned something about two earlier additions without learning whether there was a table between them and her own. She has also acquired a reason to ask where the paper came from.
+
+[Replay the meetings](https://github.com/Protonk/swirl/blob/main/notes/return-post/README.md) with the visitor on either side of the first join.
+
 <!-- comparisons -->
 
 [^fit]: Two slips totalling 55 apiece make the table precisely when their left entries add to 55. Alice's slip fits its reverse and fails with another like itself. [Conditions §1](https://github.com/Protonk/swirl/blob/main/papers/the-conditions-of-a-calculation/the-conditions-of-a-calculation.md#a-reason-to-find-something-out) · [Third Zero §3](https://github.com/Protonk/swirl/blob/main/papers/the-third-zero/the-third-zero.md#where-the-payment-goes) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L132) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Spend.lean#L144)
@@ -134,3 +206,7 @@ The [five histories](https://github.com/Protonk/swirl/blob/main/notes/fifty-five
 [^double_delivery]: The two 195s can be separate additions. Replacing either route through a table by its alternative leaves both deliveries unchanged. [Conditions §4](https://github.com/Protonk/swirl/blob/main/papers/the-conditions-of-a-calculation/the-conditions-of-a-calculation.md#a-record-of-the-place) · [Third Zero §4](https://github.com/Protonk/swirl/blob/main/papers/the-third-zero/the-third-zero.md#a-number-can-return-twice) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L127) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Spend.lean#L175)
 
 [^opening_credit]: If each fresh report costs a separate table use and each use costs two credits, four credits cannot pay for three fresh reports. [Conditions §1](https://github.com/Protonk/swirl/blob/main/papers/the-conditions-of-a-calculation/the-conditions-of-a-calculation.md#a-reason-to-find-something-out) · [Third Zero §1](https://github.com/Protonk/swirl/blob/main/papers/the-third-zero/the-third-zero.md#two-hands-three-zeros) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L109) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Listening.lean#L57)
+
+[^return_post]: The visitor brings both pairs to a call of 1800. When it meets the right return first, the same (1000,800) is possible without a table at 500. [Conditions §6](https://github.com/Protonk/swirl/blob/main/papers/the-conditions-of-a-calculation/the-conditions-of-a-calculation.md#in-alices-hand) · [Third Zero §5](https://github.com/Protonk/swirl/blob/main/papers/the-third-zero/the-third-zero.md#one-more-zero) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L164) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Before.lean#L154)
+
+[^supplied]: Supply (1000,800) ready-made. Every test of that slip gives the same answer, even the experiment that goes on to earn the third zero at 4608. [Conditions §6](https://github.com/Protonk/swirl/blob/main/papers/the-conditions-of-a-calculation/the-conditions-of-a-calculation.md#in-alices-hand) · [Third Zero §5](https://github.com/Protonk/swirl/blob/main/papers/the-third-zero/the-third-zero.md#one-more-zero) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L225) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Before.lean#L115)

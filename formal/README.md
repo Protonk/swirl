@@ -233,8 +233,10 @@ entrance under both rules.
 
 [What the listener can infer](Swirl/Listening.lean) ties the results to three questions. Can any length of listening recover a required answer? Can the repaired marks arrive out of order? What extra condition would let the receiver use the spending bound? The last proof takes a separate charge for each fresh report as a hypothesis. The slips establish no such arrangement on their own.
 
+[The work before 1800](Swirl/Before.lean) draws on the [cost of a call](Swirl/ReturnPost.lean). With any number of the three stated starting slips, an actual call of 1800 requires two earlier calls of 195 by different original slips. The table at 500 can be bypassed. Importing a ready-made slip defeats the conclusion. [The replay](../notes/return-post/README.md) also tests what the [two returns](Swirl/InHand.lean) let Alice do when she needs [one further even call](Swirl/MoreZero.lean).
+
 ## Comparisons between papers
 
-Run `python3 formal/rocq.py` with Rocq and its standard library (tested with 9.3). The [thirteen comparisons](Connections.v) reconstruct the relevant pairs, sums and reports independently. The [check](rocq.py) compiles them in a temporary directory, inspects the assumptions of the definitions and proofs and runs `rocq check`.
+Run `python3 formal/rocq.py` with Rocq and its standard library (tested with 9.3). The [seventeen comparisons](Connections.v) reconstruct the relevant pairs, sums and reports independently. The [check](rocq.py) compiles them in a temporary directory, inspects the assumptions of the definitions and proofs and runs `rocq check`.
 
 The two proofs have different jobs. For example, the Lean histories exhibit the moves that leave two 195s. The Rocq comparison `double_delivery` lets either of their preparations vary independently and compares the resulting calls and slips. It assumes the inputs to each addition are available. Neither checker translates the other language.

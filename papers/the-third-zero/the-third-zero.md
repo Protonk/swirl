@@ -117,7 +117,66 @@ There is an arithmetic fact here that I can use. Each ordinary move on a positiv
 
 The next problem is to arrange such a payment so that I can rely on it having been made only once.
 
-The [working note](https://github.com/Protonk/swirl/blob/main/notes/two-hands/live.md) gives the replay, the controls and the formal proof of the paid three-zero verdict.
+<!-- page break -->
+
+## One more zero
+
+I have been trying to tell from three zeros what people did. I would like to turn the question round. Given two zeros, can I help Alice make a third?
+
+Two people have each said 195. They give Alice the slips they wrote on. One gives her $(195,110)$. The other gives her either $(110,195)$ or another $(195,110)$. For this experiment she gets both originals. A copy of a message would give her nothing to add.
+
+On each slip Alice says 305, leaving 195 in its place and writing 305 over 110. She stops because 195 is divisible by three. She joins the results. If the two 195s were on opposite sides she gets $(500,500)$. If both were on the left she gets $(390,610)$.
+
+After the join I supply $(500,300)$. The unequal pair has stopped on 390 and can join my slip. The equal pair is a table. We let a stopped slip join a table when its larger number matches the table and its smaller number lies strictly between half the address and the address. My slip fits at 500.
+
+$$
+(500,500)+(500,300)=(1000,800)
+\longrightarrow(1000,1800)\longrightarrow(2800,1800)
+$$
+
+$$
+(390,610)+(500,300)=(890,910)
+\longrightarrow(1800,910)\longrightarrow(1800,2710)
+$$
+
+Alice makes the two additions shown on her line. She puts each resulting slip in the holder and I take its mark to release it. I get 00 either way. Now she has stopped on 1800. To help her make another even sum I may send one of two stopped slips, $(3,5)$ or $(5,3)$. She cannot reach the one I keep.
+
+| Where 195 was written | Calls | Marks | Slip left | Send | Next call |
+|---|---|---|---|---|---|
+| Opposite sides | 1800, 2800 | 00 | $(2800,1800)$ | $(3,5)$ | 4608 |
+| Both left | 1800, 2710 | 00 | $(1800,2710)$ | $(5,3)$ | 4518 |
+
+The last two columns give the choices that work. The other choices leave Alice stopped. For opposite sides, sending $(5,3)$ would give $(2805,1803)$. For two left sides, sending $(3,5)$ would give $(1803,2715)$. Both smaller numbers are divisible by three. Even a correct prediction of the sum would leave her unable to say it.
+
+Two zeros leave me unable to choose. Each slip I might send fails on one of the two lines.[^one_more_zero]
+
+<!-- page break -->
+
+One pencil mark would let me choose. When Alice writes 1800 she can mark the side where she wrote it on the receipt I am about to take. On the right I send $(3,5)$. On the left I send $(5,3)$. I need no further news about the earlier work.
+
+We can dispense with the pencil mark. Give Alice the second spare, $(5,3)$, to use on the result of her join with the first. I always send $(3,5)$. If that gives her a moving slip, she makes the addition and keeps the other spare unused. If it gives her the stopped slip $(1803,2715)$, the spare $(5,3)$ is available for a further join.
+
+$$
+(1803,2715)+(5,3)=(1808,2718)
+$$
+
+She can now say 4526. Either way I can take a third zero from the holder. Each release returns to Alice the very slip she needs if she is to go on.
+
+There was a temptation to save a trip by joining my two slips before sending them.
+
+$$
+(3,5)+(5,3)=(8,8).
+$$
+
+That makes a table at 8. The larger entries of Alice's waiting slips are 2800 and 2710. Neither fits.
+
+Look at what has become of the information I needed to send the right help. When Alice says 4608 she still has my second spare. When she says 4526 that spare has gone into the sum. I have let the fit of the slips make a distinction I would have needed her to report. Three zeros reach me in either case.
+
+There is a limit to what my third zero can tell me. Give Alice the visitor earlier and she can reach the very same $(1000,800)$ without ever making the table at 500. The visitor can join $(305,195)$ to give $(805,495)$, stopped on 495. Joining $(195,305)$ completes the work. Now let her start with $(1000,800)$ already on her desk. She could send me all three zeros without anyone saying 195.
+
+I know what I had to give Alice to make a third addition possible. If I want to use it as evidence of two earlier additions, I have another question to ask about what she could have had on her desk.
+
+[The two hands](https://github.com/Protonk/swirl/blob/main/notes/two-hands/live.md) and [the choice of spares](https://github.com/Protonk/swirl/blob/main/notes/return-post/README.md) give the replays.
 
 <!-- comparisons -->
 
@@ -128,3 +187,5 @@ The [working note](https://github.com/Protonk/swirl/blob/main/notes/two-hands/li
 [^spare]: Keeping (12,6) in reserve changes both calls for each arrival but preserves both marks. The marks cannot inventory the spare. [Conditions §5](https://github.com/Protonk/swirl/blob/main/papers/the-conditions-of-a-calculation/the-conditions-of-a-calculation.md#moving-the-spare) · [Fifty-Five §1](https://github.com/Protonk/swirl/blob/main/papers/can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md#the-first-visitor) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L88) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Listening.lean#L49)
 
 [^exact_echo]: No test of the three numbers can tell whether a second slip paid for the second 158. [Conditions §2](https://github.com/Protonk/swirl/blob/main/papers/the-conditions-of-a-calculation/the-conditions-of-a-calculation.md#the-second-yes) · [Fifty-Five §3](https://github.com/Protonk/swirl/blob/main/papers/can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md#two-tables-need-two-supplies) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L100) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Third.lean#L104)
+
+[^one_more_zero]: No choice based on the two marks buys the third zero in both cases. The side of 1800 suffices. Leaving the second spare within reach also suffices. [Conditions §6](https://github.com/Protonk/swirl/blob/main/papers/the-conditions-of-a-calculation/the-conditions-of-a-calculation.md#in-alices-hand) · [Fifty-Five §5](https://github.com/Protonk/swirl/blob/main/papers/can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md#what-it-costs-to-come-back) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L204) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/MoreZero.lean#L69)

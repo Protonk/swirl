@@ -37,6 +37,10 @@ ROUTES = {
     "hidden_use": ("grouping", "fourth_call", "Spend.use_path Spend.bypass_path Spend.no_use_decoder"),
     "double_delivery": ("written_side", "exact_echo", "Spend.legal_once Spend.six_counts"),
     "fit": ("first_choice", "spare", "Spend.fits_iff Spend.use_path"),
+    "in_hand": ("one_more_zero", "double_delivery", "InHand.in_hand InHand.stopped_join InHand.same_calls"),
+    "return_post": ("in_hand", "one_more_zero", "Before.two_ways ReturnPost.precursor_join ReturnPost.closed_join ReturnPost.table_iff"),
+    "supplied": ("in_hand", "one_more_zero", "Before.two_earlier Before.two_originals ReturnPost.word_budget Before.imported"),
+    "one_more_zero": ("in_hand", "return_post", "MoreZero.no_reader MoreZero.joins MoreZero.rows MoreZero.by_side MoreZero.extra_reach MoreZero.joined_too_soon"),
 }
 
 
@@ -51,7 +55,7 @@ def section_map(books):
             ids = re.findall(r"\[\^(\w+)\]", section)
             if len(ids) != 1 or ids[0] in places:
                 raise ValueError(f"Need one distinct comparison in {source} / {title}")
-            anchor = title.lower().replace(" ", "-").replace(",", "")
+            anchor = title.lower().replace(" ", "-").replace(",", "").replace("'", "")
             if not re.fullmatch("[a-z0-9-]+", anchor):
                 raise ValueError(f"Check the GitHub anchor for {title}")
             places[ids[0]] = (f"{label} §{i}", title, f"papers/{source}/{source}.md#{anchor}")
@@ -81,9 +85,14 @@ def synchronize(write=False):
     originals = {k: p.read_text(encoding="utf-8") for k, p in paths.items()}
     books = {k: s.partition(MARKER)[0].rstrip() for k, s in originals.items()}
     places = section_map(books)
-    sentences = rocq.notes(rocq.SOURCE.read_text(encoding="utf-8"))
+    text = rocq.SOURCE.read_text(encoding="utf-8")
+    sentences = rocq.notes(text)
     if set(sentences) != set(places):
         raise ValueError("Rocq and the papers disagree about which comparisons exist")
+    # A refresh takes its numbers from the compiled proposition. The offline
+    # check compares the same rows against the written proposition.
+    values = rocq.check() if write else rocq.rows(text)
+    books["Third Zero"] = printed.comparison_table(books["Third Zero"], values)
 
     def link(k):
         label, _, path = places[k]
@@ -114,7 +123,15 @@ def synchronize(write=False):
             guide.append(f"| [{title}](../{path}) | {lean} | {sentence} [Rocq](../{proof}) · {across} |")
             notes[key].append(f"[^{name}]: {sentence} {across} · [Rocq]({WEB}{proof}) · [Lean]({WEB}{proofs[0][1]})")
         guide.append("")
-    guide.extend(["## What was checked", "",
+    proof = locate("formal/Connections.v", r"Theorem one_more_zero\b")
+    guide.extend(["## How the footnotes make a table", "",
+                  "The two rows in " + link("one_more_zero") + " come from the proved equality in "
+                  f"[one_more_zero](../{proof}). Follow the proof backwards. Each row below names a comparison and the earlier results it uses.", ""])
+    for key, inputs in reversed(list(rocq.USES.items())):
+        guide.append("* " + link(key) + " uses " + " and ".join(link(k) for k in inputs) + ".")
+    guide.extend(["", "Lean reads the two printed rows back as claims about the moves Alice can make. "
+                  "It checks the available joins, both failed choices, the need for a distinction and the effect of putting a second spare within reach.", "",
+                  "## What was checked", "",
                   "Lean checks the named results and calculations taken from the printed tables and displays. "
                   "Rocq checks the comparisons on the specified inputs. A comparison about two lists of numbers "
                   "does not grant a listener access to those lists. Read the corresponding Lean histories for the operations "
@@ -155,4 +172,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="refresh the notes and proof guide")
     args = parser.parse_args()
-    check_proofs(synchronize(args.write))
+    goals = synchronize(args.write)
+    printed.check(ROOT, goals)
+    if not args.write:
+        rocq.check()

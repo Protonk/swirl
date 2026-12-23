@@ -138,3 +138,98 @@ Proof. split.
     + intro p. rewrite p. f_equal. lia.
   - split; [reflexivity|discriminate].
 Qed.
+
+(* The two left inputs require two original left deliveries. These
+   expressions specify values. Custody is proved in the Lean histories. *)
+Definition first_return (opposite q e : bool) :=
+  snd (if opposite then fst (two_deliveries q e) else snd (two_deliveries false q)).
+Definition next_return (q e : bool) := snd (snd (two_deliveries q e)).
+Definition together opposite q e :=
+  add (write (first_return opposite q e)) (write (next_return q e)).
+
+(** Note: Each returned slip can say 305. Swapping the first right delivery for another left one changes the joined pair from (500,500) to (390,610), regardless of the earlier uses of table 55. *)
+Theorem in_hand : forall o q e,
+  word (first_return o q e) = 305 /\ word (next_return q e) = 305 /\
+  together o q e = if o then (500,500) else (390,610).
+Proof.
+  intros o q e. unfold together, first_return, next_return.
+  rewrite (double_delivery q e), (double_delivery false q).
+  destruct o; repeat split.
+Qed.
+
+Definition visitor : slip := (500,300).
+Definition ready o q e := add (together o q e) visitor.
+
+(** Note: The visitor brings both pairs to a call of 1800. When it meets the right return first, the same (1000,800) is possible without a table at 500. *)
+Theorem return_post : forall o q e,
+  ready o q e = (if o then (1000,800) else (890,910)) /\
+  word (ready o q e) = 1800 /\
+  (add (write (next_return q e)) (add (write (first_return o q e)) visitor)
+   = ready o q e).
+Proof.
+  intros o q e. unfold ready.
+  split. { rewrite (proj2 (proj2 (in_hand o q e))). destruct o; reflexivity. }
+  split. { rewrite (proj2 (proj2 (in_hand o q e))). destruct o; reflexivity. }
+  rewrite (proj1 grouping). unfold together.
+  assert (comm : forall x y, add x y = add y x).
+  { intros [a b] [c d]. unfold add; simpl. now rewrite (Nat.add_comm c a), (Nat.add_comm d b). }
+  now rewrite (comm (write (next_return q e))).
+Qed.
+
+Definition help (onRight : bool) : slip := if onRight then (3,5) else (5,3).
+Definition rests s := write (write s).
+Definition fresh s :=
+  if (fst s =? snd s) || (Nat.min (fst s) (snd s) mod 3 =? 0)
+  then None else Some (word s).
+Definition try_spare s b := fresh (add (rests s) (help b)).
+Definition chosen s := help (right s).
+Definition bits s := map (fun b : bool => if b then 1 else 0) (marks s).
+
+(* A row is absent if a claimed call cannot be made. *)
+Definition row s :=
+  match fresh s, fresh (write s), try_spare s (right s) with
+  | Some a, Some b, Some c =>
+      [a;b] ++ bits s ++ [fst (rests s); snd (rests s); fst (chosen s); snd (chosen s); c]
+  | _, _, _ => []
+  end.
+
+Definition rows q e := [row (ready true q e); row (ready false q e)].
+Definition offered s :=
+  match try_spare s true with
+  | Some n => Some n
+  | None => fresh (add (add (rests s) (help true)) (help false))
+  end.
+
+(** Note: No choice based on the two marks buys the third zero in both cases. The side of 1800 suffices. Leaving the second spare within reach also suffices. *)
+Theorem one_more_zero : forall q e,
+  rows q e = [[1800;2800;0;0;2800;1800;3;5;4608];
+              [1800;2710;0;0;1800;2710;5;3;4518]] /\
+  (~ exists choose : list bool -> bool, forall o,
+      try_spare (ready o q e) (choose (marks (ready o q e))) <> None) /\
+  (forall o, offered (ready o q e) = Some (if o then 4608 else 4526)).
+Proof.
+  intros q e. split.
+  - unfold rows. rewrite (proj1 (return_post true q e)), (proj1 (return_post false q e)).
+    vm_compute. reflexivity.
+  - split.
+    + intros [choose h]. pose proof (h true) as h1. specialize (h false).
+      rewrite (proj1 (return_post true q e)) in h1.
+      rewrite (proj1 (return_post false q e)) in h.
+      change (try_spare (1000,800) (choose [false;false]) <> None) in h1.
+      change (try_spare (890,910) (choose [false;false]) <> None) in h.
+      destruct (choose [false;false]); [apply h|apply h1]; vm_compute; reflexivity.
+    + intros o. rewrite (proj1 (return_post o q e)). destruct o; vm_compute; reflexivity.
+Qed.
+
+(** Note: Supply (1000,800) ready-made. Every test of that slip gives the same answer, even the experiment that goes on to earn the third zero at 4608. *)
+Theorem supplied : forall q e,
+  (forall test : slip -> bool, test (1000,800) = test (ready true q e)) /\
+  row (1000,800) = [1800;2800;0;0;2800;1800;3;5;4608].
+Proof.
+  intros q e. pose proof (proj1 (return_post true q e)) as eq.
+  change (ready true q e = (1000,800)) in eq.
+  split.
+  - intros test. now rewrite eq.
+  - rewrite <- eq. pose proof (proj1 (one_more_zero q e)) as sheet.
+    unfold rows in sheet. now injection sheet.
+Qed.
