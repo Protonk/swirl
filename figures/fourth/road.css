@@ -1,0 +1,70 @@
+h1{margin-top:32px}
+.intro{margin-bottom:20px}
+.choices{display:flex;gap:12px;align-items:center;margin-bottom:16px;font:600 14px var(--sans)}
+select{font:inherit;color:var(--ink);background:var(--light);border:1px solid #c6c8b9;border-radius:6px;padding:10px 8px;max-width:100%}
+.choices button{margin-left:auto}
+.choices button:hover,#start:hover{text-decoration:underline;text-underline-offset:4px}
+.cards{display:flex;gap:14px;margin:24px 0}
+.cards div{flex:1;display:grid;gap:10px;text-align:center;background-color:var(--paper);color:var(--green);padding:22px 0 17px;border-radius:8px;border:1px solid var(--paper);box-shadow:0 3px 8px #0001}
+.cards b{font:46px/1 Georgia,serif}
+.cards span{font:600 12px var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.cards div.absent{background:none;border:1px dashed #84a49b;color:#adc3ba}
+.tokenArea{display:flex;align-items:center;gap:18px;margin-bottom:24px}
+#coin{color:var(--brass);flex-shrink:0}
+#coin.down{color:#c9e2e8}
+#coin.down .sun,#coin:not(.down) .moon{display:none}
+#face{color:var(--brass);margin-bottom:5px}
+#coin.down+div #face{color:#c9e2e8}
+#token{line-height:1.3}
+.runbuttons,.earbuttons{display:flex;gap:10px}
+.runbuttons{margin-top:auto}
+.runbuttons #step{border:1px solid #7f9c91;min-width:113px}
+#step:disabled,#start:disabled{opacity:.6}
+#step:enabled:hover{background:#2b574c}
+#start{align-self:center;color:var(--brass);font-size:13px;margin-top:4px}
+#before,#after{flex:1;display:flex;flex-direction:column}
+#before{padding-top:10px}
+#before h2{font-size:clamp(33px,3.5vw,45px);margin:19px 0 12px}
+#guide{font-size:20px;line-height:1.4}
+.instruction{margin:26px 0;padding:19px 0 0;border-top:1px solid var(--faint)}
+.instruction .small{margin-bottom:8px;color:var(--rust)}
+#accept.risk{background:transparent;border:1.5px solid var(--rust);color:var(--rust)}
+#accept.risk:hover{background:#fceddf}
+.earbuttons{margin-top:auto}
+.earbuttons button{min-height:46px}
+#detour{border:1px solid #a2a995}
+#detour:hover{background:var(--paper)}
+.ticket strong{font:normal 25px Georgia,serif}
+#rules{display:grid;grid-template-columns:1fr 1.27fr;gap:35px;margin:42px 0 26px;border-top:1px solid var(--faint);padding-top:34px}
+#rules h2{font-size:40px;text-wrap:balance}
+#rules p{margin-bottom:14px}
+@media(max-width:920px){
+  #guide{font-size:18px}
+  #token,.instruction{font-size:16px}
+  #coin{width:78px;height:78px}
+  .cards{gap:9px}
+  .cards b{font-size:39px}
+}
+@media(max-width:740px){
+  #rules{grid-template-columns:1fr;gap:18px}
+  .choices{flex-wrap:wrap;gap:6px;font-size:13px}
+  .choices button{padding:4px 0}
+  .choices label{display:none}
+  .cards{margin:18px 0}
+  .cards div{padding:14px 0}
+  .tokenArea{gap:12px;margin-bottom:17px}
+  #coin{width:62px;height:62px}
+  #before h2{font-size:31px;margin:12px 0}
+  .instruction{margin:15px 0}
+  .ticket strong{font-size:21px}
+}
+@media(max-width:390px){
+  select{font-size:12px}
+  .choices select{width:100%}
+  .choices{margin-bottom:5px}
+  .runbuttons button{padding:8px}
+  .runbuttons #step{min-width:92px}
+  .bar h2{font-size:25px}
+  .cards b{font-size:35px}
+  .cards span{font-size:10px}
+}

@@ -1,5 +1,9 @@
 # Let this one go
 
+[Try it](https://protonk.github.io/swirl/fourth/) · [One offline file](../../site/fourth/index.html)
+
+Start with **Pass this offer**. When the cards come back, try **Spend it anyway**. Let Dido move twice. Repeat with the other slip turned over. Both deals are printed for the player. Dido gets only her own marks. Your last three cards and the shortcut that recognizes their return are for playing the example. The traveller's offer comes from the reader below.
+
 [One remembered bit](README.md) let a traveller find the original meeting and stop. To pass it up, give the traveller the very same two tests on each completed move. Change what can be kept.
 
 * Keep the first single mark. If it was **twos**, look for twos, threes, blank in succession. If it was **threes**, look for threes, twos, blank. The first single itself can begin the run.

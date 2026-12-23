@@ -231,6 +231,7 @@ details p{margin:12px 0;max-width:760px}
     <p>Each road begins with (7,6), (8,5) or a reversal. After four moves the left traveller joins (5,5) and moves once. The right joins (11,11). You take over here. Every detour spends a real move. Sending gives up the slip until both are present at the join.</p>
     <p>A traveller who called 33 now has two even entries. One who called 34 has two multiples of three. Each keeps its property as it moves. Two successive calls share a divisor exactly when both entries have it. Even one call without a mark rules out agreement. Dido knows she made a move because she has its result. <a href="https://github.com/Protonk/swirl/blob/main/notes/occasion/README.md">Read the argument ↗</a></p>
   </details>
+  <p style="margin-bottom:32px">Take away the four places on each approach. <a href="https://protonk.github.io/swirl/fourth/">Let this one go →</a></p>
 
   <section id="bench" aria-labelledby="break">
     <div>
@@ -287,16 +288,12 @@ const Slips = (() => {
 if (typeof module !== 'undefined') module.exports = Slips;
 </script>
 <script>
-// Ports name ends of wires. An arrival tries just its own destination.
+// The same covered-hand reader serves both journeys.
 'use strict';
-const Occasion = (() => {
-  const node = typeof module !== 'undefined';
-  const {move, join} = node ? require('../../site/slips.js') : Slips;
-  const layout = node ? require('../../notes/occasion/press.json') :
-    JSON.parse(document.getElementById('wiring').textContent);
+const QuietEar = (() => {
+  const {move} = typeof module !== 'undefined' ? require('../../site/slips.js') : Slips;
   const openings = [[7n,6n],[6n,7n],[8n,5n],[5n,8n]];
   const supply = {spareA:[5n,5n], spareB:[11n,11n]};
-  const ends = ['aOut','bOut'];
   const sum = ([a,b]) => a+b;
   const marks = n => [n%2n===0n,n%3n===0n];
 
@@ -326,6 +323,21 @@ const Occasion = (() => {
       return {readings:receipt,answer};
     };
   }
+
+  return {openings,supply,sum,marks,compare,reader};
+})();
+if (typeof module!=='undefined') module.exports=QuietEar;
+</script>
+<script>
+// Ports name ends of wires. An arrival tries just its own destination.
+'use strict';
+const Occasion = (() => {
+  const node = typeof module !== 'undefined';
+  const {move, join} = node ? require('../../site/slips.js') : Slips;
+  const layout = node ? require('../../notes/occasion/press.json') :
+    JSON.parse(document.getElementById('wiring').textContent);
+  const {openings,supply,sum,marks,compare,reader} = node ? require('./ear.js') : QuietEar;
+  const ends = ['aOut','bOut'];
 
   function press(wires=layout) {
     const supplied=new Set(), seated=new Map(), free=new Map();

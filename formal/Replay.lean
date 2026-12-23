@@ -54,6 +54,10 @@ def trials : IO Unit := do
   paperTrials
   let openings : List Occasion.Opening := [.a,.ar,.b,.br]
   for l in openings do
+    let offers := (List.range 53).map fun n =>
+      let v := Renew.trace l (n+1)
+      (v.offer, decide (v.memory = Renew.Memory.turned))
+    send #[toJson "renew", toJson l.slip, toJson offers]
     for r in openings do
       let road := do
         let x ← Quiet.arm l 5 1

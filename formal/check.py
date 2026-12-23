@@ -33,6 +33,7 @@ def compare(ledger):
     # Import only after regeneration, including through After you.
     from swirl import after_you, dido, freehand, glider, nine, slips, tables
     from notes.occasion import press, tables as occasion_tables
+    from notes.fourth import roam
 
     def paper_trace(seats, queue):
         paper = freehand.Paper(tuple((n, tuple(g) if g else None) for n, g in seats),
@@ -89,6 +90,13 @@ def compare(ledger):
             calls = (sum(away), *nine.listen(delivery, 2))
             answer = dido.returned_reversed(calls, matched=home == away)
             actual = [delivery, calls if len(calls) == 3 else None, answer]
+        elif kind == "renew":
+            opening, expected = args
+            hand = roam.Traveller(tuple(opening))
+            actual = []
+            for _ in range(53):
+                hand, _ = hand.step()
+                actual.append((hand.offered, hand.memory == 'turned'))
         elif kind == "occasion":
             a, b, *expected = args
             left, right = tuple(a), tuple(b)
@@ -134,7 +142,8 @@ def main():
     ledger = lake("--run", "Replay.lean")
     counts = compare(ledger)
     expected = {"move": 256, "cuts": 592, "meet": 9920, "trace": 6, "note": 2464,
-                "paper": 10, "nine": 6, "spare": 14, "carry": 960, "occasion": 16}
+                "paper": 10, "nine": 6, "spare": 14, "carry": 960, "occasion": 16,
+                "renew": 4}
     if counts != expected:
         raise AssertionError(f"Incomplete replay: {counts}, wanted {expected}")
     subprocess.run(["node", str(HERE / "check.cjs")], text=True, input=ledger, check=True)

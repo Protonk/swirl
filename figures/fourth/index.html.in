@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f1e6">
+  <title>Let this one go · Swirl</title>
+  <link rel="stylesheet" href="../occasion/desk.css">
+  <link rel="stylesheet" href="road.css">
+</head>
+<body>
+<header>
+  <a class="home" href="https://protonk.github.io/swirl/">
+    <svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <ellipse cx="16" cy="16" rx="7" ry="14"/>
+      <ellipse cx="16" cy="16" rx="7" ry="14" transform="rotate(60 16 16)"/>
+      <ellipse cx="16" cy="16" rx="7" ry="14" transform="rotate(120 16 16)"/>
+    </svg>Swirl
+  </a>
+  <a href="#rules">The rule</a>
+  <a href="https://github.com/Protonk/swirl/blob/main/notes/fourth/again.md">Notebook ↗</a>
+</header>
+<main>
+  <h1>Let this one <i>go.</i></h1>
+  <p class="intro">You could stop here. Walk on until the same three cards come back. Can you still trust them?</p>
+  <div class="choices">
+    <label for="preset">Deal</label>
+    <select id="preset">
+      <option value="32">Both called 34</option>
+      <option value="22">Both called 34 · turn the other slip over</option>
+      <option value="02">They differed · you called 34</option>
+      <option value="20">They differed · you called 33</option>
+      <option value="10">Both called 33</option>
+    </select>
+    <button id="reset">Start again ↻</button>
+  </div>
+  <div class="panels">
+    <section class="roads" aria-labelledby="traveller">
+      <div class="bar">
+        <h2 id="traveller">Your last three cards</h2>
+      </div>
+      <p class="hint">A sum gets a 2 if it’s even and a 3 if it divides evenly by three. A blank means you moved and got neither mark.</p>
+      <div class="cards" aria-label="Recent receipts" role="group">
+        <div><b></b><span></span></div>
+        <div><b></b><span></span></div>
+        <div><b></b><span></span></div>
+      </div>
+      <div class="tokenArea">
+        <svg viewBox="-58 -58 116 116" width="92" height="92" id="coin" aria-hidden="true" stroke="currentColor" fill="none">
+          <circle r="53" stroke-width="2"/>
+          <circle r="48" stroke-dasharray="1.3 2.47" stroke-width="3"/>
+          <circle r="43" stroke-width=".7"/>
+          <g class="sun">
+            <g id="rays"></g>
+            <circle r="17" stroke-width="1.2"/>
+            <circle r="13" fill="currentColor"/>
+          </g>
+          <g class="moon">
+            <path d="M9 -28A30 30 0 1 0 29 7A26 26 0 0 1 9 -28Z" fill="currentColor"/>
+            <path d="M20-23L22-16 28-14 22-12 20-5 18-12 12-14 18-16Z" fill="currentColor"/>
+          </g>
+        </svg>
+        <div><p class="small" id="face"></p><p id="token"></p></div>
+      </div>
+      <div class="runbuttons">
+        <button id="pass" class="send">Pass this offer</button>
+        <button id="step">One move</button>
+      </div>
+      <button id="start" class="link">Walk from departure</button>
+    </section>
+    <section class="hand" aria-live="polite" aria-atomic="true">
+      <div id="before">
+        <p class="small">The quiet slip &nbsp; (11, 11)</p>
+        <h2 id="status"></h2>
+        <p id="guide"></p>
+        <div class="instruction">
+          <p class="small">Try this</p>
+          <p id="try"></p>
+        </div>
+        <button class="listen" id="accept">Accept &amp; send</button>
+      </div>
+      <div id="after" hidden>
+        <div class="bar"><h2>Dido’s hand</h2><span class="small">Joined slip</span></div>
+        <p class="hint">Dido missed both travellers’ calls. She can test the marks on her own moves.</p>
+        <div class="tickets">
+          <div class="ticket"><span class="small">First</span><strong id="heard1"></strong></div>
+          <div class="ticket"><span class="small">Second</span><strong id="heard2"></strong></div>
+        </div>
+        <div class="response">
+          <h3 id="verdict"></h3>
+          <p id="why"></p>
+        </div>
+        <div class="earbuttons">
+          <button id="listen" class="listen">Take the slip &amp; move</button>
+          <button id="detour">Detour</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section id="rules">
+    <h2>What turns <i>the token?</i></h2>
+    <div>
+      <p>Remember the first single mark. Look for that mark, the other one, then a blank. If threes came first, turn the token over whenever a card bears both marks. Offer only when it’s face up. If twos came first, leave it up.</p>
+      <p>Each move replaces the smaller entry on a slip by the sum. Joining adds left to left and right to right. The other traveller takes the first offer, adds (5,5) and moves once. You decide when to add (11,11). Only the joined slip reaches Dido.</p>
+      <p>“Pass” makes ordinary moves up to the next matching three cards. “One move” lets you see each card. You can also <a href="https://github.com/Protonk/swirl/blob/main/notes/fourth/README.md">try keeping only one bit</a>.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <a href="https://protonk.github.io/swirl/occasion/">← Come as late as you like</a>
+  <a href="https://github.com/Protonk/swirl/blob/main/formal/Swirl/Renew.lean">Lean proof ↗</a>
+</footer>
+<script type="application/json" id="receipts">__RECEIPTS__</script>
+<script src="../../site/slips.js"></script>
+<script src="../occasion/ear.js"></script>
+<script src="walk.js"></script>
+<script src="desk.js"></script>
+</body>
+</html>

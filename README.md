@@ -29,6 +29,8 @@ Now let me start with one more slip, `(1, 1)`. It can't make a single move. I jo
 
 [Come as late as you like.](https://protonk.github.io/swirl/occasion/) Two strangers called 33 or 34. Can Dido tell whether they agreed, even if she missed both calls?
 
+[Let this one go.](https://protonk.github.io/swirl/fourth/) Walk past an offer. Can you trust the same three cards when they come back?
+
 We've been deciding when to put our slips together.
 
 **Can we make the appointment out of arithmetic too?**

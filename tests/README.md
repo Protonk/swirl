@@ -17,6 +17,7 @@ python3 figures/busy/pack.py
 python3 figures/nine/pack.py
 python3 figures/return-road/pack.py
 python3 figures/occasion/pack.py
+python3 figures/fourth/pack.py
 python3 figures/ant-sky/pack.py
 python3 figures/eclipse/pack.py
 python3 figures/wells/pack.py
@@ -78,6 +79,9 @@ Chromium for the offline edition or append `--live` to verify the publication.
 Run `python3 -m unittest tests.test_fourth` for [the missed offer](../notes/fourth/again.md).
 Run `python3 notes/fourth/bound.py` to check all transition tables through
 three states and the four-state witness on the 34 approach.
+Run `node figures/fourth/check.cjs` to compare the shortcut with single
+moves. Use `node figures/fourth/browser.cjs` with Playwright and Chromium
+to play both orientations, or append `--live` for the published copy.
 
 For [the Witch of Agnesi](../notes/return-road/agnesi.md) use
 `python3 -m unittest tests.test_agnesi` and `node figures/return-road/agnesi.cjs`.

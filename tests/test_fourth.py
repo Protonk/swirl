@@ -1,5 +1,7 @@
 """A finished move supplies marks. Waiting supplies none."""
 from itertools import product
+from pathlib import Path
+import runpy
 import unittest
 
 from notes.fourth import offer, roam, bound
@@ -67,6 +69,17 @@ class FirstOffer(unittest.TestCase):
 
 
 class RenewedOffers(unittest.TestCase):
+    def test_portable_copy(self):
+        root = Path(__file__).resolve().parents[1]
+        pack = runpy.run_path(str(root / 'figures/fourth/pack.py'))
+        page = pack['OUTPUT'].read_text(encoding='utf8')
+        self.assertEqual(page, pack['standalone']())
+        for name in ('site/slips.js', 'notes/fourth/receipts.json', 'figures/occasion/ear.js'):
+            self.assertIn((root / name).read_text(encoding='utf8'), page)
+        self.assertNotIn('<script src=', page)
+        self.assertNotIn('rel="stylesheet"', page)
+        self.assertNotIn((root / 'notes/occasion/press.json').read_text(encoding='utf8'), page)
+
     def test_all_approaches(self):
         self.assertEqual(roam.survey(), 6912)
         for opening in press.OPENINGS:

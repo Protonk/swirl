@@ -10,6 +10,7 @@ on:
       - 'figures/nine/**'
       - 'figures/return-road/**'
       - 'figures/occasion/**'
+      - 'figures/fourth/**'
       - 'notes/occasion/**'
       - 'notes/fourth/**'
       - 'tests/test_fourth.py'
@@ -110,6 +111,8 @@ jobs:
           python3 -m unittest -v tests.test_occasion tests.test_occasion_tables
           python3 -m unittest -v tests.test_fourth
           python3 notes/fourth/bound.py
+          node figures/fourth/check.cjs
+          node --check figures/fourth/desk.js
           node figures/occasion/check.cjs
           node --check figures/occasion/desk.js
       - name: Replay the two slips and their saved positions

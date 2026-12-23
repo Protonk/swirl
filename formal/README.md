@@ -118,6 +118,8 @@ the files the games load. Readers can play offline without Lake.
 table addresses, seated guests and ordered departures. Coverage includes
 
 * All 256 ordered pairs with entries 1 through 16 and their mirror joins.
+* All four openings for the traveller passing up meetings. Compare each
+  offer and each face of the token for the first 53 completed moves.
 * Sixteen ordered deals for [Dido](../notes/occasion/README.md). Python
   checks the calls and deliveries for all three installations. The
   browser engine checks the two quiet additions and the listener.
