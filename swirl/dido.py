@@ -50,6 +50,32 @@ def already_joined(odd_in, odd_back):
     return odd_in and odd_back
 
 
+def four_marks(memory, mark, *, ordered=True):
+    """Read one fresh contact from two paid hands.
+
+    The installation supplies two actual moves per hand, with E giving
+    no ones and J giving one or two ones respectively. For ordered
+    delivery the first hand's J sends 1 before 0. The listener retains
+    her own count of receipts, count of ones and the first mark. The returned
+    candidates are pairs of Boolean J verdicts, not message authors.
+    """
+    count, ones, first = memory
+    if (type(mark) is not bool or type(count) is not int or type(ones) is not int
+            or not 0 <= ones <= count < 4
+            or (count == 0 and first is not None)
+            or (count > 0 and (type(first) is not bool or not 0 <= ones - first < count))):
+        raise ValueError("One fresh mark in a four-mark deal is required.")
+    first = mark if count == 0 else first
+    count, ones = count + 1, ones + mark
+    possible = tuple((left, right) for left in (False, True)
+                     for right in (False, True)
+                     if ones <= left + 2 * right <= ones + 4 - count
+                     and not (ordered and first is False and left and right)
+                     and not (ordered and count >= 3 and ones == 0
+                              and (left or right)))
+    return (count, ones, first), possible
+
+
 def quiet_agreement(readings):
     """Each actual move brings (even, multiple of three), even when both fail."""
     if len(readings) > 2:

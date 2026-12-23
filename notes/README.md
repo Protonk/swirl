@@ -19,6 +19,7 @@ Choose something to take away. Each row gives a game and somewhere to look under
 | [Keep an appointment](appointment/README.md) | Can two travellers make an appointment a third can keep? | [Take a covered slip](https://protonk.github.io/swirl/appointment/) · [No starting table](appointment/three.py) · [The three deliveries](appointment/README.md#the-three-deliveries) |
 | [When did Bob have to know?](discovery/README.md) | Can the work demand a distinction and leave the choice of distinction open? | [The Conditions of a Calculation](../papers/the-conditions-of-a-calculation/the-conditions-of-a-calculation.md) · [The two placements](discovery/check.py) · [Proofs](../formal/Swirl/Discovery.lean) |
 | [Two hands](two-hands/README.md) | Can I tell what happened in both hands without knowing who sent each reply? | [Four marks](two-hands/four.py) · [The shared reserves](two-hands/marks.py) · [Keep the earlier word](two-hands/earlier.md) |
+| [The receipt that holds the hand](two-hands/live.md) | What gives Dido the right to act on the third zero? | [Spend the receipt](two-hands/live.py) · [Delay it or repeat it](../tests/test_two_hands_live.py) |
 | [Ask me tomorrow](TOMORROW.md) | Take the tables away. Can word 21 tell you whether there was a table at 20? | [Make a working table from twelve identical slips](TOMORROW.md#twelve-identical-slips) |
 
 ## The drawings

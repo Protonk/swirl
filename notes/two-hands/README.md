@@ -86,4 +86,4 @@ python3 notes/two-hands/marks.py
 python3 notes/two-hands/four.py
 ~~~
 
-**Next question.** What could the first hand do with its first reply that makes it impossible for the second to arrive ahead of it? Try to give the receiver the right to act on the third zero. Let the sender repeat a report. Which object can be copied, which is spent, and what can the receiver still do?
+**What could the first hand do with its first reply that makes it impossible for the second to arrive ahead of it?** In [the receipt that holds the hand](live.md), the next addition requires the actual slip lodged with the unread mark. Try to give the receiver the right to act on the third zero. Let the sender repeat a report. Which object can be copied, which is spent, and what can the receiver still do?
