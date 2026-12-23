@@ -265,24 +265,43 @@ theorem count_bounds {leftJ rightJ : Bool} {state : World} {tape : List Bool}
   simp only [bz, Nat.add_zero] at hl cl
   omega
 
-/-- Three fresh zeros require a first receipt from each hand. Either
-    J begins with one, so no fourth arrival is needed for the verdict. -/
-theorem zero_count {leftJ rightJ : Bool} {state : World} {tape : List Bool}
-    (h : Runs (opening leftJ rightJ) state tape)
+/-- Three fresh zeros require a first receipt from each hand, for
+    any two routes. Their second marks and choice of tags are irrelevant. -/
+theorem zero_firsts (l r : Route) {state : World} {tape : List Bool}
+    (h : Runs (start l r) state tape)
     (h3 : 3 ≤ tape.length) (hz : ones tape = 0) :
-    leftJ = false ∧ rightJ = false := by
-  have ha := account (paidRoute false leftJ) (paidRoute true rightJ) h
+    l.first = false ∧ r.first = false := by
+  have ha := account l r h
   have hlen := ha.length_eq
   have hones := ha.ones_eq
   have ul := used_le_two state.1
   have ur := used_le_two state.2
-  have hl := first_used (paidRoute false leftJ) state.1 (by omega)
-  have hr := first_used (paidRoute true rightJ) state.2 (by omega)
-  change bit leftJ ≤ (paidRoute false leftJ).usedOnes state.1 at hl
-  change bit rightJ ≤ (paidRoute true rightJ).usedOnes state.2 at hr
-  have bl : bit leftJ = 0 := by omega
-  have br : bit rightJ = 0 := by omega
-  cases leftJ <;> cases rightJ <;> simp_all [bit] <;> omega
+  have hl := first_used l state.1 (by omega)
+  have hr := first_used r state.2 (by omega)
+  have bl : bit l.first = 0 := by omega
+  have br : bit r.first = 0 := by omega
+  exact ⟨by simpa [bit] using bl, by simpa [bit] using br⟩
+
+/-- Either actual tag can be allocated to each hand, even twice the
+    same one. Both J routes begin with one. This strengthens only the
+    all-zero verdict; the weighted count reader still uses fixed tags. -/
+theorem zero_count_any_tags {leftTag rightTag leftJ rightJ : Bool}
+    {state : World} {tape : List Bool}
+    (h : Runs (start (paidRoute leftTag leftJ) (paidRoute rightTag rightJ)) state tape)
+    (h3 : 3 ≤ tape.length) (hz : ones tape = 0) :
+    leftJ = false ∧ rightJ = false :=
+  zero_firsts _ _ h h3 hz
+
+theorem three_zeros_any_tags {leftTag rightTag leftJ rightJ : Bool} {state : World}
+    (h : Runs (start (paidRoute leftTag leftJ) (paidRoute rightTag rightJ))
+      state [false,false,false]) : leftJ = false ∧ rightJ = false :=
+  zero_count_any_tags h (by decide) (by decide)
+
+theorem zero_count {leftJ rightJ : Bool} {state : World} {tape : List Bool}
+    (h : Runs (opening leftJ rightJ) state tape)
+    (h3 : 3 ≤ tape.length) (hz : ones tape = 0) :
+    leftJ = false ∧ rightJ = false :=
+  zero_count_any_tags h h3 hz
 
 theorem three_zeros {leftJ rightJ : Bool} {state : World}
     (h : Runs (opening leftJ rightJ) state [false,false,false]) :
@@ -410,27 +429,54 @@ theorem complete_reader {leftJ rightJ l r : Bool} {state : World} {tape : List B
       subst r
       exact reader_sound h
 
-/-- A real early cut: the left EE hand has spent both receipts, the
-    right has spent its first and can still perform its second move. -/
+/-- A real early cut for every independent tag allocation. The left E
+    hand has spent both receipts and the right has spent its first. -/
+theorem early_example_any_tags (leftTag rightTag : Bool) :
+    Runs (start (paidRoute leftTag false) (paidRoute rightTag false))
+      (.finished (finalSlip leftTag false), .readySecond (middle rightTag false))
+      [false,false,false] := by
+  let initial := start (paidRoute leftTag false) (paidRoute rightTag false)
+  have hl1 := (paidRoute leftTag false).first_ok
+  have hl2 := (paidRoute leftTag false).second_ok
+  have hr1 := (paidRoute rightTag false).first_ok
+  simp [paidRoute] at hl1 hl2 hr1
+  have h1 : Runs initial
+      (.firstPending false (middle leftTag false), .readyFirst (paid rightTag false)) [] :=
+    .next .initial (.left (.produce (by simp [Hand.produce, paidRoute, hl1])))
+  have h2 : Runs initial
+      (.readySecond (middle leftTag false), .readyFirst (paid rightTag false)) [false] :=
+    .next h1 (.left (.useReceipt rfl))
+  have h3 : Runs initial
+      (.secondPending false (finalSlip leftTag false), .readyFirst (paid rightTag false)) [false] :=
+    .next h2 (.left (.produce (by simp [Hand.produce, hl2])))
+  have h4 : Runs initial
+      (.finished (finalSlip leftTag false), .readyFirst (paid rightTag false)) [false,false] :=
+    .next h3 (.left (.useReceipt rfl))
+  have h5 : Runs initial
+      (.finished (finalSlip leftTag false), .firstPending false (middle rightTag false))
+      [false,false] :=
+    .next h4 (.right (.produce (by simp [Hand.produce, hr1])))
+  exact .next h5 (.right (.useReceipt rfl))
+
 theorem early_example :
     Runs (opening false false) (.finished (330,206), .readySecond (158,82))
-      [false,false,false] := by
-  have h1 : Runs (opening false false)
-      (.firstPending false (124,206), .readyFirst (76,82)) [] :=
-    .next .initial (.left (.produce (by decide)))
-  have h2 : Runs (opening false false)
-      (.readySecond (124,206), .readyFirst (76,82)) [false] :=
-    .next h1 (.left (.useReceipt (by decide)))
-  have h3 : Runs (opening false false)
-      (.secondPending false (330,206), .readyFirst (76,82)) [false] :=
-    .next h2 (.left (.produce (by decide)))
-  have h4 : Runs (opening false false)
-      (.finished (330,206), .readyFirst (76,82)) [false,false] :=
-    .next h3 (.left (.useReceipt (by decide)))
-  have h5 : Runs (opening false false)
-      (.finished (330,206), .firstPending false (158,82)) [false,false] :=
-    .next h4 (.right (.produce (by decide)))
-  exact .next h5 (.right (.useReceipt (by decide)))
+      [false,false,false] :=
+  early_example_any_tags false true
+
+/-- The remaining move and contact may be taken, producing 0000 for
+    any tag allocation. This is a possible continuation, not a deadline. -/
+theorem ee_four_any_tags (leftTag rightTag : Bool) :
+    Runs (start (paidRoute leftTag false) (paidRoute rightTag false))
+      (.finished (finalSlip leftTag false), .finished (finalSlip rightTag false))
+      [false,false,false,false] := by
+  have hr := (paidRoute rightTag false).second_ok
+  simp [paidRoute] at hr
+  have h : Runs (start (paidRoute leftTag false) (paidRoute rightTag false))
+      (.finished (finalSlip leftTag false), .secondPending false (finalSlip rightTag false))
+      [false,false,false] :=
+    .next (early_example_any_tags leftTag rightTag)
+      (.right (.produce (by simp [Hand.produce, hr])))
+  exact .next h (.right (.useReceipt rfl))
 
 /-- The custody and use rules for a single actual occurrence. -/
 theorem first_receipt_retains (b : Bool) (s : Slip) :
@@ -446,6 +492,31 @@ def Hand.furtherWork : Hand → Option Hand
   | _ => none
 
 example : (Hand.finished (158,240)).furtherWork = some (.finished (398,240)) := by decide
+
+def returnedHold (which : Bool) : Slip :=
+  if which then (398,240) else (330,536)
+
+/-- After the two paid E receipts one more legal move reaches a held
+    operand, where further ordinary work stops. No arrival is forced. -/
+theorem returned_E_hold (which : Bool) :
+    (Hand.finished (finalSlip which false)).furtherWork =
+        some (.finished (returnedHold which)) ∧
+    held (returnedHold which) ∧
+    (Hand.finished (returnedHold which)).furtherWork = none := by
+  cases which <;>
+    simp [returnedHold, finalSlip, Hand.furtherWork, ordinary, move, mark, held, Live]
+
+/-- Both returned operands are held, so their unrestricted join is
+    permitted. Its output is held exactly when the tags agreed. Each
+    allocation already admits both 000 and 0000 by the preceding replays. -/
+theorem held_join_iff (leftTag rightTag : Bool) :
+    held (join (returnedHold leftTag) (returnedHold rightTag)) ↔ leftTag = rightTag := by
+  cases leftTag <;> cases rightTag <;> simp [returnedHold, held, Live, join]
+
+theorem held_join_values :
+    join (returnedHold false) (returnedHold false) = (660,1072) ∧
+    join (returnedHold true) (returnedHold true) = (796,480) ∧
+    join (returnedHold false) (returnedHold true) = (728,776) := by decide
 
 /-- Control: remove custody, keeping the slips, actual ordinary moves,
     two commissioned places and one-use pending occurrences. Now either
@@ -495,6 +566,81 @@ def serialWords (leftJ rightJ : Bool) : Option (List Bool) := do
   let (l,_) ← commissioned (.readyFirst (paid false leftJ))
   let (r,_) ← commissioned (.readyFirst (paid true rightJ))
   return l ++ r
+
+/-- Control: start with the three original held operands, and permit
+    joining them between commissioned moves. Left J spends its tag,
+    moves and spends the first receipt, then joins P to the returned
+    held slip. Both marks are zero and all three operands were used.
+    Right E has its usual 00. This is outside the paid-route premise. -/
+theorem reordered_J :
+    held (tag false) ∧ held (arrival true) ∧ held (34,21) ∧
+    join (tag false) (arrival true) = (111,95) ∧
+    ordinary (111,95) = some (false,(111,206)) ∧
+    (Hand.readyFirst (111,95)).produce = some (.firstPending false (111,206)) ∧
+    (Hand.firstPending false (111,206)).useReceipt = some (false,.readySecond (111,206)) ∧
+    held (111,206) ∧
+    join (111,206) (34,21) = (145,227) ∧
+    ordinary (145,227) = some (false,(372,227)) ∧
+    (Hand.readySecond (145,227)).produce = some (.secondPending false (372,227)) ∧
+    (Hand.secondPending false (372,227)).useReceipt = some (false,.finished (372,227)) ∧
+    commissioned (.readyFirst (paid true false)) = some ([false,false],.finished (158,240)) := by
+  simp [tag, arrival, held, Live, join, ordinary, move, mark,
+    Hand.produce, Hand.useReceipt, commissioned, paid, taggedPayment]
+
+/-- Before any move, the first operand of a move on three single-use
+    pieces must be the sum of a nonempty subset of them. The list even
+    includes sums for which a held join would be illegal. -/
+def initialSums (extra : Slip) (j : Bool) : List Slip :=
+  let p : Slip := (34,21)
+  let a := arrival j
+  [p, extra, a, join p extra, join p a, join extra a, join (join p extra) a]
+
+/-- Using (12,6) in each hand, every possible first move (allowing
+    any preceding held joins of the three original occurrences) has
+    mark E=0 or J=1. The second mark is not specified. -/
+theorem small_tag_first_mark (j : Bool) {s t : Slip} {b : Bool}
+    (hs : s ∈ initialSums (12,6) j) (hm : ordinary s = some (b,t)) :
+    b = j := by
+  cases j <;>
+    simp only [initialSums, List.mem_cons, List.not_mem_nil, or_false] at hs <;>
+    rcases hs with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    simp_all [ordinary, move, mark, join, arrival]
+
+/-- Safety with local joins interposed. The investigator decomposes
+    fresh accepted marks into the two ordered local prefixes, each of
+    length at most two. A nonempty prefix must begin with the mark of
+    its actual first move, whose operand came from the opening stock.
+    The observer needs only the aggregate three zeros. -/
+theorem small_tags_three_zeros {leftJ rightJ : Bool} {l r : List Bool}
+    (hl : l.length ≤ 2) (hr : r.length ≤ 2)
+    (h3 : 3 ≤ l.length + r.length) (hz : ones l + ones r = 0)
+    (hfirstL : ∀ b, l.head? = some b →
+      ∃ s t, s ∈ initialSums (12,6) leftJ ∧ ordinary s = some (b,t))
+    (hfirstR : ∀ b, r.head? = some b →
+      ∃ s t, s ∈ initialSums (12,6) rightJ ∧ ordinary s = some (b,t)) :
+    leftJ = false ∧ rightJ = false := by
+  cases l with
+  | nil => simp at hl hr h3; omega
+  | cons a l =>
+    cases r with
+    | nil => simp at hl hr h3; omega
+    | cons b r =>
+      obtain ⟨s,t,hs,hm⟩ := hfirstL a rfl
+      obtain ⟨u,v,hu,hn⟩ := hfirstR b rfl
+      have ha := small_tag_first_mark leftJ hs hm
+      have hb := small_tag_first_mark rightJ hu hn
+      simp only [ones] at hz
+      have hza : bit a = 0 := by omega
+      have hzb : bit b = 0 := by omega
+      rw [← ha, ← hb]
+      exact ⟨by simpa [bit] using hza, by simpa [bit] using hzb⟩
+
+/-- This repair of the zero verdict does not reinstate the asymmetric
+    count code. Either J hand can spend P first and send 11 with its
+    (12,6) tag still unused. -/
+theorem small_tag_unspent_J :
+    ordinary (join (34,21) (arrival true)) = some (true,(195,110)) ∧
+    ordinary (195,110) = some (true,(195,305)) := by decide
 
 /-- Copying the first one from the genuine JE replay gives a four-mark
     prefix accepted as EJ, while a genuine zero remains undelivered.

@@ -31,6 +31,10 @@ class Hand:
 
 
 def prepare(origin, tag):
+    """Dealer pays tag with P, then joins arrival before the first move.
+
+    This is an installed precedence, not an outcome of free local joins.
+    """
     arrival = ARRIVALS[origin]
     assert held(P) and held(tag) and held(arrival)
     payment = slips.join(P, tag)
@@ -39,8 +43,11 @@ def prepare(origin, tag):
 
 
 def produce(hand, *, interlocked=True):
-    """A real move leaves its successor in the same hand and a receipt
-    waiting for contact. The hand owns two commissioned receipt places.
+    """An actual move lodges the successor with its waiting receipt.
+
+    By default the hand has no free slip until contact returns it.
+    The hand owns two commissioned receipt places. In the unlocked
+    control the successor stays free and only the mark waits.
     """
     if not hand.remaining or hand.slip is None or held(hand.slip):
         return None

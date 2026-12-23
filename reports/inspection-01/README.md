@@ -41,3 +41,15 @@ Reed (`/root/reed`) and independent examiner Aster (`/root/board_aster`) each be
 The examiner began with the anonymous written orders. Reed's first instruction for a further join is preserved in turn 10. Only then did Aster see the route, identity, marks, station record and inspection exercise. The assignment carries no command and expires at the close of this inspection.
 
 Reed withdrew a prediction at the board. The factory's last-key rule and the assigned reading's sum over ordered factors ask different questions. Turns 21–24 keep the calculation that exposed the error, the two answers and a fresh test.
+
+## Command's disposition
+
+**Keep the paid reader. Withdraw the verdict for loose supplies.** The payer can put the reserve and tag together in a separate place, then pass the held result to the arrival. That local arrangement supplies the pairing. Starting with three loose slips gives the players a choice the proof had already settled. Starting the marks after the last join cannot undo an intervening addition.
+
+Sol kept the paid proof and [separated its premises](../../formal/Swirl/Receipt.lean). With one-use contacts in local order, the prefix `000` forces both first marks to be zero. The preparation tells us what a first zero means. Luna checked what survives if we withdraw that preparation. On the original stock with free first joins, **after `000`** the right hand must have received E. The left can have received either arrival.
+
+During review a relief draft said 372 would change the count. We withdrew that sentence after checking the actual parity and the returned slip. The ordinary move writes **372**, even, and returns $(372,227)$, free to move again. Only in the separate trial that leaves 206 unmarked does the second report on that side come from **599**, odd. The [regression tests](../../tests/test_two_hands_live.py) exercise both sequences.
+
+**If all we want to recognize is two E arrivals**, give each hand $(12,6)$ and leave the first pair free. The [six local trials](../../notes/two-hands/live.md#change-one-slip-and-leave-the-choice-open) give E two zeros and J two ones. No sender order is needed for this verdict. The price is losing the distinction between EJ and JE. A tag may remain untouched.
+
+**If the job is to prevent the fourth addition**, withhold that promise. At the same third contact the fourth sum can already have been written. **If the job is to predict whether the returned slips will join to a hold**, even four zero marks leave that open when the dealer can repeat a tag. These tests keep the authority to report an arrival separate from the opportunity to change what happens next.

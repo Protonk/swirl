@@ -57,7 +57,9 @@ def four_marks(memory, mark, *, ordered=True):
     no ones and J giving one or two ones respectively. For ordered
     delivery the first hand's J sends 1 before 0. The listener retains
     her own count of receipts, count of ones and the first mark. The returned
-    candidates are pairs of Boolean J verdicts, not message authors.
+    candidates are pairs of Boolean J verdicts. The rule assumes the
+    paid opening and fresh contacts. It cannot certify those conditions
+    from its own memory (e.g. 0001 and 0010 finish in the same state).
     """
     count, ones, first = memory
     if (type(mark) is not bool or type(count) is not int or type(ones) is not int

@@ -117,8 +117,13 @@ that give the same next call. Keeping the reading until that call
 identifies the offer. [Moving a reserve](../notes/discovery/README.md)
 lets the same arithmetic stock be delivered without the initial reading.
 
-[Receipt](Swirl/Receipt.lean) checks a local way to earn the right to
-act on the third zero from [two hands](../notes/two-hands/README.md).
+[Receipt](Swirl/Receipt.lean) checks when Dido can identify both arrivals
+on the prefix `000` from [two hands](../notes/two-hands/README.md).
+The payer joins the reserve to the tag on its own, then joins that
+held payment to the arrival. `legal_payment` checks those joins.
+`Runs` starts with the paid hands. The choice of the first pair has
+already been made. An ordinary move marks the parity of the number
+written by that move.
 A pending first receipt holds the actual successor slip. Spending the
 receipt sends its bit and releases that slip for the second move. The
 second receipt is also consumed once. For every finite interleaving of
@@ -127,8 +132,11 @@ ones in their respective accepted prefixes. The concrete preparations
 with held tags (60,6) and (12,6) make two legal moves per hand. The
 reader retains its own count, number of ones, and first mark.
 `reader_sound` proves that no successful prefix eliminates the true
-assignment. Three fresh zeros establish EE, and four fresh marks
-determine both verdicts without a separate completion message.
+assignment. If the first three marks are zero, `zero_firsts` proves
+that each hand's first mark was zero. Either tag on either hand then
+establishes EE by `zero_count_any_tags`. In the original allocation
+four fresh marks determine both verdicts without a separate completion
+message. Counting three zeros anywhere would already fail on `1000`.
 
 The installation supplies the fixed tag allocation, exclusive custody
 of each successor, and a contact that spends its actual receipt once.
@@ -138,6 +146,16 @@ resulting slips are retained for further work outside the two-receipt
 commission. In the control without custody, JE legally supplies 0001.
 An unauthorized copy of a genuine first one can also counterfeit the
 four-mark verdict of EJ before all its genuine marks have arrived.
+The [inspection](../reports/inspection-01/README.md) changes the
+preparation alone. With free choice of which held pair joins first,
+JE can deliver `0000` with all stock spent and custody intact.
+`reordered_J` checks that route. With two copies of the tag (12,6),
+`small_tags_three_zeros` proves the early verdict assuming two ordered
+local prefixes of at most two marks each and first moves on sums of the
+opening stock. The [Python test](../tests/test_two_hands_live.py)
+also checks both moves under every first pairing. In that finite
+experiment each hand's two marks agree, so even delivery out of order
+preserves the zero verdict. The two mixed deals can now look alike.
 
 ## From a definition to a playable move
 
