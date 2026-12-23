@@ -14,6 +14,8 @@ on:
       - 'figures/appointment/**'
       - 'notes/appointment/**'
       - 'tests/test_appointment_hand.py'
+      - 'notes/discovery/**'
+      - 'tests/test_discovery.py'
       - 'notes/occasion/**'
       - 'notes/fourth/**'
       - 'tests/test_fourth.py'
@@ -113,7 +115,7 @@ jobs:
         run: |
           python3 -m unittest -v tests.test_occasion tests.test_occasion_tables
           python3 -m unittest -v tests.test_fourth
-          python3 -m unittest -v tests.test_appointment_hand
+          python3 -m unittest -v tests.test_appointment_hand tests.test_discovery
           node --check figures/appointment/desk.js
           python3 notes/fourth/bound.py
           node figures/fourth/check.cjs

@@ -65,10 +65,20 @@ def handTrials : IO Unit := do
       slip := next
     send #[toJson "hand", toJson name, describe f, toJson s, Json.arr cards]
 
+def discoveryTrials : IO Unit := do
+  for o in [Discovery.Offer.a, .e, .j] do
+    let s := Discovery.slip o
+    let (t, spare) := Discovery.preparedHigh o
+    let some u := move t | throw (IO.userError "quiet payment")
+    let some answers := Discovery.receipts o | throw (IO.userError "no delivery")
+    send #[toJson "discovery", toJson s, toJson t, toJson spare, toJson u,
+           toJson answers, toJson (o == .j)]
+
 def trials : IO Unit := do
   nineTrials
   paperTrials
   handTrials
+  discoveryTrials
   let openings : List Occasion.Opening := [.a,.ar,.b,.br]
   for l in openings do
     let offers := (List.range 53).map fun n =>

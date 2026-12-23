@@ -85,6 +85,16 @@ for (const line of fs.readFileSync(0,'utf8').trim().split('\n')) {
     const words=y===null?[x]:[x,y,ear.move()];
     assert.deepEqual(words.length===3?words:null,calls);
     assert.equal(Listener.read(words,home[0]===away[0]),answer);
+  } else if (kind==='discovery') {
+    const [offer,ready,spare,returned,answers,joined]=args;
+    const p=[34,21], q=[55,30];
+    const odd=s=>Math.max(...s)%2===1;
+    const first=odd(offer);
+    assert.deepEqual(rules.join(offer,first?p:rules.join(p,q)),ready);
+    assert.deepEqual(first?q:null,spare);
+    assert.deepEqual(rules.move(ready),returned);
+    assert.deepEqual([first,odd(returned)],answers);
+    assert.equal(first && odd(returned),joined);
   } else if (kind==='hand') {
     const [name,,slip,expected]=args;
     const page=fs.readFileSync(__dirname+'/../site/appointment/index.html','utf8');

@@ -37,6 +37,19 @@ def appointment(held, marked):
     return marked, held and marked
 
 
+def already_joined(odd_in, odd_back):
+    """Two delivered parity readings in the higher-entry experiment.
+
+    The hand spends P alone on odd and both reserves on even. The
+    second reading comes from the ordinary move on that delivery.
+    """
+    if type(odd_in) is not bool or type(odd_back) is not bool:
+        raise ValueError("Both readings must have arrived.")
+    if not (odd_in or odd_back):
+        raise ValueError("Two even readings are outside this deal.")
+    return odd_in and odd_back
+
+
 def quiet_agreement(readings):
     """Each actual move brings (even, multiple of three), even when both fail."""
     if len(readings) > 2:

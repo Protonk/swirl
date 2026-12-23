@@ -111,6 +111,12 @@ taking a seat in the second [appointment experiment](../notes/appointment/README
 the calls that pass between future addresses and the test from two
 successive marks after any finite solo delay.
 
+[Discovery](Swirl/Discovery.lean) checks a job with one irrevocable
+attachment. Every successful binary reading distinguishes two offers
+that give the same next call. Keeping the reading until that call
+identifies the offer. [Moving a reserve](../notes/discovery/README.md)
+lets the same arithmetic stock be delivered without the initial reading.
+
 ## From a definition to a playable move
 
 From the repository root run `python3 formal/check.py` with Lake, Node
@@ -128,6 +134,8 @@ table addresses, seated guests and ordered departures. Coverage includes
 * All 256 ordered pairs with entries 1 through 16 and their mirror joins.
 * Three appointment deliveries. Python checks the complete stock and
   the selected slip. Both readers check 24 successive moves per delivery.
+* Three discovery offers. Check the active slip, unspent stock, first
+  move and both parity readings. Python also uses the guest fitting.
 * All four openings for the traveller passing up meetings. Compare each
   offer and each face of the token for the first 53 completed moves.
 * Sixteen ordered deals for [Dido](../notes/occasion/README.md). Python
