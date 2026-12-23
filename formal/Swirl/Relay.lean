@@ -144,4 +144,27 @@ theorem any_length (k : Nat) {a b : Nat} (r : Ready a b) :
     rw [← j] at p
     exact ⟨((3,b-3),(b-3,3))::xs,by simp [len],.more r (Or.inl ⟨x,y⟩) t fit p q h⟩
 
+/-- Prebuilt tables can all wait on the desk. The current guest
+    determines the only usable address. -/
+theorem address {a b : Nat} (r : Ready a b) (k : Nat) :
+    JoinAllowed (a,b) (k,k) ↔ k = b := by
+  constructor
+  · rintro (⟨_,h⟩ | h | h)
+    · exact (h.1.2.2 rfl).elim
+    · exact ((Nat.ne_of_lt r.2.2.1) h.1).elim
+    · have e := ((fits_iff _ _).mp h).2.2.1
+      simpa [Nat.max_eq_right (Nat.le_of_lt r.2.2.1)] using e.symm
+  · rintro rfl
+    exact (again r).1
+
+theorem tables_wait (a b : Nat) : ¬ JoinAllowed (a,a) (b,b) := by
+  simp [JoinAllowed, Fits, held, Live]
+
+theorem walking {s t : Slip} (m : put s = some t) (k : Nat) :
+    ¬ JoinAllowed s (k,k) := by
+  have free : ¬ held s := by
+    intro h
+    simp [put, Receipt.ordinary, h.2] at m
+  simp [JoinAllowed, Fits, free, show ¬ held (k,k) by simp [held, Live]]
+
 end Swirl.Relay

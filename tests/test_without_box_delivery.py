@@ -1,4 +1,5 @@
 from importlib import import_module
+from itertools import permutations
 from unittest import TestCase
 
 replay = import_module("notes.without-box.delivery")
@@ -50,6 +51,19 @@ class ArithmeticDelivery(TestCase):
             replay.serve((36, 56), second)
         with self.assertRaises(ValueError):
             replay.serve((59, 36), first)
+
+    def test_tables_wait_together_without_a_release_signal(self):
+        guest = ("Z", (36, 56))
+        tables = tuple((letter, replay.meet((3, b-3), (b-3, 3)))
+                       for letter, b in zip("ABC", (56, 316, 1784)))
+        for order in permutations(tables):
+            rows = list(replay.runs((guest,) + order))
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0].words, (204, 316, 1152, 1784, 6504, 10072))
+            self.assertEqual(rows[0].stock, (("ABCZ", (6504, 10072)),))
+        row, = replay.runs((guest, tables[0], tables[2]))
+        self.assertEqual(row.words, (204, 316))
+        self.assertCountEqual(row.stock, [tables[2], ("AZ", (204, 316))])
 
     def test_the_next_call_can_have_the_same_parity(self):
         for d in range(3, 31, 3):

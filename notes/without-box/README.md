@@ -85,6 +85,14 @@ $$
 
 The last slip meets the same requirements. For instance $(36,56)$ gives $(204,316)$. A new table at 316 gives $(1152,1784)$. At every stage $(3,b-3)$ and its reverse are a possible pair of real inputs. The theorem provides a list of supplies for any finite number of stages. The list belongs to whoever provisions the experiment. It does not arrive in the travellers' hands by arithmetic.
 
+### Put them all on the desk
+
+We predicted that the travellers could dispense with the instruction to bring one table at a time. We made tables at 56, 316 and 1784 and gave them all to the same guest $(36,56)$. In [all six arrangements](../../tests/test_without_box_delivery.py) only one operation at a time is possible. The calls are 204, 316, 1152, 1784, 6504 and 10072. Remove the table at 316. The table at 1784 stays on the desk while the traveller stops on $(204,316)$.
+
+The reason extends to any finite list of the required tables with distinct addresses. Tables cannot join one another. They cannot join a moving slip. At a stop only a matching address fits this guest. The next required address $a+5b$ exceeds $b$. See `address`, `walking` and `tables_wait` in [the proof](../../formal/Swirl/Relay.lean). This accounts for the order of use, conditional on continuing to take available operations. The supplier has already chosen the addresses and secured the pieces for each table.
+
+## Replay
+
 Run the three replays and tests from the root.
 
 ~~~sh
