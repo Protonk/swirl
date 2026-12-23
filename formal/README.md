@@ -235,6 +235,8 @@ entrance under both rules.
 
 [The second spare](Swirl/Complement.lean) checks four legal purchases of a further zero. Even given the first payment, the three parity marks leave open whether Alice can continue alone. A held visitor of least possible sum can use the stopped successor. Giving the visitor earlier access can change the promised parity.
 
+[The inherited box](Swirl/Inherited.lean) checks every arithmetic path from the two released stocks for an equal pair. Neither stock yields one. If arbitrary finite old traffic can arrive before the first operation, a sound reader of that traffic alone can never announce the meeting. A local contact with the actual successor gives a separate ability. [Run the trials](../notes/without-box/README.md).
+
 [Open reach](Swirl/Reach.lean) removes the restriction on the unused spare. The two stocks have seven legal orders up to two more calls, counted once per choice of occurrences. The last bit now decides whether the working slip and the visitor share a descendant. [The independent replay](../notes/complement/reach.py) keeps its labels out of the marks.
 
 [Repeated visits](Swirl/Recovery.lean) supplies a fresh pair at each stop and leaves unused spares aside. For either starting side, any finite number of pairs of visits can buy four additions per pair at a cost of two or three spares. The proof counts additions and payments separately.
