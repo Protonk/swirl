@@ -7,6 +7,8 @@ from math import cos, gcd, inf, isqrt, radians, sin
 from statistics import pvariance
 from typing import NamedTuple, Optional, Tuple
 
+from . import slips
+
 
 def _receipt(card):
     if len(card) != 2 or any(type(bit) is not bool for bit in card):
@@ -104,6 +106,45 @@ def late_agreement(bits):
     if 1 in bits:
         return False
     return True if len(bits) == 2 else None
+
+
+class Grip:
+    """One fitting at the exit of a move. No history or caller labels.
+
+    The two settings are first occupied in arrival order. On the second
+    move, replace the first mark by its reflection. Keep or discard the
+    centre as agreed before receiving either mark.
+    """
+
+    def __init__(self, *, keep):
+        self.keep = keep
+        self.phase = "empty"
+        self.mark = self.pin = None
+
+    def move(self, paper):
+        """A real addition presents its word and successor together.
+
+        The worker supplies the addition. The fitting uses only image,
+        touches and (if fitted) beside. Return one owner and one slip.
+        """
+        if len(paper) != 2 or any(type(n) is not int or n <= 0 for n in paper):
+            raise ValueError("A slip needs two positive integers.")
+        after = slips.move(paper)
+        if after is None:
+            return None
+        word = sum(paper)
+        if self.phase == "empty":
+            self.phase, self.mark = "one", word
+        elif self.phase == "one":
+            self.mark = slips.image(self.mark, word)
+            self.pin = word if self.keep else None
+            self.phase = "set"
+        elif self.phase == "set" and slips.touches(self.mark, word):
+            if self.pin is None or slips.beside(self.pin, word, after):
+                self.phase = "spent"
+                self.mark = self.pin = None
+                return "receiver", after
+        return "worker", after
 
 
 def returned_reversed(words, *, matched):

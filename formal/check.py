@@ -87,6 +87,13 @@ def compare(ledger):
         elif kind == "move":
             pair, *expected = args
             actual = [after_you.move(pair), after_you.join(pair, pair[::-1])]
+        elif kind == "grip":
+            keep, inputs, expected = args
+            fitting = dido.Grip(keep=keep)
+            actual = []
+            for paper in inputs:
+                delivery = fitting.move(tuple(paper))
+                actual.append(((fitting.phase, fitting.mark, fitting.pin), delivery))
         elif kind == "carry":
             home, away, crossed, *expected = args
             sent = slips.move(away)
@@ -183,7 +190,8 @@ def main():
     counts = compare(ledger)
     expected = {"move": 256, "cuts": 592, "meet": 9920, "trace": 6, "note": 2464,
                 "paper": 10, "nine": 6, "spare": 14, "carry": 960, "occasion": 16,
-                "renew": 4, "hand": 3, "discovery": 3, "receipt": 4, "reader": 30}
+                "renew": 4, "hand": 3, "discovery": 3, "receipt": 4, "reader": 30,
+                "grip": 24}
     if counts != expected:
         raise AssertionError(f"Incomplete replay: {counts}, wanted {expected}")
     subprocess.run(["node", str(HERE / "check.cjs")], text=True, input=ledger, check=True)

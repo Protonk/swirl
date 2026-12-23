@@ -98,7 +98,31 @@ def receiptTrials : IO Unit := do
       let left := deals.filter fun (x,y) => r.possible x y
       send #[toJson "reader", toJson marks, Json.arr #[toJson r.count, toJson r.odd, toJson r.first], toJson left]
 
+-- These are separate offers to the same fitting. Only successful
+-- moves reach it. Check the settings after each offer, including misses.
+def gripState : Grip.State → Json
+  | .empty _ => Json.arr #[toJson "empty", .null, .null]
+  | .one _ x => Json.arr #[toJson "one", toJson x, .null]
+  | .set z pin => Json.arr #[toJson "set", toJson z, toJson pin]
+  | .spent => Json.arr #[toJson "spent", .null, .null]
+
+def gripTrials : IO Unit := do
+  for keep in [false,true] do
+    for first in [(5,8),(8,5),(1,2)] do
+      for second in [(21,13),(13,21),(1,2),(5,8)] do
+        let inputs := [first,(4,4),second,(22,33),(21,34),(34,21),(1,2)]
+        let mut g := Grip.State.empty keep
+        let mut history := #[]
+        for s in inputs do
+          let mut delivery := Json.null
+          if let some (next,who,t) := Grip.step g s then
+            g := next
+            delivery := Json.arr #[toJson (if who == .worker then "worker" else "receiver"), toJson t]
+          history := history.push (Json.arr #[gripState g, delivery])
+        send #[toJson "grip", toJson keep, toJson inputs, Json.arr history]
+
 def trials : IO Unit := do
+  gripTrials
   nineTrials
   paperTrials
   handTrials

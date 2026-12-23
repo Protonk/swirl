@@ -30,6 +30,7 @@ from growth.turn import show_turn
 from growth.vacancies import show_vacancies
 from growth.watch import show_watch
 from growth.winding import show_winding
+from notes.reflection.replay import show_reflection
 from swirl.cards import changes, count_laws, fair_windows, first_total_collision, paired_windows
 from swirl.carries import show_carries
 from swirl.clocks import bent, dial_lap, disk_ratio, independent_counts, payment, rounded_span_law
@@ -123,6 +124,7 @@ if __name__ == "__main__":
     show_meetings()
     print("\nDid we pass nine?")
     show_nine()
+    show_reflection()
     show_tomorrow()
     show_dial()
     show_cards()

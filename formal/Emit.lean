@@ -21,12 +21,16 @@ partial def render (js : Bool) (expr : Expr) : MetaM String := do
   | .const ``Eq _, [_, a, b] => bin (if js then " === " else " == ") a b
   | .const ``HMod.hMod _, [_, _, _, _, a, b] => bin " % " a b
   | .const ``HAdd.hAdd _, [_, _, _, _, a, b] => bin " + " a b
-  | .const ``HSub.hSub _, [_, _, _, _, a, b] =>
-    if js then return s!"sub({← sub a}, {← sub b})"
-    else return s!"max(0, {← bin " - " a b})"
+  | .const ``HSub.hSub _, [ty, _, _, _, a, b] =>
+    if ty.isConstOf ``Int then bin " - " a b
+    else if ty.isConstOf ``Nat then
+      if js then return s!"sub({← sub a}, {← sub b})"
+      else return s!"max(0, {← bin " - " a b})"
+    else throwError "Unsupported subtraction on {ty}"
   | .const ``OfNat.ofNat _, [_, .lit (.natVal n), _] =>
     if n == 0 || n == 6 then return toString n else throwError "Unknown literal {n}"
   | .const ``And _, [a,b] => bin (if js then " && " else " and ") a b
+  | .const ``Or _, [a,b] => bin (if js then " || " else " or ") a b
   | .const ``Decidable.decide _, [a, _] => sub a
   | .const ``ite _, [_, c, _, a, b] =>
     if js then return s!"({← sub c} ? {← sub a} : {← sub b})"
@@ -53,7 +57,10 @@ def source (js : Bool) : MetaM String := do
       "// " ++ header ++ "\nconst Slips = (() => {\n  'use strict';\n  const sub = (a, b) => a < b ? a-a : a-b;\n"
     else "# " ++ header ++ "\n"
   let mut names := #[]
-  for root in roots do
+  -- The grip has a Python experiment only. Keep the browser editions unchanged.
+  let extra := if js then [] else
+    [``Swirl.Grip.image, ``Swirl.Grip.touches, ``Swirl.Grip.beside]
+  for root in roots ++ extra do
     let some term := (← getConstInfo root).value? | throwError "No definition for {root}"
     let name := root.getString!
     names := names.push name

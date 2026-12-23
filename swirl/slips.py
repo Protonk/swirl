@@ -27,3 +27,15 @@ def gliderPieces(e, y):
 
 def admits(word, tick, lower, upper, index):
     return ((lower < word) and ((word < upper) and (((word + word) == (lower + upper)) and ((index % 6) == (tick % 6)))))
+
+
+def image(first, centre):
+    return ((centre + centre) - first)
+
+
+def touches(address, word):
+    return (address == word)
+
+
+def beside(centre, word, paper):
+    return (((paper[0] == centre) and (paper[1] == word)) or ((paper[1] == centre) and (paper[0] == word)))

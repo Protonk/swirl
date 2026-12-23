@@ -74,6 +74,13 @@ for (const line of fs.readFileSync(0,'utf8').trim().split('\n')) {
     assert.deepEqual(Busy.move(s)?.pair ?? null,after);
     assert.deepEqual(Busy.join(s,s.slice().reverse()).pair,joined);
     assert.deepEqual(numbers(rules.move(pair(s))),after);
+  } else if (kind==='grip') {
+    // The fitting runs in Python. Check each actual addition here.
+    const [,inputs,history]=args;
+    inputs.forEach((s,i)=>{
+      const delivery=history[i][1];
+      assert.deepEqual(numbers(rules.move(pair(s))),delivery && delivery[1]);
+    });
   } else if (kind==='carry') {
     const [home,away,crossed,delivery,calls,answer]=args;
     const carry=s=>Corners.carry(rings,road,s,crossed?null:1);

@@ -195,12 +195,18 @@ and Python 3. [Emit](Emit.lean) reads the elaborated Lean terms for
 fails on an unknown operation. The driver checks the generated
 [Python](../swirl/slips.py) and [JavaScript](../site/slips.js) against
 the files the games load. Readers can play offline without Lake.
+For the [grip](../notes/reflection/README.md) the printer also emits
+`image`, `touches` and `beside` in Python. Signed subtraction in the
+mirror can give a negative mark. The cuts still use natural subtraction.
 
 [Replay](Replay.lean) supplies independent results from Lean. The
 [Python](check.py) and [Node](check.cjs) drivers compare exact slips,
 table addresses, seated guests and ordered departures. Coverage includes
 
 * All 256 ordered pairs with entries 1 through 16 and their mirror joins.
+* Twenty-four trials of seven offers to one grip. Python checks the
+  setting, holder and successor after each offer. JavaScript checks
+  the underlying moves. No browser grip is installed.
 * Three appointment deliveries. Python checks the complete stock and
   the selected slip. Both readers check 24 successive moves per delivery.
 * Three discovery offers. Check the active slip, unspent stock, first

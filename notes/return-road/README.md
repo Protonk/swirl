@@ -17,6 +17,8 @@ She keeps the three calls and compares the two gaps. Thirteen each time. On the 
 | One turn | (8,5) | (5,8) | (8,13) | 21, 34 |
 | Four little turns | (8,5) | (8,5) | (11,10) | 21, 32 |
 
+[What can a mirror hand on?](../reflection/README.md) takes away the matched openings. Instead of asking which way the traveller went, let the first two calls set a place to receive a working slip.
+
 The table belongs to us. Alice gets only the three calls. She pays for two original slips, three moves and a join. We supply the sendoff and return to the same hand, the fittings, the agreement of the openings, the ability to register the calls and a way to compare the gaps. No clock, view of the road or report of a missing word is needed. In these trials neither opening number is twice the other.
 
 **The changed rule that defeats her.** Let the dealer turn just the travelling slip over at the start. Now four little turns can give her the very same ordered delivery (8,13) and the same calls forever. [Luna's calculation](listener.md) and [the replay](listener.py) use real slip operations.
