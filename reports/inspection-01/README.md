@@ -2,6 +2,17 @@
 
 *Inspection 01 · 23 December 2026 · One question for an intermittent Astra sailor*
 
+**[Reed's finding](inspection.md)** changed what we can claim for the supplies on the table. Keep every slip, deliver each report once, in order, and let the hands choose which slips to join first. The first three **numbers** can now agree in full when the arrivals differ. Even the fourth **mark** can agree.
+
+| What the first hand received and did | First call | Second hand's two calls | First hand's last call | What Dido got |
+| --- | ---: | ---: | ---: | --- |
+| E joined to the prepared payment | 206 | 158, 240 | 330 | 0000 |
+| J joined to the tag, then the returned slip joined to P | 206 | 158, 240 | 372 | 0000 |
+
+The two hands used everything in both runs. The difference arose before either hand sent a mark. Run `python3 reports/inspection-01/audit.py` to [try each first pair](audit.py). For the paid opening, Reed also checked the receiver against all 27 possible nonempty prefixes. The only editorial change to the inspection and its replay is the path to the published script.
+
+## Which sum?
+
 A hand replaces the smaller number in $(145,116)$ by the sum. The hand now holds $(145,261)$. Command asked for a mark, zero for an even sum and one for an odd sum. Reed sent **zero**. The machine under inspection sends **one**.
 
 The two entries left on the slip add to 406. The number the hand wrote was 261. Which of these did the reader get to measure?
