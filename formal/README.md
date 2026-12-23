@@ -68,6 +68,23 @@ storage, reflecting any of these marks about any other, including
 marks already constructed, can never write 89. The obstruction to
 writing the next sum holds for every such positive receipt.
 
+[Grip](Swirl/Grip.lean) uses the first two actual calls to set an
+address. On a dedicated line of ordinary moves, a single contact
+there can hand the working slip to a receiver. On an open road the
+centre must also touch the other entry of that very successor for
+this rule to guarantee the advertised sum. `invitation` recovers the
+required settings from the visitor. With two independent positive
+callers available to set them, `reachable` proves that the visitor's
+entries before moving must differ by at least three, and this suffices.
+
+[BetweenPins](Swirl/BetweenPins.lean) allows arbitrary positive joins
+and missed moves on one line. In `Grip.on_one_line` the two contacts
+exclude all intervening work after the second setting. Before it
+there could have been positive joins or one missed move. A mixture
+cannot pass. The experiment supplies physical custody, which moves
+reach this fitting and the initial empty state. No theorem grants
+progress, a common origin for the callers, or recognition of silence.
+
 [Carry](Swirl/Carry.lean) treats any fixed finite tree of moves, joins
 and column exchanges. Each original occurrence is spent once. If a
 dealer can independently turn those occurrences at the start, there is

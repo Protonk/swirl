@@ -9,6 +9,8 @@ import Swirl.Penny
 import Swirl.Carry
 import Swirl.TwoWords
 import Swirl.Reflection
+import Swirl.BetweenPins
+import Swirl.Grip
 import Swirl.Hoop
 import Swirl.Agnesi
 import Swirl.Occasion
