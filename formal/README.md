@@ -233,6 +233,8 @@ entrance under both rules.
 
 [What the listener can infer](Swirl/Listening.lean) ties the results to three questions. Can any length of listening recover a required answer? Can the repaired marks arrive out of order? What extra condition would let the receiver use the spending bound? The last proof takes a separate charge for each fresh report as a hypothesis. The slips establish no such arrangement on their own.
 
+[The second spare](Swirl/Complement.lean) checks four legal purchases of a further zero. Even given the first payment, the three parity marks leave open whether Alice can continue alone. A held visitor of least possible sum can use the stopped successor. Giving the visitor earlier access can change the promised parity.
+
 [The work before 1800](Swirl/Before.lean) draws on the [cost of a call](Swirl/ReturnPost.lean). With any number of the three stated starting slips, an actual call of 1800 requires two earlier calls of 195 by different original slips. The table at 500 can be bypassed. Importing a ready-made slip defeats the conclusion. [The replay](../notes/return-post/README.md) also tests what the [two returns](Swirl/InHand.lean) let Alice do when she needs [one further even call](Swirl/MoreZero.lean).
 
 ## Comparisons between papers
