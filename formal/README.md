@@ -106,6 +106,9 @@ the files the games load. Readers can play offline without Lake.
 table addresses, seated guests and ordered departures. Coverage includes
 
 * All 256 ordered pairs with entries 1 through 16 and their mirror joins.
+* Sixteen ordered deals for [Dido](../notes/occasion/README.md). Python
+  checks the calls and deliveries for all three installations. The
+  browser engine checks the two quiet additions and the listener.
 * 960 return trials on unequal pairs in that range. Both relative starts
   and both returns are tested. The browser replay carries the entries
   on the actual opposite exits through one turn or four.

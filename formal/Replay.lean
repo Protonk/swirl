@@ -52,6 +52,15 @@ def nineTrials : IO Unit := do
 def trials : IO Unit := do
   nineTrials
   paperTrials
+  let openings : List Occasion.Opening := [.a,.ar,.b,.br]
+  for l in openings do
+    for r in openings do
+      let road := do
+        let x ← Quiet.arm l 5 1
+        let y ← Quiet.arm r 11 0
+        return join x y
+      send #[toJson "occasion", toJson l.slip, toJson r.slip, toJson l.data, toJson r.data,
+        toJson (Occasion.answer l r), toJson (Late.delivery l r), toJson road]
   for x in [1:17] do
     for y in [1:17] do
       let s := (x,y)

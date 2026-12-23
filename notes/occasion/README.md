@@ -1,5 +1,7 @@
 # Come as late as you like
 
+[Try the two roads](https://protonk.github.io/swirl/occasion/) · [Break the rule](https://protonk.github.io/swirl/occasion/#bench) · [One offline file](../../site/occasion/index.html)
+
 Who tells Dido **now**?
 
 We asked her to answer while the second call was still sounding. A Swirl move replaces a number. How long does it sound? What arrives at Dido's place? We owed her both a message and a means of recognizing the occasion.

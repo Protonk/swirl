@@ -1,5 +1,7 @@
 """Try to give the clock a job, including jobs done by the fittings."""
 from itertools import permutations, product
+from pathlib import Path
+import runpy
 import unittest
 
 from notes.occasion import challenge, press
@@ -15,6 +17,16 @@ def actual(slip):
 
 
 class ArrivalTests(unittest.TestCase):
+    def test_portable_edition(self):
+        root = Path(__file__).resolve().parents[1]
+        pack = runpy.run_path(str(root / 'figures/occasion/pack.py'))
+        html = pack['OUTPUT'].read_text(encoding='utf8')
+        self.assertEqual(html, pack['standalone']())
+        self.assertNotIn('<script src=', html)
+        self.assertNotIn('rel="stylesheet"', html)
+        for name in ('site/slips.js', 'notes/occasion/press.json', 'figures/occasion/press.js'):
+            self.assertIn((root / name).read_text(encoding='utf8'), html)
+
     def test_whose_guest(self):
         self.assertEqual([challenge.case(s)['cue'] for s in 'AB'], [917, 911])
         orders = permutations(('A', 'A-reversed', 'B'))

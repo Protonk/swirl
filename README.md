@@ -27,6 +27,8 @@ Now let me start with one more slip, `(1, 1)`. It can't make a single move. I jo
 
 [One turn or four?](https://protonk.github.io/swirl/return-road/) Send one slip out. Keep the other at home. Then [try ten or eleven](https://protonk.github.io/swirl/return-road/#hoop) with no bell at the end of a lap.
 
+[Come as late as you like.](https://protonk.github.io/swirl/occasion/) Two strangers called 33 or 34. Can Dido tell whether they agreed, even if she missed both calls?
+
 We've been deciding when to put our slips together.
 
 **Can we make the appointment out of arithmetic too?**

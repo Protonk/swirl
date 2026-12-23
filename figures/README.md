@@ -12,6 +12,7 @@ Each player in this table runs on its own. Keep the checkout if you want the lin
 | [Did we pass nine?](../site/nine/index.html) | [Play](https://protonk.github.io/swirl/nine/) · [The hands](../notes/NINE.md) · [Printer](nine/pack.py) |
 | [One turn or four?](../site/return-road/index.html) | [Play](https://protonk.github.io/swirl/return-road/) · [The junction](../notes/return-road/README.md) · [Ten or eleven?](../notes/return-road/hoop.md) · [Printer](return-road/pack.py) |
 | [The Witch of Agnesi](../site/return-road/index.html#agnesi) | [Play](https://protonk.github.io/swirl/return-road/#agnesi) · [Five calls](../notes/return-road/agnesi.md) · [The proof](../formal/Swirl/Agnesi.lean) |
+| [Come as late as you like](../site/occasion/index.html) | [Play](https://protonk.github.io/swirl/occasion/) · [Break the rule](https://protonk.github.io/swirl/occasion/#bench) · [The gaps](../notes/occasion/README.md) · [Printer](occasion/pack.py) |
 | [After you](after-you/index.html) | [Play together](https://protonk.github.io/swirl/after-you/) · [Two slips](../notes/AFTER-YOU.md) · [Printer](../swirl/letterpress.py) |
 | [Come at eight](meetings.html) | [Meetings](../notes/MEETINGS.md) · [Receiver](../notes/MEETINGS-READER.md) |
 | [Openwork](openwork/index.html) | [How the floor was laid](openwork/README.md) · [Recorder](../swirl/openwork.py) |

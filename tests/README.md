@@ -16,6 +16,7 @@ python3 -m swirl.letterpress
 python3 figures/busy/pack.py
 python3 figures/nine/pack.py
 python3 figures/return-road/pack.py
+python3 figures/occasion/pack.py
 python3 figures/ant-sky/pack.py
 python3 figures/eclipse/pack.py
 python3 figures/wells/pack.py
@@ -70,6 +71,9 @@ Append `--live` to compare and play the published edition.
 Run `python3 -m unittest tests.test_occasion tests.test_occasion_tables` to check
 [the four arrivals](../notes/occasion/README.md), including missing helpers,
 a contested seat, a moved fitting and an interrupted listener.
+Run `node figures/occasion/check.cjs` for all supply orders and both
+arrival orders. Run `node figures/occasion/browser.cjs` with Playwright and
+Chromium for the offline edition or append `--live` to verify the publication.
 
 For [the Witch of Agnesi](../notes/return-road/agnesi.md) use
 `python3 -m unittest tests.test_agnesi` and `node figures/return-road/agnesi.cjs`.

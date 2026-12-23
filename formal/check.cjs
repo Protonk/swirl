@@ -7,6 +7,7 @@ const rules = require('../site/slips.js');
 const Busy = require('../figures/busy/paper.js');
 const Nine = require('../figures/nine/paper.js');
 const Listener = require('../figures/return-road/listen.js');
+const Occasion = require('../figures/occasion/press.js');
 const Corners = require('../figures/return-road/corners.js');
 const rings = require('../figures/five-returns/roads.js').nineRings();
 const road = Corners.opposite(rings,0,1);
@@ -82,6 +83,20 @@ for (const line of fs.readFileSync(0,'utf8').trim().split('\n')) {
     const words=y===null?[x]:[x,y,ear.move()];
     assert.deepEqual(words.length===3?words:null,calls);
     assert.equal(Listener.read(words,home[0]===away[0]),answer);
+  } else if (kind==='occasion') {
+    const [a,b,x,y,,,expected]=args;
+    const machine=Occasion.press();
+    machine.offer('a',pair(a));
+    machine.offer('spareB',Occasion.supply.spareB);
+    machine.offer('b',pair(b));
+    machine.send('bOut');
+    machine.offer('spareA',Occasion.supply.spareA);
+    machine.send('aOut');
+    const road=machine.take();
+    assert.deepEqual(numbers(road),expected);
+    const hear=Occasion.reader(road);
+    assert.equal(hear().answer,null);
+    assert.equal(hear().answer,x===y);
   } else if (kind==='cuts') {
     const [e,y,legal,gate,three,two] = args;
     const n=BigInt(e),m=BigInt(y);

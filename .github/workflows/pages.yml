@@ -9,6 +9,9 @@ on:
       - 'swirl/nine.py'
       - 'figures/nine/**'
       - 'figures/return-road/**'
+      - 'figures/occasion/**'
+      - 'notes/occasion/**'
+      - 'tests/test_occasion*.py'
       - 'figures/five-returns/roads.js'
       - 'figures/five-returns/passing/**'
       - 'tests/test_passing_walks.py'
@@ -100,6 +103,11 @@ jobs:
           node --check figures/return-road/five.js
           node --check figures/return-road/desk.js
           node --check figures/return-road/watch.js
+      - name: Let two strangers travel independently before Dido takes the slip
+        run: |
+          python3 -m unittest -v tests.test_occasion tests.test_occasion_tables
+          node figures/occasion/check.cjs
+          node --check figures/occasion/desk.js
       - name: Replay the two slips and their saved positions
         run: |
           python3 -m unittest -v tests.test_busy

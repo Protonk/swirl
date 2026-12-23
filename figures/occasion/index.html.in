@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f0e5">
+  <title>Come as late as you like · Swirl</title>
+  <link rel="stylesheet" href="desk.css">
+</head>
+<body>
+<header>
+  <a class="home" href="https://protonk.github.io/swirl/">
+    <svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <ellipse cx="16" cy="16" rx="7" ry="14"/>
+      <ellipse cx="16" cy="16" rx="7" ry="14" transform="rotate(60 16 16)"/>
+      <ellipse cx="16" cy="16" rx="7" ry="14" transform="rotate(120 16 16)"/>
+    </svg>Swirl
+  </a>
+  <a href="#bench">Break the rule</a>
+  <a href="https://github.com/Protonk/swirl/blob/main/notes/occasion/README.md">Notebook ↗</a>
+</header>
+<main>
+  <h1>Come as late <i>as you like.</i></h1>
+  <p class="intro">Two strangers each called <b>33</b> or <b>34</b>. Dido missed both calls. Can she tell whether they agreed?</p>
+
+  <div class="panels">
+    <section class="roads" aria-labelledby="routes">
+      <div class="bar">
+        <h2 id="routes">The two roads</h2>
+        <button id="fresh">Fresh deal <span aria-hidden="true">↻</span></button>
+      </div>
+      <p class="hint">Send the travellers in either order. A detour lets one take an extra step on its own.</p>
+      <svg class="drawing" viewBox="0 0 460 169" aria-hidden="true" fill="none" stroke="currentColor">
+        <defs>
+          <g id="rosette">
+            <circle r="52" stroke-dasharray="1 4.45"/>
+            <circle r="47" opacity=".6"/>
+            <g id="petals"></g>
+            <circle r="12" fill="#123c37"/>
+            <circle r="5" fill="currentColor"/>
+          </g>
+          <path id="track" d="M112 62 C112 135 186 102 222 145"/>
+        </defs>
+        <g opacity=".28">
+          <path d="M23 62H437M230 11V123" stroke-dasharray="1 5"/>
+          <circle cx="230" cy="62" r="4"/>
+          <path d="M9 62h10m-5 -5v10M441 62h10m-5 -5v10"/>
+        </g>
+        <g id="inkA">
+          <use href="#track"/>
+          <use href="#rosette" x="112" y="62"/>
+        </g>
+        <g id="inkB">
+          <use href="#track" transform="translate(460 0) scale(-1 1)"/>
+          <use href="#rosette" x="348" y="62"/>
+        </g>
+        <g id="knot" transform="translate(230 151)">
+          <circle r="15" stroke-dasharray="1.2 2.1"/>
+          <path d="M-11 0L0-11 11 0 0 11Z"/>
+          <circle r="4" fill="currentColor"/>
+        </g>
+      </svg>
+      <div class="controls">
+        <div>
+          <button class="send" id="sa">Send left</button>
+          <button class="detour" id="wa" aria-label="Left detour">↝ Detour</button>
+        </div>
+        <div>
+          <button class="send" id="sb">Send right</button>
+          <button class="detour" id="wb" aria-label="Right detour">↝ Detour</button>
+        </div>
+      </div>
+      <div class="road-end">
+        <p id="dispatch" role="status"></p>
+        <button id="road" hidden>↝ Detour together</button>
+      </div>
+    </section>
+    <section class="hand" aria-labelledby="ear">
+      <div class="bar">
+        <h2 id="ear">Dido’s hand</h2>
+        <span class="small">Two calls</span>
+      </div>
+      <p class="hint">Dido gets one covered slip. Her own moves mark which calls divide evenly by two or by three.</p>
+      <div class="tickets" role="group" aria-label="Marks heard by Dido">
+        <div class="ticket" id="first">
+          <span class="small">First</span>
+          <div class="marks" aria-hidden="true"><b>2</b><b>3</b></div>
+          <span class="caption">Unheard</span>
+        </div>
+        <div class="ticket" id="second">
+          <span class="small">Second</span>
+          <div class="marks" aria-hidden="true"><b>2</b><b>3</b></div>
+          <span class="caption">Unheard</span>
+        </div>
+      </div>
+      <div class="response" role="status" aria-atomic="true">
+        <h3 id="verdict"></h3>
+        <p id="reason"></p>
+      </div>
+      <button class="listen" id="listen" disabled>Take the slip &amp; move</button>
+    </section>
+  </div>
+
+  <details>
+    <summary>What does a move do?</summary>
+    <p>A slip has two entries. Replace the smaller by their sum and call that number. On (7,6) your first move gives (7,13), your next (20,13), then (20,33). Equal entries can’t move. A join adds left to left and right to right.</p>
+    <p>Each road begins with (7,6), (8,5) or a reversal. After four moves the left traveller joins (5,5) and moves once. The right joins (11,11). You take over here. Every detour spends a real move. Sending gives up the slip until both are present at the join.</p>
+    <p>A traveller who called 33 now has two even entries. One who called 34 has two multiples of three. Each keeps its property as it moves. Two successive calls share a divisor exactly when both entries have it. <a href="https://github.com/Protonk/swirl/blob/main/notes/occasion/README.md">Read the argument ↗</a></p>
+  </details>
+
+  <section id="bench" aria-labelledby="break">
+    <div>
+      <p class="small">A separate deal</p>
+      <h2 id="break">Where did we put <i>the clock?</i></h2>
+      <p class="explain">The roads may be as long as you like. Try changing what happens at either end.</p>
+      <div class="tabs" role="group" aria-label="Try an alteration">
+        <button data-case="ok">As built</button>
+        <button data-case="shift">Shift a join</button>
+        <button data-case="skip">Skip a move</button>
+        <button data-case="interrupt">Interrupt Dido</button>
+      </div>
+    </div>
+    <div class="sample" role="status" aria-atomic="true">
+      <p id="order"></p>
+      <strong id="receipt"></strong>
+      <p id="lesson"></p>
+    </div>
+  </section>
+</main>
+<footer><a href="https://protonk.github.io/swirl/return-road/#agnesi">← The Witch of Agnesi</a>
+  <a href="https://github.com/Protonk/swirl/blob/main/formal/Swirl/Quiet.lean">Lean proof ↗</a>
+</footer>
+<script type="application/json" id="wiring">__WIRES__</script>
+<script src="../../site/slips.js"></script>
+<script src="press.js"></script>
+<script src="desk.js"></script>
+</body>
+</html>

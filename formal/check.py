@@ -31,6 +31,7 @@ def export(write):
 def compare(ledger):
     # Import only after regeneration, including through After you.
     from swirl import after_you, dido, freehand, glider, nine, slips, tables
+    from notes.occasion import press, tables as occasion_tables
 
     def paper_trace(seats, queue):
         paper = freehand.Paper(tuple((n, tuple(g) if g else None) for n, g in seats),
@@ -87,6 +88,16 @@ def compare(ledger):
             calls = (sum(away), *nine.listen(delivery, 2))
             answer = dido.returned_reversed(calls, matched=home == away)
             actual = [delivery, calls if len(calls) == 3 else None, answer]
+        elif kind == "occasion":
+            a, b, *expected = args
+            left, right = tuple(a), tuple(b)
+            road, x, y, _, _ = press.survey(left, right)
+            held = press.survey(left, right, press.HELD, press.OLD_PORTS)[0]
+            # Take one example path. The table survey checks all enabled orders.
+            cut = occasion_tables.opening(left, right)
+            while cut.outlet is None:
+                cut = next(occasion_tables.children(cut))
+            actual = [x, y, occasion_tables.listen(cut).heard, held, road]
         elif kind == "cuts":
             e, y, *expected = args
             actual = [slips.admissible(e, y), slips.thirteenGate(e, y),
@@ -122,7 +133,7 @@ def main():
     ledger = lake("--run", "Replay.lean")
     counts = compare(ledger)
     expected = {"move": 256, "cuts": 592, "meet": 9920, "trace": 6, "note": 2464,
-                "paper": 10, "nine": 6, "spare": 14, "carry": 960}
+                "paper": 10, "nine": 6, "spare": 14, "carry": 960, "occasion": 16}
     if counts != expected:
         raise AssertionError(f"Incomplete replay: {counts}, wanted {expected}")
     subprocess.run(["node", str(HERE / "check.cjs")], text=True, input=ledger, check=True)
