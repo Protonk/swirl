@@ -85,6 +85,12 @@ cannot pass. The experiment supplies physical custody, which moves
 reach this fitting and the initial empty state. No theorem grants
 progress, a common origin for the callers, or recognition of silence.
 
+[Vacancy](Swirl/Vacancy.lean) puts an actual paper in each of two
+places. A transfer moves a vacancy. An arrival occupies one. From
+two full places only the join can open a place under these rules.
+The proof counts occurrences. It takes the two places, the right
+to join and the physical placement of the output as equipment.
+
 [Carry](Swirl/Carry.lean) treats any fixed finite tree of moves, joins
 and column exchanges. Each original occurrence is spent once. If a
 dealer can independently turn those occurrences at the start, there is
