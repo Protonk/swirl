@@ -235,6 +235,8 @@ entrance under both rules.
 
 [The second spare](Swirl/Complement.lean) checks four legal purchases of a further zero. Even given the first payment, the three parity marks leave open whether Alice can continue alone. A held visitor of least possible sum can use the stopped successor. Giving the visitor earlier access can change the promised parity.
 
+[Open reach](Swirl/Reach.lean) removes the restriction on the unused spare. The two stocks have seven legal orders up to two more calls, counted once per choice of occurrences. The last bit now decides whether the working slip and the visitor share a descendant. [The independent replay](../notes/complement/reach.py) keeps its labels out of the marks.
+
 [Repeated visits](Swirl/Recovery.lean) supplies a fresh pair at each stop and leaves unused spares aside. For either starting side, any finite number of pairs of visits can buy four additions per pair at a cost of two or three spares. The proof counts additions and payments separately.
 
 [The work before 1800](Swirl/Before.lean) draws on the [cost of a call](Swirl/ReturnPost.lean). With any number of the three stated starting slips, an actual call of 1800 requires two earlier calls of 195 by different original slips. The table at 500 can be bypassed. Importing a ready-made slip defeats the conclusion. [The replay](../notes/return-post/README.md) also tests what the [two returns](Swirl/InHand.lean) let Alice do when she needs [one further even call](Swirl/MoreZero.lean).

@@ -41,6 +41,37 @@ The visitor can do work on the very slip that defeats my prediction. The arrange
 
 These cases separate three things we could mean by a complement. There is a true answer to whether Alice can go on alone. A particular visitor can act where she cannot. A different visitor can fail, and a wider reach can let both act. We have no reason to count the visitor's opportunity as a quantity the universe owes us.
 
+## Take away the fence
+
+Dunlin tried letting an independent slip send a mark. Keep the first payment $(3,5)$. At the release of the third mark put the working slip, the visitor $(3,4)$ and any unused spare in reach of one another. Allow every legal operation. Each call sends one fresh parity mark into a common holder, in the order made. A join is silent. No new slips enter.
+
+We predicted that seeing a fifth receipt would cease to settle the question, but 00010 would still do it. Sandpiper checked every order. By a meeting here we mean that one surviving slip contains work from both the released slip and the visitor. The investigator labels the originals for the check. The holder receives no labels.
+
+| Fourth and fifth words | Orders | Together at the fifth call |
+|---|---:|---|
+| 7411, 12026 | 1 | Yes |
+| 7411, 12034 | 1 | Yes |
+| 7411, 15 | 2 | No |
+| 15, 7411 | 1 | No |
+| 15, 23 | 1 | No |
+| 7251, 11780 | 1 | Yes |
+
+The two orders for 7411, 15 differ in whether the spare and the visitor joined before Alice said 7411. For 12034 the spare joins $(7411,4608)$ to give $(7416,4611)$, still stopped. The visitor joins that result. For 15, 23 the visitor and spare together do all the speaking while Alice's slip remains untouched.
+
+That exhausts the choices of occurrences up to two more calls. Each join takes one slip out of circulation. From at most three slips this costs at most two joins and two calls. The fourth mark is always 1. The fifth is 0 exactly when their work has met. Merely getting a fifth mark has lost its force.
+
+## Give up the order of delivery
+
+We predicted we could recognize a meeting without even knowing which post-release call supplied a report. Fit an empty box to the holder when taking the third mark. Only marks made by the released stock can enter it. Let them arrive in any order.
+
+Until the first common descendant, Alice can say 7411 at most once. The spare can join her result and leave it stopped, or join the visitor and allow 15 followed by 23. The other preparation has no call at all until the meeting. These three numbers are all odd. A single zero in this box certifies the meeting. A zero carried over from a previous holder could ruin the test.
+
+The converse fails. Let the visitor and spare say 15 and 23. Let Alice say 7411. The stopped slips $(23,15)$ and $(7411,4608)$ can join to give $(7434,4623)$. That last slip is stopped. The meeting has taken place. No even mark ever has to arrive.
+
+[The free replay](reach.py) enumerates both stocks to the second new call and separately to the first common descendant or dead end. [Lean](../../formal/Swirl/Reach.lean) checks the seven orders and exhausts the branches before a meeting. The latter check fails if it runs out of depth with a move still possible before the meeting. No bound on operations is exposed to the listener.
+
+Can the participants make a place where only those later marks can arrive? Giving them a clean box still does some of their work for them.
+
 ## Does the mistake cost a turn?
 
 Change the experiment. Remove the visitor. At each new stop supply Alice with another pair of separate spares in the same order. Keep unused spares out of circulation. Between visits she makes every available ordinary addition until stopped. We predicted that after two visits she could have caught up in calls while spending an extra spare.
@@ -61,6 +92,6 @@ Both routes restore the starting side and a gap exceeding two. Repeat for any fi
 
 ## Replay
 
-From the repository root run `python3 -m notes.complement.play` and `python3 -m unittest tests.test_complement -v`. The [replay](play.py) uses the existing moves and meetings, tries both first payments on each of the two preparations, then changes the visitor. The [tests](../../tests/test_complement.py) check the words through the next stop and eight fresh visits in each order.
+From the repository root run `python3 -m notes.complement.play`, `python3 -m notes.complement.reach` and `python3 -m unittest tests.test_complement tests.test_complement_reach -v`. The [replay](play.py) uses the existing moves and meetings, tries both first payments on each of the two preparations, then changes the visitor. The [tests](../../tests/test_complement.py) check the words through the next stop and eight fresh visits in each order.
 
 [Lean on the visitor](../../formal/Swirl/Complement.lean) checks the legal joins, both first choices, the records, the need for help by the fifth call and the limits on reach. [Lean on repetition](../../formal/Swirl/Recovery.lean) proves the construction for any finite number of pairs of visits. [Rocq](../../formal/Connections.v) rebuilds the five marks for the fixed first payment $(3,5)$ from the two earlier deliveries. The assignment of work to people, the holder, the restriction on access and the supply of fresh pairs are terms of the experiments.

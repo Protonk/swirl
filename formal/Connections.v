@@ -272,10 +272,11 @@ Definition five_marks s :=
   | _, _ => None
   end.
 
-(** Note: However the two deliveries of 195 were made, five marks require the visitor in this arrangement. The same five marks leave open whether the visitor joined for the fourth or the fifth call. *)
+(** Note: Both preparations of 195 allow the same five marks with different places for the meeting. Give the visitor the spare and the pair can supply two calls on their own. *)
 Theorem fourth_speaker : forall o q e,
   five_marks (ready o q e) = Some [false;false;false;true;false] /\
   two_calls (successor (ready o q e)) None = None /\
+  two_calls (add (3,4) (help false)) None = Some (15,23,None,None) /\
   two_calls (successor (ready o q e)) (Some (3,4)) =
     Some (if o then (7411,12026,Some (3,4),None) else (7251,11780,None,None)).
 Proof.

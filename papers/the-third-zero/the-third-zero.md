@@ -209,6 +209,12 @@ Alice could make at most one more addition alone after the third. That is why a 
 
 The visitor's numbers matter if I want that mark to arrive. Turn the slip round to $(4,3)$. The two joins now give $(7415,4611)$ and $(4530,2721)$. Both have stopped. We can arrange a meeting without giving either traveller another word to say.
 
+Give the visitor access to the unused spare as well. Now every slip can act. I take one mark per call in the order made. The visitor can join $(5,3)$ and say 15, then 23, without touching Alice's slip. Five marks have reached me. The fifth mark is 1.
+
+In these two stocks there are seven ways to get two more calls. **If the fifth mark is 0, the visitor and Alice's working slip have come together. If it is 1, they are still apart.** The spare can join Alice's slip before the visitor does. What I learn is that their work has met.
+
+I can give up the order of delivery. When I take the third mark, I fit an empty box to the holder. Only new marks from the released stock go in. Until the two pieces of work meet, the only sums anyone can say here are 7411, 15 and 23. **One zero in the box is enough.**
+
 [The two hands](https://github.com/Protonk/swirl/blob/main/notes/two-hands/live.md), [the choice of spares](https://github.com/Protonk/swirl/blob/main/notes/return-post/README.md) and [the fifth mark](https://github.com/Protonk/swirl/blob/main/notes/complement/README.md) give the replays.
 
 <!-- comparisons -->
@@ -223,4 +229,4 @@ The visitor's numbers matter if I want that mark to arrive. Turn the slip round 
 
 [^one_more_zero]: No choice based on the two marks buys the third zero in both cases. The side of 1800 suffices. Leaving the second spare within reach also suffices. [Conditions §6](https://github.com/Protonk/swirl/blob/main/papers/the-conditions-of-a-calculation/the-conditions-of-a-calculation.md#in-alices-hand) · [Fifty-Five §5](https://github.com/Protonk/swirl/blob/main/papers/can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md#what-it-costs-to-come-back) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L204) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/MoreZero.lean#L69)
 
-[^fourth_speaker]: However the two deliveries of 195 were made, five marks require the visitor in this arrangement. The same five marks leave open whether the visitor joined for the fourth or the fifth call. [Conditions §6](https://github.com/Protonk/swirl/blob/main/papers/the-conditions-of-a-calculation/the-conditions-of-a-calculation.md#in-alices-hand) · [Fifty-Five §5](https://github.com/Protonk/swirl/blob/main/papers/can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md#what-it-costs-to-come-back) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L276) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Complement.lean#L266)
+[^fourth_speaker]: Both preparations of 195 allow the same five marks with different places for the meeting. Give the visitor the spare and the pair can supply two calls on their own. [Conditions §6](https://github.com/Protonk/swirl/blob/main/papers/the-conditions-of-a-calculation/the-conditions-of-a-calculation.md#in-alices-hand) · [Fifty-Five §5](https://github.com/Protonk/swirl/blob/main/papers/can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md#what-it-costs-to-come-back) · [Rocq](https://github.com/Protonk/swirl/blob/main/formal/Connections.v#L276) · [Lean](https://github.com/Protonk/swirl/blob/main/formal/Swirl/Complement.lean#L266)
