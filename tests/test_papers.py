@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from papers import paper
+from papers import paper, printed
 
 
 class PaperTests(unittest.TestCase):
@@ -45,6 +45,25 @@ class PaperTests(unittest.TestCase):
         self.assertTrue(index.endswith("Finish\n"))
         self.index.write_text(index)
         self.assertEqual(paper.catalogue(self.root), index)
+
+    def test_epigraph_leaves_the_opening_question_in_the_abstract(self):
+        manuscript = paper.new(self.root, "The Lamp")
+        manuscript.write_text("# The Lamp\n\n**Abstract.** Is it on? I can tell.\n\n> A light.\n")
+        index = paper.catalogue(self.root)
+        self.assertIn("| Is it on? |", index)
+        self.assertNotIn("A light.", index)
+
+    def test_begin_again_checks_the_supplies_and_permission_to_join(self):
+        text = (paper.ROOT / "begin-again" / "begin-again.md").read_text(encoding="utf-8")
+        goals = list(printed.begin_again(text))
+        self.assertIn("Delivery.originals.map Reach.Piece.slip = [(6,7),(4,3),(6,10)]", goals)
+        self.assertTrue(any(g.startswith("Spend.JoinAllowed (21,34) (15,22)") for g in goals))
+        self.assertTrue(any(g.startswith("Receipt.ordinary") and "(377,424)" in g and "(801,424)" in g
+                            for g in goals))
+        # The column sums still agree, but the two slips can no longer join.
+        changed = text.replace("(21,34)+(15,22)", "(20,34)+(16,22)")
+        self.assertTrue(any(g.startswith("Spend.JoinAllowed (20,34) (16,22)")
+                            for g in printed.begin_again(changed)))
 
     def test_reading_copy_inputs(self):
         for source in paper.manuscripts(paper.ROOT):

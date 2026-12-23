@@ -26,6 +26,7 @@ Open a title for the full Markdown text. The second column links to the PDF and 
 | Markdown | Reading copy | Opening question |
 |---|---|---|
 | [A Split with a History](a-split-with-a-history/a-split-with-a-history.md) | [PDF](a-split-with-a-history/a-split-with-a-history.pdf) | Will you keep my place? |
+| [Begin, again.](begin-again/begin-again.md) | [PDF](begin-again/begin-again.pdf) | May we depend on one another without certainty? |
 | [Can We Spend Fifty-Five Twice?](can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md) | [PDF](can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.pdf) | If I give you every number we said and every slip we have left, can you tell how many times we used a pair of fifty-fives? |
 | [Dido Deals](dido-deals/dido-deals.md) | [PDF](dido-deals/dido-deals.pdf) | Can you take Alice’s place without ever seeing a card? |
 | [Gödel and Turing at the Same Bench](godel-and-turing-at-the-same-bench/godel-and-turing-at-the-same-bench.md) | [PDF](godel-and-turing-at-the-same-bench/godel-and-turing-at-the-same-bench.pdf) | Could the machines we build here still be built in a universe where halting was decidable? |
@@ -64,6 +65,8 @@ python3 papers/paper.py check
 ~~~
 
 A named build writes the PDF beside the manuscript and refreshes the table here. Read the pages, then commit the paper directory and this index together. The offline check verifies the catalogue, the briefing order and the presence of every PDF. It runs without TeX.
+
+For a paper that opens with an epigraph, the first question in the abstract can supply the catalogue entry. In [Begin, again.](begin-again/begin-again.md) the question opens the abstract and the epigraph follows it. Building or verifying `begin-again` sends Alice’s opening slips, the displayed calculations and permission for each displayed join to Lean. [The companion proofs](../formal/Swirl/BeginAgain.lean) follow the two ways of handing on the reader’s work.
 
 Print a companion independently with `python3 papers/paper.py briefings just-the-way-it-is`. Its `briefings/README.md` table sets the page order. The offline check compares that table with the manuscript headings and the set of available sheets.
 

@@ -12,13 +12,12 @@ from typing import NamedTuple
 import unicodedata
 
 
-if __package__:
-    from . import triad
-else:
-    import triad
-
-
 ROOT = Path(__file__).resolve().parent
+if not __package__:
+    sys.path.insert(0, str(ROOT.parent))
+from papers import printed, triad
+
+
 START = "<!-- papers -->"
 END = "<!-- /papers -->"
 ILLUSTRATED = "penny-for-your-thoughts"
@@ -125,6 +124,12 @@ def catalogue(root):
         lines = source.read_text(encoding="utf-8").splitlines()
         title = lines[0].removeprefix("# ") if lines else ""
         question = next((s[2:] for s in lines if s.startswith("> ")), "")
+        if not question.endswith("?"):
+            # An epigraph can follow an abstract that opens with the question.
+            abstract = next((s for s in lines if s.startswith("**Abstract.** ")), "")
+            opening, mark, _ = abstract.removeprefix("**Abstract.** ").partition("?")
+            if mark:
+                question = opening + mark
         if not title or not lines[0].startswith("# ") or not question:
             raise ValueError(f"{source.name} needs a title and an opening question")
         path = source.relative_to(root)
@@ -270,10 +275,16 @@ def main():
             sources = [s for s in sources if s.stem == slug(args.name)]
             if not sources:
                 parser.error(f"unknown paper {args.name!r}")
-        if args.action == "check" or any(s.stem in triad.BOOKS.values() for s in sources):
-            goals = triad.synchronize()
-            if args.action in ("build", "verify"):
+        core = any(s.stem in triad.BOOKS.values() for s in sources)
+        goals = triad.synchronize() if core else []
+        for source in sources:
+            if source.stem == "begin-again":
+                goals.extend(printed.begin_again(source.read_text(encoding="utf-8")))
+        if args.action in ("build", "verify"):
+            if core:
                 triad.check_proofs(goals)
+            elif goals:
+                printed.check(ROOT.parent, goals)
         targets = list(editions(sources))
         if args.action in ("check", "verify"):
             check(ROOT, targets)

@@ -60,7 +60,7 @@ def display(line):
             yield f"Receipt.ordinary {a} = some (Receipt.mark {a}, {b})"
 
 
-def displays(text):
+def displays(text, *, check_joins=False):
     if "$" in text.splitlines() or text.splitlines().count("$$") % 2:
         raise ValueError("Use paired $$ delimiters for each printed calculation")
     for block in re.findall(r"\$\$(.*?)\$\$", text, re.S):
@@ -69,7 +69,20 @@ def displays(text):
             line = re.sub(r"\\(?:begin|end)\{aligned\}|\\text\{[^}]*\}|&|\s", "", line)
             line = line.removesuffix("\\\\").rstrip(".,")
             if line:
+                if check_joins:
+                    for a, b in re.findall(rf"({PAIR})\+({PAIR})", line):
+                        yield (f"Spend.JoinAllowed {a} {b} := by "
+                               "simp [Spend.JoinAllowed, Spend.fits_iff, ThreeHands.held, Live, admissible]")
                 yield from display(line)
+
+
+def begin_again(text):
+    """Read Alice's opening and check the joins as well as the sums."""
+    hand = re.search(rf"\$\$\s*({PAIR})\\qquad\s*({PAIR})\\qquad\s*({PAIR})\s*\$\$", text)
+    if not hand:
+        raise ValueError("Expected Alice's three slips in Begin, again.")
+    yield f"Delivery.originals.map Reach.Piece.slip = [{','.join(hand.groups())}]"
+    yield from displays(text[:hand.start()] + text[hand.end():], check_joins=True)
 
 
 def table(text, header, size):

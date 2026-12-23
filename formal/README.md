@@ -237,6 +237,8 @@ entrance under both rules.
 
 [The early visitor](Swirl/Alone.lean) can say 46 with either waiting slip untouched. [Three first joins](Swirl/Delivery.lean) lead to a common 36, with two different continuations. The deliveries of 204 can leave identical slips with and without a table, or leave one original unused. [The general family](Swirl/Relay.lean) separates exact next words from parity and proves how many fresh pairs suffice for a chain of any finite length. [Replay the cases](../notes/without-box/README.md#a-task-all-three-orders-can-accomplish).
 
+[Begin, again.](../papers/begin-again/begin-again.md) asks what one person can undertake on the strength of another’s promise. [The proofs](Swirl/BeginAgain.lean) rule out a predecessor for the reader’s eight and five, try both handoffs with the two slips kept separate, and follow the work of the reader and Eve to either recipient. The people passing the paper decide who gets it first.
+
 [The inherited box](Swirl/Inherited.lean) checks every arithmetic path from the two released stocks for an equal pair. Neither stock yields one. If arbitrary finite old traffic can arrive before the first operation, a sound reader of that traffic alone can never announce the meeting. A local contact with the actual successor gives a separate ability. [Run the trials](../notes/without-box/README.md).
 
 [Open reach](Swirl/Reach.lean) removes the restriction on the unused spare. The two stocks have seven legal orders up to two more calls, counted once per choice of occurrences. The last bit now decides whether the working slip and the visitor share a descendant. [The independent replay](../notes/complement/reach.py) keeps its labels out of the marks.
