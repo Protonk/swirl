@@ -235,6 +235,8 @@ entrance under both rules.
 
 [The second spare](Swirl/Complement.lean) checks four legal purchases of a further zero. Even given the first payment, the three parity marks leave open whether Alice can continue alone. A held visitor of least possible sum can use the stopped successor. Giving the visitor earlier access can change the promised parity.
 
+[The early visitor](Swirl/Alone.lean) can say 46 with either waiting slip untouched. [Three first joins](Swirl/Delivery.lean) lead to a common 36, with two different continuations. The deliveries of 204 can leave identical slips with and without a table, or leave one original unused. [The general family](Swirl/Relay.lean) separates exact next words from parity and proves how many fresh pairs suffice for a chain of any finite length. [Replay the cases](../notes/without-box/README.md#a-task-all-three-orders-can-accomplish).
+
 [The inherited box](Swirl/Inherited.lean) checks every arithmetic path from the two released stocks for an equal pair. Neither stock yields one. If arbitrary finite old traffic can arrive before the first operation, a sound reader of that traffic alone can never announce the meeting. A local contact with the actual successor gives a separate ability. [Run the trials](../notes/without-box/README.md).
 
 [Open reach](Swirl/Reach.lean) removes the restriction on the unused spare. The two stocks have seven legal orders up to two more calls, counted once per choice of occurrences. The last bit now decides whether the working slip and the visitor share a descendant. [The independent replay](../notes/complement/reach.py) keeps its labels out of the marks.

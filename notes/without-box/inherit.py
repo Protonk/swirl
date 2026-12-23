@@ -10,10 +10,9 @@ takes a mark and releases the actual successor. Reports on the ordinary
 mailbox can be delayed or copied, but cannot operate this physical contact.
 This last condition is an additional permission, tested below.
 """
-from itertools import combinations
-
 from notes.complement.play import ordinary, meet, starts
 from notes.complement.reach import initial
+from .stock import actions
 
 
 class OldChannel:
@@ -65,19 +64,8 @@ def cuts(stock):
     through unequal residues 12 or 21, then a zero, then the hold.
     """
     yield stock
-    for i, (label, s) in enumerate(stock):
-        t = ordinary(s)
-        if t is not None:
-            yield from cuts(stock[:i] + ((label, t),) + stock[i+1:])
-    for i, j in combinations(range(len(stock)), 2):
-        a, s = stock[i]
-        b, t = stock[j]
-        try:
-            u = meet(s, t)
-        except ValueError:
-            continue
-        rest = tuple(item for k, item in enumerate(stock) if k not in (i,j))
-        yield from cuts(rest + ((a+b, u),))
+    for after, _ in actions(stock):
+        yield from cuts(after)
 
 
 def pay_and_read(box, slip):
