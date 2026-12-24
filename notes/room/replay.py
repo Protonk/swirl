@@ -26,10 +26,10 @@ def opening(a=(5, 8), b=(13, 21)):
     return p
 
 
-def visit(frame):
+def visit(frame, *, offer=dido.room_offer):
     if frame.visitor is None:
         return None
-    result = dido.room_offer(frame.places, frame.visitor)
+    result = offer(frame.places, frame.visitor)
     if result is None:
         return None
     places, visitor = result
@@ -44,14 +44,14 @@ def cross(frame):
     return Frame(places, frame.visitor, word)
 
 
-def round_trip(places, visitor, *, immediate=False):
+def round_trip(places, visitor, *, immediate=False, offer=dido.room_offer):
     """One actual visitor, given access again after the residents work.
 
     'immediate' changes the rule. The first offered successor goes
     into the vacant place regardless of its entries.
     """
     before = Frame(places, visitor, None)
-    struck = visit(before)
+    struck = visit(before, offer=offer)
     if struck is None or struck.places[0] is not None:
         raise ValueError("The supplied visitor must meet both marks.")
     moved = cross(struck)
@@ -63,7 +63,7 @@ def round_trip(places, visitor, *, immediate=False):
         trace.append(Frame((moved.places[0], slips.move(guest)), None, sum(guest)))
     else:
         while trace[-1].visitor is not None:
-            trace.append(visit(trace[-1]))
+            trace.append(visit(trace[-1], offer=offer))
     return trace
 
 

@@ -123,3 +123,5 @@ python3 formal/check.py
 [Vacancy](../../formal/Swirl/Vacancy.lean) accounts for paper. [Room](../../formal/Swirl/Room.lean) proves the comparison, the return and repeated provision. [Refill](../../formal/Swirl/Refill.lean) checks the early alternatives.
 
 **For the next traveller.** Can the comparison be made by the work the two papers already owe, if neither can inspect the other's smaller entry?
+
+[Give the visitor the mirror.](side.md)
