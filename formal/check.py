@@ -32,7 +32,7 @@ def export(write):
 
 def compare(ledger):
     # Import only after regeneration, including through After you.
-    from swirl import after_you, dido, freehand, glider, nine, slips, tables
+    from swirl import after_you, dido, freehand, glider, nine, slips, tables, underway
     from notes.occasion import press, tables as occasion_tables
     from notes.fourth import roam
     from notes.appointment import witness
@@ -87,6 +87,23 @@ def compare(ledger):
         elif kind == "move":
             pair, *expected = args
             actual = [after_you.move(pair), after_you.join(pair, pair[::-1])]
+        elif kind == "underway":
+            inputs, _, expected = args
+            one, two, visitor, start, seed, lead, helper = map(tuple, inputs)
+            stock = underway.START.fire({"start": start})
+            stock.update(one=one, two=two, visitor=visitor, seed=seed, lead=lead, helper=helper)
+            rest = underway.run(stock)
+            ports = (("joined", "leaving") if "joined" in rest else
+                     ("a", "b", "passed", "walking", "bridge", "lead", "helper"))
+            if set(ports) != set(rest):
+                raise AssertionError(f"Unexpected papers after the two meetings: {rest}")
+            actual = [rest[port] for port in ports]
+        elif kind == "mirrors":
+            joint, worker, *expected = args
+            j, t = tuple(joint), tuple(worker)
+            out = underway.CHECKED_CROSS.fire({"joined": j, "leaving": t})
+            actual = [dido.same_reflection(j, t),
+                      None if out is None else ((out["resident"], None), out["leaving"])]
         elif kind in ("room", "side"):
             places, visitor, *expected = args
             p = tuple(tuple(s) if s else None for s in places)
@@ -196,7 +213,7 @@ def main():
     expected = {"move": 256, "cuts": 592, "meet": 9920, "trace": 6, "note": 2464,
                 "paper": 10, "nine": 6, "spare": 14, "carry": 960, "occasion": 16,
                 "renew": 4, "hand": 3, "discovery": 3, "receipt": 4, "reader": 30,
-                "grip": 24, "room": 288, "side": 1344}
+                "grip": 24, "room": 288, "side": 1344, "underway": 1304, "mirrors": 30}
     if counts != expected:
         raise AssertionError(f"Incomplete replay: {counts}, wanted {expected}")
     subprocess.run(["node", str(HERE / "check.cjs")], text=True, input=ledger, check=True)

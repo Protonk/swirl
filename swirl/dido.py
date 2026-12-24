@@ -211,6 +211,12 @@ def side_offer(places, visitor):
     return places, after
 
 
+def same_reflection(joint, worker):
+    """Test the two actual papers at a meeting, before either moves on."""
+    return slips.touches(slips.image(max(joint), min(joint)),
+                         slips.image(max(worker), min(worker)))
+
+
 def returned_reversed(words, *, matched):
     """Read the sendoff and two calls after the return join.
 

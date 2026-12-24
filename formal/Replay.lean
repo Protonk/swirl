@@ -155,7 +155,42 @@ def sideTrials : IO Unit := do
                     (7,13),(20,13),(20,33),(46,44),(29,48),(48,28),(22,33)] do
             send #[toJson "side", toJson p, toJson s, toJson (OpenDesk.offer p s), toJson (Room.across p)]
 
+-- Compare all surviving papers. The JS arithmetic receives the route
+-- taken at the cradle. Python must choose that route for itself.
+def underwayTrial (m n k : Nat) (rev : Bool) : IO Unit := do
+  let a := (m,1)
+  let b := (n,1)
+  let w := Feeder.worker k rev
+  let t : Slip := (7,2)
+  let tiny : Slip := (1,2)
+  let input := [a,b,w,t,tiny,tiny,tiny]
+  let stock ← match Underway.play a b w t tiny tiny tiny with
+    | some (.waiting ((some s,some u),some v) walk bridge lead helper) =>
+      pure [s,u,v,walk,bridge,lead,helper]
+    | some (.delivered ((none,some j),some out)) => pure [j,out]
+    | _ => throw (IO.userError "Unexpected stock after the two meetings")
+  send #[toJson "underway",toJson input,toJson rev,toJson stock]
+
+def underwayTrials : IO Unit := do
+  for rev in [false,true] do
+    for m in [2:11] do
+      for n in [2:11] do
+        for k in [4:12] do
+          underwayTrial m n k rev
+    for k in [34,1009] do
+      underwayTrial (k-4) (k-1) k rev
+      underwayTrial (k-1) (k-4) k rev
+  -- Exercise the physical outlet on both genuine departures and
+  -- unrelated pairs, including the second 147 and a quiet join.
+  let joints : List Slip := [(43,81),(42,81),(79,41),(81,43),(7,7),(5,21)]
+  let workers : List Slip := [(147,76),(149,76),(76,147),(7,7),(21,5)]
+  for j in joints do
+    for t in workers do
+      send #[toJson "mirrors",toJson j,toJson t,toJson (TwoMirrors.agrees j t),
+        toJson (TwoMirrors.guarded j t)]
+
 def trials : IO Unit := do
+  underwayTrials
   sideTrials
   roomTrials
   gripTrials

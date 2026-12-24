@@ -24,6 +24,8 @@ import Swirl.OnRoad
 import Swirl.Feeder
 import Swirl.Cradle
 import Swirl.Underway
+import Swirl.TwoOnes
+import Swirl.TwoMirrors
 import Swirl.Hoop
 import Swirl.Agnesi
 import Swirl.Occasion

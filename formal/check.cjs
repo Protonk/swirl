@@ -74,6 +74,28 @@ for (const line of fs.readFileSync(0,'utf8').trim().split('\n')) {
     assert.deepEqual(Busy.move(s)?.pair ?? null,after);
     assert.deepEqual(Busy.join(s,s.slice().reverse()).pair,joined);
     assert.deepEqual(numbers(rules.move(pair(s))),after);
+  } else if (kind==='underway') {
+    // Replay the arithmetic along the supplied path. The complete
+    // asynchronous machine, including admission, is checked in Python.
+    const [inputs,firstStays,stock]=args;
+    const [one,two,worker,start,seed,lead,helper]=inputs.map(pair);
+    const a=rules.move(one), b=rules.move(two), u=rules.move(worker);
+    const walking=rules.move(start), bridge=rules.move(seed);
+    if (stock.length===7) {
+      assert.deepEqual(numbers([a,b,u,walking,bridge,lead,helper]),stock);
+    } else {
+      const resident=rules.move(rules.join(u,bridge));
+      const traveller=rules.join(rules.join(a,b),walking);
+      const first=rules.move(lead);
+      const seated=firstStays ? first : rules.move(first);
+      const sent=firstStays ? rules.move(helper) : helper;
+      assert.deepEqual(numbers([rules.join(resident,seated),
+        rules.move(rules.join(traveller,sent))]),stock);
+    }
+  } else if (kind==='mirrors') {
+    const [j,t,agree,result]=args;
+    const u=rules.move(pair(j));
+    assert.deepEqual(agree && u ? [[numbers(u),null],t] : null,result);
   } else if (kind==='room' || kind==='side') {
     const [[left,right],visitor,offer,across]=args;
     if (offer) {
