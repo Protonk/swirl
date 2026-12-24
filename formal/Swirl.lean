@@ -21,6 +21,9 @@ import Swirl.TurnDesk
 import Swirl.PreviousMove
 import Swirl.SmallHand
 import Swirl.OnRoad
+import Swirl.Feeder
+import Swirl.Cradle
+import Swirl.Underway
 import Swirl.Hoop
 import Swirl.Agnesi
 import Swirl.Occasion
