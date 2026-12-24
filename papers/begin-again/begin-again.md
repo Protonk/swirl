@@ -28,7 +28,7 @@ Thirteen.
 
 May I have the paper?
 
-You may have some difficulty obliging me. I have picked a sum you could do in your head. Even if you took the trouble to write down
+You may have difficulty obliging me immediately. I picked a sum you could do in your head, even if you took the trouble to write down
 
 $$
 8+5=13
@@ -66,7 +66,7 @@ Somebody had to supply the eight and the five. I did. So far I have had the easi
 
 Alice has agreed that somewhere in the course of her additions she will say thirty-six.
 
-I had better give her something to work with. Here are her three slips, all stopped before she can say a word.
+I had better give her something to work with, so here are her three slips, all stopped before she can say a word.
 
 $$
 (6,7)\qquad (4,3)\qquad (6,10)
@@ -162,7 +162,7 @@ She is through. We have between us a table at fifty-six and a stopped slip whose
 
 I have told this as though I had been looking over Alice’s shoulder. Suppose the only way her work can reach me is by a slip joining my table. On this page we can establish that she is through. At my table I get no such news. For all I can tell, Alice might still be considering which two slips to put together.
 
-I should like my two pieces of paper back.
+I want my two pieces of paper back, maybe it doesn’t matter how I get it.
 
 <!-- page break -->
 
@@ -206,7 +206,7 @@ What I had to ask of Alice was that she bring the paper. Her promise to say a nu
 
 And giving it to me costs her something. She could have used her fifty-nine and thirty-six with her six and seven to say a hundred and eight. She has given up that addition to let me make mine.
 
-I was going to recommend keeping our options open. I find I have been counting mine.
+I was going to recommend keeping our options open; I've been counting mine.
 
 We can go back and forth between these accounts as often as we please. I know to the last figure what was on each slip I put into my table. But both numbers on the table are fifty-six. No addition or join can make either number smaller. I can remember my two slips to perfection and have no way to get them back.
 
@@ -275,6 +275,10 @@ When you put your slip down at thirty-four, you had done all you could do alone.
 I slide it across the desk.
 
 “Eight hundred and one,” says Alice.
+
+## Conclusion
+
+[TODO: FILL]
 
 ## Sources
 
