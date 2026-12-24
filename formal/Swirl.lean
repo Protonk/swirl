@@ -14,6 +14,9 @@ import Swirl.Grip
 import Swirl.Vacancy
 import Swirl.Refill
 import Swirl.Room
+import Swirl.Knock
+import Swirl.Side
+import Swirl.OpenDesk
 import Swirl.Hoop
 import Swirl.Agnesi
 import Swirl.Occasion
