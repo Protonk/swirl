@@ -33,6 +33,7 @@ from growth.winding import show_winding
 from notes.reflection.replay import show_reflection
 from notes.room.replay import show_vacant_place
 from notes.room.side import show_written_side
+from notes.underway.replay import show_underway
 from swirl.cards import changes, count_laws, fair_windows, first_total_collision, paired_windows
 from swirl.carries import show_carries
 from swirl.clocks import bent, dial_lap, disk_ratio, independent_counts, payment, rounded_span_law
@@ -129,6 +130,7 @@ if __name__ == "__main__":
     show_reflection()
     show_vacant_place()
     show_written_side()
+    show_underway()
     show_tomorrow()
     show_dial()
     show_cards()

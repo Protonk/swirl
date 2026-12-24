@@ -117,6 +117,8 @@ Since twice five is less than twelve, the new appointment always allows a visito
 
 **Can we arrange for that visitor to come from work already under way, before anyone knows which vacancy the little paper will find?**
 
+[Let the traveller set out with 7 and 2.](../underway/README.md)
+
 ## Replay and proofs
 
 From the repository root run

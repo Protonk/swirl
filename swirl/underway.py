@@ -108,6 +108,10 @@ CRADLE = {
 STATIONS = {**UPSTREAM, **CRADLE}
 CROSS_AGAIN = Station(("joined",), _across, ("resident",))
 CHECKED_CROSS = Station(("joined", "leaving"), _checked_cross, ("resident", "leaving"))
+# A refused successor comes straight back. A seated paper has left the
+# worker's hand, so there is no further input to this station.
+RETURN = Station(("resident", "leaving"), _vacant, ("resident", "seat", "leaving"))
+WITH_RETURN = {**STATIONS, "test": CHECKED_CROSS, "return": RETURN}
 
 
 def run(stock, stations=STATIONS):

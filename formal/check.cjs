@@ -92,6 +92,9 @@ for (const line of fs.readFileSync(0,'utf8').trim().split('\n')) {
       assert.deepEqual(numbers([rules.join(resident,seated),
         rules.move(rules.join(traveller,sent))]),stock);
     }
+  } else if (kind==='back') {
+    const [,,left,right]=args;
+    assert.ok(rules.move(rules.join(pair(left),pair(right))));
   } else if (kind==='mirrors') {
     const [j,t,agree,result]=args;
     const u=rules.move(pair(j));

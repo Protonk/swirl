@@ -98,6 +98,15 @@ def compare(ledger):
             if set(ports) != set(rest):
                 raise AssertionError(f"Unexpected papers after the two meetings: {rest}")
             actual = [rest[port] for port in ports]
+        elif kind == "back":
+            k, rev, *expected = args
+            stock = underway.START.fire({"start": (7, 2)})
+            stock.update(one=(k-4, 1), two=(k-1, 1), visitor=(k, 3) if rev else (3, k),
+                         seed=(1, 2), lead=(1, 2), helper=(1, 2))
+            rest = underway.run(stock, underway.WITH_RETURN)
+            if set(rest) != {"resident", "seat"}:
+                raise AssertionError(f"Unexpected papers after return: {rest}")
+            actual = [rest["resident"], rest["seat"]]
         elif kind == "mirrors":
             joint, worker, *expected = args
             j, t = tuple(joint), tuple(worker)
@@ -213,7 +222,8 @@ def main():
     expected = {"move": 256, "cuts": 592, "meet": 9920, "trace": 6, "note": 2464,
                 "paper": 10, "nine": 6, "spare": 14, "carry": 960, "occasion": 16,
                 "renew": 4, "hand": 3, "discovery": 3, "receipt": 4, "reader": 30,
-                "grip": 24, "room": 288, "side": 1344, "underway": 1304, "mirrors": 30}
+                "grip": 24, "room": 288, "side": 1344, "underway": 1304, "mirrors": 30,
+                "back": 14}
     if counts != expected:
         raise AssertionError(f"Incomplete replay: {counts}, wanted {expected}")
     subprocess.run(["node", str(HERE / "check.cjs")], text=True, input=ledger, check=True)

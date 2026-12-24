@@ -188,6 +188,10 @@ def underwayTrials : IO Unit := do
     for t in workers do
       send #[toJson "mirrors",toJson j,toJson t,toJson (TwoMirrors.agrees j t),
         toJson (TwoMirrors.guarded j t)]
+  for k in [6,7,34,35,36,37,1009] do
+    for rev in [false,true] do
+      send #[toJson "back",toJson k,toJson rev,toJson (AfterUnderway.leftPaper k rev),
+        toJson (AfterUnderway.rightPaper k rev)]
 
 def trials : IO Unit := do
   underwayTrials

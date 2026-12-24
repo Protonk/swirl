@@ -122,6 +122,23 @@ ordinary moves. [SmallHand](Swirl/SmallHand.lean) lets the same
 Within two offers the next appointment admits a paper with a
 positive predecessor. The proof supplies a possible history.
 
+[Already under way](../notes/underway/README.md) starts a traveller
+before choosing the other papers. [OnRoad](Swirl/OnRoad.lean) puts a
+sharp limit on ordinary walking. [Feeder](Swirl/Feeder.lean) takes
+both outputs of a first meeting. [Cradle](Swirl/Cradle.lean) lets a
+refused paper displace another. [Underway](Swirl/Underway.lean)
+connects the two desks, accounts for the papers on a miss and proves
+the exact condition on mixed deliveries in this family.
+
+[TwoOnes](Swirl/TwoOnes.lean) and [TwoMirrors](Swirl/TwoMirrors.lean)
+let the three upstream inputs vary. With the stated connections, a
+successful second meeting and agreement of the two surviving
+reflections establish three earlier erasures. [Switch the two
+identical papers](../notes/underway/mirrors.md) to test the custody
+assumption. [AfterUnderway](Swirl/AfterUnderway.lean) takes the
+survivors through an enabled crossing and back into a ready desk
+with no new paper. The moving apparatus is [here](../swirl/underway.py).
+
 [Carry](Swirl/Carry.lean) treats any fixed finite tree of moves, joins
 and column exchanges. Each original occurrence is spent once. If a
 dealer can independently turn those occurrences at the start, there is
@@ -254,6 +271,10 @@ table addresses, seated guests and ordered departures. Coverage includes
 * 1,344 comparisons for the visitor's mirror and the new admission
   rule, including an exchange of the two places independent of the
   order of the columns. The same division of checks applies.
+* 1,304 seven-paper runs comparing all survivors, 30 pairs at the
+  reflection test and 14 returns to a full desk. Python exercises the
+  stations. JavaScript checks the arithmetic of the supplied routes,
+  the enabled crossing and the possibility of moving after a new join.
 * Three appointment deliveries. Python checks the complete stock and
   the selected slip. Both readers check 24 successive moves per delivery.
 * Three discovery offers. Check the active slip, unspent stock, first
