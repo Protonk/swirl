@@ -136,7 +136,27 @@ def roomTrials : IO Unit := do
           for s in [(y-x,y),(y,y-x),(1,1),(y,z),(z,z+y),(z+z+y,z+y)] do
             send #[toJson "room", toJson p, toJson s, toJson (Room.offer p s), toJson (Room.across p)]
 
+-- Swap the two places independently of turning either paper.
+-- Include a quiet join, two hidden lower entries, a fourth offer
+-- and an appointment with the larger mark in the left place.
+def sideTrials : IO Unit := do
+  let examples : List (Slip × Slip) :=
+    [((13,8),(34,21)), ((3,2),(3,4)), ((4,5),(5,6)),
+     ((47,76),(55,89)), ((191,102),(267,165)), ((13,12),(14,13))]
+  for (a,b) in examples do
+    let x := Room.high a
+    let y := Room.high b
+    let z := Refill.target x y
+    for left in orientations a.1 a.2 do
+      for right in orientations b.1 b.2 do
+        let j := join left right
+        for p in [Vacancy.full left right, Vacancy.full right left, (none,some j), (move j,none)] do
+          for s in [(y-x,y),(y,y-x),(1,1),(z,y),(y,z),(z,z+y),(z+y,z),
+                    (7,13),(20,13),(20,33),(46,44),(29,48),(48,28),(22,33)] do
+            send #[toJson "side", toJson p, toJson s, toJson (OpenDesk.offer p s), toJson (Room.across p)]
+
 def trials : IO Unit := do
+  sideTrials
   roomTrials
   gripTrials
   nineTrials

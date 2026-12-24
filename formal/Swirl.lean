@@ -17,6 +17,9 @@ import Swirl.Room
 import Swirl.Knock
 import Swirl.Side
 import Swirl.OpenDesk
+import Swirl.TurnDesk
+import Swirl.PreviousMove
+import Swirl.SmallHand
 import Swirl.Hoop
 import Swirl.Agnesi
 import Swirl.Occasion

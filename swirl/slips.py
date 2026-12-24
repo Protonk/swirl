@@ -43,3 +43,15 @@ def beside(centre, word, paper):
 
 def accepts(resident, visitor):
     return ((resident[0] if (resident[0] < resident[1]) else resident[1]) < (visitor[0] if (visitor[0] < visitor[1]) else visitor[1]))
+
+
+def matchesPair(x, y, reflected, kept):
+    return (((x == reflected) and (y == kept)) or ((y == reflected) and (x == kept)))
+
+
+def writtenLeft(s):
+    return (s[1] < s[0])
+
+
+def seats(same, resident, visitor):
+    return (same and (resident != visitor))

@@ -19,6 +19,8 @@ partial def render (js : Bool) (expr : Expr) : MetaM String := do
     return if js then "[" ++ body ++ "]" else "(" ++ body ++ ")"
   | .const ``LT.lt _, [_, _, a, b] => bin " < " a b
   | .const ``Eq _, [_, a, b] => bin (if js then " === " else " == ") a b
+  | .const ``Ne _, [_, a, b] => bin (if js then " !== " else " != ") a b
+  | .const ``Bool.and _, [a,b] => bin (if js then " && " else " and ") a b
   | .const ``HMod.hMod _, [_, _, _, _, a, b] => bin " % " a b
   | .const ``HAdd.hAdd _, [_, _, _, _, a, b] => bin " + " a b
   | .const ``HSub.hSub _, [ty, _, _, _, a, b] =>
@@ -59,7 +61,8 @@ def source (js : Bool) : MetaM String := do
   let mut names := #[]
   -- The grip has a Python experiment only. Keep the browser editions unchanged.
   let extra := if js then [] else
-    [``Swirl.Grip.image, ``Swirl.Grip.touches, ``Swirl.Grip.beside, ``Swirl.Room.accepts]
+    [``Swirl.Grip.image, ``Swirl.Grip.touches, ``Swirl.Grip.beside, ``Swirl.Room.accepts,
+     ``Swirl.Knock.matchesPair, ``Swirl.Side.writtenLeft, ``Swirl.Side.seats]
   for root in roots ++ extra do
     let some term := (← getConstInfo root).value? | throwError "No definition for {root}"
     let name := root.getString!

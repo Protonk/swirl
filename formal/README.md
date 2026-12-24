@@ -101,6 +101,27 @@ any requested number of rounds. The experimenter supplies it.
 [Refill](Swirl/Refill.lean) proves why seating that paper at the first
 opportunity cannot give increasing settings twice running.
 
+[Knock](Swirl/Knock.lean) puts the mirror in the worker's hand.
+The same move matches either arrangement of the two marks.
+[Side](Swirl/Side.lean) admits a new paper on agreement of written
+columns and disagreement of words. Among rules that see only those
+two answers, `minimal` rules out every further admission for a
+universal guarantee. Four successive offers suffice. Seeing every
+other move can fail for any finite number of presentations.
+[OpenDesk](Swirl/OpenDesk.lean) connects the proofs to actual
+visits, crossings, deposits and repeated provision. Its `hidden`
+shows why the earlier decision cannot always be recovered.
+[TurnDesk](Swirl/TurnDesk.lean) proves that reversing all papers
+together preserves the operation, and gives a single reversal that
+changes it.
+
+[PreviousMove](Swirl/PreviousMove.lean) asks whether a paper that
+can open the desk could itself be the product of one or two prior
+ordinary moves. [SmallHand](Swirl/SmallHand.lean) lets the same
+(1,2) or (2,1) approach any vacancy after a ready pair crosses.
+Within two offers the next appointment admits a paper with a
+positive predecessor. The proof supplies a possible history.
+
 [Carry](Swirl/Carry.lean) treats any fixed finite tree of moves, joins
 and column exchanges. Each original occurrence is spent once. If a
 dealer can independently turn those occurrences at the start, there is
@@ -216,6 +237,8 @@ For the [grip](../notes/reflection/README.md) the printer also emits
 mirror can give a negative mark. The cuts still use natural subtraction.
 The [two occupied places](../notes/room/README.md) add `accepts` to
 the Python exports. Its inputs are the two papers before the move.
+The alternative uses `matchesPair`, `writtenLeft` and `seats`.
+The last sees a column agreement and two words after the move.
 
 [Replay](Replay.lean) supplies independent results from Lean. The
 [Python](check.py) and [Node](check.cjs) drivers compare exact slips,
@@ -228,6 +251,9 @@ table addresses, seated guests and ordered departures. Coverage includes
 * 288 comparisons for the two places, with visits in either order
   of the columns, a quiet join and failed offers. Python checks
   both available actions and JavaScript checks the moves and joins.
+* 1,344 comparisons for the visitor's mirror and the new admission
+  rule, including an exchange of the two places independent of the
+  order of the columns. The same division of checks applies.
 * Three appointment deliveries. Python checks the complete stock and
   the selected slip. Both readers check 24 successive moves per delivery.
 * Three discovery offers. Check the active slip, unspent stock, first

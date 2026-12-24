@@ -74,7 +74,7 @@ for (const line of fs.readFileSync(0,'utf8').trim().split('\n')) {
     assert.deepEqual(Busy.move(s)?.pair ?? null,after);
     assert.deepEqual(Busy.join(s,s.slice().reverse()).pair,joined);
     assert.deepEqual(numbers(rules.move(pair(s))),after);
-  } else if (kind==='room') {
+  } else if (kind==='room' || kind==='side') {
     const [[left,right],visitor,offer,across]=args;
     if (offer) {
       assert.deepEqual(numbers(rules.move(pair(visitor))),offer[1] || offer[0][1]);

@@ -186,6 +186,31 @@ def room_across(places):
     return None
 
 
+def side_offer(places, visitor):
+    """One addition. At a vacancy only the written columns and words meet.
+
+    On a full desk the visitor reflects its own word about the entry
+    it kept. The marks can be in either order. Crossing is room_across.
+    """
+    left, right = places
+    if left is None:
+        return None
+    _positive_paper(visitor)
+    after = slips.move(visitor)
+    if after is None:
+        return None
+    word = sum(visitor)
+    if right is None:
+        same = slips.writtenLeft(left) == slips.writtenLeft(after)
+        if slips.seats(same, max(left), word):
+            return (left, after), None
+    else:
+        kept = max(visitor)
+        if slips.matchesPair(max(left), max(right), slips.image(word, kept), kept):
+            return (None, slips.join(left, right)), after
+    return places, after
+
+
 def returned_reversed(words, *, matched):
     """Read the sendoff and two calls after the return join.
 
