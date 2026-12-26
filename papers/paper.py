@@ -48,6 +48,16 @@ class Edition(NamedTuple):
     output: Path
 
 
+def print_source(source):
+    """A missing published source must never promote a draft by accident."""
+    if source.stem == "begin-again":
+        published = source.with_suffix(".published.md")
+        if not published.is_file():
+            raise ValueError(f"missing published source {published}")
+        return published
+    return source
+
+
 def editions(sources):
     """All print targets, including the companion even if its sheets went missing."""
     for source in sources:
@@ -56,7 +66,7 @@ def editions(sources):
             for path in (source.with_suffix(".tex"), source.parent / "build.py"):
                 if not path.is_file():
                     raise ValueError(f"missing illustrated source {path}")
-        yield Edition(source, kind, source.with_suffix(".pdf"))
+        yield Edition(print_source(source), kind, source.with_suffix(".pdf"))
         folder = source.parent / "briefings"
         if folder.is_dir():
             yield Edition(source, "briefings", folder / "briefings.pdf")
@@ -105,13 +115,18 @@ def new(root, title):
 def find(root, query):
     words = set(slug(query).split("-")) - {""}
     papers = entries(root)
-    for source in papers + [sheet for p in papers for sheet in briefings(p)]:
+    copies = [copy for p in papers if (copy := print_source(p)) != p]
+    for source in papers + copies + [sheet for p in papers for sheet in briefings(p)]:
         text = source.read_text(encoding="utf-8")
         tokens = set(slug(source.stem + " " + text).split("-"))
         if all(word in tokens or word + "s" in tokens for word in words):
             title = text.partition("\n")[0].removeprefix("# ")
             if source.parent.name == "briefings":
                 title += " (briefing)"
+            if source.name.endswith(".published.md"):
+                title += " (published source)"
+            elif source != print_source(source):
+                title += " (draft)"
             yield source, title
 
 
@@ -135,6 +150,10 @@ def catalogue(root):
         path = source.relative_to(root)
         pdf = path.with_suffix(".pdf")
         link = f"[PDF]({pdf})" if (root / pdf).is_file() else "Draft"
+        printed_source = print_source(source)
+        if printed_source != source:
+            title += " (draft)"
+            link = f"[Published source]({printed_source.relative_to(root)}) · " + link
         if briefings(source):
             link += f" · [Briefings]({path.parent}/briefings/README.md)"
         title = title.replace("|", r"\|")
@@ -249,12 +268,12 @@ def main():
     actions = parser.add_subparsers(dest="action", required=True)
     actions.add_parser("new", help="create one manuscript").add_argument("title")
     actions.add_parser("find", help="search the texts offline").add_argument("terms", nargs="*")
-    actions.add_parser("build", help="build one or all and refresh the index").add_argument(
+    actions.add_parser("build", help="print one or all (begin-again uses its published source) and refresh the index").add_argument(
         "name", nargs="?", help="directory name, paper title or core")
     actions.add_parser("briefings", help="print a paper’s companion separately").add_argument(
         "name", help="directory name, paper title or core")
     actions.add_parser("check", help="check the catalogue, briefing order and PDF presence without TeX")
-    actions.add_parser("verify", help="reprint in isolation and compare the PDFs").add_argument(
+    actions.add_parser("verify", help="compare fresh prints to PDFs (begin-again uses its published source)").add_argument(
         "name", nargs="?", help="directory name, paper title or core")
     args = parser.parse_args()
     try:
@@ -279,7 +298,10 @@ def main():
         goals = triad.synchronize() if core else []
         for source in sources:
             if source.stem == "begin-again":
-                goals.extend(printed.begin_again(source.read_text(encoding="utf-8")))
+                published = print_source(source)
+                print(f"Draft: {source}\nPublished PDF source: {published}")
+                for text in (source, published):
+                    goals.extend(printed.begin_again(text.read_text(encoding="utf-8")))
         if args.action in ("build", "verify"):
             if core:
                 triad.check_proofs(goals)

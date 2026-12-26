@@ -53,6 +53,27 @@ class PaperTests(unittest.TestCase):
         self.assertIn("| Is it on? |", index)
         self.assertNotIn("A light.", index)
 
+    def test_begin_again_prints_the_published_text_even_when_the_draft_changes(self):
+        draft = paper.new(self.root, "Begin, again.")
+        draft.write_text("# Begin, again.\n\n> New question?\n")
+        pdf = draft.with_suffix(".pdf")
+        pdf.write_bytes(b"old")
+        with self.assertRaisesRegex(ValueError, "missing published source"):
+            list(paper.editions([draft]))
+        published = draft.with_suffix(".published.md")
+        published.write_text("# Begin, again.\n\n> Old question?\n")
+        targets = list(paper.editions(paper.manuscripts(self.root)))
+        self.assertEqual(targets, [paper.Edition(published, "paper", pdf)])
+        self.assertIn("Begin, again. (draft)", paper.catalogue(self.root))
+        self.assertIn("[Published source](begin-again/begin-again.published.md)", paper.catalogue(self.root))
+        self.assertEqual(list(paper.find(self.root, "old")), [(published, "Begin, again. (published source)")])
+        with patch.object(paper, "render", lambda edition: edition.source.read_bytes()):
+            with self.assertRaisesRegex(ValueError, "fresh printing differs"):
+                paper.verify(targets)
+            paper.build(self.root, targets)
+            self.assertEqual(pdf.read_bytes(), published.read_bytes())
+            paper.verify(targets)
+
     def test_begin_again_checks_the_supplies_and_permission_to_join(self):
         text = (paper.ROOT / "begin-again" / "begin-again.md").read_text(encoding="utf-8")
         goals = list(printed.begin_again(text))
