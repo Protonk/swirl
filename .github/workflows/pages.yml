@@ -160,7 +160,7 @@ jobs:
           node --check figures/ant-sky/walk.js
       - name: Stage the site for upload
         run: python3 -m swirl.stage "$RUNNER_TEMP/swirl-site"
-      - name: Play the download, Wells, After you and Sky
+      - name: Play the download, Wells, After you, Sky and Eclipse
         run: |
           npm install --prefix "$RUNNER_TEMP/reader" --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1
           "$RUNNER_TEMP/reader/node_modules/.bin/playwright" install --with-deps chromium --only-shell

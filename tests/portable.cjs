@@ -152,7 +152,7 @@ async function main() {
     const webPage = await webContext.newPage();
     await firstThree(webPage, BASE + 'wells/',
       'intercepted staged site', watch(webPage, 'intercepted staged site'));
-    const errors = watch(webPage, 'After you and Sky');
+    const errors = watch(webPage, 'After you, Sky and Eclipse');
     await webPage.goto(BASE + 'after-you/');
     await webPage.click('#one');
     assert.equal(await webPage.isEnabled('#undo'), true);
@@ -166,8 +166,28 @@ async function main() {
     await pause.click();
     await webPage.waitForFunction(old => document.querySelector('#pause').textContent !== old, before);
     assert(await webPage.locator('#sky canvas').first().isVisible());
+    await webPage.goto(BASE + 'eclipse/?call=84');
+    const horizon = webPage.locator('#horizon');
+    await horizon.press('ArrowRight');
+    assert.match(await webPage.innerText('#count'), /sights? in this pixel/);
+    assert.equal(await webPage.innerText('#call'), 'Call 84');
+    await webPage.setViewportSize({width: 320, height: 610});
+    await webPage.waitForFunction(() => {
+      const pixel = document.querySelector('#pixel').getBoundingClientRect();
+      const sky = document.querySelector('#horizon').getBoundingClientRect();
+      return pixel.left > sky.left && pixel.right < sky.right &&
+        pixel.top > sky.top && pixel.bottom < sky.bottom;
+    });
+    await horizon.press('Space');
+    await webPage.keyboard.press('Tab');
+    assert.equal(await webPage.isVisible('#pixel'), false);
+    assert.equal(await webPage.innerText('#play'), 'Pause');
+    await horizon.press('Enter');
+    assert.equal(await webPage.innerText('#play'), 'Play');
+    await horizon.click();
+    await webPage.waitForFunction(() => document.querySelector('#play').textContent === 'Pause');
     if (errors.length) throw new Error(errors.join('\n'));
-    console.log('After you and Sky responded at their staged addresses');
+    console.log('After you, Sky and Eclipse responded at their staged addresses');
     await webContext.close();
   } finally {
     try {

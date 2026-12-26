@@ -174,7 +174,8 @@ dialog p { margin:.85em 0 0 }
     <p>The bottom row is now. The pixel count above the sky tells you how many columns light up in that row. It depends on the size of your screen. Hold the sky to count sightings in one pixel.</p>
     <p>Read up for later sights. The full horizon runs from outward through ahead, inward and behind, back to outward.</p>
     <p>We take one reading per call and 128 during your own rise. The camera turns at corners. Each sight deposits one point. Overlaps turn blue points pale and then gold. The film wraps after six rises.</p>
-    <p>Use the arrows to step through calls and Space to play or pause. <strong>Freehand</strong> opens the paper at this call. <strong>Sky</strong> gives the same paper to the walking ant.</p>
+    <p>Use the arrows to step through calls and Space to play or pause. On the sky, Enter counts the centre pixel. Arrows move one pixel, Shift and arrows move ten. Tab leaves the sky.</p>
+    <p><strong>Freehand</strong> opens the paper at this call. <strong>Sky</strong> gives the same paper to the walking ant.</p>
   </dialog>
   <script>
 // Generated from Lean by formal/Emit.lean. Run python3 formal/check.py --write.
@@ -1425,12 +1426,18 @@ if(typeof module!=='undefined')module.exports=Eclipse;
   function resize(){
     ink.resize();
     const scale=Math.min(3,devicePixelRatio);
+    const u=(x+.5)/sky.width,v=(y+.5)/sky.height;
     sky.width=Math.max(1,Math.min(4096,Math.round(sky.clientWidth*scale)));
     sky.height=Math.max(1,Math.min(4096,Math.round(sky.clientHeight*scale)));
     pitch=Math.ceil(sky.height/900);
     image=ctx.createImageData(sky.width,sky.height);
     bytes=new Uint32Array(image.data.buffer);
     expose();paint();
+    if(keyboard){
+      x=Math.floor(u*sky.width);
+      y=Math.floor(v*sky.height);
+      inspectPixel();
+    }
   }
 
   function tick(now){
@@ -1446,6 +1453,7 @@ if(typeof module!=='undefined')module.exports=Eclipse;
     raf=requestAnimationFrame(tick);
   }
   function play(on){
+    if(on&&keyboard)hidePixel();
     cancelAnimationFrame(raf);
     playing=on;last=0;
     el('play').textContent=playing?'Pause':'Play';
@@ -1474,10 +1482,9 @@ if(typeof module!=='undefined')module.exports=Eclipse;
   };
   let resume=false,keyboard=false;
   sky.onpointerdown=e=>{
-    keyboard=false;
-    marker.hidden=true;
+    if(keyboard)hidePixel();
+    else resume=playing;
     sky.setPointerCapture(e.pointerId);
-    resume=playing;
     play(false);
     count(e);
   };
@@ -1501,19 +1508,21 @@ if(typeof module!=='undefined')module.exports=Eclipse;
     marker.style.top=(sky.offsetTop+(y+.5)*sky.clientHeight/sky.height)+'px';
     countAt(x,y);
   }
-  sky.onfocus=()=>{
-    x=Math.floor(sky.width/2);
-    y=Math.floor(sky.height/2);
-    if(sky.matches(':focus-visible'))inspectPixel();
-  };
-  sky.onblur=()=>{
-    if(!keyboard)return;
+  function hidePixel(){
     keyboard=false;
     marker.hidden=el('count').hidden=true;
+  }
+  sky.onblur=()=>{
+    if(!keyboard)return;
+    hidePixel();
     play(resume);
   };
   sky.onkeydown=e=>{
     if(e.ctrlKey||e.altKey||e.metaKey)return;
+    if(!keyboard||e.key==='Enter'){
+      x=Math.floor(sky.width/2);
+      y=Math.floor(sky.height/2);
+    }
     const step=e.shiftKey?10:1;
     switch(e.key){
       case 'ArrowLeft': x-=step; break;

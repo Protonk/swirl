@@ -76,12 +76,18 @@
   function resize(){
     ink.resize();
     const scale=Math.min(3,devicePixelRatio);
+    const u=(x+.5)/sky.width,v=(y+.5)/sky.height;
     sky.width=Math.max(1,Math.min(4096,Math.round(sky.clientWidth*scale)));
     sky.height=Math.max(1,Math.min(4096,Math.round(sky.clientHeight*scale)));
     pitch=Math.ceil(sky.height/900);
     image=ctx.createImageData(sky.width,sky.height);
     bytes=new Uint32Array(image.data.buffer);
     expose();paint();
+    if(keyboard){
+      x=Math.floor(u*sky.width);
+      y=Math.floor(v*sky.height);
+      inspectPixel();
+    }
   }
 
   function tick(now){
@@ -97,6 +103,7 @@
     raf=requestAnimationFrame(tick);
   }
   function play(on){
+    if(on&&keyboard)hidePixel();
     cancelAnimationFrame(raf);
     playing=on;last=0;
     el('play').textContent=playing?'Pause':'Play';
@@ -125,10 +132,9 @@
   };
   let resume=false,keyboard=false;
   sky.onpointerdown=e=>{
-    keyboard=false;
-    marker.hidden=true;
+    if(keyboard)hidePixel();
+    else resume=playing;
     sky.setPointerCapture(e.pointerId);
-    resume=playing;
     play(false);
     count(e);
   };
@@ -152,19 +158,21 @@
     marker.style.top=(sky.offsetTop+(y+.5)*sky.clientHeight/sky.height)+'px';
     countAt(x,y);
   }
-  sky.onfocus=()=>{
-    x=Math.floor(sky.width/2);
-    y=Math.floor(sky.height/2);
-    if(sky.matches(':focus-visible'))inspectPixel();
-  };
-  sky.onblur=()=>{
-    if(!keyboard)return;
+  function hidePixel(){
     keyboard=false;
     marker.hidden=el('count').hidden=true;
+  }
+  sky.onblur=()=>{
+    if(!keyboard)return;
+    hidePixel();
     play(resume);
   };
   sky.onkeydown=e=>{
     if(e.ctrlKey||e.altKey||e.metaKey)return;
+    if(!keyboard||e.key==='Enter'){
+      x=Math.floor(sky.width/2);
+      y=Math.floor(sky.height/2);
+    }
     const step=e.shiftKey?10:1;
     switch(e.key){
       case 'ArrowLeft': x-=step; break;

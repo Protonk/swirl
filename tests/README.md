@@ -48,7 +48,7 @@ node tests/portable.cjs
 
 For WebKit, install `webkit` in place of `chromium` and add `--webkit` to the test. On Linux, Playwright’s `install --with-deps` can also install system libraries.
 
-The test stages a local copy of the Pages tree, opens a lone download and serves the site through intercepted requests. Wells must receive 161 replies after three beats in both copies. The test also enters a letter in After you and toggles motion in Sky. To keep the staged files for inspection, use a new directory.
+The test stages a local copy of the Pages tree, opens a lone download and serves the site through intercepted requests. Wells must receive 161 replies after three beats in both copies. The test enters a letter in After you and toggles motion in Sky. In Eclipse it selects a pixel, narrows the window and switches between keyboard and pointer. To keep the staged files for inspection, use a new directory.
 
 ~~~sh
 work=$(mktemp -d)
