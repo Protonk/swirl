@@ -13,7 +13,7 @@ Run commands from the root of a Git checkout with Python 3.9 or later. Allow a f
 | Check a player in the browser | [Set up Playwright](#browser-checks) |
 | Compare Lean, Python and JavaScript | [Run the replay](#the-arithmetic) |
 
-The [offline workflow](../.github/workflows/checks.yml) runs examples, tests and the catalogue check on pushes and pull requests. The [Pages workflow](../.github/workflows/pages.yml) also runs the browser and language checks for publication.
+The [offline workflow](../.github/workflows/checks.yml) runs examples, tests and the catalogue check on pushes and pull requests. The [Pages workflow](../.github/workflows/pages.yml) also runs the browser and language checks for publication. A push that changes only Markdown runs the offline checks and skips deployment.
 
 After moving a page, run `python3 -m unittest -v tests.test_links`. The [link check](test_links.py) follows paths in Markdown, HTML and player templates, including Swirl’s Pages addresses and links to files on `main`. Stage new files with Git so the offline checker sees them. It checks Markdown headings, HTML anchors and known player addresses. It recognises optional PDF paths from the reading room’s manifest. Run `python3 reading/fetch.py --check` to verify the actual files.
 

@@ -2,11 +2,11 @@
 
 [The game](#the-game) · [The drawings](#the-drawings) · [The earlier machines](#the-earlier-machines) · [Let the road change](#let-the-road-change) · [Foundations](#foundations) · [Previous addresses](#previous-addresses)
 
-The [current work](#current-work) names the open question. The tables below group replays by subject. Dates and later revisions are in each file’s Git history. Older notes keep their single-file addresses. Choose something to take away. Each row gives a game and somewhere to look under the cover. [The long introduction](FIRST-PASS.md) walks through the experiments. The [original front page](https://github.com/Protonk/swirl/blob/900f1c55e66ee5471efabf4513851a2dadd4e712/README.md) keeps the earlier order of play.
+Start with the [open question](#current-work) or choose a game below. Each row gives you a move to try and a way to check it. The [long introduction](FIRST-PASS.md) walks through the experiments. The [original front page](https://github.com/Protonk/swirl/blob/900f1c55e66ee5471efabf4513851a2dadd4e712/README.md) keeps the earlier order of play. Each file’s Git history records dates and revisions.
 
 ## Current work
 
-As of 25 December 2026
+*Open question, 25 December 2026*
 
 [Walk five. I’ll walk eleven.](together/README.md) Two travellers arrive from separate meetings. Can they join their papers safely without comparing them or waiting for news of the other desks? [Run the experiment](together/README.md#replay) or [take the next question](together/detour.md#a-question-for-the-next-watch).
 

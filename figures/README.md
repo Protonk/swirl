@@ -30,7 +30,7 @@ Each player in this table runs on its own. Links to notes and neighbouring playe
 | [Which one?](../site/pointing/index.html) | [Write to Dido](https://protonk.github.io/swirl/pointing/) · [One place apart](../notes/POINTING.md#one-place-apart) · [Printer](pointing/pack.py) |
 | [One filament, two skies](https://protonk.github.io/swirl/sky/?ant=256&inspect=110,256,57) | [Try mark 110](https://protonk.github.io/swirl/sky/?ant=256&inspect=110,256,57) · [Find a Freehand paper](ant-sky/filament/README.md) |
 | [Eclipse](../site/eclipse/index.html) | [Ride a glider](https://protonk.github.io/swirl/eclipse/) · [The 42 lights](../notes/ECLIPSE.md) · [Printer](eclipse/pack.py) |
-| [A sky on the Klein bottle](https://protonk.github.io/swirl/sky/?freehand=#1/13.500/5.3.400,3.5.600/6,1) | [Send a Freehand link](ant-sky/freehand/README.md) · [Pass the guest](ant-sky/offline/one-ant.html?ant=448&view=inward&freehand=#1/13.500.13.8//6,1) · [The unfolding](ant-sky/freehand/bottle.js) |
+| [A sky on the Klein bottle](https://protonk.github.io/swirl/sky/?freehand=#1/13.500/5.3.400,3.5.600/6,1) | [Send a Freehand link](ant-sky/freehand/README.md) · [Pass the guest](https://protonk.github.io/swirl/sky/?ant=448&view=inward&freehand=#1/13.500.13.8//6,1) · [The unfolding](ant-sky/freehand/bottle.js) |
 | [In plain sight](bluff.html) | [The four pictures](in-plain-sight.md) · [Census](draw_bluff.py) |
 | [What the clock kept](tabanrng.html) | [Two walks](../reports/tabanrng/README.md) · [Drawing](draw_tabanrng.py) |
 
