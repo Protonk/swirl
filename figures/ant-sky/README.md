@@ -54,7 +54,7 @@ In the first telescope we named one source and one eye. Here we choose one ant t
 
 Give each ant a place $k$ modulo 2,048. Occupy every place once. Add one to every place together. That is the whole move.
 
-For the [road](road.js), take the opening slip $(3,5)$ from [the game](../../README.md). Start at zero. Add the odd numbers from 1,023 down to −1,023, then subtract them in the same order. Call the successive positions $q(0),q(1),\ldots$. The first half returns to zero. The second half draws its negative. At place $k$ the ant stands at
+For the [road](road.js), take the opening slip $(3,5)$ from [the game](../../welcome/opening.md). Start at zero. Add the odd numbers from 1,023 down to −1,023, then subtract them in the same order. Call the successive positions $q(0),q(1),\ldots$. The first half returns to zero. The second half draws its negative. At place $k$ the ant stands at
 
 $$
 P(k) = (q(512+3k), q(5k)).

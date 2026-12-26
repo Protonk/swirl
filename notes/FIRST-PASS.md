@@ -1,6 +1,6 @@
 # Swirl
 
-[Play the opening game](../README.md) · [Experiment catalogue](README.md) · [Mathematical notebook](NOTEBOOK.md)
+[Play the opening game](../welcome/opening.md) · [Experiment catalogue](README.md) · [Mathematical notebook](NOTEBOOK.md)
 
 **A game for two players.**
 

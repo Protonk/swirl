@@ -2,7 +2,7 @@
 
 I can leave you the means of saying eighty-nine. I have no way to write eighty-nine on the instrument I use to do it.
 
-Take the [opening game](../../README.md). A worker has two positive whole numbers. Replace the smaller by the sum and say what you write. Equal entries have no move. There is no stop at multiples of three in this game.
+Take the [opening game](../../welcome/opening.md). A worker has two positive whole numbers. Replace the smaller by the sum and say what you write. Equal entries have no move. There is no stop at multiples of three in this game.
 
 Let two additions leave their calls on my instrument. They say thirteen and thirty-four. I have room for those two marks. Reflect the first about the second, rubbing out the first as I do so.
 

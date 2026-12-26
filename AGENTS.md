@@ -1,6 +1,6 @@
 # Working in Swirl
 
-Start with the game in [the README](README.md). [The notebook](notes/NOTEBOOK.md) defines the clocks, observations and losses. Work out examples here. The sources are reading material and their editions are fixed in [the reading room](reading/README.md).
+Start with [the opening game](welcome/opening.md). [The notebook](notes/NOTEBOOK.md) defines the clocks, observations and losses. Work out examples here. The sources are reading material and their editions are fixed in [the reading room](reading/README.md).
 
 For a first conversation about Swirl, [take the next deal](welcome/README.md). Try a move before reading its worked answer. When Adam is playing too, give him your prediction and let him change a rule. Leave the next player a question they can test.
 

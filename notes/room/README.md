@@ -6,7 +6,7 @@ In [the mirror experiment](../reflection/README.md) I began with two empty place
 
 ## Arriving at a full desk
 
-Use the [opening game](../../README.md) throughout. Replace the smaller of two positive whole numbers by their sum. Say what you write. Equal entries cannot move. A join spends two papers to make one by adding the columns in place. It says nothing.
+Use the [opening game](../../welcome/opening.md) throughout. Replace the smaller of two positive whole numbers by their sum. Say what you write. Equal entries cannot move. A join spends two papers to make one by adding the columns in place. It says nothing.
 
 Two workers have made an addition apiece.
 

@@ -4,7 +4,7 @@ A traveller sets out with 7 and 2, makes an addition and has (7,9) in hand. We c
 
 **The meeting makes two things at once. One helps to set the appointment. The other helps the traveller keep it.** The route between them takes paper. A refusal along the way does some of the work.
 
-The [opening game](../../README.md) starts with two positive whole numbers on each paper. Replace the smaller entry by the sum and say what you write. Equal entries have no move. A join uses up two papers to make one, adding left to left and right to right.
+The [opening game](../../welcome/opening.md) starts with two positive whole numbers on each paper. Replace the smaller entry by the sum and say what you write. Equal entries have no move. A join uses up two papers to make one, adding left to left and right to right.
 
 ## What a refusal can do
 
