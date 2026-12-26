@@ -33,6 +33,9 @@ from growth.winding import show_winding
 from notes.reflection.replay import show_reflection
 from notes.room.replay import show_vacant_place
 from notes.room.side import show_written_side
+from notes.together.detour import show_detour
+from notes.together.one_check import show_one_check
+from notes.together.replay import show_together
 from notes.underway.replay import show_underway
 from swirl.cards import changes, count_laws, fair_windows, first_total_collision, paired_windows
 from swirl.carries import show_carries
@@ -131,6 +134,9 @@ if __name__ == "__main__":
     show_vacant_place()
     show_written_side()
     show_underway()
+    show_together()
+    show_one_check()
+    show_detour()
     show_tomorrow()
     show_dial()
     show_cards()

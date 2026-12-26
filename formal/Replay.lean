@@ -192,6 +192,14 @@ def underwayTrials : IO Unit := do
     for rev in [false,true] do
       send #[toJson "back",toJson k,toJson rev,toJson (AfterUnderway.leftPaper k rev),
         toJson (AfterUnderway.rightPaper k rev)]
+  -- Include reversed arrivals, collisions and one extra addition.
+  let hands : List Slip := [(147,76),(76,147),(83,43),(77,40),(993,498),(89,46)]
+  for a in hands do
+    for b in hands do
+      for (i,j) in [(0,0),(0,1),(1,2),(5,11),(6,11)] do
+        let out := Together.share a b i j
+        send #[toJson "together",toJson a,toJson b,toJson i,toJson j,
+          toJson out,toJson (out.bind move)]
 
 def trials : IO Unit := do
   underwayTrials

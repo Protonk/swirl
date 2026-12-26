@@ -98,6 +98,12 @@ def compare(ledger):
             if set(ports) != set(rest):
                 raise AssertionError(f"Unexpected papers after the two meetings: {rest}")
             actual = [rest[port] for port in ports]
+        elif kind == "together":
+            a, b, i, j, *expected = args
+            rest = underway.run({"a": tuple(a), "b": tuple(b)}, underway.paths(i, j))
+            if set(rest) != {"leaving"}:
+                raise AssertionError(f"Unexpected papers after joining: {rest}")
+            actual = [rest["leaving"], slips.move(rest["leaving"])]
         elif kind == "back":
             k, rev, *expected = args
             stock = underway.START.fire({"start": (7, 2)})
@@ -223,7 +229,7 @@ def main():
                 "paper": 10, "nine": 6, "spare": 14, "carry": 960, "occasion": 16,
                 "renew": 4, "hand": 3, "discovery": 3, "receipt": 4, "reader": 30,
                 "grip": 24, "room": 288, "side": 1344, "underway": 1304, "mirrors": 30,
-                "back": 14}
+                "back": 14, "together": 180}
     if counts != expected:
         raise AssertionError(f"Incomplete replay: {counts}, wanted {expected}")
     subprocess.run(["node", str(HERE / "check.cjs")], text=True, input=ledger, check=True)

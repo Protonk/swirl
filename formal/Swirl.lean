@@ -27,6 +27,8 @@ import Swirl.Underway
 import Swirl.TwoOnes
 import Swirl.TwoMirrors
 import Swirl.AfterUnderway
+import Swirl.Together
+import Swirl.Detour
 import Swirl.Hoop
 import Swirl.Agnesi
 import Swirl.Occasion

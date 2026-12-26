@@ -139,6 +139,14 @@ assumption. [AfterUnderway](Swirl/AfterUnderway.lean) takes the
 survivors through an enabled crossing and back into a ready desk
 with no new paper. The moving apparatus is [here](../swirl/underway.py).
 
+[Together](Swirl/Together.lean) lets the incoming joint come from
+elsewhere. Two successful contacts supply travellers that can walk
+five and eleven steps and join safely. Keep one or both final mirror
+checks and the walks shorten. The [replay](../notes/together/README.md)
+constructs a stopped join for every cheaper pair of fixed lengths.
+[Detour](Swirl/Detour.lean) checks longer roads that allow an
+[unreported addition](../notes/together/detour.md) on the way.
+
 [Carry](Swirl/Carry.lean) treats any fixed finite tree of moves, joins
 and column exchanges. Each original occurrence is spent once. If a
 dealer can independently turn those occurrences at the start, there is
@@ -275,6 +283,9 @@ table addresses, seated guests and ordered departures. Coverage includes
   reflection test and 14 returns to a full desk. Python exercises the
   stations. JavaScript checks the arithmetic of the supplied routes,
   the enabled crossing and the possibility of moving after a new join.
+* 180 pairs of walks. Six choices for each traveller and five pairs
+  of lengths include stopped joins and an extra addition. Compare
+  both the joined paper and its next move in all three languages.
 * Three appointment deliveries. Python checks the complete stock and
   the selected slip. Both readers check 24 successive moves per delivery.
 * Three discovery offers. Check the active slip, unspent stock, first

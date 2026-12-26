@@ -59,3 +59,5 @@ Every subsequent number, every admission and both final decisions stay the same.
 The [exchange](replay.py) spends each occurrence once. It defeats the inference about the makers of the joint paper by changing one connection. In the narrower family where the first visitor always erases 3, [`same_height`](../../formal/Swirl/Underway.lean) tells us exactly when exchanging deliveries still permits the second meeting. The two crossing numbers must agree. Their agreement leaves the origin open.
 
 **Can the work we want to perform require these papers to stay together, even when we have supplied no private road between meetings?**
+
+[Let two travellers from different meetings bring their papers together.](../together/README.md)

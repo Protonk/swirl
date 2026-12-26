@@ -114,6 +114,27 @@ RETURN = Station(("resident", "leaving"), _vacant, ("resident", "seat", "leaving
 WITH_RETURN = {**STATIONS, "test": CHECKED_CROSS, "return": RETURN}
 
 
+def paths(first, second):
+    """Two fixed roads to one join. Each place can hold a single paper.
+
+    The builder sets their lengths. A station has no counter, no test of
+    the other hand and no access to the desk that released its input.
+    """
+    stations = {}
+    ends = []
+    for inlet, length in (("a", first), ("b", second)):
+        if length < 0:
+            raise ValueError("A road cannot have negative length")
+        here = inlet
+        for i in range(length):
+            there = inlet + str(i+1)
+            stations[there] = Station((here,), _move, (there,))
+            here = there
+        ends.append(here)
+    stations["share"] = Station(tuple(ends), _join, ("leaving",))
+    return stations
+
+
 def run(stock, stations=STATIONS):
     """One legal execution. The bench varies the order separately."""
     while True:

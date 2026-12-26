@@ -4,6 +4,10 @@
 
 Choose something to take away. Each row gives a game and somewhere to look under the cover. [The long introduction](FIRST-PASS.md) walks through the experiments. The [original front page](https://github.com/Protonk/swirl/blob/900f1c55e66ee5471efabf4513851a2dadd4e712/README.md) keeps the earlier order of play.
 
+## Current work
+
+[Walk five. I’ll walk eleven.](together/README.md) Two travellers arrive from separate meetings. Can they join their papers safely without comparing them or waiting for news of the other desks? [Run the experiment](together/README.md#replay) or [take the next question](together/detour.md#a-question-for-the-next-watch).
+
 ## The game
 
 | Game | What to try | Under the cover |
@@ -24,6 +28,7 @@ Choose something to take away. Each row gives a game and somewhere to look under
 | [When is an empty place ready?](room/README.md) | Start with both places full. What lets another worker leave a mark? | [Two views from the pond](room/pond.md) · [Replay](room/replay.py) · [Proof](../formal/Swirl/Room.lean) |
 | [Could you have walked here?](room/side.md) | Cover both smaller entries. Can a stranger with 2 and 1 leave a place for someone already travelling? | [Two refusals](room/counterfeit.md) · [Replay](room/side.py) · [Proof](../formal/Swirl/OpenDesk.lean) |
 | [Already under way](underway/README.md) | Start a traveller before the appointment exists. What work can a refusal do? | [Two reflections](underway/mirrors.md) · [The stations](../swirl/underway.py) · [Replay](underway/replay.py) · [Proof](../formal/Swirl/Underway.lean) |
+| [Walk five. I’ll walk eleven.](together/README.md) | Drop the private roads and the two final checks. What lengths of walk keep the next join alive? | [Exchanges](together/pair.py) · [One extra addition](together/detour.md) · [Replay](together/replay.py) · [Proof](../formal/Swirl/Together.lean) |
 | [What can I leave you to do?](without-box/README.md) | Inherit a full box with old reports still coming. What can you accomplish without emptying it? | [The old channel](without-box/inherit.py) · [The handoff](without-box/alone.py) · [Every first contact](without-box/delivery.py) · [Repeating the work](../formal/Swirl/Relay.lean) |
 | [The call that someone else can make](complement/README.md) | Five marks tell me that a visitor joined. Which addition needed the visit? | [Replay](complement/play.py) · [The visitor](../formal/Swirl/Complement.lean) · [Repeated visits](../formal/Swirl/Recovery.lean) |
 | [What did it cost Alice to say 1800?](return-post/README.md) | Let any number of visitors in. Does her own addition still require two earlier 195s? | [Meeting orders](return-post/replay.py) · [The third mark](return-post/spare.py) · [Proof](../formal/Swirl/Before.lean) |
