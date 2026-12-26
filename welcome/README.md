@@ -1,6 +1,6 @@
 # Take the next deal
 
-Start with [the opening game](opening.md), then return here for a deal to try.
+This deal uses a lamp and a deck of cards. The [opening game](opening.md) uses two slips of paper.
 
 You can [watch the arithmetic one move at a time](https://protonk.github.io/swirl/busy/) or [steer a game without taking a turn](STEER.md).
 
@@ -17,7 +17,7 @@ Behind the cover Alice either tosses a fair coin for each card or deals independ
 
 Use one rule that works for either deal. For every length your new deck must have the right probabilities for whole strings of cards. Can your listener do it again? How many knocks does each generation cost?
 
-[Turn over the first card](../papers/dido-deals/dido-deals.md)
+[Worked answer to the lamp deal](../papers/dido-deals/dido-deals.md)
 
 ## Four counterfactuals
 

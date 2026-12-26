@@ -123,22 +123,63 @@
     const hit=ink.hit(e.clientX-rect.left,e.clientY-rect.top,true);
     if(hit)board(frames[0].field.tables.findIndex(t=>t.lane===hit.piece.lane));
   };
-  let resume=false;
+  let resume=false,keyboard=false;
   sky.onpointerdown=e=>{
+    keyboard=false;
+    marker.hidden=true;
     sky.setPointerCapture(e.pointerId);
     resume=playing;
     play(false);
     count(e);
   };
-  function count(e){
-    const rect=sky.getBoundingClientRect();
-    const x=Scale.clamp(Math.floor((e.clientX-rect.left)*sky.width/rect.width),0,sky.width-1);
-    const y=Scale.clamp(Math.floor((e.clientY-rect.top)*sky.height/rect.height),0,sky.height-1);
+  function countAt(x,y){
+    x=Scale.clamp(x,0,sky.width-1);y=Scale.clamp(y,0,sky.height-1);
     const k=(row+Math.floor((sky.height-1-y)/pitch))%ride.samples.length;
     const n=counts[k*sky.width+x];
     el('count').textContent='Call '+ride.samples[k].call+' · '+n+(n===1?' sight':' sights')+' in this pixel';
     el('count').hidden=false;
   }
+  function count(e){
+    const rect=sky.getBoundingClientRect();
+    countAt(Math.floor((e.clientX-rect.left)*sky.width/rect.width),Math.floor((e.clientY-rect.top)*sky.height/rect.height));
+  }
+  const marker=el('pixel');
+  let x=0,y=0;
+  function inspectPixel(){
+    if(!keyboard){resume=playing;play(false);keyboard=true}
+    marker.hidden=false;
+    marker.style.left=(sky.offsetLeft+(x+.5)*sky.clientWidth/sky.width)+'px';
+    marker.style.top=(sky.offsetTop+(y+.5)*sky.clientHeight/sky.height)+'px';
+    countAt(x,y);
+  }
+  sky.onfocus=()=>{
+    x=Math.floor(sky.width/2);
+    y=Math.floor(sky.height/2);
+    if(sky.matches(':focus-visible'))inspectPixel();
+  };
+  sky.onblur=()=>{
+    if(!keyboard)return;
+    keyboard=false;
+    marker.hidden=el('count').hidden=true;
+    play(resume);
+  };
+  sky.onkeydown=e=>{
+    if(e.ctrlKey||e.altKey||e.metaKey)return;
+    const step=e.shiftKey?10:1;
+    switch(e.key){
+      case 'ArrowLeft': x-=step; break;
+      case 'ArrowRight': x+=step; break;
+      case 'ArrowUp': y-=step; break;
+      case 'ArrowDown': y+=step; break;
+      case 'Enter': break;
+      default: return;
+    }
+    e.preventDefault();
+    e.stopPropagation();
+    x=Scale.clamp(x,0,sky.width-1);
+    y=Scale.clamp(y,0,sky.height-1);
+    inspectPixel();
+  };
   sky.onpointermove=e=>{if(sky.hasPointerCapture(e.pointerId))count(e)};
   sky.onlostpointercapture=()=>{el('count').hidden=true;play(resume)};
   el('play').onclick=()=>play(!playing);

@@ -165,13 +165,16 @@ def main():
         for count in range(6):
             ends = endings(count+2, count)
             print(2*count+2, "travellers", sorted({sum(slip) for _, slip in ends}))
-    elif args.order:
+    elif args.order is not None:
         order = args.order.upper()
-        if set(order) - set(START):
+        if not order or set(order) - set(START):
             parser.error("use R and L")
         small = len(order) == 4 and order.count("R") == 3
-        device = at_456() if small else receiver(max(0, len(order)//2 - 1))
-        reply = play(order, device, trace=True)
+        try:
+            device = at_456() if small else receiver(max(0, len(order)//2 - 1))
+            reply = play(order, device, trace=True)
+        except ValueError as error:
+            parser.error(str(error))
         if reply is None:
             print("The referee sees no free traveller. The reader receives nothing.")
         elif small:

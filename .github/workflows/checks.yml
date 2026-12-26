@@ -1,0 +1,26 @@
+name: Offline checks
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  examples-and-tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check local links and the paper catalogue
+        run: |
+          python3 -m unittest -v tests.test_links
+          python3 papers/paper.py check
+      - name: Replay the experiments
+        run: python3 experiments.py
+      - name: Run the full offline suite
+        run: python3 -m unittest -v

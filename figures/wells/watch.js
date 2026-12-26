@@ -170,7 +170,10 @@
   }
   function dial(value){
     const parsed=Number(value);
-    if(Number.isInteger(parsed)&&parsed>=0&&parsed<Wells.ports)port=parsed;
+    const valid=String(value).trim()!==''&&Number.isInteger(parsed)&&parsed>=0&&parsed<Wells.ports;
+    el('mark-error').hidden=valid;
+    if(valid)port=parsed;
+    else el('mark-error').textContent='Enter a whole compass mark from 0 to 255.';
     el('port').value=port;paintEcho();
   }
   el('knock').onclick=knock;
@@ -186,6 +189,11 @@
     const x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-rect.height/2;
     if(Math.hypot(x,y)<4)return;
     dial((Math.round(-Math.atan2(y,x)*Wells.ports/(2*Math.PI))+Wells.ports)%Wells.ports);
+  };
+  sky.onkeydown=e=>{
+    const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-32,ArrowDown:32}[e.key];
+    if(delta===undefined)return;
+    e.preventDefault();dial((port+delta+Wells.ports)%Wells.ports);
   };
 
   function drawWalk(){
@@ -242,7 +250,10 @@
   el('walk-mark').onchange=e=>{
     stopWalking();
     const mark=Number(e.target.value);
-    if(Number.isInteger(mark)&&mark>=0&&mark<256)local=walking.dial(mark);
+    const valid=e.target.value!==''&&Number.isInteger(mark)&&mark>=0&&mark<256;
+    el('walk-mark-error').hidden=valid;
+    if(valid)local=walking.dial(mark);
+    else el('walk-mark-error').textContent='Enter a whole compass mark from 0 to 255.';
     e.target.value=local.mark;walkResult=null;paintWalk();
   };
   el('walk-reset').onclick=()=>{

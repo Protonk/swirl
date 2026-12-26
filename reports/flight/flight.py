@@ -37,13 +37,13 @@ def roster(sol, luna, seed):
 
 
 def stimuli():
-    data = json.loads((HERE / "cards.json").read_text())
+    data = json.loads((HERE / "cards.json").read_text(encoding="utf-8"))
     opening = json.loads((HERE / "opening.json").read_text(encoding="utf-8"))
     data["deal"] += "\n\n" + opening["deal"]
     for route, topic in data["topics"].items():
         topic["question"] = opening["questions"][route]
         topic["text"] = "\n\n".join(
-            (ROOT / "papers" / slug / (slug + ".md")).read_text().strip()
+            (ROOT / "papers" / slug / (slug + ".md")).read_text(encoding="utf-8").strip()
             for slug in ["dido-deals"] + topic["papers"])
     return data
 
@@ -66,7 +66,7 @@ def packet(data, route, bits):
 
 def reminders(requests, seats, seed):
     """Keep the same seats when a reader gets a passage again in a later game."""
-    library = json.loads((HERE / "repeats.json").read_text())
+    library = json.loads((HERE / "repeats.json").read_text(encoding="utf-8"))
     plan = {}
     for request in requests:
         name, _, form = request.partition("=")
@@ -120,11 +120,20 @@ def prepare(path, sol, luna, seed, repeats=()):
     write_desk(path, seats, packets, plan)
 
 
+def source_revision():
+    try:
+        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT,
+                                       encoding="utf-8").strip()
+    except subprocess.CalledProcessError as exc:
+        raise ValueError("Cannot record HEAD. Prepare from a Git checkout with a commit.") from exc
+
+
 def write_desk(path, seats, packets, plan):
     """Use the same one-card desk and archive format for a custom reading."""
+    revision = source_revision()
     path.mkdir(parents=True, exist_ok=False)
     shutil.copyfile(HERE / "play.py", path / "play.py")
-    with (path / "roster.csv").open("w", newline="") as stream:
+    with (path / "roster.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(["seat", "model", "topic", "order", "sha256"])
         for number, model, route, bits in seats:
@@ -132,12 +141,11 @@ def write_desk(path, seats, packets, plan):
             body = json.dumps(packets[number], ensure_ascii=False, indent=2).encode()
             (path / number / "cards.json").write_bytes(body)
             writer.writerow([number, model, route, bits, hashlib.sha256(body).hexdigest()])
-    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-    (path / "plan.json").write_text(json.dumps(dict(plan, source=revision), indent=2) + "\n")
+    (path / "plan.json").write_text(json.dumps(dict(plan, source=revision), indent=2) + "\n", encoding="utf-8")
 
 
 def sessions(path):
-    with (path / "roster.csv").open() as stream:
+    with (path / "roster.csv").open(encoding="utf-8") as stream:
         for row in csv.DictReader(stream):
             seat = path / row["seat"]
             packet_bytes = (seat / "cards.json").read_bytes()
@@ -149,10 +157,10 @@ def sessions(path):
                 answer = seat / (stage + ".md")
                 if not answer.exists():
                     missing.append(stage)
-                elif missing or not answer.read_text().strip():
+                elif missing or not answer.read_text(encoding="utf-8").strip():
                     raise ValueError(f"Unexpected or empty reply at {seat.name} {stage}")
                 else:
-                    replies[stage] = answer.read_text().strip()
+                    replies[stage] = answer.read_text(encoding="utf-8").strip()
             yield row, replies, missing
 
 
@@ -177,26 +185,29 @@ def archive(path, out):
     replies.mkdir()
     for row, answers, _ in rows:
         number = row["seat"]
+        log = path / number / "readings.jsonl"
+        if log.exists():
+            shutil.copyfile(log, replies / f"{number}-readings.jsonl")
         body = [f"# Reader {number}", f"{row['model']} · {row['topic']} · [Report](../README.md)"]
         for stage, answer in answers.items():
             body += [f"## {stage.title()}", answer]
-        (replies / (number + ".md")).write_text("\n\n".join(body) + "\n")
+        (replies / (number + ".md")).write_text("\n\n".join(body) + "\n", encoding="utf-8")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subs = parser.add_subparsers(dest="action", required=True)
-    prep = subs.add_parser("prepare")
-    prep.add_argument("path", type=Path)
+    prep = subs.add_parser("prepare", help="Create a new reading desk", description="Create a new reading desk")
+    prep.add_argument("path", type=Path, help="Desk directory")
     prep.add_argument("--sol", type=int, default=20)
     prep.add_argument("--luna", type=int, default=30)
     prep.add_argument("--seed", type=int, default=20261214)
     prep.add_argument("--repeat", action="append", default=[], metavar="NAME=FORM",
                       help="Use a reminder from repeats.json with source, local or split.")
-    subs.add_parser("status").add_argument("path", type=Path)
-    collect = subs.add_parser("archive")
-    collect.add_argument("path", type=Path)
-    collect.add_argument("out", type=Path)
+    subs.add_parser("status", help="List the next card for each seat", description="List the next card for each seat").add_argument("path", type=Path, help="Desk directory")
+    collect = subs.add_parser("archive", help="Copy completed replies and reading logs", description="Copy completed replies and reading logs")
+    collect.add_argument("path", type=Path, help="Desk directory")
+    collect.add_argument("out", type=Path, help="New archive directory")
     args = parser.parse_args()
     try:
         if args.action == "prepare":

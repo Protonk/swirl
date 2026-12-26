@@ -2,6 +2,8 @@
 
 [In Passing · Four, five, six](passing/README.md) · [The travelling pencil](index.html) · [A sixth point](SIX.md) · [The dials](DIALS.md) · [Rules](roads.js) · [Checks](check.cjs)
 
+Open the HTML file below in your browser. On macOS, from the repository root, run
+
 ~~~sh
 open figures/five-returns/index.html
 node figures/five-returns/check.cjs

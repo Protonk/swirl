@@ -39,35 +39,51 @@ def load_source(name, source_dir):
         return response.read()
 
 
-def main():
+def verify(name, digest, cache, args):
+    dest = cache / name
+    if dest.is_file():
+        if sha256(dest.read_bytes()).hexdigest() == digest:
+            return
+        if not args.replace:
+            raise ValueError("Cached SHA-256 mismatch. Save this copy or use --replace.")
+    elif args.check:
+        raise FileNotFoundError("Missing from cache")
+    data = load_source(name, args.from_dir)
+    if sha256(data).hexdigest() != digest:
+        raise ValueError("Source SHA-256 mismatch. Cache unchanged.")
+    with TemporaryDirectory(dir=cache) as staging:
+        staged = Path(staging) / name
+        staged.write_bytes(data)
+        staged.replace(dest)
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--from-dir", type=Path, help="prefer PDFs with these names in DIRECTORY")
-    parser.add_argument("--check", action="store_true", help="verify existing files offline")
-    args = parser.parse_args()
+    parser.add_argument("--available", action="store_true",
+                        help="Select the ten editions with URLs, omitting the supplied coda")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--replace", action="store_true",
+                      help="Replace mismatched copies only after checking the new digest")
+    mode.add_argument("--check", action="store_true", help="verify existing files offline")
+    args = parser.parse_args(argv)
     cache = ROOM / "cache"
     if not args.check:
         cache.mkdir(exist_ok=True)
     ok = True
-    for line in (ROOM / "SHA256SUMS").read_text().splitlines():
+    for line in (ROOM / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
         digest, name = line.split()
-        dest = cache / name
+        if args.available and name not in URLS:
+            continue
         try:
-            present = dest.is_file()
-            if present or args.check:
-                data = dest.read_bytes()
-            else:
-                data = load_source(name, args.from_dir)
-            if sha256(data).hexdigest() != digest:
-                raise ValueError("SHA-256 differs from the pinned edition")
-            if not present:
-                with TemporaryDirectory(dir=cache) as staging:
-                    staged = Path(staging) / name
-                    staged.write_bytes(data)
-                    staged.replace(dest)
+            verify(name, digest, cache, args)
             print(f"OK  {name}")
-        except (OSError, ValueError) as error:
+        except OSError as error:
             ok = False
             print(f"Unavailable  {name}  ({error})")
+        except ValueError as error:
+            ok = False
+            print(f"Mismatch  {name}  ({error})")
     return 0 if ok else 1
 
 

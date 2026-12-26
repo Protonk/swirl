@@ -1,4 +1,5 @@
 .DS_Store
 __pycache__/
 /reading/cache/
+# Local sketch. The published Openwork player is built from film.html.in.
 /figures/openwork/prototype.html

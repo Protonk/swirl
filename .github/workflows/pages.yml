@@ -16,6 +16,7 @@ on:
       - 'notes/return-road/**'
       - 'notes/nine/**'
       - 'notes/two-hands/**'
+      - '!**/*.md'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -33,6 +34,12 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
       - name: Install Elan 4.4.0
         working-directory: ${{ runner.temp }}
         run: |
@@ -45,24 +52,31 @@ jobs:
         run: python3 formal/check.py
 
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Check the one-file editions and local links
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Check generated editions, links and Eclipse
         run: |
           python3 -m swirl.editions check
           python3 -m unittest -v tests.test_editions tests.test_links tests.test_eclipse
           node figures/eclipse/check.cjs
-      - name: Make both joins and let the listener try the spare
+          node --check figures/eclipse/watch.js
+      - name: Test Nine and its listener
         run: |
           python3 -m unittest -v tests.test_nine tests.test_nine_spare tests.test_nine_listener tests.test_nine_edition
           node figures/nine/check.cjs
           node figures/nine/bench.cjs
           node figures/nine/ear.cjs
           node --check figures/nine/watch.js
-      - name: Carry two entries around a junction and listen for a return
+      - name: Test Return Road, In Passing and Agnesi
         run: |
           python3 -m unittest -v tests.test_return_road tests.test_passing_walks tests.test_agnesi
           python3 notes/return-road/listener.py
@@ -74,7 +88,7 @@ jobs:
           node --check figures/return-road/five.js
           node --check figures/return-road/desk.js
           node --check figures/return-road/watch.js
-      - name: Let two strangers travel independently before Dido takes the slip
+      - name: Test Occasion, Fourth and Appointment
         run: |
           python3 -m unittest -v tests.test_occasion tests.test_occasion_tables
           python3 -m unittest -v tests.test_fourth
@@ -85,20 +99,16 @@ jobs:
           node --check figures/fourth/desk.js
           node figures/occasion/check.cjs
           node --check figures/occasion/desk.js
-      - name: Replay the two slips and their saved positions
+      - name: Test Busy and saved positions
         run: |
           python3 -m unittest -v tests.test_busy
           node figures/busy/check.cjs
           node --check figures/busy/watch.js
-      - name: Check and publish After you
+      - name: Test After you
         run: |
           python3 -m unittest -v tests.test_after_you
           node --check figures/after-you/desk.js
-          mkdir -p site/after-you
-          # The offline player links to the checkout. Only site/ is published.
-          sed 's|href="\.\./\.\./|href="https://github.com/Protonk/swirl/blob/main/|g' \
-            figures/after-you/index.html > site/after-you/index.html
-      - name: Check the pencil, the arrivals and the folds
+      - name: Test Quartet, Trace and Passing
         run: |
           node tests/quartet.cjs
           node --check site/impression.js
@@ -109,34 +119,34 @@ jobs:
           python3 -m unittest -v tests.test_passing
           node tests/passing.cjs
           node --check site/paper.js
-      - name: Compare both roads at thirteen
+      - name: Test Thirteen
         run: |
           python3 -m unittest -v tests.test_thirteen
           node tests/thirteen.cjs
           node --check site/thirteen/draw.js
           node --check site/thirteen/watch.js
-      - name: Follow the glider
+      - name: Test Glider
         run: |
           python3 -m unittest -v tests.test_glider
           node tests/glider.cjs
           node --check site/glider/watch.js
-      - name: Check the paper and the handoff
+      - name: Test Freehand
         run: |
           node tests/freehand.cjs
           node --check site/freehand/ink.js
           node --check site/freehand/play.js
-      - name: Send echoes and pass the appointment
+      - name: Test Wells and appointments
         run: |
           python3 -m unittest -v tests.test_wells
           node figures/wells/check.cjs
           node figures/wells/walk-check.cjs
           node --check figures/wells/watch.js
-      - name: Deliver the aperture and test the return letter
+      - name: Test Pointing and forecasts
         run: |
           python3 -m unittest -v tests.test_pointing tests.test_pointing_forecast
           node figures/pointing/check.cjs
           node --check figures/pointing/watch.js
-      - name: Check the sky and publish the portable copy
+      - name: Test Sky, Freehand and the filament
         run: |
           python3 -m unittest -v tests.test_ant_sky
           node figures/ant-sky/check.cjs
@@ -148,24 +158,23 @@ jobs:
           node --check figures/ant-sky/shore.js
           node --check figures/ant-sky/view.js
           node --check figures/ant-sky/walk.js
-          mkdir -p site/sky
-          cp figures/ant-sky/offline/one-ant.html site/sky/index.html
-          cp figures/ant-sky/horizon.jpg site/sky/horizon.jpg
-      - name: Play Wells from the download and the staged Pages tree
+      - name: Stage the site for upload
+        run: python3 -m swirl.stage "$RUNNER_TEMP/swirl-site"
+      - name: Play the download, Wells, After you and Sky
         run: |
-          npm install --prefix "$RUNNER_TEMP/reader" --no-save --ignore-scripts playwright@1.56.1
+          npm install --prefix "$RUNNER_TEMP/reader" --no-save --ignore-scripts --no-audit --no-fund playwright@1.56.1
           "$RUNNER_TEMP/reader/node_modules/.bin/playwright" install --with-deps chromium --only-shell
-          NODE_PATH="$RUNNER_TEMP/reader/node_modules" node tests/portable.cjs
+          NODE_PATH="$RUNNER_TEMP/reader/node_modules" node tests/portable.cjs --site-dir "$RUNNER_TEMP/swirl-site"
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: site
+          path: ${{ runner.temp }}/swirl-site
 
   deploy:
     needs: [arithmetic, build]
     permissions:
       pages: write
       id-token: write
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

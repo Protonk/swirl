@@ -89,7 +89,7 @@ button,select{touch-action:manipulation}
   article{display:flex;flex-direction:column;overflow:visible}
   #pool{order:0;overflow:hidden;border-radius:10px 10px 0 0}
   #pond{width:min(100%,420px)}
-  #info .small,#subtitle{font-size:9px}
+  #info .small,#subtitle{font-size:12px}
   #middle{font-size:23px}
   aside{order:2;padding:17px 14px;border-left:0}
   footer{order:1;border-bottom:1px solid var(--edge);border-radius:0}

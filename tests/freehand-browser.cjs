@@ -12,6 +12,9 @@ async function exercise(browser) {
   page.on('pageerror',e=>errors.push(e.message));
   const url=pathToFileURL(path.resolve(__dirname,'../site/freehand/index.html')).href;
   await page.addInitScript(()=>{
+    Object.defineProperty(navigator,'clipboard',{configurable:true,value:{
+      writeText:async text=>{window.copied=text;}
+    }});
     const frames=new Map();
     let now=0, id=0;
     window.requestAnimationFrame=f=>{frames.set(++id,f);return id;};
@@ -333,10 +336,10 @@ async function exercise(browser) {
   await write([5,8],.3);
   await advance(1150);
   await button('copy');
-  const address=await page.locator('#address').inputValue();
-  assert.equal(address,url+'#1/13.500.13.8//6,1');
+  const address=await page.evaluate(()=>window.copied);
+  assert.equal(address,'https://protonk.github.io/swirl/freehand/#1/13.500.13.8//6,1');
   await page.goto('about:blank');
-  await open(address);
+  await open(url+new URL(address).hash);
   await advance(2000);
   assert.equal(await field(),'#1/13.500.13.8//6,1');
   await write([8,5],.7);

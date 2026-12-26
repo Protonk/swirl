@@ -157,14 +157,14 @@ nav a {text-decoration:underline;text-underline-offset:3px}
 </head>
 <body>
   <header class="masthead">
-    <a href="../" class="back">← Swirl</a>
+    <a href="https://protonk.github.io/swirl/" aria-label="Swirl home" class="back">← Swirl</a>
     <span>Leave the paper open. Come back whenever you like.</span>
     <button id="copy">Copy this paper</button>
   </header>
   <main>
     <div class="intro">
       <h1>Swirl <em>for those busy<br class="desktop-break"> doing other things.</em></h1>
-      <p>Pick a slip. Add its two numbers. Write the sum over the smaller one. Leave the other in place. Say what you wrote. When the numbers agree, the slip rests.</p>
+      <p>Pick a slip. Add its two numbers. Write the sum over the smaller one. Leave the other in place. Say what you wrote. When the numbers agree, the slip rests. You may make three moves on each slip, then one further move in the comparison.</p>
     </div>
     <section class="desk" aria-label="The two slips">
       <article class="slip you" aria-labelledby="your-title">
@@ -221,12 +221,13 @@ nav a {text-decoration:underline;text-underline-offset:3px}
         <a href="../pointing/index.html#letter">Which one? Read Dido’s letter <span aria-hidden="true">→</span></a>
       </div>
     </section>
-    <p class="small">This short paper allows three moves on each slip, with one further move in the comparison. Its address keeps your place and your undo record.</p>
+    <p class="small">Its address keeps your place and your undo record.</p>
     <nav aria-label="Further reading">
       <a href="https://github.com/Protonk/swirl/blob/main/notes/BUSY.md">Read the worked moves</a>
       <a href="https://github.com/Protonk/swirl/blob/main/welcome/STEER.md">Steer a game without taking a turn</a>
     </nav>
   </main>
+  <noscript>This player needs JavaScript. <a href="https://github.com/Protonk/swirl/blob/main/notes/BUSY.md">Read the worked moves on paper.</a></noscript>
   <script>
 // Generated from Lean by formal/Emit.lean. Run python3 formal/check.py --write.
 const Slips = (() => {
@@ -419,10 +420,11 @@ if(typeof module!=='undefined')module.exports=Busy;
   for(const b of document.querySelectorAll('[data-wait]'))b.onclick=()=>act(b.dataset.wait==='you'?'Y':'M');
   el('copy').onclick=async()=>{
     try{
-      await navigator.clipboard.writeText(location.href);
+      const url='https://protonk.github.io/swirl/busy/'+location.search+location.hash;
+      await navigator.clipboard.writeText(url);
       el('copy').textContent='Copied';
       clearTimeout(copyTimer);copyTimer=setTimeout(()=>{el('copy').textContent='Copy this paper'},1800);
-    }catch{window.prompt('Copy this paper’s address',location.href)}
+    }catch{window.prompt('Copy this paper’s address','https://protonk.github.io/swirl/busy/'+location.search+location.hash)}
   };
   window.addEventListener('hashchange',()=>{record=Busy.decode(location.hash);paint()});
   paint();

@@ -170,24 +170,56 @@ function render(canvas,{c,o}) {
 function inspect(event,pick) {
   const el=event.currentTarget;
   const x=event.offsetX/el.clientWidth-.5,y=event.offsetY/el.clientHeight-.5;
-  const {m,n,edges,profiles}=field;
+  if(!field)return;
+  const {m,n}=field;
   const r=Math.floor(Math.hypot(x,y)*n/.48);
   if(r>=n) return;
   const theta=(Math.atan2(x,-y)/(2*Math.PI)+1)%1;
-  const s=Math.floor(theta*m),i=s*n+r,lo=r?edges[r-1]+1:1,hi=edges[r];
+  const s=Math.floor(theta*m);
   const begin=Math.ceil(s*rows.length/m),end=Math.ceil((s+1)*rows.length/m);
-  const row=rows[begin+Math.floor((theta*m-s)*(end-begin))];
+  readCell(begin+Math.floor((theta*m-s)*(end-begin)),r,pick);
+}
+
+function readCell(junction,r,pick) {
+  const {m,n,edges,profiles}=field;
+  const row=rows[junction],s=Math.floor(junction*m/rows.length);
+  const i=s*n+r,lo=r?edges[r-1]+1:1,hi=edges[r];
   if(pick) {
     usePair([station(0,row.xyz),station(1,row.xyz)],Math.min(22,stop-row.first),stop);
     return;
   }
   const pc=f=>(100*(f.c[i]+f.o[i])).toFixed(3)+"%";
-  $("probe").textContent="Sector "+(s+1)+" · "+(lo===hi?lo:lo+"–"+hi)+" knocks · Local "+pc(profiles[0])+
+  const knocks=lo===hi?(lo===1?"1 knock":lo+" knocks"):lo+"–"+hi+" knocks";
+  $("probe").textContent="Sector "+(s+1)+" · "+knocks+" · Local "+pc(profiles[0])+
     " · Held "+pc(profiles[1])+" · Select to read "+coord(row.xyz);
 }
 for(const id of ["aSky","bSky"]) {
   $(id).onpointermove=e=>inspect(e,false);
   $(id).onclick=e=>inspect(e,true);
+  // Walk actual junctions and radial bands, including several junctions
+  // projected into a single pixel. Use the same reading as a pointer pick.
+  let junction=0, band=0;
+  $(id).onfocus=()=>{
+    junction=band=0;
+    if(field)readCell(junction,band,false);
+  };
+  $(id).onkeydown=e=>{
+    if(!field || e.altKey || e.ctrlKey || e.metaKey)return;
+    const step=e.shiftKey ? 10 : 1;
+    switch(e.key) {
+      case 'ArrowRight': junction+=step; break;
+      case 'ArrowLeft': junction-=step; break;
+      case 'ArrowUp': band++; break;
+      case 'ArrowDown': band--; break;
+      case 'Enter': break;
+      default: return;
+    }
+    e.preventDefault();
+    e.stopPropagation();
+    junction=(junction+rows.length)%rows.length;
+    band=Math.max(0,Math.min(field.n-1,band));
+    readCell(junction,band,e.key==='Enter');
+  };
 }
 
 // Residents can align clocks on first contact. Each tape retains the

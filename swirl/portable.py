@@ -5,6 +5,20 @@ from pathlib import Path
 import re
 
 
+def external(url):
+    return not (url or "").strip().lower().startswith(("data:", "#"))
+
+
+def dependencies(css):
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    # Look for literal references, including quoted imports with media queries.
+    pattern = r"""(?:url\(\s*|@import\s*(?='|"))(?:"([^"]*)"|'([^']*)'|([^\s)'";]+))"""
+    for match in re.finditer(pattern, css, re.I):
+        url = next(item for item in match.groups() if item is not None)
+        if external(url):
+            yield url
+
+
 class Page(HTMLParser):
     """Read the tags as HTML, independently of the printer's substitutions."""
 
@@ -13,14 +27,27 @@ class Page(HTMLParser):
         self.external = []
         self.scripts = []
         self.styles = []
+        self.assets = []
         self.body = None
+        self.in_style = False
         self.feed(text)
         self.close()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag == "link" and "stylesheet" in (attrs.get("rel") or "").lower().split():
+        rel = (attrs.get("rel") or "").lower().split()
+        if tag == "link" and "stylesheet" in rel:
             self.styles.append(attrs.get("href"))
+        if tag == "style":
+            self.in_style = True
+        self.styles.extend(dependencies(attrs.get("style") or ""))
+        if tag == "link" and ("icon" in rel or "apple-touch-icon" in rel):
+            if external(attrs.get("href")):
+                self.assets.append(attrs.get("href"))
+        if tag in ("img", "source", "video", "audio", "image", "use", "input"):
+            for attr in ("src", "srcset", "href", "xlink:href", "poster"):
+                if attr in attrs and external(attrs[attr]):
+                    self.assets.append(attrs[attr])
         if tag == "script":
             if "src" in attrs:
                 self.external.append(attrs["src"])
@@ -28,10 +55,14 @@ class Page(HTMLParser):
                 self.body = ""
 
     def handle_data(self, data):
+        if self.in_style:
+            self.styles.extend(dependencies(data))
         if self.body is not None:
             self.body += data
 
     def handle_endtag(self, tag):
+        if tag == "style":
+            self.in_style = False
         if tag == "script" and self.body is not None:
             self.scripts.append(self.body.strip())
             self.body = None
@@ -40,8 +71,8 @@ class Page(HTMLParser):
 def check_page(text, source=None):
     """A player may link to notes, but must carry its own scripts and styles."""
     page = Page(text)
-    if page.external or page.styles:
-        raise ValueError(f"external scripts or styles remain: {page.external + page.styles}")
+    if page.external or page.styles or page.assets:
+        raise ValueError(f"external resources remain: {page.external + page.styles + page.assets}")
     if source is None:
         return
     template = Page(source.read_text(encoding="utf-8"))

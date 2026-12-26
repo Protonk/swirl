@@ -133,7 +133,7 @@ def again(path, number, address, request):
             pages = json.loads((seat / "cards.json").read_text(encoding="utf8"))
             if name not in pages:
                 raise ValueError("This packet has no station readings.")
-            source = json.loads((path / "plan.json").read_text())["passages"][repo]
+            source = json.loads((path / "plan.json").read_text(encoding="utf-8"))["passages"][repo]
             event = dict(stage=missing[0] if missing else "oral", request=request.strip(),
                          reading=name, revision=source[0])
             with (seat / "readings.jsonl").open("a", encoding="utf8") as out:
@@ -176,23 +176,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
     actions.add_parser("collect", help="print passages from pinned neighbouring checkouts")
-    prep = actions.add_parser("prepare")
-    prep.add_argument("path", type=Path)
-    prep.add_argument("--seed", type=int, default=20261221)
-    kind = prep.add_mutually_exclusive_group()
-    kind.add_argument("--single", choices=("A", "B"))
-    kind.add_argument("--relief", type=Path, nargs=2, metavar=("REPORT", "CHANGE"))
+    prep = actions.add_parser("prepare", help="Create a written desk for the facilitator", description="Create a written desk for the facilitator")
+    prep.add_argument("path", type=Path, help="Desk directory")
+    prep.add_argument("--seed", type=int, default=20261221, help="Shuffle seed for the comparison")
+    kind = prep.add_mutually_exclusive_group(required=True)
+    kind.add_argument("--single", choices=("A", "B"), help="One watch seat with this written form")
+    kind.add_argument("--pilot", action="store_true", help="Prepare the full twelve-seat comparison")
+    kind.add_argument("--relief", type=Path, nargs=2, metavar=("REPORT", "CHANGE"),
+                      help="One relief seat with two supplied files")
     prep.add_argument("--original-stations", action="store_true",
                       help="Use the original stations with the relief transfer.")
-    prep.add_argument("--model", help="Actual model for an individual sitting")
-    for name in ("show", "save", "again"):
-        command = actions.add_parser(name)
-        command.add_argument("path", type=Path)
-        command.add_argument("seat")
+    prep.add_argument("--model", help="Actual model for all seats on this desk")
+    for name, description in (("show", "Display the current order"),
+                              ("save", "Read a reply from stdin and display the next order"),
+                              ("again", "Record a request from stdin and repeat a reading")):
+        command = actions.add_parser(name, help=description, description=description)
+        command.add_argument("path", type=Path, help="Desk directory")
+        command.add_argument("seat", help="Roster number, including leading zeros")
         if name == "save":
-            command.add_argument("stage")
+            command.add_argument("stage", help="Stage from the current header")
         if name == "again":
-            command.add_argument("address")
+            command.add_argument("address", help="Landfall, Martingale, Underhand or BIDDER")
     args = parser.parse_args()
     try:
         if args.action == "collect":
@@ -200,20 +204,20 @@ def main():
         elif args.action == "prepare":
             if args.original_stations and not args.relief:
                 parser.error("--original-stations requires --relief")
-            if args.model and not (args.single or args.relief):
-                parser.error("--model requires an individual sitting")
+            if not args.model or not args.model.strip():
+                parser.error("Supply --model with the actual model used")
             if args.relief:
                 report, change = (p.read_text(encoding="utf8") for p in args.relief)
                 prepare_relief(args.path, report, change, args.original_stations, args.model)
             else:
                 prepare(args.path, args.seed, args.single, args.model)
-            print("Prepared written cards only. The facilitator relays each card.")
+            print(f"Prepared {12 if args.pilot else 1} written seat(s) in {args.path}. The facilitator relays each card.")
         elif args.action == "again":
-            print(again(args.path, args.seat, args.address, sys.stdin.read()))
+            print(again(args.path, args.seat, args.address, play.read_reply("the request")))
         elif args.action == "show":
             print(relay(args.path, args.seat))
         else:
-            print(relay(args.path, args.seat, args.stage, sys.stdin.read()))
+            print(relay(args.path, args.seat, args.stage, play.read_reply("the reply")))
     except (OSError, ValueError, subprocess.CalledProcessError) as exc:
         parser.error(str(exc))
 

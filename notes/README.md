@@ -2,9 +2,11 @@
 
 [The game](#the-game) · [The drawings](#the-drawings) · [The earlier machines](#the-earlier-machines) · [Let the road change](#let-the-road-change) · [Foundations](#foundations) · [Previous addresses](#previous-addresses)
 
-Choose something to take away. Each row gives a game and somewhere to look under the cover. [The long introduction](FIRST-PASS.md) walks through the experiments. The [original front page](https://github.com/Protonk/swirl/blob/900f1c55e66ee5471efabf4513851a2dadd4e712/README.md) keeps the earlier order of play.
+The [current work](#current-work) names the open question. The tables below group replays by subject. Dates and later revisions are in each file’s Git history. Older notes keep their single-file addresses. Choose something to take away. Each row gives a game and somewhere to look under the cover. [The long introduction](FIRST-PASS.md) walks through the experiments. The [original front page](https://github.com/Protonk/swirl/blob/900f1c55e66ee5471efabf4513851a2dadd4e712/README.md) keeps the earlier order of play.
 
 ## Current work
+
+As of 25 December 2026
 
 [Walk five. I’ll walk eleven.](together/README.md) Two travellers arrive from separate meetings. Can they join their papers safely without comparing them or waiting for news of the other desks? [Run the experiment](together/README.md#replay) or [take the next question](together/detour.md#a-question-for-the-next-watch).
 
@@ -102,11 +104,11 @@ Choose something to take away. Each row gives a game and somewhere to look under
 | [In plain sight](../figures/bluff.html) | Take the queen. Ask a friend to split the search. | [The four pictures](../figures/in-plain-sight.md) |
 | [What the clock kept](../figures/tabanrng.html) | Give two nearly identical walks a finer dial. | [TABANRNG](../reports/tabanrng/README.md) |
 
-Open the HTML files from a local checkout. The [tests](../tests/README.md) distinguish offline Python replays from optional comparisons with other engines. The [reading room](../reading/README.md) explains which sources need a local copy. The [reports](../reports/README.md) include the readers’ own experiments, their replays and the [flight desk](../reports/flight/README.md). The [paper catalogue](../papers/README.md) pairs manuscripts with the printable editions.
+Web links open the live players. For relative HTML links, open the files in a checkout or use [the download list](../figures/README.md). The [tests](../tests/README.md) distinguish offline Python replays from optional comparisons with other engines. The [reading room](../reading/README.md) explains which sources need a local copy. The [reports](../reports/README.md) include the readers’ own experiments, their replays and the [flight desk](../reports/flight/README.md). The [paper catalogue](../papers/README.md) pairs manuscripts with the printable editions.
 
 ## Previous addresses
 
-The [pre-notes edition](https://github.com/Protonk/swirl/tree/pre-notes) keeps the original paths. The games, figures and papers still open at the same addresses. Run commands in these notes from the Swirl root.
+The [pre-notes edition](https://github.com/Protonk/swirl/tree/pre-notes) keeps the original paths. The table maps moved notes to their new locations. Published game URLs are unchanged. Run commands in these notes from the Swirl root.
 
 | Former path | Current location |
 | --- | --- |

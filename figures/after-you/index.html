@@ -50,8 +50,8 @@ h2{font:normal 30px/1.1 var(--book);letter-spacing:-.035em}
 #word{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0 18px}
 #word span{height:62px;text-align:center;border-bottom:2px solid var(--line);font:44px/1.3 var(--book)}
 #word span.filled{border-color:var(--red)}
-.keys button{flex:1;font:26px var(--book);padding:11px}
-.keys button small{font:15px var(--digits);color:var(--red);margin-left:9px}
+.keys button{flex:1;font:clamp(20px,5vw,26px) var(--book);padding:10px 6px;white-space:nowrap}
+.keys button small{font:14px var(--digits);color:var(--red);margin-left:3px}
 .extra{margin:22px 0;font-size:15px}
 .extra label{flex:1}
 .extra button{width:38px;height:38px;padding:0;font-size:20px}
@@ -97,14 +97,14 @@ footer a{text-transform:none;letter-spacing:0;font:14px -apple-system,BlinkMacSy
   .slip strong{font-size:41px}.slip[data-size=long] strong{font-size:24px}
   .tape{gap:1px;font-size:17px}
   .foot{gap:5px;font-size:13px}
-  footer{font-size:9px}footer a{font-size:12px}
+  footer{font-size:12px}footer a{font-size:12px}
 }
 
 </style>
 </head>
 <body>
 <header>
-  <a class="brand" href="../../README.md"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="13" cy="24" r="10"/><circle cx="27" cy="24" r="10"/><circle cx="20" cy="12" r="10"/></svg>Swirl</a>
+  <a class="brand" href="https://protonk.github.io/swirl/" aria-label="Swirl home"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="13" cy="24" r="10"/><circle cx="27" cy="24" r="10"/><circle cx="20" cy="12" r="10"/></svg>Swirl</a>
   <nav aria-label="Game"><button id="letters" aria-pressed="true">Write letters</button><button id="bench" aria-pressed="false">Try the join</button></nav>
   <button id="reset" class="quiet">Start over ↻</button>
 </header>
@@ -123,7 +123,7 @@ footer a{text-transform:none;letter-spacing:0;font:14px -apple-system,BlinkMacSy
     <div class="compose">
       <div class="row"><h2>Your letter</h2><button id="undo" class="quiet">Erase ←</button></div>
       <div id="word" aria-live="polite"></div>
-      <div class="keys"><button id="zero">0 <small>· ·</small></button><button id="one">1 <small>· + ·</small></button></div>
+      <div class="keys"><button id="zero" aria-label="Write 0, two ordinary moves">Write 0 <small>· ·</small></button><button id="one" aria-label="Write 1, spend a slip of ones between ordinary moves">Write 1 <small>· + ·</small></button></div>
       <div class="row extra"><label for="more">Further additions</label><button id="less" aria-label="One fewer addition">−</button><output id="more"></output><button id="plus" aria-label="One more addition">+</button></div>
       <button id="seal" class="action"></button>
     </div>

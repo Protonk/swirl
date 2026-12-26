@@ -17,7 +17,7 @@ three departures can give 21.
 | [Which table answers?](Swirl/Paper.lean) | If all tables lie below every queued sum, every prefix of words agrees for any two such table lists with the same queue. Order can matter at a shared reachable address. | Oldest matching table, Glider releases, append a new table last. |
 | [What can be remembered?](Swirl/Contact.lean) | An exact midpoint and clock test, and how a single bit changes on a sequence of visits. Missing a visit cannot set the bit. | Which encounters reach the receiver, the ruler, its phase, and the use of the bit. |
 
-From this directory run `lake build` and `lake env lean Audit.lean`.
+From the repository root run `(cd formal && lake build && lake env lean Audit.lean)`.
 The pinned Lean toolchain needs only its standard library. The audit
 checks the transitive axiom dependencies of definitions and theorems in
 the imported `Swirl` namespace. It allows `propext`, `Quot.sound` and
@@ -265,58 +265,67 @@ the Python exports. Its inputs are the two papers before the move.
 The alternative uses `matchesPair`, `writtenLeft` and `seats`.
 The last sees a column agreement and two words after the move.
 
+To refresh the two bindings and the [receipt rules](../notes/fourth/receipts.json), run these commands from the root.
+
+~~~sh
+python3 formal/check.py --write
+python3 -m swirl.editions write
+~~~
+
+The first command replays all three proposed files together in a temporary copy of the game sources. It writes changed files only after both readers succeed. A failed comparison leaves all three installed files intact. The second command rebuilds the portable players. Run `python3 formal/check.py` without `--write` to check the installed files. For the expected number of rows in each replay family, run `python3 formal/check.py --coverage` with Python alone. The replay checks those counts as well as the individual answers.
+
 [Replay](Replay.lean) supplies independent results from Lean. The
 [Python](check.py) and [Node](check.cjs) drivers compare exact slips,
 table addresses, seated guests and ordered departures. Coverage includes
 
-* All 256 ordered pairs with entries 1 through 16 and their mirror joins.
-* Twenty-four trials of seven offers to one grip. Python checks the
+* All ordered pairs with entries 1 through 16 and their mirror joins.
+* Trials of seven offers to one grip. Python checks the
   setting, holder and successor after each offer. JavaScript checks
   the underlying moves. No browser grip is installed.
-* 288 comparisons for the two places, with visits in either order
+* Comparisons for the two places, with visits in either order
   of the columns, a quiet join and failed offers. Python checks
   both available actions and JavaScript checks the moves and joins.
-* 1,344 comparisons for the visitor's mirror and the new admission
+* Comparisons for the visitor's mirror and the new admission
   rule, including an exchange of the two places independent of the
   order of the columns. The same division of checks applies.
-* 1,304 seven-paper runs comparing all survivors, 30 pairs at the
-  reflection test and 14 returns to a full desk. Python exercises the
+* Seven-paper runs comparing all survivors, pairs at the
+  reflection test and returns to a full desk. Python exercises the
   stations. JavaScript checks the arithmetic of the supplied routes,
   the enabled crossing and the possibility of moving after a new join.
-* 180 pairs of walks. Six choices for each traveller and five pairs
+* Pairs of walks. Six choices for each traveller and five pairs
   of lengths include stopped joins and an extra addition. Compare
   both the joined paper and its next move in all three languages.
-* Three appointment deliveries. Python checks the complete stock and
+* Appointment deliveries. Python checks the complete stock and
   the selected slip. Both readers check 24 successive moves per delivery.
-* Three discovery offers. Check the active slip, unspent stock, first
+* Discovery offers. Check the active slip, unspent stock, first
   move and both parity readings. Python also uses the guest fitting.
-* All four prepared local Receipt hands. Compare the Python operations
-  and JavaScript arithmetic. All 30 nonempty tapes of lengths one
+* All prepared local Receipt hands. Compare the Python operations
+  and JavaScript arithmetic. All nonempty tapes of lengths one
   through four also compare the Lean candidate rule against the Python
   receiver, including impossible inputs.
-* All four openings for the traveller passing up meetings. Compare each
+* All openings for the traveller passing up meetings. Compare each
   offer and each face of the token for the first 53 completed moves.
-* Sixteen ordered deals for [Dido](../notes/occasion/README.md). Python
+* Ordered deals for [Dido](../notes/occasion/README.md). Python
   checks the calls and deliveries for all three installations. The
   browser engine checks the two quiet additions and the listener.
-* 960 return trials on unequal pairs in that range. Both relative starts
+* Return trials on unequal pairs through 16. Both relative starts
   and both returns are tested. The browser replay carries the entries
   on the actual opposite exits through one turn or four.
-* Six three-slip plans, the twelve orders on one seven with a spare,
+* Three-slip plans, the twelve orders on one seven with a spare,
   and both orders on a rival slip of total eight. These include false
   promises which give identical deliveries.
-* 592 candidate cuts at addresses 1 through 32, retained entry 0 through
+* Candidate cuts at addresses 1 through 32, retained entry 0 through
   address plus one. Both orientations are tried by the Freehand reader.
-* All 9,920 ordered pairs of legal guests through address 32, including
+* All ordered pairs of legal guests through address 32, including
   unequal joins. Python exercises all three rules. The browser Glider
   and Thirteen run their own games. The latter explicitly rejects a
   balanced pair outside its cut, where Python falls back to uncut.
 * Both openings at 13 through eight calls or silence for each cut.
-* Ten ordered Freehand papers through eight calls or silence. Check
+* Ordered Freehand papers through eight calls or silence. Check
   each queue, table list, match and bit, including two orders of
   duplicated tables, idle tables, and the [meeting at 17](../notes/CONTACT.md).
   The bit is compared against the actual Sky receiver in JavaScript.
-* 2,464 contact tests around the ruler marks 13 and 21, words 12 through
+* Contact tests around the ruler marks 13 and 21, words 12 through
   22, ticks 0 through 15 and interval indices 1 through 14.
 
 The printer, language runtimes and surrounding games are outside the

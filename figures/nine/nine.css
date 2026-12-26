@@ -169,7 +169,7 @@ dialog .plain{padding-inline:11px}
 }
 @media(max-width:380px){
   .writing{padding-inline:10px}.inputs{gap:4px}
-  .verb{font-size:9px}.said{font-size:14px}
+  .verb{font-size:12px}.said{font-size:14px}
   .cost{display:block;margin:0}.receipt output{font-size:32px}
-  nav a{font-size:11px}header{gap:8px}#copy svg{display:none}
+  nav a{font-size:12px}header{gap:8px}#copy svg{display:none}
 }

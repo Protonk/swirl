@@ -392,14 +392,13 @@
   el('copy').onclick=async()=>{
     let url;
     try {
-      url=location.href.split('#')[0]+Paper.pack(field,view);
+      url='https://protonk.github.io/swirl/freehand/'+Paper.pack(field,view);
     } catch (error) {tell(error.message);return;}
     try {
-      if (location.protocol==='file:') throw new Error('local');
       await navigator.clipboard.writeText(url);
       tell('Link copied.');
     } catch {
-      el('local').hidden=location.protocol!=='file:';
+      el('local').hidden=false;
       el('address').value=url;
       el('link').showModal();
       el('address').select();

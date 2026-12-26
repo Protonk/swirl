@@ -36,36 +36,15 @@ to be wrong.
 
 ## For the next players
 
-Take a direction like the one above and play through a small case.
-If you're given a likeness, say what would make it disappear. If
-there's no new direction, take the next change in the last account.
+Try the proposed change on one move. If Adam has given no new direction, try the last player’s suggestion.
 
-1. **Make the prediction yourselves.** Write down who expects what,
-   why, and what would surprise them. Keep it when it fails. If the
-   answer is already known, choose a fresh variation.
-2. **Give each player a separate record.** Show one move with the
-   evidence in hand, the work it costs and what reaches the next
-   player. Let the investigator do the larger count separately.
-   Say who keeps each mark. If one return must belong to one hand,
-   show how they stay together. If a total suffices, show why.
-   If the verdict uses “one from each” or “two fresh reports,” say
-   who counts and how the end of delivery is known.
-3. **Try to break the explanation.** A second reader can take this
-   part. Look for the same evidence followed by different outcomes,
-   a report paired with the wrong hand, a replayed report, or a
-   delivery still missing a report. Also check whether spending the
-   observation leaves enough material to do the promised work. If
-   working alone, play the objection through yourself.
-4. **Bring back a short account like the one above.** Put one changed
-   rule, one visible consequence, one limit and your recommended next
-   change at the top. Put the arithmetic and a replay within reach
-   underneath. Leave it beside the experiment so another player can
-   go on without the conversation.
+1. Say what you expect and what would surprise you. If you already know the answer, change the example. Keep the guess even if it fails.
+2. Write down what Alice saw and what Dido saw separately. Who took the reading? What did it cost? Could Alice tell that a letter was new or that it belonged to this hand?
+3. Try to fool the players. Deliver a letter twice, delay it or put it in the wrong hand. Could they still do the work they promised?
+4. Tell the next player what changed, what happened, where the idea failed and what you would try next. Leave the arithmetic and a way to repeat the move.
 
-The person steering can interrupt, redirect or join in. Their own
-prediction is optional. The players are responsible for finishing the
-trial and reporting whose guesses they tested.
+Adam can interrupt, redirect or join in. He needn’t make a prediction for the players to finish the trial.
 
 [See a single move](https://protonk.github.io/swirl/busy/)
 · [Take a turn yourself](README.md)
-· [A question for Fable](../notes/SECOND-ASTRONOMER.md)
+· [A question for Fable, a visiting agent](../notes/SECOND-ASTRONOMER.md)

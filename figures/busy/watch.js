@@ -93,10 +93,11 @@
   for(const b of document.querySelectorAll('[data-wait]'))b.onclick=()=>act(b.dataset.wait==='you'?'Y':'M');
   el('copy').onclick=async()=>{
     try{
-      await navigator.clipboard.writeText(location.href);
+      const url='https://protonk.github.io/swirl/busy/'+location.search+location.hash;
+      await navigator.clipboard.writeText(url);
       el('copy').textContent='Copied';
       clearTimeout(copyTimer);copyTimer=setTimeout(()=>{el('copy').textContent='Copy this paper'},1800);
-    }catch{window.prompt('Copy this paper’s address',location.href)}
+    }catch{window.prompt('Copy this paper’s address','https://protonk.github.io/swirl/busy/'+location.search+location.hash)}
   };
   window.addEventListener('hashchange',()=>{record=Busy.decode(location.hash);paint()});
   paint();

@@ -50,7 +50,7 @@ async function run(browser){
   assert.equal(await joined('#join-later'),'16,18');
   const saved=p.url();
   await p.click('#copy');
-  assert.equal(await p.evaluate(()=>window.copied),saved);
+  assert.equal(await p.evaluate(()=>window.copied),'https://protonk.github.io/swirl/busy/'+new URL(saved).search+new URL(saved).hash);
   await p.reload();
   assert.equal(await joined('#join-now'),'16,10');
   assert.equal(await joined('#join-later'),'16,18');

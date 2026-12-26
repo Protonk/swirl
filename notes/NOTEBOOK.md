@@ -1,5 +1,9 @@
 # What can Dido take home?
 
+## Two slips
+
+In the [opening game](../welcome/opening.md) a player holds an ordered pair. A move replaces the smaller entry by the sum and calls that sum. Equal entries stop. A join adds corresponding entries. Turning a slip over preserves the calls but can change whether the join stops the game. Keep the player’s record of calls separate from the investigator’s record of slips. [Try the two orientations](BUSY.md).
+
 ## What lets us combine two observations?
 
 In [the appointment at 55](appointment/README.md#the-three-deliveries), Dido wants to know whether a visitor met another traveller. Each time she makes an addition on a delivered slip, she gets the result back with a stamp if the sum is divisible by three, blank otherwise. Waiting gives her nothing. The joined slip $(138,144)$ calls 282 and then 426. Both earn stamps. With the prescribed preparation and the stamp kept on that same slip, two successive stamps certify a visit.

@@ -1,4 +1,4 @@
-# Swirl
+# First pass through Swirl
 
 [Play the opening game](../welcome/opening.md) · [Experiment catalogue](README.md) · [Mathematical notebook](NOTEBOOK.md)
 
@@ -154,7 +154,7 @@ Here we supply independent chances of delivery. In the post a delivery takes a r
 
 ## Reproduce the first pass
 
-From this directory, with Python 3.8 or later, run the experiments and the tests with these two commands.
+Run from the repository root in a Git checkout with Python 3.9 or later.
 
 ~~~sh
 python3 experiments.py

@@ -38,12 +38,12 @@ def split(run, output, groups):
             if row["topic"] == "star":
                 openings.append(f"## {row['seat']}\n\n{answers['topic']}")
     rng.shuffle(openings)
-    (output / "star.md").write_text("\n\n".join(openings) + "\n")
+    (output / "star.md").write_text("\n\n".join(openings) + "\n", encoding="utf-8")
     for i, packet in enumerate(packets, 1):
         rng.shuffle(packet)
         group = output / str(i)
         group.mkdir()
-        with (group / "marks.csv").open("w", newline="") as stream:
+        with (group / "marks.csv").open("w", encoding="utf-8", newline="") as stream:
             writer = csv.DictWriter(stream, HEADER, lineterminator="\n")
             writer.writeheader()
             for row, answers in packet:
@@ -52,13 +52,13 @@ def split(run, output, groups):
                 parts = [f"# {seat} · {row['topic']}"]
                 for stage, answer in answers.items():
                     parts.extend([f"## {stage}", answer])
-                (group / (seat + ".md")).write_text("\n\n".join(parts) + "\n")
+                (group / (seat + ".md")).write_text("\n\n".join(parts) + "\n", encoding="utf-8")
 
 
 def load_marks(paths, expected):
     scores = {}
     for path in paths:
-        with path.open(newline="") as stream:
+        with path.open(encoding="utf-8", newline="") as stream:
             reader = csv.DictReader(stream)
             if reader.fieldnames != HEADER:
                 raise ValueError(f"Unexpected header in {path}")
@@ -69,7 +69,7 @@ def load_marks(paths, expected):
                 for key in FIELDS + VOTES:
                     allowed = ("S", "I", "X", "O") if key in FIELDS else ("Y", "N", "?")
                     if row[key] not in allowed:
-                        raise ValueError(f"Check {seat} {key}")
+                        raise ValueError(f"Seat {seat} {key}: got {row[key]!r}, expected one of {', '.join(allowed)}")
                 if None in row or not row["note"]:
                     raise ValueError(f"Check note for {seat} and quote commas")
                 scores[seat] = row
@@ -79,13 +79,13 @@ def load_marks(paths, expected):
 
 
 def summarize(report, sheets=None):
-    with (report / "roster.csv").open() as stream:
+    with (report / "roster.csv").open(encoding="utf-8") as stream:
         roster = {row["seat"]: row for row in csv.DictReader(stream)}
     public = report / "scores.csv"
     paths = sheets.glob("*/marks.csv") if sheets else [public]
     scores = load_marks(paths, roster)
     if sheets:
-        with public.open("x", newline="") as stream:
+        with public.open("x", encoding="utf-8", newline="") as stream:
             writer = csv.DictWriter(stream, HEADER, lineterminator="\n")
             writer.writeheader()
             writer.writerows(scores[n] for n in sorted(scores))
@@ -103,12 +103,12 @@ def summarize(report, sheets=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
-    prep = commands.add_parser("split")
-    prep.add_argument("run", type=Path)
-    prep.add_argument("output", type=Path)
+    prep = commands.add_parser("split", help="Make anonymous marking sheets", description="Make anonymous marking sheets")
+    prep.add_argument("run", type=Path, help="Completed desk")
+    prep.add_argument("output", type=Path, help="New folder for reviewers")
     prep.add_argument("--groups", type=int, default=5)
-    tally = commands.add_parser("tally")
-    tally.add_argument("report", type=Path)
+    tally = commands.add_parser("tally", help="Validate marks and print counts", description="Validate marks and print counts")
+    tally.add_argument("report", type=Path, help="Archive with roster.csv")
     tally.add_argument("--sheets", type=Path)
     args = parser.parse_args()
     try:

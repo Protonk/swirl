@@ -33,7 +33,7 @@ First order, changed commission and what stood after the exchange
 
 Candidate's question, Astra's prediction, joint test and ruling
 
-Qualification decision, scope and reasons
+Pin awarded for this watch and conversation? Record the decision, scope and reasons.
 
 Disposition of any disputed order and who has it
 

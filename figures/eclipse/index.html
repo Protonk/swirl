@@ -11,6 +11,7 @@
 </head>
 <body>
   <header>
+    <a class="home" href="https://protonk.github.io/swirl/" aria-label="Swirl home">Swirl</a>
     <h1><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="currentColor"/><circle cx="29" cy="21" r="19" fill="#0a0a09"/><circle cx="42" cy="8" r="2.4" fill="currentColor"/></svg>Eclipse</h1>
     <p>Forty-two lights begin as one.</p>
     <button id="about">How it works</button>
@@ -32,8 +33,9 @@
         <span id="spread" aria-live="off" title="How many columns are lit in the bottom row"></span>
         <a id="sky" target="_blank" rel="noopener" title="Send this paper to the walking ant">Sky ↗</a>
       </div>
-      <canvas id="horizon" aria-label="All directions from the selected triangle. The middle looks inward. Later readings are above the current one."></canvas>
-      <output id="count" hidden></output>
+      <canvas id="horizon" tabindex="0" aria-label="All directions from the selected triangle. Focus here and press Enter to count sightings in the centre pixel. Use arrows to move one pixel, Shift and arrows to move ten."></canvas>
+      <span id="pixel" aria-hidden="true" hidden></span>
+      <output id="count" role="status" aria-live="polite" hidden></output>
     </section>
   </main>
   <footer>
@@ -49,6 +51,7 @@
     </div>
     <button id="copy">Copy ride</button>
   </footer>
+  <noscript>This player needs JavaScript. <a href="https://github.com/Protonk/swirl/blob/main/notes/ECLIPSE.md">Read the Eclipse instructions.</a></noscript>
   <dialog aria-labelledby="title">
     <form method="dialog"><button aria-label="Close">×</button></form>
     <h2 id="title">Ride a glider</h2>

@@ -11,7 +11,7 @@
 </head>
 <body>
 <header>
-  <a class="brand" href="../../README.md"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="13" cy="24" r="10"/><circle cx="27" cy="24" r="10"/><circle cx="20" cy="12" r="10"/></svg>Swirl</a>
+  <a class="brand" href="https://protonk.github.io/swirl/" aria-label="Swirl home"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="13" cy="24" r="10"/><circle cx="27" cy="24" r="10"/><circle cx="20" cy="12" r="10"/></svg>Swirl</a>
   <nav aria-label="Game"><button id="letters" aria-pressed="true">Write letters</button><button id="bench" aria-pressed="false">Try the join</button></nav>
   <button id="reset" class="quiet">Start over ↻</button>
 </header>
@@ -30,7 +30,7 @@
     <div class="compose">
       <div class="row"><h2>Your letter</h2><button id="undo" class="quiet">Erase ←</button></div>
       <div id="word" aria-live="polite"></div>
-      <div class="keys"><button id="zero">0 <small>· ·</small></button><button id="one">1 <small>· + ·</small></button></div>
+      <div class="keys"><button id="zero" aria-label="Write 0, two ordinary moves">Write 0 <small>· ·</small></button><button id="one" aria-label="Write 1, spend a slip of ones between ordinary moves">Write 1 <small>· + ·</small></button></div>
       <div class="row extra"><label for="more">Further additions</label><button id="less" aria-label="One fewer addition">−</button><output id="more"></output><button id="plus" aria-label="One more addition">+</button></div>
       <button id="seal" class="action"></button>
     </div>

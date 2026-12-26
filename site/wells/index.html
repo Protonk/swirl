@@ -139,7 +139,7 @@ dialog label>input {width:100%;margin-top:7px}
 </head>
 <body>
   <header>
-    <a class="home" href="../">Swirl</a>
+    <a class="home" href="https://protonk.github.io/swirl/" aria-label="Swirl home">Swirl</a>
     <nav aria-label="Experiments">
       <button id="echo-tab" aria-pressed="true">How far is a light?</button>
       <button id="walk-tab" aria-pressed="false">Who is walking?</button>
@@ -155,7 +155,7 @@ dialog label>input {width:100%;margin-top:7px}
       <div class="instrument">
         <div class="scope">
           <div class="scope-head"><span id="pulse-label">Ready to send</span><output id="clock">Your clock · 0</output></div>
-          <canvas id="echo-scope" aria-label="Compass marks and ages of returned echoes. Click a direction to inspect its returns."></canvas>
+          <canvas id="echo-scope" tabindex="0" aria-label="Compass marks and ages of returned echoes. Click a direction or focus here and use the arrow keys to inspect returns."></canvas>
           <div class="scope-foot">
             <span><i class="dot current"></i> This pulse</span>
             <label id="previous-label" hidden><input type="checkbox" id="previous"><i class="dot previous"></i> Earlier pulse</label>
@@ -170,6 +170,7 @@ dialog label>input {width:100%;margin-top:7px}
           </div>
           <div class="mark-head"><label for="port">Compass mark</label>
             <input id="port" type="number" min="0" max="255" step="1" value="192"></div>
+          <p id="mark-error" class="error" role="alert" hidden></p>
           <p id="mark-count">No replies here yet.</p>
           <div id="reply-list" aria-live="off"></div>
           <fieldset>
@@ -203,7 +204,8 @@ dialog label>input {width:100%;margin-top:7px}
           <div class="scope-foot"><span>One chosen mark · one appointment</span></div>
         </div>
         <aside class="readings">
-          <div class="mark-head"><label for="walk-mark">Compass mark</label><input id="walk-mark" type="number" min="0" max="255" value="110"></div>
+          <div class="mark-head"><label for="walk-mark">Compass mark</label><input id="walk-mark" type="number" min="0" max="255" step="1" value="110"></div>
+          <p id="walk-mark-error" class="error" role="alert" hidden></p>
           <div class="primary-readout"><p class="small">Latest report</p><output id="walk-count">—</output><p id="walk-before"></p></div>
           <p id="walk-observation" class="quiet">Make an appointment to read the contact.</p>
           <output id="walk-result" role="status"></output>
@@ -219,8 +221,9 @@ dialog label>input {width:100%;margin-top:7px}
       </div>
       <p class="footnote">The ants keep pace on the original Sky road. Each can count her own steps. Only the notebook and the returned reports change hands.</p>
     </section>
-    <a class="text-link" href="../pointing/index.html">Which one? · Try pointing out a light to another ant ↗</a>
+    <a class="text-link" href="https://protonk.github.io/swirl/pointing/">Which one? · Try pointing out a light to another ant ↗</a>
   </main>
+  <noscript>This player needs JavaScript. <a href="https://github.com/Protonk/swirl/blob/main/notes/WELLS.md">Read the Wells instructions.</a></noscript>
   <dialog id="paper-dialog" aria-labelledby="paper-title">
     <form id="paper-form">
       <button type="button" class="close" aria-label="Close" data-close>×</button>
@@ -933,7 +936,10 @@ if(typeof module!=='undefined')module.exports=Footfall;
   }
   function dial(value){
     const parsed=Number(value);
-    if(Number.isInteger(parsed)&&parsed>=0&&parsed<Wells.ports)port=parsed;
+    const valid=String(value).trim()!==''&&Number.isInteger(parsed)&&parsed>=0&&parsed<Wells.ports;
+    el('mark-error').hidden=valid;
+    if(valid)port=parsed;
+    else el('mark-error').textContent='Enter a whole compass mark from 0 to 255.';
     el('port').value=port;paintEcho();
   }
   el('knock').onclick=knock;
@@ -949,6 +955,11 @@ if(typeof module!=='undefined')module.exports=Footfall;
     const x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-rect.height/2;
     if(Math.hypot(x,y)<4)return;
     dial((Math.round(-Math.atan2(y,x)*Wells.ports/(2*Math.PI))+Wells.ports)%Wells.ports);
+  };
+  sky.onkeydown=e=>{
+    const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-32,ArrowDown:32}[e.key];
+    if(delta===undefined)return;
+    e.preventDefault();dial((port+delta+Wells.ports)%Wells.ports);
   };
 
   function drawWalk(){
@@ -1005,7 +1016,10 @@ if(typeof module!=='undefined')module.exports=Footfall;
   el('walk-mark').onchange=e=>{
     stopWalking();
     const mark=Number(e.target.value);
-    if(Number.isInteger(mark)&&mark>=0&&mark<256)local=walking.dial(mark);
+    const valid=e.target.value!==''&&Number.isInteger(mark)&&mark>=0&&mark<256;
+    el('walk-mark-error').hidden=valid;
+    if(valid)local=walking.dial(mark);
+    else el('walk-mark-error').textContent='Enter a whole compass mark from 0 to 255.';
     e.target.value=local.mark;walkResult=null;paintWalk();
   };
   el('walk-reset').onclick=()=>{

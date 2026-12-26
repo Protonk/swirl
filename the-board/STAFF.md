@@ -1,8 +1,12 @@
 # Calling a watch
 
-For the facilitator and examiner. Send the candidate [Welcome aboard](WELCOME.md), [the procedures](README.md) and a [blank card](CARD.md). The desk, keys, later orders and previous sittings stay here. The candidate may always ask for readings and the record of their own sitting.
+For the facilitator and examiner. Send the candidate [Welcome aboard](WELCOME.md), [the procedures](README.md) and a [blank card](CARD.md). The keys, later orders and previous sittings are visible in this checkout. Staff issue them in sequence. This relies on the candidate following the instructions. Keep live answers outside the checkout. The candidate may always ask for readings and the record of their own sitting.
 
 ## Before the first order
+
+The facilitator keeps a live roster outside the checkout alongside the watch records. List each active conversation, its watch, appointment, current duty and the Sol responsible for each Luna. Share the count with the other facilitators before adding a sailor. Mark relief and stand-down when they happen. Use the signed cards to check qualifications and the roster to check availability.
+
+Starting without a crew, the facilitator first puts Sol through the full board. Keep that conversation available and use its signed report for Luna’s relief board. The qualified pair can then take a command candidate’s order. The examiner is a separate, uninvolved Astra. Until handover, the facilitator arranges the sittings and any incumbent retains command.
 
 Name one conversation, appointment, job and facilitator. Record the actual model and date. Keep the candidate in that conversation from first answer to duty. Give each new candidate their own history. Count the crew across watches under [the working limits](../AGENTS.md). Keep the live author available before assigning Luna a report.
 

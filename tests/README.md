@@ -1,14 +1,27 @@
 # Checking Swirl
 
-From the root, `python3 experiments.py` plays the games and `python3 -m unittest -v` discovers the offline tests. Both use the standard library. Run the full suite in a Git checkout so the flight desk can record the revision of its reading packets. To run a single file, try `python3 -m unittest -v tests.test_delivery`.
+Run commands from the root of a Git checkout with Python 3.9 or later. Allow a few minutes for the complete offline suite. Only the archived flight replays need full Git history. In a shallow clone use `git fetch --unshallow` before going offline to include them.
 
-After moving a page, run `python3 -m unittest -v tests.test_links`. The [link check](test_links.py) follows paths in Markdown, HTML and player templates, including Swirl’s Pages addresses and links to files on `main`. It checks Markdown headings and uses the reading room’s manifest for optional PDFs. It works offline.
+| Task | Command |
+| --- | --- |
+| List the worked examples | `python3 experiments.py --list` |
+| Run two examples or omit their names for all | `python3 experiments.py meetings nine` |
+| Run the offline assertions | `python3 -m unittest -v` |
+| Run one test module | `python3 -m unittest -v tests.test_delivery` |
+| Check the paper catalogue without printing | `python3 papers/paper.py check` |
+| Compare generated players with their sources | `python3 -m swirl.editions check` |
+| Check a player in the browser | [Set up Playwright](#browser-checks) |
+| Compare Lean, Python and JavaScript | [Run the replay](#the-arithmetic) |
+
+The [offline workflow](../.github/workflows/checks.yml) runs examples, tests and the catalogue check on pushes and pull requests. The [Pages workflow](../.github/workflows/pages.yml) also runs the browser and language checks for publication.
+
+After moving a page, run `python3 -m unittest -v tests.test_links`. The [link check](test_links.py) follows paths in Markdown, HTML and player templates, including Swirl’s Pages addresses and links to files on `main`. Stage new files with Git so the offline checker sees them. It checks Markdown headings, HTML anchors and known player addresses. It recognises optional PDF paths from the reading room’s manifest. Run `python3 reading/fetch.py --check` to verify the actual files.
 
 ## The arithmetic
 
 Run `python3 formal/check.py` with Lake and Node for the [proofs and cross-language replay](../formal/README.md). The Pages workflow runs this before deployment. The two offline Python commands above can use the checked-in definitions as they stand.
 
-After editing an exported definition in `formal/Swirl/`, run `python3 formal/check.py --write` to refresh the Python and JavaScript definitions and the receipts. Then rebuild the players.
+After editing an exported definition in `formal/Swirl/`, run `python3 formal/check.py --write` to refresh the Python and JavaScript definitions and the receipts. Then run `python3 -m swirl.editions write`.
 
 ## Single-file editions
 
@@ -19,9 +32,31 @@ python3 -m swirl.editions check
 python3 -m swirl.editions write
 ```
 
-Both commands render all generated players in memory. They check for external scripts and stylesheets. For the HTML printers they also compare the scripts with the source files in order. A failed render or check stops the write before any file changes. Review the resulting diff and commit the sources and players together.
+Both commands render the 15 generated players in memory. They also inspect the three hand-edited files listed in [the catalogue](../figures/README.md). They check for external scripts and stylesheets. For the HTML printers they also compare the scripts with the source files in order. A failed render or check stops the write before any file changes. Review the resulting diff and commit the sources and players together.
 
-With Playwright and Chromium installed, run `node tests/portable.cjs`. The browser sends a pulse in a single downloaded copy and at the staged Pages address. It expects 161 replies after three beats. The [other browser tests](../figures/wells/browser.cjs) also visit neighbouring players.
+## Browser checks
+
+Use Node 22 and npm. The following commands install the Pages version of Playwright outside the checkout in a new directory for this session.
+
+~~~sh
+reader=$(mktemp -d)
+npm install --prefix "$reader" --no-save --ignore-scripts playwright@1.56.1
+"$reader/node_modules/.bin/playwright" install chromium
+export NODE_PATH="$reader/node_modules"
+node tests/portable.cjs
+~~~
+
+For WebKit, install `webkit` in place of `chromium` and add `--webkit` to the test. On Linux, Playwright’s `install --with-deps` can also install system libraries.
+
+The test stages a local copy of the Pages tree, opens a lone download and serves the site through intercepted requests. Wells must receive 161 replies after three beats in both copies. The test also enters a letter in After you and toggles motion in Sky. To keep the staged files for inspection, use a new directory.
+
+~~~sh
+work=$(mktemp -d)
+python3 -m swirl.stage "$work/site"
+node tests/portable.cjs --site-dir "$work/site"
+~~~
+
+The [Wells browser test](../figures/wells/browser.cjs) also visits neighbouring players in the checkout. The individual tests below require Chromium unless specified.
 
 ## Did we pass nine?
 
@@ -90,25 +125,25 @@ The same browser check plays the five calls and turns one or both slips over.
 
 ## The two slips
 
-For [Swirl for those busy doing other things](../notes/BUSY.md), rebuild the single file with `python3 figures/busy/pack.py`. Run `python3 -m unittest -v tests.test_busy` to compare the edition and replay the examples with the original game. Run `node figures/busy/check.cjs` for all interleavings through three moves per slip, with either no turn or one turn in each possible position, and each choice of who moves again. The check tries every undo position in those 896 histories.
+For [Swirl for those busy doing other things](../notes/BUSY.md) run `python3 -m unittest -v tests.test_busy` to compare the edition and replay the examples with the original game. Run `node figures/busy/check.cjs` for all interleavings through three moves per slip, with either no turn or one turn in each possible position, and each choice of who moves again. The check tries every undo position in those 896 histories.
 
 With Playwright and Chromium, `node figures/busy/browser.cjs` checks the saved papers, small and large screens and the walk through to Dido's letter. Append `--live` to check the published pages.
 
 ## After you
 
-Run `python3 -m swirl` for the [two-player game](../notes/AFTER-YOU.md) and `python3 -m unittest -v tests.test_after_you` for the [checks](test_after_you.py). Try every spaced spelling through 16 moves, every pair of words through four bits with zero to eight further moves each, and a second letter after the first. The [printer](../swirl/letterpress.py) builds the offline edition with `python3 -m swirl.letterpress`.
+Run `python3 -m swirl` for the [two-player game](../notes/AFTER-YOU.md) and `python3 -m unittest -v tests.test_after_you` for the [checks](test_after_you.py). The tests try every spaced spelling through 16 moves, every pair of words through four bits with zero to eight further moves each, and a second letter after the first.
 
 ## Come at eight
 
 Run `python3 -m swirl.meetings --orders` to get the possible first replies with two extra right openings. The [checks](test_meetings.py) try every stock through twelve travellers and interleave all helper arrivals with the four- and six-traveller games. They also compare the first sixty words of the first seventeen exits, run the [receiver](../notes/MEETINGS-READER.md) for all bounds through 32, and try all three orders of the [return to eight](../notes/MEETINGS.md#one-change-of-rule).
 
-The [Openwork checks](test_openwork.py) follow 12,871 visits across 576 tables, compare the order before and after conversion to seconds, and check the [offline film](../figures/openwork/index.html) against a fresh recording. Run `python3 -m swirl.openwork` to print it again.
+The [Openwork checks](test_openwork.py) follow 12,871 visits across 576 tables, compare the order before and after conversion to seconds, and check the [offline film](../figures/openwork/index.html) against a fresh recording.
 
 For [tables and travellers](../notes/TABLES.md), the [Python replay](test_passing.py) uses the slips themselves. Run `node tests/passing.cjs` to compare two replays of the browser arithmetic with the [same record](passing.json) and check every join in a pair of folds. It also tests all four outcomes at each address from 0 through 1,100 in both orientations against the generated arithmetic.
 
-For [Thirteen, thirteen](../notes/THIRTEEN.md), run `python3 -m unittest -v tests.test_thirteen` and `node tests/thirteen.cjs`. Compare both queues for 48 sweeps against the [full replay](test_thirteen.py), including the 255 identical words and the first disagreement. Check that both visible states recur after another 2,000 sweeps.
+For [Thirteen, thirteen](../notes/THIRTEEN.md), run `python3 -m unittest -v tests.test_thirteen` and `node tests/thirteen.cjs`. The checks compare both queues for 48 sweeps against the [full replay](test_thirteen.py), including the 255 identical words and the first disagreement. They check that both visible states recur after another 2,000 sweeps.
 
-For [Glider](../notes/GLIDER.md), run `python3 -m unittest -v tests.test_glider` and `node tests/glider.cjs`. Check four calls from each of 2,048 successive positions and two periods for 780 starting pairs. Compare both openings in the browser arithmetic and Python for 512 calls, then follow the drawing coordinates for 4,000 calls each.
+For [Glider](../notes/GLIDER.md), run `python3 -m unittest -v tests.test_glider` and `node tests/glider.cjs`. The tests check four calls from each of 2,048 successive positions and two periods for 780 starting pairs. They compare both openings in the browser arithmetic and Python for 512 calls, then follow the drawing coordinates for 4,000 calls each.
 
 For [Freehand](../notes/FREEHAND.md), run `python3 -m unittest -v tests.test_freehand` for the order of tables and [the sixth catch](../notes/sixth-caller/README.md). Run `node notes/sixth-caller/check.cjs` for the same catch and the extra deals in the page’s arithmetic.
 
@@ -130,21 +165,21 @@ For [Which one?](../notes/POINTING.md), run `python3 figures/pointing/lap.py` to
 
 For [the two predictions](../notes/POINTING-FORECAST.md), run `python3 figures/pointing/forecast.py` and `python3 -m unittest -v tests.test_pointing_forecast`. The JavaScript check above independently counts the successes on all 50,448 trials at each timing.
 
-Rebuild with `python3 figures/pointing/pack.py`. With Playwright and Chromium installed, run `node figures/pointing/browser.cjs` to play both deals, compare the letter link with a manual walk and check the compass pixels. Append `--live` to check the published copy.
+With Playwright and Chromium installed, run `node figures/pointing/browser.cjs` to play both deals, compare the letter link with a manual walk and check the compass pixels. Append `--live` to check the published copy.
 
-For [How far is a light?](../notes/WELLS.md), run `node figures/wells/check.cjs` to compare twelve knocks with the arithmetic ledger and `node figures/wells/walk-check.cjs` to follow the appointments. Rebuild with `python3 figures/wells/pack.py`. Run `python3 -m unittest -v tests.test_wells` to check the receiver and its portable copy. With Playwright and Chromium installed, run `node figures/wells/browser.cjs` to test the instruments and their links to Freehand and Sky. Append `--live` to check the published player.
+For [How far is a light?](../notes/WELLS.md), run `node figures/wells/check.cjs` to compare twelve knocks with the arithmetic ledger and `node figures/wells/walk-check.cjs` to follow the appointments. Run `python3 -m unittest -v tests.test_wells` to check the receiver and its portable copy. With Playwright and Chromium installed, run `node figures/wells/browser.cjs` to test the instruments and their links to Freehand and Sky. Append `--live` to check the published player.
 
 For [one filament, two skies](../figures/ant-sky/filament/README.md) run `node figures/ant-sky/filament/check.cjs`. Compare mark 110 on the original walk with the Freehand construction, then split the mark. With Playwright and Chromium installed, `node figures/ant-sky/browser.cjs` exercises the pixel counts, mouse and keyboard selection, search and editable links. Append `--live` for the published player.
 
 For the [Freehand sky](../figures/ant-sky/freehand/README.md) run `node figures/ant-sky/freehand/check.cjs`. With Playwright and Chromium installed, `node figures/ant-sky/freehand/browser.cjs` checks sending a paper, sharing the sky and returning to Freehand. The [meeting comparison](../notes/CONTACT.md) checks the two counts at mark 0, acquisition, rewind and a missed appointment. The Node replay also compares all 2,048 rows after swapping two unreachable tables.
 
-For [Eclipse](../notes/ECLIPSE.md) run `node figures/eclipse/check.cjs` to follow all 21 gliders and count their sights. Build the portable page with `python3 figures/eclipse/pack.py` and check it with `python3 -m unittest -v tests.test_eclipse`. With Playwright and Chromium installed, run `node figures/eclipse/browser.cjs` for the player or append `--live` to verify the published links.
+For [Eclipse](../notes/ECLIPSE.md) run `node figures/eclipse/check.cjs` to follow all 21 gliders and count their sights. Check the portable page with `python3 -m unittest -v tests.test_eclipse`. With Playwright and Chromium installed, run `node figures/eclipse/browser.cjs` for the player or append `--live` to verify the published links.
 
 For [one ant](../figures/ant-sky/README.md), run `python3 -m unittest -v tests.test_ant_sky` to follow one light and check the portable copy. Run `node figures/ant-sky/check.cjs` to try every four-leg route, compare opposite eyes and date the peak at the eye, in the ink and on the developed plate.
 
 ## Three clocks at one desk
 
-Run `python3 -m swirl.universe` for the [three-clock game](../notes/UNIVERSE.md) and `python3 -m unittest -v tests.test_universe tests.test_flight` for both openings. The [clock checks](test_universe.py) run every legal order at the two cuts, bracket the heat mode, try a late exposure and compare six-ticket verdicts across 64 settings. The sealed-box checks include every possible tally from 1 through 30 tickets. The player check compares the [single-file edition](../figures/three-clocks/index.html) with 768 freshly played encounters. Reprint it with `python3 -m swirl.universe.press` after editing the template, style, script or post.
+Run `python3 -m swirl.universe` for the [three-clock game](../notes/UNIVERSE.md) and `python3 -m unittest -v tests.test_universe tests.test_flight` for both openings. The [clock checks](test_universe.py) run every legal order at the two cuts, bracket the heat mode, try a late exposure and compare six-ticket verdicts across 64 settings. The sealed-box checks include every possible tally from 1 through 30 tickets. The player check compares the [single-file edition](../figures/three-clocks/index.html) with 768 freshly played encounters.
 
 The [flight checks](test_flight.py) compare the exact packet bytes for all 32 original reading orders with [digests saved before the change of opening](../reports/flight/packets.sha256).
 
@@ -162,6 +197,11 @@ The [flight checks](test_flight.py) compare the exact packet bytes for all 32 or
 
 ## Which letter came home?
 
+Run `python3 -m unittest -v tests.test_delivery` to compare exits and letter identities.
+
+<details>
+<summary>Expected knocks on the four-by-four post</summary>
+
 Take the straight launch on side four, seed 25, with equal roads. [The small test](test_delivery.py) checks each knock through 48.
 
 | Knock | Same occupied slots as at launch | Same exits | Same tags in the same slots |
@@ -173,6 +213,8 @@ Take the straight launch on side four, seed 25, with equal roads. [The small tes
 At eight, the occupied slots have traded their letters in six pairs and two triples. The other 366 letters are home. The switches see occupancy alone, so the next eight knocks apply the same permutation to the new company. Six applications put everybody back. [Who went round?](../growth/LAP.md#a-circuit-as-long-as-you-like) gives the argument for the switches.
 
 Hold the switches fixed. At eight the inventory, every occupied slot and every exit agree with the live run. Rewinding works. The first disagreement is slot 9, which holds 75 where the live post has 95. The tests also let a letter use tomorrow's forwarding instructions today. Both mistakes survive a count of occupied places.
+
+</details>
 
 ## Longer runs
 
@@ -189,16 +231,24 @@ Both endurance runs count one hop per letter per knock, including private waits.
 
 ## A billion letters at once
 
-The closed post has six letters and 24 permanent slots per junction. Each slow face adds four private waits. Side 550 holds 998,250,000 letters. Side 551 holds 1,003,704,906. At 551 the last unsigned 32-bit address is used with 70,036,918 slow faces. One more slow face exceeds the address space. With about half the faces slow, four 32-bit arrays alone would take about 80 GB, before widening any addresses.
-
-The native player keeps its side limit of 96. Exercise the address boundary and the sum of squared errors without allocating those worlds.
+Exercise the address boundary and the sum of squared errors without allocating the whole post.
 
 ~~~sh
-rustc --edition=2021 --test growth/native.rs -o /tmp/swirl-kernel-tests
-/tmp/swirl-kernel-tests
+work=$(mktemp -d)
+rustc --edition=2021 --test growth/native.rs -o "$work/kernel-tests"
+"$work/kernel-tests"
 ~~~
 
+<details>
+<summary>Address limits and memory costs</summary>
+
+The closed post has six letters and 24 permanent slots per junction. Each slow face adds four private waits. Side 550 holds 998,250,000 letters. Side 551 holds 1,003,704,906. At 551 the last unsigned 32-bit address is used with 70,036,918 slow faces. One more slow face exceeds the address space. With about half the faces slow, four 32-bit arrays alone would take about 80 GB, before widening any addresses.
+
+The native player keeps its side limit of 96.
+
 In the [open post](../growth/room.py), a different cost grows with the number of addresses ever visited. Open side four, seed 4, after 80 knocks. The local rule has 384 letters and 3,159 first-arrival records 96 knocks later. [Replay with and without that ledger](test_room.py) to check every letter and switch at each knock. A reader who opted out can still count the mail in a cell. The report that asks how many addresses have ever been visited requires the ledger.
+
+</details>
 
 ## Other checks
 

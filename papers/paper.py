@@ -37,6 +37,18 @@ def manuscripts(root):
     return [p for p in entries(root) if "<!-- moved -->" not in p.read_text(encoding="utf-8").splitlines()]
 
 
+DRAFT = "<!-- draft -->"
+PLACEHOLDER = "Which two plays would you try first?"
+
+
+def draft(source):
+    if DRAFT not in source.read_text(encoding="utf-8").splitlines():
+        return False
+    if source.with_suffix(".pdf").exists() or print_source(source) != source:
+        raise ValueError(f"{source} has a published edition; remove {DRAFT}")
+    return True
+
+
 def briefings(source):
     folder = source.parent / "briefings"
     return sorted(p for p in folder.glob("*.md") if p.name != "README.md")
@@ -107,9 +119,20 @@ def new(root, title):
     body = (root / "TEMPLATE.md").read_text(encoding="utf-8")
     body = body.partition("<!-- Template note -->")[0].rstrip() + "\n"
     source = root / name / (name + ".md")
-    source.parent.mkdir()  # A repeated title must never overwrite a draft.
+    try:
+        source.parent.mkdir()
+    except FileExistsError:
+        raise FileExistsError(
+            f"Already a paper directory at {source.parent}. Choose another title.") from None
+    body = body.replace("# {{title}}", "# {{title}}\n\n" + DRAFT, 1)
     source.write_text(body.replace("{{title}}", title), encoding="utf-8")
     return source
+
+
+def matches(word, tokens):
+    """A simple plural in -s works in either direction."""
+    return (word in tokens or word + "s" in tokens or
+            (len(word) > 2 and word.endswith("s") and not word.endswith("ss") and word[:-1] in tokens))
 
 
 def find(root, query):
@@ -119,13 +142,15 @@ def find(root, query):
     for source in papers + copies + [sheet for p in papers for sheet in briefings(p)]:
         text = source.read_text(encoding="utf-8")
         tokens = set(slug(source.stem + " " + text).split("-"))
-        if all(word in tokens or word + "s" in tokens for word in words):
+        if all(matches(word, tokens) for word in words):
             title = text.partition("\n")[0].removeprefix("# ")
             if source.parent.name == "briefings":
                 title += " (briefing)"
-            if source.name.endswith(".published.md"):
+            elif "<!-- moved -->" in text.splitlines():
+                title += " (moved)"
+            elif source.name.endswith(".published.md"):
                 title += " (published source)"
-            elif source != print_source(source):
+            elif source != print_source(source) or draft(source):
                 title += " (draft)"
             yield source, title
 
@@ -136,7 +161,10 @@ def catalogue(root):
     _, suffix = rest.split(END)
     rows = ["| Markdown | Reading copy | Opening question |", "|---|---|---|"]
     for source in manuscripts(root):
-        lines = source.read_text(encoding="utf-8").splitlines()
+        published = print_source(source)
+        lines = published.read_text(encoding="utf-8").splitlines()
+        if draft(source) and "> " + PLACEHOLDER in lines:
+            continue
         title = lines[0].removeprefix("# ") if lines else ""
         question = next((s[2:] for s in lines if s.startswith("> ")), "")
         if not question.endswith("?"):
@@ -145,21 +173,31 @@ def catalogue(root):
             opening, mark, _ = abstract.removeprefix("**Abstract.** ").partition("?")
             if mark:
                 question = opening + mark
-        if not title or not lines[0].startswith("# ") or not question:
+        if question == PLACEHOLDER:
+            raise ValueError(f"{source.name}: replace the template opening question")
+        if not title or not lines[0].startswith("# ") or not question.endswith("?"):
             raise ValueError(f"{source.name} needs a title and an opening question")
         path = source.relative_to(root)
         pdf = path.with_suffix(".pdf")
         link = f"[PDF]({pdf})" if (root / pdf).is_file() else "Draft"
-        printed_source = print_source(source)
-        if printed_source != source:
-            title += " (draft)"
-            link = f"[Published source]({printed_source.relative_to(root)}) · " + link
+        title = title.replace("|", r"\|")
+        heading = f"[{title}]({published.relative_to(root)})"
+        if published != source:
+            heading += f" · [Newer draft]({path})"
+            link = "Published " + link
         if briefings(source):
             link += f" · [Briefings]({path.parent}/briefings/README.md)"
-        title = title.replace("|", r"\|")
         question = question.replace("|", r"\|")
-        rows.append(f"| [{title}]({path}) | {link} | {question} |")
+        rows.append(f"| {heading} | {link} | {question} |")
     return "\n".join((prefix + START, *rows, END + suffix))
+
+
+def refresh(root):
+    index = root / "README.md"
+    text = catalogue(root)
+    if index.read_text(encoding="utf-8") != text:
+        index.write_text(text, encoding="utf-8")
+        print(index)
 
 
 def print_tools(engine="xelatex"):
@@ -229,7 +267,7 @@ def check(root, targets):
         if not edition.output.is_file():
             raise ValueError(f"missing PDF {edition.output}")
     if (root / "README.md").read_text(encoding="utf-8") != catalogue(root):
-        raise ValueError("catalogue out of date, run python3 papers/paper.py build")
+        raise ValueError("catalogue out of date, run python3 papers/paper.py catalogue")
 
 
 def verify(targets):
@@ -257,57 +295,73 @@ def build(root, targets):
         if not path.exists() or path.read_bytes() != data:
             path.write_bytes(data)
         print(path)
-    index = root / "README.md"
-    text = catalogue(root)
-    if index.read_text(encoding="utf-8") != text:
-        index.write_text(text, encoding="utf-8")
+    refresh(root)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="action", required=True)
+    actions.add_parser("catalogue", help="refresh the Markdown table without printing")
     actions.add_parser("new", help="create one manuscript").add_argument("title")
     actions.add_parser("find", help="search the texts offline").add_argument("terms", nargs="*")
-    actions.add_parser("build", help="print one or all (begin-again uses its published source) and refresh the index").add_argument(
+    actions.add_parser("build", help="print a book and its companion, or the whole collection").add_argument(
         "name", nargs="?", help="directory name, paper title or core")
     actions.add_parser("briefings", help="print a paper’s companion separately").add_argument(
-        "name", help="directory name, paper title or core")
+        "name", help="directory name or paper title")
     actions.add_parser("check", help="check the catalogue, briefing order and PDF presence without TeX")
-    actions.add_parser("verify", help="compare fresh prints to PDFs (begin-again uses its published source)").add_argument(
+    actions.add_parser("verify", help="compare fresh prints to published PDFs, including companions").add_argument(
         "name", nargs="?", help="directory name, paper title or core")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
+        if args.action == "catalogue":
+            refresh(ROOT)
+            return
         if args.action == "new":
             source = new(ROOT, args.title)
             print(source)
-            print("After editing, run python3 papers/paper.py build", source.stem)
+            print(f"After editing, remove {DRAFT} and run python3 papers/paper.py build {source.stem}")
             return
         if args.action == "find":
             results = list(find(ROOT, " ".join(args.terms)))
             for source, title in results:
                 print(f"{title}\n  {source}")
-            return 0 if results else 1
+            if not results:
+                print("No matches for " + " ".join(args.terms), file=sys.stderr)
+                return 1
+            return 0
         sources = manuscripts(ROOT)
-        if getattr(args, "name", None) == "core":
+        name = getattr(args, "name", None)
+        if name == "core" and args.action != "briefings":
             sources = [s for s in sources if s.stem in triad.BOOKS.values()]
-        elif getattr(args, "name", None):
+        elif name:
             sources = [s for s in sources if s.stem == slug(args.name)]
             if not sources:
                 parser.error(f"unknown paper {args.name!r}")
+        drafts = [s for s in sources if draft(s)]
+        if drafts and name:
+            raise ValueError(f"{drafts[0].name} is a draft. Remove {DRAFT} when ready to print.")
+        sources = [s for s in sources if s not in drafts]
+        if drafts:
+            print("Unprinted drafts:", ", ".join(s.name for s in drafts))
         core = any(s.stem in triad.BOOKS.values() for s in sources)
         goals = triad.synchronize() if core else []
         for source in sources:
             if source.stem == "begin-again":
                 published = print_source(source)
-                print(f"Draft: {source}\nPublished PDF source: {published}")
+                if args.action in ("build", "verify"):
+                    print(f"Draft: {source}\nPublished PDF source: {published}")
                 for text in (source, published):
                     goals.extend(printed.begin_again(text.read_text(encoding="utf-8")))
-        if args.action in ("build", "verify"):
+        targets = list(editions(sources))
+        if args.action == "briefings":
+            targets = [e for e in targets if e.kind == "briefings"]
+            if not targets:
+                raise ValueError(f"no briefings for {args.name!r}")
+        if args.action in ("build", "verify", "briefings"):
             if core:
                 triad.check_proofs(goals)
             elif goals:
                 printed.check(ROOT.parent, goals)
-        targets = list(editions(sources))
         if args.action in ("check", "verify"):
             check(ROOT, targets)
             if args.action == "verify":
@@ -316,15 +370,10 @@ def main():
             else:
                 print(len(sources), "manuscripts,", len(targets), "PDFs and a current catalogue")
             return
-        if args.action == "briefings":
-            targets = [e for e in targets if e.kind == "briefings"]
-            if not targets:
-                parser.error(f"no briefings for {args.name!r}")
-        elif args.name:
-            targets = [e for e in targets if e.kind != "briefings"]
         build(ROOT, targets)
-    except (OSError, ValueError) as error:
-        parser.error(str(error))
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        print(f"{parser.prog}: {error}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

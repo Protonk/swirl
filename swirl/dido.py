@@ -1,4 +1,10 @@
-"""What Dido can compute from a public record."""
+"""What Dido can compute from a public record.
+
+Read the return type with the question. another_vacancy returns None when
+a sight cannot decide. extreme_joins returns a map of certified joins, so
+an empty map certifies none. excludes_seven returns a boolean about the
+test itself. False leaves the possibility open.
+"""
 
 from collections import Counter
 from fractions import Fraction

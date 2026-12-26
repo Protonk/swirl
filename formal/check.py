@@ -5,8 +5,10 @@ from collections import Counter
 from importlib import import_module
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -17,21 +19,68 @@ def lake(*args):
     return subprocess.check_output(["lake", "env", "lean", *args], cwd=HERE, text=True)
 
 
-def export(write):
+OUTPUTS = {
+    "python": "swirl/slips.py",
+    "js": "site/slips.js",
+    "receipts": "notes/fourth/receipts.json",
+}
+
+# Expected Lean ledger rows by family, before the browser's domain restrictions.
+EXPECTED = {"move": 256, "cuts": 592, "meet": 9920, "trace": 6, "note": 2464,
+            "paper": 10, "nine": 6, "spare": 14, "carry": 960, "occasion": 16,
+            "renew": 4, "hand": 3, "discovery": 3, "receipt": 4, "reader": 30,
+            "grip": 24, "room": 288, "side": 1344, "underway": 1304, "mirrors": 30,
+            "back": 14, "together": 180}
+
+
+def generate():
     subprocess.run(["lake", "build"], cwd=HERE, check=True)
     subprocess.run(["lake", "env", "lean", "Audit.lean"], cwd=HERE, check=True)
     files = json.loads(lake("Emit.lean"))
-    for key, name in (("python", "swirl/slips.py"), ("js", "site/slips.js"),
-                      ("receipts", "notes/fourth/receipts.json")):
-        path = ROOT / name
-        if write:
-            path.write_text(files[key], encoding="utf-8")
-        elif path.read_text(encoding="utf-8") != files[key]:
-            raise SystemExit(f"{path} has drifted. Run python3 formal/check.py --write, then repack.")
+    return {name: files[key].encode("utf-8") for key, name in OUTPUTS.items()}
+
+
+def replay(ledger):
+    counts = compare(ledger)
+    if counts != EXPECTED:
+        raise ValueError(f"Incomplete replay: {counts}, wanted {EXPECTED}")
+    subprocess.run(["node", str(HERE / "check.cjs")], text=True, input=ledger, check=True)
+    print("Lean replays checked in Python and JS", dict(counts))
+
+
+def publish(root, outputs, ledger):
+    # Resolve relative imports and file reads against the same proposed tree
+    # in both languages. A fresh interpreter also excludes cached Python rules.
+    with TemporaryDirectory() as directory:
+        stage = Path(directory)
+        for name in ("swirl", "notes", "site", "figures"):
+            shutil.copytree(root / name, stage / name,
+                            ignore=shutil.ignore_patterns("__pycache__", "node_modules", "*.pdf"))
+        (stage / "formal").mkdir()
+        for name in ("check.py", "check.cjs"):
+            shutil.copyfile(root / "formal" / name, stage / "formal" / name)
+        for name, data in outputs.items():
+            (stage / name).write_bytes(data)
+        subprocess.run([sys.executable, "-B", "-c",
+                        "from check import replay; import sys; replay(sys.stdin.read())"],
+                       cwd=stage / "formal", text=True, input=ledger, check=True)
+    for name, data in outputs.items():
+        path = root / name
+        if not path.exists() or path.read_bytes() != data:
+            path.write_bytes(data)
+            print(path)
+
+
+def check_files(root, outputs):
+    for name, data in outputs.items():
+        path = root / name
+        if not path.is_file() or path.read_bytes() != data:
+            raise ValueError(f"{name} is missing or stale. Run python3 formal/check.py --write "
+                             "then python3 -m swirl.editions write")
 
 
 def compare(ledger):
-    # Import only after regeneration, including through After you.
+    # Import only after selecting the binding tree, including through After you.
     from swirl import after_you, dido, freehand, glider, nine, slips, tables, underway
     from notes.occasion import press, tables as occasion_tables
     from notes.fourth import roam
@@ -219,22 +268,35 @@ def compare(ledger):
     return counts
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true", help="regenerate the Python and JS modules")
-    export(parser.parse_args().write)
-    ledger = lake("--run", "Replay.lean")
-    counts = compare(ledger)
-    expected = {"move": 256, "cuts": 592, "meet": 9920, "trace": 6, "note": 2464,
-                "paper": 10, "nine": 6, "spare": 14, "carry": 960, "occasion": 16,
-                "renew": 4, "hand": 3, "discovery": 3, "receipt": 4, "reader": 30,
-                "grip": 24, "room": 288, "side": 1344, "underway": 1304, "mirrors": 30,
-                "back": 14, "together": 180}
-    if counts != expected:
-        raise AssertionError(f"Incomplete replay: {counts}, wanted {expected}")
-    subprocess.run(["node", str(HERE / "check.cjs")], text=True, input=ledger, check=True)
-    print("Lean replays checked in Python and JS", dict(counts))
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument("--write", action="store_true",
+                         help="replay before replacing the Python and JS bindings and receipts.json")
+    options.add_argument("--coverage", action="store_true", help="list required Lean row counts offline")
+    args = parser.parse_args(argv)
+    if args.coverage:
+        for name, number in EXPECTED.items():
+            print(f"{name:12} {number:6,}")
+        return 0
+    try:
+        for tool in ("lake", "node"):
+            if not shutil.which(tool):
+                raise ValueError(f"missing {tool} on PATH. See formal/README.md")
+        outputs = generate()
+        if not args.write:
+            check_files(ROOT, outputs)
+        ledger = lake("--run", "Replay.lean")
+        if args.write:
+            publish(ROOT, outputs, ledger)
+            print("Now run python3 -m swirl.editions write")
+        else:
+            replay(ledger)
+    except (OSError, ValueError, AssertionError, subprocess.CalledProcessError) as error:
+        print(f"{parser.prog}: {error}", file=sys.stderr)
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

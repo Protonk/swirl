@@ -21,6 +21,7 @@ button:disabled { opacity:.35; cursor:default }
 header,footer,.bar,.transport { display:flex; align-items:center }
 header,footer { padding:0 var(--gutter); gap:clamp(15px,2vw,40px) }
 header { min-height:clamp(72px,11vh,112px); border-bottom:1px solid var(--edge) }
+.home { font-size:13px; color:var(--quiet); white-space:nowrap }
 h1,h2 { margin:0; font:italic clamp(34px,3.65vw,58px)/1.1 Baskerville,Georgia,serif; letter-spacing:-.045em }
 h1 { display:flex; align-items:center; gap:.36em }
 h1 svg { color:var(--gold); width:.86em }
@@ -42,6 +43,8 @@ canvas { display:block; width:100%; height:100%; min-width:0; min-height:0; curs
   touch-action:none; user-select:none; -webkit-user-select:none }
 #machine { cursor:pointer }
 #horizon { image-rendering:pixelated; background:black }
+#pixel { position:absolute; width:11px; height:11px; transform:translate(-50%,-50%);
+  border:1px solid white; border-radius:50%; box-shadow:0 0 0 1px black; pointer-events:none }
 #count { position:absolute; left:50%; top:67px; transform:translateX(-50%); padding:7px 12px; white-space:nowrap;
   pointer-events:none; background:black; color:var(--gold); font-variant-numeric:tabular-nums }
 footer { border-top:1px solid var(--edge); min-height:clamp(86px,13vh,125px) }

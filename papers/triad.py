@@ -146,11 +146,16 @@ def synchronize(write=False):
     for key, p in paths.items():
         expected[p] = books[key] + "\n\n" + MARKER + "\n\n" + "\n\n".join(notes[key]) + "\n"
     goals = printed.goals(books)
+    if write:
+        # Check the proposed texts, including the new Rocq rows, before
+        # changing the first manuscript or the guide.
+        printed.check(ROOT, goals)
     for path, text in expected.items():
         if not path.exists() or path.read_text(encoding="utf-8") != text:
             if not write:
                 raise ValueError(f"Refresh {path.name} with python3 papers/triad.py --write")
             path.write_text(text, encoding="utf-8")
+            print(path)
     return goals
 
 
@@ -171,12 +176,20 @@ def pdf_links(source, data):
         raise ValueError(f"Check printed footnote links in {source.name}: {sorted(missing)}")
 
 
-if __name__ == "__main__":
+def main(argv=None):
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="refresh the notes and proof guide")
-    args = parser.parse_args()
-    goals = synchronize(args.write)
-    printed.check(ROOT, goals)
-    if not args.write:
-        rocq.check()
+    args = parser.parse_args(argv)
+    try:
+        goals = synchronize(args.write)
+        if not args.write:
+            check_proofs(goals)
+    except (ValueError, OSError, subprocess.CalledProcessError) as error:
+        print(f"{parser.prog}: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

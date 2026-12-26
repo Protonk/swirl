@@ -36,16 +36,16 @@
  <div class="skies">
   <article>
    <div class="stat"><h2>Local switches</h2><div><output id="aShare"></output>still open</div></div>
-   <canvas id="aSky" width="960" height="960" aria-label="Local post. Select an angle to read a junction."></canvas>
+   <canvas id="aSky" width="960" height="960" tabindex="0" aria-label="Local post. Move the pointer to inspect; click to read a junction. Left and right choose a junction, up and down change the band. Enter opens both tapes."></canvas>
    <div class="facts"><span>Completed <b id="aDone"></b></span><span>Still open <b id="aTail"></b></span></div>
   </article>
   <article>
    <div class="stat"><h2>Exits held fixed</h2><div><output id="bShare"></output>still open</div></div>
-   <canvas id="bSky" width="960" height="960" aria-label="Frozen post. Select an angle to read a junction."></canvas>
+   <canvas id="bSky" width="960" height="960" tabindex="0" aria-label="Frozen post. Move the pointer to inspect; click to read a junction. Left and right choose a junction, up and down change the band. Enter opens both tapes."></canvas>
    <div class="facts"><span>Completed <b id="bDone"></b></span><span>Still open <b id="bTail"></b></span></div>
   </article>
  </div>
- <div class="under"><div id="probe"></div><button id="save">Save plate ↓</button></div>
+ <div class="under"><div id="probe" role="status"></div><button id="save">Save plate ↓</button></div>
  <div class="notes">
   <p id="scale"></p>
   <p id="explain"></p>

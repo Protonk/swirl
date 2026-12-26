@@ -1,18 +1,29 @@
 # Reading room
 
-| Reading | Local PDF edition | Start here |
+All eleven PDFs are optional. GitHub and fresh checkouts contain the index and checksums. The links below point to source editions. Local copies go in `reading/cache/`. Reading 2 requires a supplied copy with the coda.
+
+| Reading | PDF edition | Start here |
 | --- | --- | --- |
-| 0. One Bit Is All You Need, And You Ain't Got It | [Underhand, 34 pages](cache/one-bit.pdf#page=32) | §§12–17 and [a third piece](../welcome/one-bit/README.md) |
-| 1. Back Where? | [Supplied paper, 12 pages](cache/back-where.pdf) | Sheets 6a–9, the tick and the subsequent acknowledgement |
-| 2. It hath no bottom | [Supplied dialogue with coda, 5 pages](cache/it-hath-no-bottom-coda.pdf) | pp. 1–5, especially the two heads in the coda |
-| 3. Landfall | [Committed book, 99 pages](cache/landfall.pdf) | Introduction p. 3, papers beginning pp. 6, 51 and 62 |
-| 4. Tilings of space and superhomogeneous point processes | [arXiv:0711.3963v1](cache/tilings.pdf) | §§I–III, especially the tile expansion |
-| 5. The Disordered Heterogeneous Universe | [arXiv:2207.00519v4](cache/galaxies.pdf) | §§III, IV.A–D, Figs. 3–4 |
-| 6. Hyperuniformity of random measures on Euclidean and hyperbolic spaces | [Published version, 2026](cache/hyperbolic.pdf) | §§1.3–1.5, Theorem 1.4 and Definition 1.6 |
-| 7. Interaction ruling animal collective behavior depends on topological rather than metric distance | [Ballerini et al., arXiv:0709.1916v1](cache/ballerini.pdf) | Results, Figs. 2–3 and border correction |
-| 8. Limited interactions in flocks | [Bode, Franks & Wood, journal PDF](cache/bode-flocks.pdf) | §2, Table 1 and Figs. 1–2 |
-| 9. Modelling collective motion in animals and the impact of underlying social networks | [Bode, York PhD thesis](cache/bode-thesis.pdf#page=74) | Chapter 3, especially §3.5, pp. 83–87 |
-| 10. Bose-Einstein Condensate general relativistic stars | [Chavanis & Harko, arXiv:1108.3986v1](cache/condensate.pdf#page=12) | §VI.C, equations (84)–(90), Figs. 7 and 9 |
+| 0. One Bit Is All You Need, And You Ain't Got It | [Underhand, 34 pages](https://raw.githubusercontent.com/Protonk/underhand/759f9e7249f5939256ad402184c5162cc69c0523/paper/one-bit-is-all-you-need-and-you-aint-got-it.pdf#page=32) | §§12–17 and [a third piece](../welcome/one-bit/README.md) |
+| 1. Back Where? | [Supplied paper, 12 pages](https://raw.githubusercontent.com/Protonk/widdershins/a9358cefa6528a16d57ace0c478036afd3bcfde8/papers/back-where/back-where.pdf) | Sheets 6a–9, the tick and the subsequent acknowledgement |
+| 2. It hath no bottom | Supplied dialogue with coda, 5 pages (`it-hath-no-bottom-coda.pdf`) | pp. 1–5, especially the two heads in the coda |
+| 3. Landfall | [Committed book, 99 pages](https://raw.githubusercontent.com/Protonk/landfall/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/book/LANDFALL.pdf) | Introduction p. 3, papers beginning pp. 6, 51 and 62 |
+| 4. Tilings of space and superhomogeneous point processes | [arXiv:0711.3963v1](https://arxiv.org/pdf/0711.3963v1) | §§I–III, especially the tile expansion |
+| 5. The Disordered Heterogeneous Universe | [arXiv:2207.00519v4](https://arxiv.org/pdf/2207.00519v4) | §§III, IV.A–D, Figs. 3–4 |
+| 6. Hyperuniformity of random measures on Euclidean and hyperbolic spaces | [Published version, 2026](https://link.springer.com/content/pdf/10.1007/s00208-026-03349-0.pdf) | §§1.3–1.5, Theorem 1.4 and Definition 1.6 |
+| 7. Interaction ruling animal collective behavior depends on topological rather than metric distance | [Ballerini et al., arXiv:0709.1916v1](https://arxiv.org/pdf/0709.1916v1) | Results, Figs. 2–3 and border correction |
+| 8. Limited interactions in flocks | [Bode, Franks & Wood, journal PDF](https://europepmc.org/api/getPdf?pmcid=PMC3033030) | §2, Table 1 and Figs. 1–2 |
+| 9. Modelling collective motion in animals and the impact of underlying social networks | [Bode, York PhD thesis](https://etheses.whiterose.ac.uk/id/eprint/1609/1/thesis_Nikolai_final_submission.pdf#page=74) | Chapter 3, especially §3.5, pp. 83–87 |
+| 10. Bose-Einstein Condensate general relativistic stars | [Chavanis & Harko, arXiv:1108.3986v1](https://arxiv.org/pdf/1108.3986v1#page=12) | §VI.C, equations (84)–(90), Figs. 7 and 9 |
+
+To fetch the ten editions with URLs and check them again offline, run these commands from the project root.
+
+~~~sh
+python3 reading/fetch.py --available
+python3 reading/fetch.py --available --check
+~~~
+
+`--available` always selects those same ten, even if the coda is present. A failed download or a wrong digest fails the run. The desk leaves mismatched files in place. To replace them, save any editions you want to keep first, then add `--replace` to a fetch command. The desk verifies each incoming copy before replacing its cached file.
 
 Git tracks the [SHA-256 manifest](SHA256SUMS) for the eleven PDFs listed above. From the project root, verify the copies offline with
 
@@ -44,15 +55,15 @@ Adam Hyland. The handoff copy agrees byte for byte with the Widdershins PDF at r
 
 ## 2. It hath no bottom
 
-The supplied edition includes the fifth-page coda. The opening credits Adam Hyland's *Why i Is in Euler's Identity*. In the dialogue, composition of two equal half-journeys to $-1$ forces the halfway multiplier to square to $-1$. The penny supplies a lift of a phase $a$ to $Z=\sigma e^{i\pi a}$, with face $\sigma=\pm1$. A seam crossing changes the face and joins the two ends of the lift. Half a turn multiplies $Z$ by $i$. For harmonic payments, let $m,n$ be the payment indices at tick $j$ and tick $j+2$. The overshoot at a crossing payment $j$ is less than $1/j$. Thus $H_n-H_m\to2$ and integral comparison gives $\log(n/m)\to2$. The limiting ratio $e^2$ describes the payment clock of the returning face. [Supplied edition, pp. 1–3](cache/it-hath-no-bottom-coda.pdf)
+The supplied edition includes the fifth-page coda. The opening credits Adam Hyland's *Why i Is in Euler's Identity*. In the dialogue, composition of two equal half-journeys to $-1$ forces the halfway multiplier to square to $-1$. The penny supplies a lift of a phase $a$ to $Z=\sigma e^{i\pi a}$, with face $\sigma=\pm1$. A seam crossing changes the face and joins the two ends of the lift. Half a turn multiplies $Z$ by $i$. For harmonic payments, let $m,n$ be the payment indices at tick $j$ and tick $j+2$. The overshoot at a crossing payment $j$ is less than $1/j$. Thus $H_n-H_m\to2$ and integral comparison gives $\log(n/m)\to2$. The limiting ratio $e^2$ describes the payment clock of the returning face. Supplied edition, pp. 1–3 (`it-hath-no-bottom-coda.pdf`)
 
-On p. 4, reversing the first packet before interleaving makes each exposed prefix an interval of the original periodic deck. Every even prefix balances the colours, so each aligned pair balances. Every prefix of length $4j$ balances the suits, so every aligned four contains all four suits. The pair products $A,B$ are each $\pm i$ and $AB=-1$, whence $A=B$. Two legal openings, hearts–spades–clubs–diamonds and hearts–clubs–spades–diamonds, have identical colour reports and opposite values of $A$. The independent fair orientations need the particular bottom-up procedure. At even remaining length its ends differ, a fresh fair choice decides the first removal, and the next colour is forced. Reading the deal in reverse preserves the independence of pair orientations. [Gilbreath example and attribution, p. 4](cache/it-hath-no-bottom-coda.pdf#page=4)
+On p. 4, reversing the first packet before interleaving makes each exposed prefix an interval of the original periodic deck. Every even prefix balances the colours, so each aligned pair balances. Every prefix of length $4j$ balances the suits, so every aligned four contains all four suits. The pair products $A,B$ are each $\pm i$ and $AB=-1$, whence $A=B$. Two legal openings, hearts–spades–clubs–diamonds and hearts–clubs–spades–diamonds, have identical colour reports and opposite values of $A$. The independent fair orientations need the particular bottom-up procedure. At even remaining length its ends differ, a fresh fair choice decides the first removal, and the next colour is forced. Reading the deal in reverse preserves the independence of pair orientations. Gilbreath example and attribution, p. 4 (`it-hath-no-bottom-coda.pdf`)
 
-**Swirl question.** In the coda, one halfway heads comes with hand 8 and the other with hand 2. Exchanging halves and flipping on departure from the second half is enough memory to complete the next step. Redrawing a phase can preserve the halfway odds while destroying certainty about the two-step outcome. How much of a hidden relation survives when a player keeps only the changes? [Coda](cache/it-hath-no-bottom-coda.pdf#page=5)
+**Swirl question.** In the coda, one halfway heads comes with hand 8 and the other with hand 2. Exchanging halves and flipping on departure from the second half is enough memory to complete the next step. Redrawing a phase can preserve the halfway odds while destroying certainty about the two-step outcome. How much of a hidden relation survives when a player keeps only the changes? Coda (`it-hath-no-bottom-coda.pdf`)
 
 ## 3. Landfall
 
-Adam Hyland. The local book is the existing PDF object at commit 0ae637a90ae33828bc557e74b4085e2343cd1427, path *papers/book/LANDFALL.pdf*. Its introduction gives the two-step, 24-mark pencil game in Swirl's README. [Pinned book](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/book/LANDFALL.pdf)
+Adam Hyland. The local book is the existing PDF object at commit 0ae637a90ae33828bc557e74b4085e2343cd1427, path *papers/book/LANDFALL.pdf*. Its introduction gives the two-step, 24-mark pencil game in [the first pass](../notes/FIRST-PASS.md#three-things-to-try-with-a-pencil). [Pinned book](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/book/LANDFALL.pdf)
 
 - **There and Back Again.** With irrational logarithmic stride, a fixed rooted nondecreasing scale is forced to be logarithmic precisely when the checked departures are dense and every checked lifted move pays the saved first piece. A wrong scale can still be exact at all halving endpoints. The paper bends its scale downward in §10.3. Swirl computes the upward piecewise linear example in notebook B. [Pinned paper, §§3 and 10](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/there-and-back-again/THERE-AND-BACK-AGAIN.md)
 - **What a Return Remembers.** Join the $3/2$ walk just after a halving. From $x\ge4/3$ the next halving takes one move and lands at $3x/4$. From below $4/3$ it takes two and lands at $9x/8$. On the rescaled post-halving circle $u=\log_2(x)/\theta$ both branches advance by $2-1/\theta$ modulo one. A single tick of this new clock can hide an interior payment. [Pinned paper, §1](https://github.com/Protonk/landfall/blob/0ae637a90ae33828bc557e74b4085e2343cd1427/papers/return-remembers/WHAT-A-RETURN-REMEMBERS.md)
@@ -80,7 +91,7 @@ $$
 \limsup_{R\to\infty}NV(R)/V_R>0.
 $$
 
-If $\eta_c(\{0\})>0$, then $\liminf NV(R)/(R^2V_R)>0$. If $\eta_c([\delta b,b])>0$ for some $0<\delta<1$, then $\liminf NV(R)/V_R^{1+\delta}>0$. Both lower limits are as $R\to\infty$. The first conclusion gives a subsequence of radii. Definition 1.6 instead requires $\eta_c=0$ and principal diffraction $\eta_p((0,\varepsilon])=o(\varepsilon^3)$. The power three is the local Poisson spectral scale. This criterion can distinguish processes even when ball counts retain volume-order fluctuations. [Published theorem, p. 7, and definition, p. 8](cache/hyperbolic.pdf#page=7)
+If $\eta_c(\{0\})>0$, then $\liminf NV(R)/(R^2V_R)>0$. If $\eta_c([\delta b,b])>0$ for some $0<\delta<1$, then $\liminf NV(R)/V_R^{1+\delta}>0$. Both lower limits are as $R\to\infty$. The first conclusion gives a subsequence of radii. Definition 1.6 instead requires $\eta_c=0$ and principal diffraction $\eta_p((0,\varepsilon])=o(\varepsilon^3)$. The power three is the local Poisson spectral scale. This criterion can distinguish processes even when ball counts retain volume-order fluctuations. [Published theorem, p. 7, and definition, p. 8](https://link.springer.com/content/pdf/10.1007/s00208-026-03349-0.pdf#page=7)
 
 **Swirl scope check.** The strict lower bound concerns genuine fluctuations. A deterministic multiple of hyperbolic volume has identically zero centred diffraction and zero variance on every disk, even with positive intensity. The printed statement uses the general term “random measure”. The strict positivity step in §8 needs spectral mass. Our disk-count control uses a positive-intensity Poisson process, for which the variance can be computed directly. What additional observations would measure a spectrum, given only two echoes and a set of nested rings?
 

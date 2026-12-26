@@ -32,6 +32,7 @@ button:disabled { opacity:.35; cursor:default }
 header,footer,.bar,.transport { display:flex; align-items:center }
 header,footer { padding:0 var(--gutter); gap:clamp(15px,2vw,40px) }
 header { min-height:clamp(72px,11vh,112px); border-bottom:1px solid var(--edge) }
+.home { font-size:13px; color:var(--quiet); white-space:nowrap }
 h1,h2 { margin:0; font:italic clamp(34px,3.65vw,58px)/1.1 Baskerville,Georgia,serif; letter-spacing:-.045em }
 h1 { display:flex; align-items:center; gap:.36em }
 h1 svg { color:var(--gold); width:.86em }
@@ -53,6 +54,8 @@ canvas { display:block; width:100%; height:100%; min-width:0; min-height:0; curs
   touch-action:none; user-select:none; -webkit-user-select:none }
 #machine { cursor:pointer }
 #horizon { image-rendering:pixelated; background:black }
+#pixel { position:absolute; width:11px; height:11px; transform:translate(-50%,-50%);
+  border:1px solid white; border-radius:50%; box-shadow:0 0 0 1px black; pointer-events:none }
 #count { position:absolute; left:50%; top:67px; transform:translateX(-50%); padding:7px 12px; white-space:nowrap;
   pointer-events:none; background:black; color:var(--gold); font-variant-numeric:tabular-nums }
 footer { border-top:1px solid var(--edge); min-height:clamp(86px,13vh,125px) }
@@ -121,6 +124,7 @@ dialog p { margin:.85em 0 0 }
 </head>
 <body>
   <header>
+    <a class="home" href="https://protonk.github.io/swirl/" aria-label="Swirl home">Swirl</a>
     <h1><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="currentColor"/><circle cx="29" cy="21" r="19" fill="#0a0a09"/><circle cx="42" cy="8" r="2.4" fill="currentColor"/></svg>Eclipse</h1>
     <p>Forty-two lights begin as one.</p>
     <button id="about">How it works</button>
@@ -142,8 +146,9 @@ dialog p { margin:.85em 0 0 }
         <span id="spread" aria-live="off" title="How many columns are lit in the bottom row"></span>
         <a id="sky" target="_blank" rel="noopener" title="Send this paper to the walking ant">Sky ↗</a>
       </div>
-      <canvas id="horizon" aria-label="All directions from the selected triangle. The middle looks inward. Later readings are above the current one."></canvas>
-      <output id="count" hidden></output>
+      <canvas id="horizon" tabindex="0" aria-label="All directions from the selected triangle. Focus here and press Enter to count sightings in the centre pixel. Use arrows to move one pixel, Shift and arrows to move ten."></canvas>
+      <span id="pixel" aria-hidden="true" hidden></span>
+      <output id="count" role="status" aria-live="polite" hidden></output>
     </section>
   </main>
   <footer>
@@ -159,6 +164,7 @@ dialog p { margin:.85em 0 0 }
     </div>
     <button id="copy">Copy ride</button>
   </footer>
+  <noscript>This player needs JavaScript. <a href="https://github.com/Protonk/swirl/blob/main/notes/ECLIPSE.md">Read the Eclipse instructions.</a></noscript>
   <dialog aria-labelledby="title">
     <form method="dialog"><button aria-label="Close">×</button></form>
     <h2 id="title">Ride a glider</h2>
@@ -1466,22 +1472,63 @@ if(typeof module!=='undefined')module.exports=Eclipse;
     const hit=ink.hit(e.clientX-rect.left,e.clientY-rect.top,true);
     if(hit)board(frames[0].field.tables.findIndex(t=>t.lane===hit.piece.lane));
   };
-  let resume=false;
+  let resume=false,keyboard=false;
   sky.onpointerdown=e=>{
+    keyboard=false;
+    marker.hidden=true;
     sky.setPointerCapture(e.pointerId);
     resume=playing;
     play(false);
     count(e);
   };
-  function count(e){
-    const rect=sky.getBoundingClientRect();
-    const x=Scale.clamp(Math.floor((e.clientX-rect.left)*sky.width/rect.width),0,sky.width-1);
-    const y=Scale.clamp(Math.floor((e.clientY-rect.top)*sky.height/rect.height),0,sky.height-1);
+  function countAt(x,y){
+    x=Scale.clamp(x,0,sky.width-1);y=Scale.clamp(y,0,sky.height-1);
     const k=(row+Math.floor((sky.height-1-y)/pitch))%ride.samples.length;
     const n=counts[k*sky.width+x];
     el('count').textContent='Call '+ride.samples[k].call+' · '+n+(n===1?' sight':' sights')+' in this pixel';
     el('count').hidden=false;
   }
+  function count(e){
+    const rect=sky.getBoundingClientRect();
+    countAt(Math.floor((e.clientX-rect.left)*sky.width/rect.width),Math.floor((e.clientY-rect.top)*sky.height/rect.height));
+  }
+  const marker=el('pixel');
+  let x=0,y=0;
+  function inspectPixel(){
+    if(!keyboard){resume=playing;play(false);keyboard=true}
+    marker.hidden=false;
+    marker.style.left=(sky.offsetLeft+(x+.5)*sky.clientWidth/sky.width)+'px';
+    marker.style.top=(sky.offsetTop+(y+.5)*sky.clientHeight/sky.height)+'px';
+    countAt(x,y);
+  }
+  sky.onfocus=()=>{
+    x=Math.floor(sky.width/2);
+    y=Math.floor(sky.height/2);
+    if(sky.matches(':focus-visible'))inspectPixel();
+  };
+  sky.onblur=()=>{
+    if(!keyboard)return;
+    keyboard=false;
+    marker.hidden=el('count').hidden=true;
+    play(resume);
+  };
+  sky.onkeydown=e=>{
+    if(e.ctrlKey||e.altKey||e.metaKey)return;
+    const step=e.shiftKey?10:1;
+    switch(e.key){
+      case 'ArrowLeft': x-=step; break;
+      case 'ArrowRight': x+=step; break;
+      case 'ArrowUp': y-=step; break;
+      case 'ArrowDown': y+=step; break;
+      case 'Enter': break;
+      default: return;
+    }
+    e.preventDefault();
+    e.stopPropagation();
+    x=Scale.clamp(x,0,sky.width-1);
+    y=Scale.clamp(y,0,sky.height-1);
+    inspectPixel();
+  };
   sky.onpointermove=e=>{if(sky.hasPointerCapture(e.pointerId))count(e)};
   sky.onlostpointercapture=()=>{el('count').hidden=true;play(resume)};
   el('play').onclick=()=>play(!playing);

@@ -1,5 +1,6 @@
 """Run the finite experiments from the root with python3 experiments.py."""
 
+import argparse
 from fractions import Fraction
 from math import floor, log2
 from random import Random
@@ -126,52 +127,77 @@ def show_disks():
         print(f"{radius:2} " + " ".join(f"{ratio:11.8f}" for ratio in values))
 
 
+# Keep the original order of the complete replay.
+REPLAYS = {
+    "meetings": show_meetings,
+    "nine": show_nine,
+    "reflection": show_reflection,
+    "vacant-place": show_vacant_place,
+    "written-side": show_written_side,
+    "underway": show_underway,
+    "together": show_together,
+    "one-check": show_one_check,
+    "detour": show_detour,
+    "tomorrow": show_tomorrow,
+    "dial": show_dial,
+    "cards": show_cards,
+    "rulers": show_rulers,
+    "tabanrng": lambda: show_tabanrng(4096),
+    "echoes": show_echoes,
+    "disks": show_disks,
+    "birds": show_birds,
+    "primes": show_primes,
+    "echo-joins": show_echo_joins,
+    "carries": show_carries,
+    "monty": show_monty,
+    "post": show_post,
+    "guests": show_guests,
+    "invitations": show_invitations,
+    "any-one": show_any_one,
+    "discharge": show_discharge,
+    "winding": show_winding,
+    "room": show_room,
+    "tapes": show_tapes,
+    "exposures": show_exposures,
+    "reunion": show_reunion,
+    "turn": show_turn,
+    "house": show_house,
+    "appointments": show_appointments,
+    "wager": show_wager,
+    "returns": show_returns,
+    "flow": show_flow,
+    "peg": show_peg,
+    "watch": show_watch,
+    "lens": show_lens,
+    "message": lambda: show_message("101", "010"),
+    "faces": show_faces,
+    "relay": show_relay,
+    "history": show_history,
+    "callers": show_callers,
+    "clearance": show_clearance,
+    "vacancies": show_vacancies,
+}
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--list", action="store_true", help="list replay names and exit")
+    parser.add_argument("names", nargs="*", metavar="NAME", help="replays to run in order, default all")
+    args = parser.parse_args(argv)
+    if args.list:
+        print("\n".join(REPLAYS))
+        return
+    names = args.names or list(REPLAYS)
+    for name in names:
+        if name not in REPLAYS:
+            parser.error(f"unknown replay {name!r}. Use --list to see the names.")
+    for name in names:
+        if name == "nine":
+            print("\nDid we pass nine?")
+        REPLAYS[name]()
+    unit = "replay" if len(names) == 1 else "replays"
+    print(f"\nCompleted {len(names)} {unit}. Run python3 -m unittest for assertions.")
+
+
 if __name__ == "__main__":
-    show_meetings()
-    print("\nDid we pass nine?")
-    show_nine()
-    show_reflection()
-    show_vacant_place()
-    show_written_side()
-    show_underway()
-    show_together()
-    show_one_check()
-    show_detour()
-    show_tomorrow()
-    show_dial()
-    show_cards()
-    show_rulers()
-    show_tabanrng(4096)
-    show_echoes()
-    show_disks()
-    show_birds()
-    show_primes()
-    show_echo_joins()
-    show_carries()
-    show_monty()
-    show_post()
-    show_guests()
-    show_invitations()
-    show_any_one()
-    show_discharge()
-    show_winding()
-    show_room()
-    show_tapes()
-    show_exposures()
-    show_reunion()
-    show_turn()
-    show_house()
-    show_appointments()
-    show_wager()
-    show_returns()
-    show_flow()
-    show_peg()
-    show_watch()
-    show_lens()
-    show_message("101", "010")
-    show_faces()
-    show_relay()
-    show_history()
-    show_callers()
-    show_clearance()
-    show_vacancies()
+    main()

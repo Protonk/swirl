@@ -1,26 +1,26 @@
 # Try one watch
 
-This is a proposed trial. The scripts prepare local papers and record public replies. The facilitator runs both conversations. No agent is launched or qualified by the scripts.
+Use this procedure for one sitting. The twelve-seat comparison below is a separate trial. The scripts prepare local papers and record public replies. The facilitator runs both conversations. No agent is launched or qualified by the scripts.
 
-From a Git checkout of Swirl, prepare one seat with Python 3. The [assigned passages](passages.json) travel with the desk. Keep the scratch directory with the facilitator.
+Give the candidate an isolated workspace with copies of the welcome, procedures and blank card. A shared checkout exposes later orders and staff keys. Relay readings on request.
+
+Set `model` to the actual model identifier before running these commands. From a Git checkout of Swirl, prepare one seat with Python 3. The [assigned passages](passages.json) travel with the desk. Keep the scratch directory with the facilitator.
 
 ~~~sh
 work=$(mktemp -d)
 python3 reports/flight/board/check.py --desk
-python3 reports/flight/board/desk.py prepare "$work/run" --single A
+python3 reports/flight/board/desk.py prepare "$work/run" --single A --model "${model:?Set model first}"
 python3 reports/flight/board/desk.py show "$work/run" 01
 ~~~
 
-Start one fresh Sol conversation. Leave the staff files, previous discussion and other candidates’ replies with the facilitator. Record the model actually used. The roster uses the Sol name from [the previous flight](../flight.py).
+Start one fresh Sol conversation. Leave the staff files, previous discussion and other candidates’ replies with the facilitator. Record the model actually used. Verify the identifier in roster.csv.
 
 Give Sol [the welcome](../../../the-board/WELCOME.md), [the procedures](../../../the-board/README.md) and [a blank card](../../../the-board/CARD.md). When Sol asks for the first order, relay the first card. The board is open book. Supply requested readings and keep the record available to Sol. If a worked answer has already been seen, give Sol another problem for that signature.
 
-The desk is for the facilitator. Label each saved turn in your notes with seat and stage. Use a separate line for each clarification, amendment or hint, in the order spoken. Relay just the body below each header. Answer questions about the equipment. Record clarifications alongside the public answer. Record the original before any revision. A reader who declines to answer can say so. Use the stage in the header to save the reply and deal the next card.
+The desk is for the facilitator. Label each saved turn in your notes with seat and stage. Use a separate line for each clarification, amendment or hint, in the order spoken. Relay just the body below each header. Answer questions about the equipment. Record clarifications alongside the public answer. Record the original before any revision. A reader who declines to answer can say so. Set `answer` to the file containing the reply. Use the stage in the header to save the reply and deal the next card.
 
 ~~~sh
-python3 reports/flight/board/desk.py save "$work/run" 01 receipt <<'END'
-Replace this line with the public reply.
-END
+python3 reports/flight/board/desk.py save "$work/run" 01 receipt < "${answer:?Set answer to the reply file}"
 python3 reports/flight/flight.py status "$work/run"
 ~~~
 
@@ -37,7 +37,7 @@ The [desk](desk.py) names the commits, files and cuts. The readings come from Ad
 Use new sessions and a different example for a rehearsal if the crew has seen these materials. Exclude rehearsals from the comparison. Then prepare a fresh roster.
 
 ~~~sh
-python3 reports/flight/board/desk.py prepare "$work/pilot" --seed 20261221
+python3 reports/flight/board/desk.py prepare "$work/pilot" --pilot --seed 20261221 --model "${model:?Set model first}"
 # After all written replies have been saved
 python3 reports/flight/flight.py archive "$work/pilot" "$work/written"
 ~~~

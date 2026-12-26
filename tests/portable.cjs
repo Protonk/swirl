@@ -11,41 +11,8 @@ const ROOT = path.resolve(__dirname, '..');
 const BASE = 'https://protonk.github.io/swirl/';
 const ENTRY = 'wells/index.html';
 
-function options(args) {
-  let browser = 'chromium';
-  let siteDir = path.join(ROOT, 'site');
-  for (let i = 0; i < args.length; i++) {
-    const arg = args[i];
-    if (arg === '--webkit') browser = 'webkit';
-    else if (arg === '--browser') {
-      browser = args[++i];
-      if (!browser) throw new Error('--browser needs chromium or webkit');
-    } else if (arg.startsWith('--browser=')) browser = arg.slice('--browser='.length);
-    else if (arg === '--site-dir') {
-      siteDir = args[++i];
-      if (!siteDir) throw new Error('--site-dir needs a directory');
-    } else if (arg.startsWith('--site-dir=')) siteDir = arg.slice('--site-dir='.length);
-    else if (arg.startsWith('-')) throw new Error('Unknown option: ' + arg);
-    else siteDir = arg;
-  }
-  if (!['chromium', 'webkit'].includes(browser)) {
-    throw new Error('Browser must be chromium or webkit, got ' + browser);
-  }
-  return {browser, siteDir: path.resolve(ROOT, siteDir)};
-}
-
-function mime(file) {
-  return ({
-    '.css': 'text/css; charset=utf-8',
-    '.html': 'text/html; charset=utf-8',
-    '.ico': 'image/x-icon',
-    '.js': 'text/javascript; charset=utf-8',
-    '.json': 'application/json; charset=utf-8',
-    '.jpg': 'image/jpeg',
-    '.png': 'image/png',
-    '.svg': 'image/svg+xml',
-  })[path.extname(file).toLowerCase()] || 'application/octet-stream';
-}
+const {parseArgs} = require('node:util');
+const {execFileSync} = require('node:child_process');
 
 function stagedFile(siteDir, url) {
   const prefix = '/swirl/';
@@ -63,6 +30,7 @@ function stagedFile(siteDir, url) {
 }
 
 function watch(page, label) {
+  page.setDefaultTimeout(5000);
   const errors = [];
   page.on('pageerror', error => errors.push(label + ' page error: ' + error.stack));
   page.on('console', message => {
@@ -83,6 +51,7 @@ function watch(page, label) {
 async function firstThree(page, url, label, errors) {
   try {
     await page.goto(url, {waitUntil: 'load'});
+    if (errors.length) throw new Error('Player failed to load');
     await page.locator('#knock').waitFor({state: 'visible'});
 
     // Pause synchronously after sending, before the automatic timer can tick.
@@ -116,6 +85,17 @@ async function firstThree(page, url, label, errors) {
 }
 
 async function main() {
+  const {values} = parseArgs({options: {
+    'site-dir': {type: 'string'}, webkit: {type: 'boolean'}, help: {type: 'boolean', short: 'h'}
+  }});
+  if (values.help) {
+    console.log('Usage: node tests/portable.cjs [--webkit] [--site-dir DIR]\n' +
+      'Play the download and the staged site offline in Chromium or WebKit.\n' +
+      'Without --site-dir the test stages a fresh copy.');
+    return;
+  }
+  if (values['site-dir'] === '') throw new Error('--site-dir needs a directory');
+  const browserName = values.webkit ? 'webkit' : 'chromium';
   let playwright;
   try {
     playwright = require('playwright');
@@ -124,23 +104,18 @@ async function main() {
       error.message);
   }
 
-  const {browser: browserName, siteDir} = options(process.argv.slice(2));
-  const source = path.join(siteDir, ENTRY);
-  if (!fs.existsSync(source) || !fs.statSync(source).isFile()) {
-    throw new Error('Missing staged Wells page: ' + source +
-      '\nPass a staged site directory with --site-dir DIR.');
-  }
   const browserType = playwright[browserName];
-  if (!browserType) throw new Error('Playwright has no browser type ' + browserName);
-
-  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'swirl-wells-alone-'));
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'swirl-reader-'));
   let browser;
   try {
-    const loneFile = path.join(tempDir, 'index.html');
-    fs.copyFileSync(source, loneFile);
-    const copied = fs.readdirSync(tempDir);
-    assert.deepEqual(copied, ['index.html'], 'downloaded-file test must contain only Wells HTML');
-
+    const siteDir = values['site-dir'] ? path.resolve(values['site-dir']) : path.join(tempDir, 'site');
+    if (!values['site-dir']) {
+      execFileSync('python3', ['-m', 'swirl.stage', siteDir], {cwd: ROOT, stdio: 'inherit'});
+    }
+    const download = path.join(tempDir, 'download');
+    fs.mkdirSync(download);
+    const loneFile = path.join(download, 'index.html');
+    fs.copyFileSync(path.join(siteDir, ENTRY), loneFile);
     try {
       browser = await browserType.launch({headless: true});
     } catch (error) {
@@ -172,15 +147,27 @@ async function main() {
         await route.fulfill({status: 404, contentType: 'text/plain', body: 'Missing staged file: ' + file});
         return;
       }
-      await route.fulfill({
-        status: 200,
-        contentType: mime(file),
-        body: fs.readFileSync(file),
-      });
+      await route.fulfill({path: file});
     });
     const webPage = await webContext.newPage();
     await firstThree(webPage, BASE + 'wells/',
       'intercepted staged site', watch(webPage, 'intercepted staged site'));
+    const errors = watch(webPage, 'After you and Sky');
+    await webPage.goto(BASE + 'after-you/');
+    await webPage.click('#one');
+    assert.equal(await webPage.isEnabled('#undo'), true);
+    assert.match(await webPage.textContent('#word'), /1/);
+    const links = await webPage.locator('a').evaluateAll(as => as.map(a => a.href));
+    assert(links.includes('https://github.com/Protonk/swirl/blob/main/notes/AFTER-YOU.md'));
+    assert(!links.some(link => link.startsWith('https://protonk.github.io/notes/')));
+    await webPage.goto(BASE + 'sky/');
+    const pause = webPage.locator('#pause');
+    const before = await pause.textContent();
+    await pause.click();
+    await webPage.waitForFunction(old => document.querySelector('#pause').textContent !== old, before);
+    assert(await webPage.locator('#sky canvas').first().isVisible());
+    if (errors.length) throw new Error(errors.join('\n'));
+    console.log('After you and Sky responded at their staged addresses');
     await webContext.close();
   } finally {
     try {
@@ -192,6 +179,6 @@ async function main() {
 }
 
 main().catch(error => {
-  console.error(error.stack || error.message || String(error));
+  console.error(error.message || String(error));
   process.exitCode = 1;
 });

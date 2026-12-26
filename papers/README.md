@@ -18,15 +18,17 @@ Try these questions on a light that appears twice in [somebody's sky](https://pr
 
 ## All the papers
 
-Open a title for the full Markdown text. The second column links to the PDF and any companion briefings. To look for an argument in either collection, try `python3 papers/paper.py find penny`. Supply several words to require all of them, or leave them out for a list of paths.
+Open a title for the full Markdown text. The second column links to the PDF and any companion briefings. To search manuscripts and briefing sheets together, try `python3 papers/paper.py find penny`. Supply several words to require all of them, or leave them out for a list of paths.
 
 [One Bit Is All You Need, And You Ain't Got It](https://github.com/Protonk/underhand/blob/759f9e7249f5939256ad402184c5162cc69c0523/paper/one-bit-is-all-you-need-and-you-aint-got-it.md) is now the main paper of Underhand. [Read the PDF](https://github.com/Protonk/underhand/blob/759f9e7249f5939256ad402184c5162cc69c0523/paper/one-bit-is-all-you-need-and-you-aint-got-it.pdf).
+
+Search also includes [forwarding notes](the-second-yes/the-second-yes.md), marked “moved”. The table lists the papers kept here. Search matches simple plurals in `-s` in either direction.
 
 <!-- papers -->
 | Markdown | Reading copy | Opening question |
 |---|---|---|
 | [A Split with a History](a-split-with-a-history/a-split-with-a-history.md) | [PDF](a-split-with-a-history/a-split-with-a-history.pdf) | Will you keep my place? |
-| [Begin, again. (draft)](begin-again/begin-again.md) | [Published source](begin-again/begin-again.published.md) · [PDF](begin-again/begin-again.pdf) | May we depend on one another without certainty? |
+| [Begin, again.](begin-again/begin-again.published.md) · [Newer draft](begin-again/begin-again.md) | Published [PDF](begin-again/begin-again.pdf) | May we depend on one another without certainty? |
 | [Can We Spend Fifty-Five Twice?](can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.md) | [PDF](can-we-spend-fifty-five-twice/can-we-spend-fifty-five-twice.pdf) | If I give you every number we said and every slip we have left, can you tell how many times we used a pair of fifty-fives? |
 | [Dido Deals](dido-deals/dido-deals.md) | [PDF](dido-deals/dido-deals.pdf) | Can you take Alice’s place without ever seeing a card? |
 | [Gödel and Turing at the Same Bench](godel-and-turing-at-the-same-bench/godel-and-turing-at-the-same-bench.md) | [PDF](godel-and-turing-at-the-same-bench/godel-and-turing-at-the-same-bench.pdf) | Could the machines we build here still be built in a universe where halting was decidable? |
@@ -59,20 +61,22 @@ python3 papers/paper.py new "A Second Bell"
 
 The Markdown file is the manuscript. Edit it directly. [Dido Deals](dido-deals/dido-deals.md) is a worked example of the [template](TEMPLATE.md). Use one title, a short abstract and an opening question on one line beginning with `> `. The question also goes in the catalogue. Use `$...$` for inline mathematics, `$$` for displays and `<!-- page break -->` when the reader should try something before turning the page. Keep any drawings beside the paper.
 
+A new file carries `<!-- draft -->`. You can find it immediately. The unchanged template stays out of the table. Replace the sample question and run `python3 papers/paper.py catalogue` to list the draft or refresh a stale table with Python alone. Leave the marker in place to skip printing during a full build or verification. Remove it before the first printing. A missing PDF for a paper without the marker is an error, even after refreshing the table.
+
 ~~~sh
 python3 papers/paper.py build a-second-bell
 python3 papers/paper.py check
 ~~~
 
-A named build writes the PDF beside the manuscript and refreshes the table here. Read the pages, then commit the paper directory and this index together. The offline check verifies the catalogue, the briefing order and the presence of every PDF. It runs without TeX.
+A named build prints the book and any briefing sheets and refreshes the table here. A named verification compares those same editions. Read the pages, then commit the paper directory and this index together. The offline check verifies the catalogue, the briefing order and the presence of every required PDF. It runs without TeX.
 
-When the first quotation is an epigraph, the opening question in the abstract can supply the catalogue entry, as in [Begin, again.](begin-again/begin-again.md) The linked manuscript is a newer draft with an unfinished conclusion. The PDF uses the [published source](begin-again/begin-again.published.md) from commit `e70d6b5`. Both named and full builds print that edition. Verification compares its fresh printing with the PDF. To publish a revision, deliberately update that source before building. Building or verifying `begin-again` sends Alice’s opening slips, the displayed calculations and permission for each displayed join from both texts to Lean. [The companion proofs](../formal/Swirl/BeginAgain.lean) follow the two ways of handing on the reader’s work.
+When the first quotation is an epigraph, the opening question in the abstract can supply the catalogue entry, as in [Begin, again.](begin-again/begin-again.published.md) The catalogue title opens the published text. The [newer draft](begin-again/begin-again.md) has an unfinished conclusion. The PDF uses the [published source](begin-again/begin-again.published.md) from commit `e70d6b5`. Both named and full builds print that edition. Verification compares its fresh printing with the PDF. To publish a revision, deliberately update that source before building. Building or verifying `begin-again` sends Alice’s opening slips, the displayed calculations and permission for each displayed join from both texts to Lean. [The companion proofs](../formal/Swirl/BeginAgain.lean) follow the two ways of handing on the reader’s work.
 
 Print a companion independently with `python3 papers/paper.py briefings just-the-way-it-is`. Its `briefings/README.md` table sets the page order. The offline check compares that table with the manuscript headings and the set of available sheets.
 
 ## Checking the three papers
 
-Run these commands from the root. The first refreshes the footnote text, routes, proof guide and the two rows in *One more zero*. A build or verification checks them without rewriting them.
+Run these commands from the root. The first checks the proposed rows with Rocq and the printed claims with Lean before writing any changes. It lists every file it refreshes, covering the footnote text, routes, proof guide and the two rows in *One more zero*. A build or verification checks them without rewriting them.
 
 ~~~sh
 python3 papers/triad.py --write
@@ -90,7 +94,7 @@ The offline `python3 papers/paper.py check` checks the references and catalogue 
 
 ## Print and verify the collection
 
-Run `python3 papers/paper.py build` without a name to print **all** manuscripts and companions, including the illustrated edition. All typesetting finishes before the first published file changes.
+Run `python3 papers/paper.py build` without a name to print **all** ready manuscripts and companions, including the illustrated edition. All typesetting finishes before the first published file changes.
 
 Run `python3 papers/paper.py verify` for a fresh comparison without changing any files. Give it a title or slug to limit printing to one book and its companion. It compares PDF bytes, so use the same printing tools and fonts as the original build. For books with briefing sheets it also uses Poppler's `pdfinfo` to check both printed page counts against the table.
 

@@ -11,7 +11,7 @@
   <style>
     :root { --paper:#faf8f1; --ink:#252a29; --red:#ba351d; color:var(--ink); background:var(--paper) }
     body { margin:0; overflow:hidden; overscroll-behavior:none; font-family:Georgia,'Times New Roman',serif }
-    main { position:fixed; inset:max(1vh,env(safe-area-inset-top)) max(1vw,env(safe-area-inset-right))
+    main { position:fixed; inset:calc(48px + env(safe-area-inset-top)) max(1vw,env(safe-area-inset-right))
       max(52px,calc(44px + env(safe-area-inset-bottom))) max(1vw,env(safe-area-inset-left)) }
     figure,.page,figcaption { position:absolute; top:0; left:0; margin:0 }
     figure { width:0; height:0 }
@@ -35,6 +35,12 @@
       left:max(2vw,env(safe-area-inset-left)); display:flex; align-items:center }
     footer button { display:flex; gap:7px; min-height:44px; padding-inline:10px; align-items:center }
     #about { font:italic clamp(23px,2.15vw,33px)/1 Georgia,'Times New Roman',serif; letter-spacing:-.045em }
+    header { position:fixed; display:flex; align-items:center; justify-content:space-between;
+      top:env(safe-area-inset-top); left:max(4vw,env(safe-area-inset-left)); right:max(4vw,env(safe-area-inset-right)); height:48px }
+    header h1 { margin:0; font:italic clamp(20px,2vw,28px) Georgia,serif; letter-spacing:-.04em }
+    header nav { display:flex; gap:clamp(10px,2.5vw,32px) }
+    header a { font:14px/44px system-ui,sans-serif; text-decoration:none; text-underline-offset:4px }
+    header a:hover,header a:focus-visible { text-decoration:underline }
     #animate { font:14px system-ui,sans-serif; color:var(--red) }
     #animate::before { content:''; border:5px solid transparent; border-left:8px solid; border-right:0 }
     button:hover,button:focus-visible,a:hover { color:var(--red) }
@@ -63,6 +69,10 @@
   <script defer src="quartet.js"></script>
 </head>
 <body>
+  <header>
+    <h1>In Passing</h1>
+    <nav aria-label="Swirl games"><a href="pencil.html">Pencil</a><a href="tables.html">Tables</a><a href="busy/index.html">Two slips</a></nav>
+  </header>
   <main aria-label="In Passing">
     <noscript>
       <style>footer { display:none }</style>
@@ -82,7 +92,7 @@
     </figure>
   </template>
   <footer>
-    <button id="about" aria-haspopup="dialog" title="How to watch In Passing">Swirl</button>
+    <button id="about" aria-haspopup="dialog" aria-label="Swirl · How to watch In Passing" title="How to watch In Passing">Swirl</button>
     <button id="animate" hidden aria-label="Animate for this visit">Animate</button>
   </footer>
   <dialog id="notes" aria-labelledby="title">

@@ -5,6 +5,8 @@ import hashlib
 import json
 from pathlib import Path
 import runpy
+import subprocess
+from unittest.mock import patch
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -13,6 +15,75 @@ from reports.flight.board import desk
 
 
 class FlightTests(unittest.TestCase):
+    def historical(self, name, revision="14bd84da07bc8a524eb67de1e045c8c2a6d2a7fd"):
+        """Replay archived inputs in scratch space even after the live papers move."""
+        git_root = flight.ROOT
+        present = subprocess.run(["git", "cat-file", "-e", revision], cwd=git_root,
+                                 stderr=subprocess.PIPE)
+        if present.returncode:
+            shallow = subprocess.check_output(["git", "rev-parse", "--is-shallow-repository"],
+                                              cwd=git_root, encoding="utf-8").strip()
+            if shallow == "true":
+                self.skipTest(f"Replay needs {revision}. Run git fetch --unshallow and retry.")
+            self.fail(f"Missing historical flight revision {revision} in full checkout")
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+
+        def copy(relative):
+            target = root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(subprocess.check_output(
+                ["git", "show", f"{revision}:{relative}"], cwd=git_root))
+            return target
+
+        cards = copy("reports/flight/cards.json")
+        copy("reports/flight/opening.json")
+        topics = json.loads(cards.read_bytes())["topics"]
+        papers = {"dido-deals", "who-carries-the-one"}
+        for topic in topics.values():
+            papers.update(topic["papers"])
+        for slug in sorted(papers):
+            copy(f"papers/{slug}/{slug}.md")
+        source = patch.object(flight, "source_revision", return_value=revision)
+        source.start()
+        self.addCleanup(source.stop)
+        for key, value in (("ROOT", root), ("HERE", cards.parent)):
+            change = patch.object(flight, key, value)
+            change.start()
+            self.addCleanup(change.stop)
+        copy("reports/flight/play.py")
+        if name:
+            copy(f"reports/{name}/cards.md")
+            if name == "inner-tube-02":
+                copy(f"reports/{name}/brief.md")
+            return runpy.run_path(str(copy(f"reports/{name}/deal.py")))
+
+    def test_git_failure_leaves_no_desk(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "run"
+            with patch.object(subprocess, "check_output",
+                              side_effect=subprocess.CalledProcessError(1, "git")):
+                with self.assertRaisesRegex(ValueError, "HEAD"):
+                    flight.prepare(path, 1, 0, 41)
+            self.assertFalse(path.exists())
+            flight.prepare(path, 1, 0, 41)
+
+    def test_cli_seat_and_model(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "watch"
+            cmd = ["python3", str(desk.HERE / "desk.py"), "prepare", str(path)]
+            for args in (["--model", "actual"], ["--single", "A"]):
+                result = subprocess.run(cmd + args, capture_output=True)
+                self.assertEqual(result.returncode, 2)
+                self.assertFalse(path.exists())
+            reply = subprocess.check_output(cmd + ["--single", "A", "--model", "actual"],
+                                            encoding="utf-8")
+            self.assertIn(str(path), reply)
+            self.assertIn("1 written", reply)
+            (row, _, _), = flight.sessions(path)
+            self.assertEqual(row["model"], "actual")
+
     def test_relief(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -47,6 +118,10 @@ class FlightTests(unittest.TestCase):
                 self.assertEqual([json.loads(e)["stage"] for e in events], ["m2", "m2", "oral"])
                 with self.assertRaises(ValueError):
                     desk.again(path, "01", "written-2", "What's next?")
+                out = root / ("archive-" + str(original))
+                flight.archive(path, out)
+                self.assertEqual((out / "replies/01-readings.jsonl").read_bytes(),
+                                 (seat / "readings.jsonl").read_bytes())
             self.assertNotEqual(packets[0]["m2"], packets[1]["m2"])
             for stage in ("written-1", "written-2"):
                 self.assertEqual(packets[0][stage], packets[1][stage])
@@ -68,6 +143,7 @@ class FlightTests(unittest.TestCase):
         # The exact cards.json bytes received in each order before the new opening.
         original = (flight.HERE / "packets.sha256").read_text().splitlines()
         expected = {name: digest for digest, name in map(str.split, original)}
+        self.historical(None, "549e5ca44d9ffe8443cca9d37bf32fe8ba3e2de2")
         data = flight.stimuli()
         actual = {}
         for topic in data["topics"]:
@@ -79,7 +155,7 @@ class FlightTests(unittest.TestCase):
         self.assertEqual(actual, expected)
 
     def test_letter_exchange(self):
-        dealer = runpy.run_path(str(flight.ROOT / "reports/inner-tube-02/deal.py"))
+        dealer = self.historical("inner-tube-02")
         seats, partners = dealer["plan"]()
         family = {s: m for s, m, _, arm in seats}
         self.assertEqual(Counter(a for *_, a in seats), dict.fromkeys("ABCD", 5))
@@ -114,7 +190,7 @@ class FlightTests(unittest.TestCase):
             self.assertEqual(sum(p.read_text().count(" by ") for p in records), 210)
 
     def test_proton_questions_follow_the_same_order(self):
-        dealer = runpy.run_path(str(flight.ROOT / "reports/proton-01/deal.py"))
+        dealer = self.historical("proton-01")
         with TemporaryDirectory() as tmp:
             run = Path(tmp) / "run"
             dealer["prepare"](run)
@@ -203,7 +279,7 @@ class FlightTests(unittest.TestCase):
                 self.assertNotIn("gpt-", reply.read_text())
             seats = {s.stem for s in masked}
             paths = list(output.glob("*/marks.csv"))
-            with self.assertRaises(ValueError):
+            with self.assertRaisesRegex(ValueError, "deal.*got .*S, I, X, O"):
                 review.load_marks(paths, seats)
             for path in paths:
                 rows = path.read_text().splitlines()

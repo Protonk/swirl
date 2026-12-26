@@ -3,9 +3,11 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from contextlib import redirect_stdout, redirect_stderr
+from io import StringIO
 from unittest.mock import patch
 
-from papers import paper, printed
+from papers import paper, printed, triad
 
 
 class PaperTests(unittest.TestCase):
@@ -18,13 +20,74 @@ class PaperTests(unittest.TestCase):
         self.index = self.root / "README.md"
         self.index.write_text("Start\n<!-- papers -->\n<!-- /papers -->\nFinish\n")
 
+    def test_repository_catalogue(self):
+        self.assertEqual((paper.ROOT / "README.md").read_text(encoding="utf-8"),
+                         paper.catalogue(paper.ROOT))
+
+    def test_draft_and_publication_commands(self):
+        output, errors = StringIO(), StringIO()
+        with patch.object(paper, "ROOT", self.root), redirect_stdout(output), redirect_stderr(errors):
+            paper.refresh(self.root)
+            paper.main(["new", "One Lamp"])
+            source = self.root / "one-lamp" / "one-lamp.md"
+            self.assertNotIn(paper.PLACEHOLDER, paper.catalogue(self.root))
+            self.assertIsNone(paper.main(["check"]))
+            self.assertEqual(paper.main(["new", "One Lamp"]), 1)
+            self.assertIn("another title", errors.getvalue())
+            self.assertEqual(paper.main(["find", "unlikelytoken"]), 1)
+            self.assertIn("No matches", errors.getvalue())
+            self.assertEqual(paper.main(["build", "one-lamp"]), 1)
+            source.write_text(source.read_text().replace(paper.DRAFT, ""))
+            self.assertEqual(paper.main(["catalogue"]), 1)
+            self.assertNotIn("usage:", errors.getvalue())
+            source.write_text("# One Lamp\n\n> Is the lamp on?\n" + paper.DRAFT + "\n")
+            self.assertIsNone(paper.main(["catalogue"]))
+            self.assertIn("Draft", self.index.read_text())
+            self.assertIsNone(paper.main(["check"]))
+            self.assertEqual(paper.main(["verify", "one-lamp"]), 1)
+            self.assertEqual(list(paper.find(self.root, "lamps")), [(source, "One Lamp (draft)")])
+            source.write_text(source.read_text().replace(paper.DRAFT, ""))
+            with patch.object(paper, "render", return_value=b"first"):
+                self.assertIsNone(paper.main(["build", "one-lamp"]))
+                self.assertIsNone(paper.main(["verify", "one-lamp"]))
+            source.with_suffix(".pdf").unlink()
+            paper.main(["catalogue"])
+            self.assertEqual(paper.main(["check"]), 1)
+            self.assertIn("missing PDF", errors.getvalue())
+
+    def test_failed_lean_refresh_never_writes_a_manuscript(self):
+        values = triad.rocq.rows(triad.rocq.SOURCE.read_text())
+        values[0][-1] += 2
+        with patch.object(triad.rocq, "check", return_value=values), \
+             patch.object(triad.printed, "check", side_effect=ValueError("failed Lean claim")), \
+             patch.object(Path, "write_text") as write, redirect_stderr(StringIO()) as errors:
+            self.assertEqual(triad.main(["--write"]), 1)
+            self.assertIn("failed Lean claim", errors.getvalue())
+            self.assertNotIn("usage:", errors.getvalue())
+            write.assert_not_called()
+
+    def test_successful_proof_refresh_lists_only_changed_paths(self):
+        values = triad.rocq.rows(triad.rocq.SOURCE.read_text())
+        guide = triad.ROOT / triad.GUIDE
+        def stale(path, *args, **kwargs):
+            return "old" if path == guide else read(path, *args, **kwargs)
+        read = Path.read_text
+        with patch.object(triad.rocq, "check", return_value=values), \
+             patch.object(triad.printed, "check") as lean, \
+             patch.object(Path, "read_text", stale), patch.object(Path, "write_text") as write, \
+             redirect_stdout(StringIO()) as output:
+            self.assertEqual(triad.main(["--write"]), 0)
+            lean.assert_called_once()
+            write.assert_called_once()
+            self.assertEqual(output.getvalue().strip(), str(guide))
+
     def test_new_and_find_without_a_pdf(self):
         manuscript = paper.new(self.root, "Gödel’s Clock?")
         self.assertEqual(manuscript.name, "godels-clock.md")
         self.assertNotIn("Template note", manuscript.read_text())
         self.assertNotIn("one more move", manuscript.read_text())
         self.assertEqual(list(paper.find(self.root, "godel CLOCK")),
-                         [(manuscript, "Gödel’s Clock?")])
+                         [(manuscript, "Gödel’s Clock? (draft)")])
         self.assertEqual(list(paper.find(self.root, "lunar")), [])
         manuscript.write_text("# A draft\n\n> Does the lamp light?\n")
         self.assertEqual(list(paper.find(self.root, "lamp")), [(manuscript, "A draft")])
@@ -64,10 +127,11 @@ class PaperTests(unittest.TestCase):
         published.write_text("# Begin, again.\n\n> Old question?\n")
         targets = list(paper.editions(paper.manuscripts(self.root)))
         self.assertEqual(targets, [paper.Edition(published, "paper", pdf)])
-        self.assertIn("Begin, again. (draft)", paper.catalogue(self.root))
-        self.assertIn("[Published source](begin-again/begin-again.published.md)", paper.catalogue(self.root))
+        self.assertIn("Newer draft", paper.catalogue(self.root))
+        self.assertIn("Old question?", paper.catalogue(self.root))
+        self.assertIn("[Begin, again.](begin-again/begin-again.published.md)", paper.catalogue(self.root))
         self.assertEqual(list(paper.find(self.root, "old")), [(published, "Begin, again. (published source)")])
-        with patch.object(paper, "render", lambda edition: edition.source.read_bytes()):
+        with patch.object(paper, "render", lambda edition: edition.source.read_bytes()), redirect_stdout(StringIO()):
             with self.assertRaisesRegex(ValueError, "fresh printing differs"):
                 paper.verify(targets)
             paper.build(self.root, targets)
@@ -97,12 +161,13 @@ class PaperTests(unittest.TestCase):
     def test_moved_paper_still_answers_to_its_title(self):
         note = paper.new(self.root, "One Bit")
         note.write_text("# One Bit\n\n<!-- moved -->\n\n[PDF](https://example.org/book.pdf)\n")
-        self.assertEqual(list(paper.find(self.root, "one bit")), [(note, "One Bit")])
+        self.assertEqual(list(paper.find(self.root, "one bit")), [(note, "One Bit (moved)")])
         self.assertEqual(paper.manuscripts(self.root), [])
         self.assertNotIn("One Bit", paper.catalogue(self.root))
 
     def test_briefings_are_searchable_without_becoming_papers(self):
         manuscript = paper.new(self.root, "An Orbit")
+        manuscript.write_text("# An Orbit\n\n> How far?\n")
         folder = manuscript.parent / "briefings"
         folder.mkdir()
         (folder / "README.md").write_text("# Catalogue of astrometry\n")
@@ -133,6 +198,12 @@ class PaperTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing PDF"):
             paper.check(self.root, [book, packet])
         packet.output.touch()
+        with patch.object(paper, "ROOT", self.root), patch.object(paper, "build") as build:
+            paper.main(["build", "Time"])
+            build.assert_called_once_with(self.root, [book, packet])
+            build.reset_mock()
+            paper.main(["briefings", "Time"])
+            build.assert_called_once_with(self.root, [packet])
         with patch.object(paper, "render", return_value=b""), \
              patch.object(paper.subprocess, "run", return_value=paper.subprocess.CompletedProcess(
                  [], 0, stdout="Pages: 3")):
@@ -143,7 +214,7 @@ class PaperTests(unittest.TestCase):
             index.write_text(broken)
             with self.assertRaises(ValueError):
                 paper.page_order(source)
-            # A draft can be printed alone while its companion is being revised.
+            # A single edition can be checked independently of its companion.
             self.assertEqual(list(paper.editions([source])), [book, packet])
             paper.check(self.root, [book])
             with self.assertRaises(ValueError):
@@ -162,6 +233,8 @@ class PaperTests(unittest.TestCase):
 
     def test_failed_build_and_fresh_comparison_leave_the_book_alone(self):
         sources = [paper.new(self.root, name) for name in ("One", "Two")]
+        for source in sources:
+            source.write_text(f"# {source.stem.title()}\n\n> Is it time?\n")
         targets = list(paper.editions(sources))
         for e in targets:
             e.output.write_bytes(b"old")

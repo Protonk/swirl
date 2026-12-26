@@ -45,13 +45,13 @@ button:disabled{opacity:.45;cursor:default}
 .end{gap:14px;border:0;color:var(--muted);flex-wrap:wrap}
 @media(max-width:900px){
  #bench{grid-template-columns:1fr 1.1fr}.line{font-size:12px;gap:6px}
- #position,#legend{font-size:10px}#hub .small{font-size:9px}#hub output{font-size:36px}
+ #position,#legend{font-size:12px}#hub .small{font-size:12px}#hub output{font-size:36px}
  #changes{font-size:12px}
 }
 @media(max-width:760px){
  #bench{display:block}#dial{width:min(100%,365px)}#hub output{font-size:32px}
  #watch{border-bottom:1px solid var(--edge)}aside{border:0}
- #legend{left:3%;right:3%;bottom:3%}#position{font-size:9px}
+ #legend{left:3%;right:3%;bottom:3%}#position{font-size:12px}
  #lead{margin:12px 0}#jumps{font-size:13px}#visits .line{gap:5px}
  #changes b{font-size:16px}#changes{font-size:11px}
  #tails button{font-size:12px}#replace{font-size:12px}
@@ -59,7 +59,7 @@ button:disabled{opacity:.45;cursor:default}
  #world button{padding:6px}#world{margin:0}
 }
 @media(max-width:370px){
- #hub output{font-size:26px}#hub .small{font-size:8px}
+ #hub output{font-size:26px}#hub .small{font-size:12px}
  aside{padding:14px}.line{font-size:11px}.line code{letter-spacing:0}
  #tails button{font-size:12px}#changes{flex-wrap:wrap;gap:4px}
 }

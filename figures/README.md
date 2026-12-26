@@ -1,12 +1,14 @@
 # Swirl figures
 
-Watch [In Passing](https://protonk.github.io/swirl/) or [Do we see the same sky?](https://protonk.github.io/swirl/sky/) in a browser. To play from a checkout, open the HTML file named below. On GitHub use **Download raw file** for a single-file edition.
+Watch [In Passing](https://protonk.github.io/swirl/) or [One ant](https://protonk.github.io/swirl/sky/) in a browser. To play from a checkout, open the HTML file named below. On GitHub use **Download raw file** for a single-file edition.
 
-After editing a player or a shared script, run `python3 -m swirl.editions write` from the root. [Check the editions](../tests/README.md#single-file-editions) before publishing.
+After editing a generated player’s source or a shared script, run `python3 -m swirl.editions write` from the root. [Check the editions](../tests/README.md#single-file-editions) before publishing.
+
+The printer command checks the resources in three other pages without rewriting them. Edit `meetings.html` directly. For the embedded results in `bluff.html` and `tabanrng.html` see [the census](draw_bluff.py) and [the two clocks](draw_tabanrng.py).
 
 ## Take one file
 
-Each player in this table runs on its own. Keep the checkout if you want the links to its notes to work offline.
+Each player in this table runs on its own. Links to notes and neighbouring players may require the checkout or an internet connection. GitHub shows HTML as source. Open the downloaded file in a browser.
 
 | Player | How it was made |
 | --- | --- |
@@ -26,9 +28,9 @@ Each player in this table runs on its own. Keep the checkout if you want the lin
 | [One ant](ant-sky/offline/one-ant.html) | [The filaments](ant-sky/README.md) · [Printer](ant-sky/pack.py) |
 | [How far is a light?](../site/wells/index.html) | [Send a pulse](https://protonk.github.io/swirl/wells/) · [The receipts and the appointments](../notes/WELLS.md) · [Printer](wells/pack.py) |
 | [Which one?](../site/pointing/index.html) | [Write to Dido](https://protonk.github.io/swirl/pointing/) · [One place apart](../notes/POINTING.md#one-place-apart) · [Printer](pointing/pack.py) |
-| [One filament, two skies](ant-sky/offline/one-ant.html?ant=256&inspect=110,256,57) | [Try mark 110](https://protonk.github.io/swirl/sky/?ant=256&inspect=110,256,57) · [Find a Freehand paper](ant-sky/filament/README.md) |
+| [One filament, two skies](https://protonk.github.io/swirl/sky/?ant=256&inspect=110,256,57) | [Try mark 110](https://protonk.github.io/swirl/sky/?ant=256&inspect=110,256,57) · [Find a Freehand paper](ant-sky/filament/README.md) |
 | [Eclipse](../site/eclipse/index.html) | [Ride a glider](https://protonk.github.io/swirl/eclipse/) · [The 42 lights](../notes/ECLIPSE.md) · [Printer](eclipse/pack.py) |
-| [A sky on the Klein bottle](ant-sky/offline/one-ant.html?freehand=#1/13.500/5.3.400,3.5.600/6,1) | [Send a Freehand link](ant-sky/freehand/README.md) · [Pass the guest](ant-sky/offline/one-ant.html?ant=448&view=inward&freehand=#1/13.500.13.8//6,1) · [The unfolding](ant-sky/freehand/bottle.js) |
+| [A sky on the Klein bottle](https://protonk.github.io/swirl/sky/?freehand=#1/13.500/5.3.400,3.5.600/6,1) | [Send a Freehand link](ant-sky/freehand/README.md) · [Pass the guest](ant-sky/offline/one-ant.html?ant=448&view=inward&freehand=#1/13.500.13.8//6,1) · [The unfolding](ant-sky/freehand/bottle.js) |
 | [In plain sight](bluff.html) | [The four pictures](in-plain-sight.md) · [Census](draw_bluff.py) |
 | [What the clock kept](tabanrng.html) | [Two walks](../reports/tabanrng/README.md) · [Drawing](draw_tabanrng.py) |
 
@@ -42,7 +44,7 @@ Each player in this table runs on its own. Keep the checkout if you want the lin
 | [Thirteen, thirteen](../site/thirteen/index.html) | [The two roads](../notes/THIRTEEN.md) · [Watch on the web](https://protonk.github.io/swirl/thirteen/) |
 | [Glider](../site/glider/index.html) | [Four calls to move one place](../notes/GLIDER.md) · [Watch on the web](https://protonk.github.io/swirl/glider/) |
 | [Freehand](../site/freehand/index.html) | [The paper](../notes/FREEHAND.md) · [Play on the web](https://protonk.github.io/swirl/freehand/) · [A guest at thirteen](https://protonk.github.io/swirl/freehand/#1/13.500.13.8//6,1) |
-| [The growing post](../growth/index.html) · [The other lightning rod](../growth/rod/index.html) | [The post](../growth/README.md) · [Two rods](../growth/DISCHARGE.md) |
+| Local checkout only · [The growing post](../growth/index.html) · [The other lightning rod](../growth/rod/index.html) | [The post](../growth/README.md) · [Two rods](../growth/DISCHARGE.md) |
 
 ## Prints
 

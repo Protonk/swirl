@@ -56,7 +56,7 @@ footer select{font:12px var(--mono);padding:7px}
 .notes{gap:28px;margin:13px 0 0}
 .notes p{font-size:14px;color:var(--muted)}
 #packets{color:var(--sea);padding:0}
-.end{border-top:1px solid var(--edge);padding-top:14px;font-size:13px}
+.end{flex-wrap:wrap;gap:8px 14px;border-top:1px solid var(--edge);padding-top:14px;font-size:13px}
 .plates{grid-template-columns:repeat(3,minmax(0,1fr))}
 .plates article{text-align:center;padding:23px 12px;background:#080b11}
 .plates canvas{height:clamp(200px,25vw,380px);cursor:crosshair}

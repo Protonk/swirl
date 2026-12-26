@@ -1,6 +1,6 @@
 # Swirl reading reports
 
-For a first game, start at [Take the next deal](../welcome/README.md). The reports include worked answers.
+For a first game, start at [Take the next deal](../welcome/README.md). The reports include worked answers. The desk instructions come first, followed by the accounts from 14–23 December 2026, newest first. Sol builds, Luna takes over and Astra examines or commands. Fable is a visiting agent. [The Board](../the-board/README.md) describes the appointments.
 
 * [Run a flight](flight/README.md) gives the reader desk, order assignments, optional reminders and scoring procedure.
 * [The third zero](inspection-01/README.md) follows an Astra inspector. Two readers mark the same addition and receive opposite evidence.
@@ -20,7 +20,7 @@ For a first game, start at [Take the next deal](../welcome/README.md). The repor
 * [The price of an appointment](fable-01/appointment.md) gives the listener one bit about when Fable’s dealer started. Which bit costs as much as the entire clock?
 * [The post that manufactures a penny](fable-01/post.md) asks what the middle of three letters is worth for a bet and for a proof.
 * [Fable’s problem about the post](fable-01/README.md) asks whether selective delivery can preserve an honest histogram and imitate the penny signal. Includes a replay of the six trials.
-* [Two wrongs](two-wrongs/README.md) audits the thirteen papers. A change of names on a wire lets two private pennies do the work of a shared one.
+* [Two wrongs](two-wrongs/README.md) audits the thirteen papers available at the time. A change of names on a wire lets two private pennies do the work of a shared one.
 * [What did Monty leave on the clock?](monty-01/README.md) gives twelve Sol readers the usual answer and asks six Sol builders to supply the game. Two of their clocks can correct each other with a penny.
 * [Inner-tube 02](inner-tube-02/README.md) follows twenty Sol and Luna readers through a promise to discard something, a cache, a decimal carry and an exchange of letters.
 * [The wrong proton](proton-01/README.md) asks when a prediction about a rock becomes part of the order. Two Astra readers left a replacement that can pass every single snapshot.
