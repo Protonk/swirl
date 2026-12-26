@@ -67,6 +67,8 @@ Give up one check. The checked traveller can still bring an even gap by walking 
 
 It matters which road has the check. Leave the unchecked (83,43) still. Move the checked (77,40) to (77,117). Their join is (160,160).
 
+What if we know [at least one passed](shorter.md#someone-checked-one-of-them) but either could have taken either road? We’re back up to sixteen additions.
+
 ## Take away both checks
 
 The gap after a move is the lower entry before it. The new lower entry is the old higher one. From the two gaps $D-x$ and $D$, each next gap is the sum of the previous two.

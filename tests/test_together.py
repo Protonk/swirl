@@ -70,6 +70,13 @@ class TwoRoads(unittest.TestCase):
     def test_all_shorter_walks(self):
         self.assertEqual(replay.shorter(), 72)
 
+    def test_one_success_with_no_assigned_road(self):
+        for total in range(16):
+            for i in range(total//2+1):
+                u, v, dead = replay.collision(i, total-i)
+                self.assertTrue(pair.release(u) or pair.release(v))
+                self.assertIsNone(slips.move(dead))
+
     def test_unpaid_extra_move(self):
         a, b, dead = replay.collision(6, 11)
         self.assertEqual((a["leaving"], b["leaving"]), ((993, 498), (89, 46)))

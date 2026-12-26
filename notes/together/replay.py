@@ -69,7 +69,7 @@ def equal_marks(i, j):
 
 
 def collision(i, j):
-    """Construct real arrivals if these fixed walks can stop the join."""
+    """Construct a tie, even with at least one unlabelled checked arrival."""
     marks = next(equal_marks(i, j), None)
     if marks is None:
         return None
@@ -84,6 +84,11 @@ def collision(i, j):
     start = max(40, (35*a+d*y-b*x+c-1)//c)
     second = start + (residue-start) % period
     first = (c*second-d*y+b*x)//a
+    # The two increments are coprime. If both heights are odd, at
+    # least one becomes even and hence passes its local check.
+    if first % 2 and second % 2:
+        first += c//g
+        second += period
     u = source(first, x, i % 2 == 0)
     v = source(second, y, j % 2 != 0)
     result = share(u["leaving"], v["leaving"], i, j)

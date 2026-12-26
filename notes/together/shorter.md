@@ -46,6 +46,14 @@ For each witness, [the replay](replay.py) goes back to the starting slips, makes
 
 The positive case for five and eleven uses the [gap calculation](README.md#take-away-both-checks) for all heights. The same divisibility test lets us try [one extra addition](detour.md) on a much longer road.
 
+## Someone checked one of them
+
+The three-addition order needs a checked traveller **on the one-step road**. Suppose a supplier guarantees that at least one of the two passed, then lets them take either road.
+
+Take any of the collisions above. If either height is even, that traveller can already pass the final check. If both heights are odd, raise them together once by $c/g$ and $a/g$. Those increments are coprime, so at least one is odd. We now have an even height and the same equality of gaps. Make those two deliveries instead.
+
+Every shorter order can still fail. The anonymous assurance saves no steps.
+
 From the repository root, inspect a particular trial by changing the two lengths in this command. Give the shorter length first.
 
 ```sh
