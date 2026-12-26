@@ -9,6 +9,7 @@ from .after_you import move
 from .tables import arrive
 
 HERE = Path(__file__).resolve().parents[1] / "figures" / "openwork"
+OUTPUT = HERE / "index.html"
 COLUMNS, ROWS = 12, 4
 COUNT = COLUMNS * ROWS * 12
 UNIT = 100 * 2**32     # Exact integer dates, including every fraction of a delay.
@@ -104,4 +105,4 @@ def standalone():
 
 
 if __name__ == "__main__":
-    (HERE / "index.html").write_text(standalone(), encoding="utf-8")
+    OUTPUT.write_text(standalone(), encoding="utf-8")

@@ -8,20 +8,20 @@ After moving a page, run `python3 -m unittest -v tests.test_links`. The [link ch
 
 Run `python3 formal/check.py` with Lake and Node for the [proofs and cross-language replay](../formal/README.md). The Pages workflow runs this before deployment. The two offline Python commands above can use the checked-in definitions as they stand.
 
-After editing an exported definition in `formal/Swirl/`, regenerate the two modules and their portable editions from the repository root.
+After editing an exported definition in `formal/Swirl/`, run `python3 formal/check.py --write` to refresh the Python and JavaScript definitions and the receipts. Then rebuild the players.
+
+## Single-file editions
+
+From the root, run the first command to see which printed players need updating. Run the second after changing a source or a shared script.
 
 ```sh
-python3 formal/check.py --write
-python3 -m swirl.letterpress
-python3 figures/busy/pack.py
-python3 figures/nine/pack.py
-python3 figures/return-road/pack.py
-python3 figures/occasion/pack.py
-python3 figures/fourth/pack.py
-python3 figures/ant-sky/pack.py
-python3 figures/eclipse/pack.py
-python3 figures/wells/pack.py
+python3 -m swirl.editions check
+python3 -m swirl.editions write
 ```
+
+Both commands render all generated players in memory. They check for external scripts and stylesheets. For the HTML printers they also compare the scripts with the source files in order. A failed render or check stops the write before any file changes. Review the resulting diff and commit the sources and players together.
+
+With Playwright and Chromium installed, run `node tests/portable.cjs`. The browser sends a pulse in a single downloaded copy and at the staged Pages address. It expects 161 replies after three beats. The [other browser tests](../figures/wells/browser.cjs) also visit neighbouring players.
 
 ## Did we pass nine?
 

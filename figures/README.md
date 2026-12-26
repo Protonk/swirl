@@ -2,6 +2,8 @@
 
 Watch [In Passing](https://protonk.github.io/swirl/) or [Do we see the same sky?](https://protonk.github.io/swirl/sky/) in a browser. To play from a checkout, open the HTML file named below. On GitHub use **Download raw file** for a single-file edition.
 
+After editing a player or a shared script, run `python3 -m swirl.editions write` from the root. [Check the editions](../tests/README.md#single-file-editions) before publishing.
+
 ## Take one file
 
 Each player in this table runs on its own. Keep the checkout if you want the links to its notes to work offline.

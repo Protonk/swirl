@@ -6,58 +6,16 @@ on:
     paths:
       - 'site/**'
       - 'formal/**'
-      - 'swirl/nine.py'
-      - 'figures/nine/**'
-      - 'figures/return-road/**'
-      - 'figures/occasion/**'
-      - 'figures/fourth/**'
-      - 'figures/appointment/**'
+      - 'swirl/**'
+      - 'figures/**'
+      - 'tests/**'
       - 'notes/appointment/**'
-      - 'tests/test_appointment_hand.py'
       - 'notes/discovery/**'
-      - 'tests/test_discovery.py'
       - 'notes/occasion/**'
       - 'notes/fourth/**'
-      - 'tests/test_fourth.py'
-      - 'tests/test_occasion*.py'
-      - 'figures/five-returns/roads.js'
-      - 'figures/five-returns/passing/**'
-      - 'tests/test_passing_walks.py'
-      - 'notes/return-road/*.py'
-      - 'notes/return-road/*.cjs'
-      - 'tests/test_return_road.py'
-      - 'tests/test_agnesi.py'
+      - 'notes/return-road/**'
       - 'notes/nine/**'
-      - 'tests/test_nine*.py'
-      - 'swirl/slips.py'
-      - 'swirl/freehand.py'
-      - 'figures/busy/**'
-      - 'tests/test_busy.py'
-      - 'figures/after-you/**'
-      - 'figures/ant-sky/**'
-      - 'figures/wells/**'
-      - 'tests/test_wells.py'
-      - 'figures/pointing/**'
-      - 'tests/test_pointing.py'
-      - 'tests/test_pointing_forecast.py'
-      - 'tests/test_after_you.py'
-      - 'tests/test_ant_sky.py'
-      - 'tests/passing.*'
-      - 'tests/trace.cjs'
-      - 'tests/quartet.cjs'
-      - 'tests/test_passing.py'
-      - 'tests/test_thirteen.py'
-      - 'tests/thirteen.cjs'
-      - 'tests/test_glider.py'
-      - 'tests/glider.cjs'
-      - 'tests/freehand.cjs'
-      - 'swirl/glider.py'
-      - 'swirl/openwork.py'
-      - 'swirl/tables.py'
-      - 'swirl/after_you.py'
-      - 'swirl/dido.py'
-      - 'swirl/letterpress.py'
-      - 'swirl/tomorrow.py'
+      - 'notes/two-hands/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -92,6 +50,11 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+      - name: Check the one-file editions and local links
+        run: |
+          python3 -m swirl.editions check
+          python3 -m unittest -v tests.test_editions tests.test_links tests.test_eclipse
+          node figures/eclipse/check.cjs
       - name: Make both joins and let the listener try the spare
         run: |
           python3 -m unittest -v tests.test_nine tests.test_nine_spare tests.test_nine_listener tests.test_nine_edition
@@ -188,6 +151,11 @@ jobs:
           mkdir -p site/sky
           cp figures/ant-sky/offline/one-ant.html site/sky/index.html
           cp figures/ant-sky/horizon.jpg site/sky/horizon.jpg
+      - name: Play Wells from the download and the staged Pages tree
+        run: |
+          npm install --prefix "$RUNNER_TEMP/reader" --no-save --ignore-scripts playwright@1.56.1
+          "$RUNNER_TEMP/reader/node_modules/.bin/playwright" install --with-deps chromium --only-shell
+          NODE_PATH="$RUNNER_TEMP/reader/node_modules" node tests/portable.cjs
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
